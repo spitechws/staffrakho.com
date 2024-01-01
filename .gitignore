@@ -4,9 +4,7 @@
 /public/storage
 /storage/*.key
 /vendor
-.env
-.env.backup
-.env.production
+
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml
@@ -23,3 +21,9 @@ storage/framework/views/*.php
 storage/framework/session/*.php
 storage/framework/cache/*.php
 storage/framework/cache/*
+
+#ENV
+.env
+.env.backup
+.env.production
+.env.local
