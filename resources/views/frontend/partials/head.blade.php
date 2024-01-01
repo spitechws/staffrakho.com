@@ -1,6 +1,6 @@
-
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,8 +8,10 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.jobBoard', 'Crafting the Ultimate Job Board: Elevate Your Platform with Our SEO-Optimized Laravel Vue Template') }}</title>
-    <meta name="description" content="Unlock unparalleled job board performance with our meticulously designed Laravel Vue template. Seamlessly blend functionality and aesthetics while dominating search rankings through advanced SEO optimization. Elevate user experience, engage job seekers and employers effortlessly. Explore limitless possibilities for your job board platform today.">
+    <title>
+        {{ config('app.jobBoard', 'Staff Rakho') }}
+    </title>
+    <meta name="description" content="Staff Rakho">
 
 
     <!-- Scripts -->
