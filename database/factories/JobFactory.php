@@ -6,6 +6,7 @@ use App\Models\Company;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
+
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Job>
  */
@@ -25,19 +26,17 @@ class JobFactory extends Factory
             'slug' => Str::slug($title),
             'position' => $this->faker->jobTitle(),
             'address' => $this->faker->address(),
-            'category_id' => rand(1,20),
+            'category_id' => rand(1, 20),
             'type' => 'fulltime',
-            'featured' => rand(0,1),
-            'status' => rand(0,1),
+            'featured' => rand(0, 1),
+            'status' => rand(0, 1),
             'description' => $this->faker->paragraph(rand(2, 10)),
             'roles' => $this->faker->paragraph(rand(2, 10)),
             'last_date' => $this->faker->dateTime(),
-            'number_of_vacancy'=>rand(1, 10),
-            'experience'=>rand(1, 10),
-            'gender'=>$this->faker->randomElement(['male', 'female']),
-            'salary'=>rand(10000, 80000),
-
-            
+            'number_of_vacancy' => rand(1, 10),
+            'experience' => rand(1, 10),
+            'gender' => $this->faker->randomElement(['male', 'female']),
+            'salary' => rand(10000, 80000),
         ];
     }
 }
