@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
- use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -12,8 +12,9 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-
-
+    const USER_TYPE_ADMIN = 'admin';
+    const USER_TYPE_EMPLOYER = 'employer';
+    const USER_TYPE_SEEKER = 'seeker';
 
     /**
      * The attributes that are mass assignable.
@@ -22,6 +23,8 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected $fillable = [
         'name',
+        'mobile',
+        'photo',
         'email',
         'password',
         'user_type',
@@ -48,22 +51,23 @@ class User extends Authenticatable implements MustVerifyEmail
         'password' => 'hashed',
     ];
 
-    public function profile(){
+    public function profile()
+    {
         return $this->hasOne(Profile::class);
     }
-    public function company(){
+    public function company()
+    {
         return $this->hasOne(Company::class);
     }
 
-    public function favorites(){
+    public function favorites()
+    {
         return $this->belongsToMany(Job::class, 'favorites', 'user_id', 'job_id')->withTimestamps();
     }
 
 
-    public function roles(){
+    public function roles()
+    {
         return $this->belongsToMany(Role::class);
     }
-
-
-
 }
