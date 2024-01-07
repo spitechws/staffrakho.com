@@ -1324,3 +1324,7 @@ a:hover {
 .list-group-item {
     border: 1px solid #ddd7d7 !important;
 }
+
+.required{
+    color: red;
+}
