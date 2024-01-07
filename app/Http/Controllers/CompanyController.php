@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Company;
 use App\Models\Job;
+use App\Models\State;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -28,9 +30,12 @@ class CompanyController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(User $user, State $state)
     {
-        return view('frontend.company.create');
+        $data['model'] = $user->employerDetails();
+        $data['aState'] = $state->indianStates();
+        $data['aCity'] = [];
+        return view('frontend.company.create', $data);
     }
 
     /**
@@ -80,7 +85,8 @@ class CompanyController extends Controller
             'logo' => 'required|mimes:jpeg,jpg,png|max:1024',
         ]);
 
-        if ($request->hasFile('logo')) {
+        if ($request->hasFile('logo'))
+        {
             $file = $request->file('logo');
             $ext = $file->getClientOriginalExtension();
             $filename = time() . '.' . $ext;
@@ -90,7 +96,8 @@ class CompanyController extends Controller
 
 
             // Delete the old logo file
-            if (is_file(public_path('uploads/logo/' . $oldLogo))) {
+            if (is_file(public_path('uploads/logo/' . $oldLogo)))
+            {
                 unlink(public_path('uploads/logo/' . $oldLogo));
             }
 
@@ -113,7 +120,8 @@ class CompanyController extends Controller
             'banner' => 'required|mimes:jpeg,jpg,png|max:2048',
         ]);
 
-        if ($request->hasFile('banner')) {
+        if ($request->hasFile('banner'))
+        {
             $file = $request->file('banner');
             $ext = $file->getClientOriginalExtension();
             $filename = time() . '.' . $ext;
@@ -123,7 +131,8 @@ class CompanyController extends Controller
 
 
             // Delete the old banner file
-            if (is_file(public_path('uploads/banner/' . $oldBanner))) {
+            if (is_file(public_path('uploads/banner/' . $oldBanner)))
+            {
                 unlink(public_path('uploads/banner/' . $oldBanner));
             }
 
