@@ -26,7 +26,7 @@
                             @csrf
                         
                             <div class="form-group">
-                                <label for="">Address</label>
+                                <label for="">Address:<span class="required">*</span></label>
                                 <input type="text" class="form-control{{ $errors->has('address') ? ' is-invalid' : '' }}" name="address" value="{{ Auth::user()->profile->address }}">
                         
                                 @if ($errors->has('address'))
@@ -37,7 +37,7 @@
 
                             </div>
                             <div class="form-group mt-3">
-                                <label for="">Phone number</label>
+                                <label for="">Phone number:<span class="required">*</span></label>
                                 <input type="text" class="form-control{{ $errors->has('phone') ? ' is-invalid' : '' }}" name="phone" value="{{ Auth::user()->profile->phone }}">
                                 @if ($errors->has('phone'))
                                 <div style="color:red">
@@ -48,7 +48,7 @@
 
                             </div>
                             <div class="form-group mt-3">
-                                <label for="">Experience</label>
+                                <label for="">Experience:<span class="required">*</span></label>
                                 <input type="text" class="form-control{{ $errors->has('experience') ? ' is-invalid' : '' }}" name="experience" value="{{ Auth::user()->profile->experience }}">
                                 @if ($errors->has('experience'))
                                 <div style="color:red">
@@ -58,7 +58,7 @@
 
                             </div>
                             <div class="form-group mt-3">
-                                <label for="">Bio</label>
+                                <label for="">Bio:<span class="required">*</span></label>
                                 <textarea name="bio" id="" style="height: 120px" class="form-control{{ $errors->has('bio') ? ' is-invalid' : '' }}" cols="30" rows="10">{{ Auth::user()->profile->bio }}</textarea>
                                 @if ($errors->has('bio'))
                                 <div style="color:red">
@@ -68,7 +68,7 @@
 
                             </div>
                             <div class="form-group mt-3">
-                                <button class="btn btn-success">Update</button>
+                                <button class="btn btn-success">Update:<span class="required">*</span></button>
                             </div>
                             @if (Session::has('message'))
                                 <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">

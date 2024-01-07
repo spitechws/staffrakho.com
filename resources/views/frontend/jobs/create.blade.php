@@ -27,7 +27,7 @@
                         <div class="card-body">
 
                             <div class="form-group">
-                                <label for="title">Title:</label>
+                                <label for="title">Title:<span class="required">*</span></label>
                                 <input type="text" name="title" value="{{ old('title') }}" class="form-control{{ $errors->has('title') ? ' is-invalid' : '' }}">
                                 @if ($errors->has('title'))
                                     <div style="color:red">
@@ -37,27 +37,33 @@
 
                             </div>
                             <div class="form-group mt-3">
-                                <label for="position">Position:</label>
-                                <input type="text" name="position" value="{{ old('position') }}" class="form-control{{ $errors->has('position') ? ' is-invalid' : '' }}">
-                                @if ($errors->has('position'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('position') }}</p>
-                                    </div>
-                                @endif
-
+                                <div class="row">
+                                <div class="col-md-6">
+                                    <label for="position">Position:<span class="required">*</span></label>
+                                    <input type="text" name="position" value="{{ old('position') }}" class="form-control{{ $errors->has('position') ? ' is-invalid' : '' }}">
+                                    @if ($errors->has('position'))
+                                        <div style="color:red">
+                                            <p class="mb-0">{{ $errors->first('position') }}</p>
+                                        </div>
+                                    @endif
+    
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="experience">Year of experience:<span class="required">*</span></label>
+                                    <input type="text" name="experience" class="form-control{{ $errors->has('experience') ? ' is-invalid' : '' }}"  value="{{ old('experience') }}">
+                                    @if ($errors->has('experience'))
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $errors->first('experience') }}</strong>
+                                    </span>
+                                    @endif
+                                </div>
+                                </div>
                             </div>
-                            <div class="form-group mt-3">
-                                <label for="experience">Year of experience:</label>
-                                <input type="text" name="experience" class="form-control{{ $errors->has('experience') ? ' is-invalid' : '' }}"  value="{{ old('experience') }}">
-                                @if ($errors->has('experience'))
-                                <span class="invalid-feedback" role="alert">
-                                    <strong>{{ $errors->first('experience') }}</strong>
-                                </span>
-                                @endif
-                            </div>
+                           
+                           
         
                             <div class="form-group mt-3">
-                                <label for="type">Job Type: </label>
+                                <label for="type">Job Type:<span class="required">*</span> </label>
                                 <select name="type" id="type" class="form-control">
                                     <option value="fulltime">Fulltime</option>
                                     <option value="partime">Partime</option>
@@ -71,7 +77,7 @@
 
                             </div>
                             <div class="form-group mt-3">
-                                <label for="category">Category:</label>
+                                <label for="category">Category:<span class="required">*</span></label>
                                 <select name="category" id="category" class="form-control">
                                     @foreach (App\Models\Category::all() as $cat)
                                     <option value="{{ $cat->id }}">{{ $cat->name }}</option>
@@ -86,7 +92,7 @@
 
                             </div>
                             <div class="form-group mt-3">
-                                <label for="address">Address:</label>
+                                <label for="address">Address:<span class="required">*</span></label>
                                 <input type="text" name="address" value="{{ old('address') }}" class="form-control{{ $errors->has('address') ? ' is-invalid' : '' }}">
                                 @if ($errors->has('address'))
                                     <div style="color:red">
@@ -97,7 +103,7 @@
                             </div>
         
                             <div class="form-group mt-3">
-                                <label for="roles">Role:</label>
+                                <label for="roles">Role:<span class="required">*</span></label>
                                 <textarea name="roles" id="roles" style="height: 80px" value="{{ old('roles') }}" class="form-control{{ $errors->has('roles') ? ' is-invalid' : '' }}" ></textarea>
                                 @if ($errors->has('roles'))
                                     <div style="color:red">
@@ -106,7 +112,7 @@
                                 @endif
                             </div>
                             <div class="form-group mt-3">
-                                <label for="description">Description:</label>
+                                <label for="description">Description:<span class="required">*</span></label>
                                 <textarea name="description" id="description" style="height: 120px" value="{{ old('description') }}" class="form-control{{ $errors->has('description') ? ' is-invalid' : '' }}" ></textarea>
                                 @if ($errors->has('description'))
                                     <div style="color:red">
@@ -116,7 +122,7 @@
 
                             </div>
                             <div class="form-group mt-3">
-                                <label for="number_of_vacancy">No of vacancy:</label>
+                                <label for="number_of_vacancy">No of vacancy:<span class="required">*</span></label>
                                 <input type="text" name="number_of_vacancy" class="form-control{{ $errors->has('number_of_vacancy') ? ' is-invalid' : '' }}"  value="{{ old('number_of_vacancy') }}">
                                 @if ($errors->has('number_of_vacancy'))
                                 <span class="invalid-feedback" role="alert">
@@ -128,7 +134,7 @@
 
                 
                             <div class="form-group mt-3">
-                                <label for="type">Gender:</label>
+                                <label for="type">Gender:<span class="required">*</span></label>
                                 <select class="form-control" name="gender">
                                     <option value="any">Any</option>
                                     <option value="male">male</option>
@@ -137,7 +143,7 @@
                             </div>
                 
                             <div class="form-group mt-3">
-                                <label for="type">Salary/year:</label>
+                                <label for="type">Salary/year:<span class="required">*</span></label>
                                 <select class="form-control" name="salary">
                                     <option value="negotiable">Negotiable</option>
                                     <option value="2000-5000">2000-5000</option>
@@ -151,7 +157,7 @@
                             </div>
                 
                             <div class="form-group mt-3">
-                                <label for="status">Status: </label>
+                                <label for="status">Status:<span class="required">*</span> </label>
                                 <select name="status" id="status" class="form-control">
                                     <option value="1">Live</option>
                                     <option value="0">Draft</option>
@@ -166,7 +172,7 @@
         
                             
                             <div class="form-group mt-3">
-                                <label for="last_date">Job apply last date:</label>
+                                <label for="last_date">Job apply last date:<span class="required">*</span></label>
                                 <input type="date" name="last_date" value="{{ old('last_date') }}" class="form-control{{ $errors->has('last_date') ? ' is-invalid' : '' }}">
                                 @if ($errors->has('last_date'))
                                     <div style="color:red">
