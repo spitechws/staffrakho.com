@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\File;
 
 function formValue($model, $field_name)
 {
@@ -46,4 +47,95 @@ function formDropdown($name, array $aOptions, $selected_value, $htmlOptions = []
     }
     $html .= '</select>';
     return $html;
+}
+
+
+function uploadMedia($file, $dir = '', $old_file_storage_path = '')
+{
+    $extenstion = $file->getClientOriginalExtension();
+    $filename = time() . '.' . $extenstion;
+    $upload_dir = env('UPLOAD_DIR') . '/' . $dir;
+    $upload_path = public_path($upload_dir);
+    if (!empty($old_file_storage_path))
+    {
+        deleteMedia($old_file_storage_path);
+    }
+    $file->move($upload_path, $filename);
+    return  $upload_dir . '/' . $filename;
+}
+
+function deleteMedia($uploads_file_path)
+{
+    $file_path = public_path($uploads_file_path);
+    if (file_exists($file_path) && !is_dir($file_path))
+    {
+        File::delete($file_path);
+    }
+}
+
+
+/**
+ * Method showImage
+ *
+ * @param string $img_name
+ * @param array $attributes
+ * @param bool $is_responsive
+ * @param $show_path
+ *
+ * @return void
+ */
+function showImage(string $img_name, array $attributes = [], bool $is_responsive = false, $show_path = 0)
+{
+    $attr = '';
+    if (is_array($attributes))
+    {
+        if (empty($attributes['class']))
+        {
+            $attributes['class'] = 'thumbnail';
+        }
+        if (!$is_responsive)
+        {
+            if (empty($attributes['width']))
+            {
+                $attributes['width'] = '100';
+            }
+            if (empty($attributes['height']))
+            {
+                $attributes['height'] = '100';
+            }
+        }
+
+        foreach ($attributes as $prop => $value)
+        {
+            $attr .= $prop . '="' . $value . '"';
+        }
+    }
+
+    $file_path = public_path($img_name);
+    if ($show_path)
+    {
+        echo $file_path;
+    }
+    if (!file_exists($file_path) || is_dir($file_path))
+    {
+        $src = url('common/images/no-image.jpg');
+    }
+    else
+    {
+        $src = uploadedFileUrl($img_name);
+    }
+
+    $html = '<img src="' . $src . '"  ' . $attr . '/>';
+
+    echo $html;
+}
+
+function uploadedFileUrl($uploads_file_url)
+{
+    $url = '';
+    if (!empty($uploads_file_url))
+    {
+        $url = url($uploads_file_url);
+    }
+    return $url;
 }

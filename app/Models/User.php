@@ -3,10 +3,7 @@
 namespace App\Models;
 
 use App\Models\Base\UserBase;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Auth;
-use Laravel\Sanctum\HasApiTokens;
 
 class User extends UserBase
 {
@@ -30,7 +27,6 @@ class User extends UserBase
             $model->state_id = $model->company->state_id;
             $model->zip = $model->company->zip;
         }
-        //dd($model->company->id);
         return  $model;
     }
 

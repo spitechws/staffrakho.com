@@ -150,15 +150,9 @@
                             <div class="card-header  mb-3">
                                 Company Logo
                             </div>
-                            @if (!empty(Auth::user()->company->logo))
-                                <img src="{{ asset('uploads/logo') }}/{{ Auth::user()->company->logo }}"
-                                    style="width:100px; height:100px;border-radius:100px;object-fit: cover; margin:0px auto"
-                                    class="border  mb-3" alt="">
-                            @else
-                                <img src="https://i.pravatar.cc/150"
-                                    style="width:100px;border-radius:100px; margin:0px auto" class="border  mb-3"
-                                    alt="">
-                            @endif
+
+                            {{ showImage(formValue($model, 'logo'), ['class' => 'logo']) }}
+
                             <div class="card-body p-0 text-center">
 
                                 <input type="file" class="form-control{{ $errors->has('logo') ? ' is-invalid' : '' }}"
@@ -194,14 +188,7 @@
                             </div>
                             <div class="card-body">
                                 <div>
-                                    @if (!empty(Auth::user()->company->banner))
-                                        <img src="{{ asset('uploads/banner') }}/{{ Auth::user()->company->banner }}"
-                                            style="width:100%;object-fit: cover; margin:0px auto" class="border  mb-3"
-                                            alt="">
-                                    @else
-                                        <img src="{{ asset('cover/cover-photo.jpg') }}" style="max-width: 100%"
-                                            alt="">
-                                    @endif
+                                    {{ showImage(formValue($model, 'banner'), ['class' => 'banner']) }}
                                 </div>
                                 <input type="file"
                                     class="form-control{{ $errors->has('banner') ? ' is-invalid' : '' }}" name="banner">
