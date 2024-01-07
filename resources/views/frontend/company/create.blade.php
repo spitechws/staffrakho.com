@@ -28,12 +28,14 @@
 
 
                                 <div class="form-group">
-
+                                    @php
+                                        $address = old('address') ? old('address') : Auth::user()->profile->address;
+                                    @endphp
 
                                     <label for="">Address<span class="required">*</span></label>
                                     <input type="text"
                                         class="form-control{{ $errors->has('address') ? ' is-invalid' : '' }}"
-                                        name="address" value="{{ Auth::user()->company->address }}">
+                                        name="address" value="{{ $address }}">
 
                                     @if ($errors->has('address'))
                                         <div style="color:red">
@@ -84,7 +86,8 @@
 
                                 <div class="form-group mt-3">
                                     <label for="state">State<span class="required">*</span></label>
-                                    <select class="form-select form-control{{ $errors->has('state') ? ' is-invalid' : '' }}"
+                                    <select
+                                        class="form-select form-control{{ $errors->has('state') ? ' is-invalid' : '' }}"
                                         name="state_id">
                                         <option value="">Select State</option>
                                         <option value="state1"
@@ -107,7 +110,8 @@
                                     <div class="row">
                                         <div class="col-md-6">
                                             <label for="city">City<span class="required">*</span></label>
-                                            <select class="form-select form-control{{ $errors->has('city') ? ' is-invalid' : '' }}"
+                                            <select
+                                                class="form-select form-control{{ $errors->has('city') ? ' is-invalid' : '' }}"
                                                 name="city_id">
                                                 <option value="">Select City</option>
                                                 <option value="city1"
@@ -141,19 +145,14 @@
                                     </div>
 
                                 </div>
-
-
-
-
-
-
-
-
                                 <div class="form-group mt-3">
+                                    @php
+                                        $website = old('website') ? old('website') : Auth::user()->profile->website;
+                                    @endphp
                                     <label for="">Website</label>
                                     <input type="text"
                                         class="form-control{{ $errors->has('website') ? ' is-invalid' : '' }}"
-                                        name="website" value="{{ Auth::user()->company->website }}">
+                                        name="website" value="{{ $website }}">
 
                                     @if ($errors->has('website'))
                                         <div style="color:red">
@@ -164,10 +163,13 @@
                                 </div>
 
                                 <div class="form-group mt-3">
+                                    @php
+                                        $slogan = old('slogan') ? old('slogan') : Auth::user()->profile->slogan;
+                                    @endphp
                                     <label for="">Slogan</label>
                                     <input type="text"
                                         class="form-control{{ $errors->has('slogan') ? ' is-invalid' : '' }}"
-                                        name="slogan" value="{{ Auth::user()->company->slogan }}">
+                                        name="slogan" value="{{ $slogan }}">
 
                                     @if ($errors->has('slogan'))
                                         <div style="color:red">
@@ -179,9 +181,12 @@
 
 
                                 <div class="form-group mt-3">
+                                    @php
+                                    $description = old('description') ? old('description') : Auth::user()->profile->description;
+                                @endphp
                                     <label for="">Description<span class="required">*</span></label>
                                     <textarea name="description" id="" style="height: 120px"
-                                        class="form-control{{ $errors->has('description') ? ' is-invalid' : '' }}" cols="30" rows="10">{{ Auth::user()->company->description }}</textarea>
+                                        class="form-control{{ $errors->has('description') ? ' is-invalid' : '' }}" cols="30" rows="10">{{ $description }}</textarea>
 
                                     @if ($errors->has('description'))
                                         <div style="color:red">
@@ -251,7 +256,7 @@
                         </div>
 
                     </form>
-                    
+
 
                     <form action="{{ route('banner') }}" method="POST" enctype="multipart/form-data">
                         @csrf
@@ -291,32 +296,32 @@
 
                             </div>
                         </div>
-                    <div class="card mt-3">
-                        <div class="card-header">
-                            Company info
-                        </div>
-                        <div class="card-body">
-                            <p><strong class="badge bg-secondary badge-primary">Slogan: </strong>
-                                {{ Auth::user()->company->slogan }}</p>
-                            <p>Company Name: <strong class="badge bg-secondary badge-primary">
-                                    {{ Auth::user()->company->cname }}</strong></p>
-                            <p>Company Address: <strong class="badge bg-secondary badge-primary">
-                                    {{ Auth::user()->company->address }}</strong></p>
-                            <p>Company Email: <strong class="badge bg-secondary badge-primary">
-                                    {{ Auth::user()->email }}</strong></p>
-                            <p>Company Phone: <strong class="badge bg-secondary badge-primary">
-                                    {{ Auth::user()->company->phone }}</strong></p>
-                            <p>Company website: <strong class="badge bg-secondary badge-primary "><a target="_blank"
-                                        class="text-white" href="{{ Auth::user()->company->website }}">
-                                        {{ Auth::user()->company->website }}</a> </strong></p>
-                            <p>Company Jobs: <strong class="badge bg-secondary badge-primary "><a target="_blank"
-                                        class="text-white" href="company/{{ Auth::user()->company->slug }}"> View
-                                        jobs</a> </strong></p>
-                            <p><strong class="badge bg-secondary badge-primary ">Company Description: </strong>
-                                {{ Auth::user()->company->description }}</p>
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                Company info
+                            </div>
+                            <div class="card-body">
+                                <p><strong class="badge bg-secondary badge-primary">Slogan: </strong>
+                                    {{ Auth::user()->company->slogan }}</p>
+                                <p>Company Name: <strong class="badge bg-secondary badge-primary">
+                                        {{ Auth::user()->company->cname }}</strong></p>
+                                <p>Company Address: <strong class="badge bg-secondary badge-primary">
+                                        {{ Auth::user()->company->address }}</strong></p>
+                                <p>Company Email: <strong class="badge bg-secondary badge-primary">
+                                        {{ Auth::user()->email }}</strong></p>
+                                <p>Company Phone: <strong class="badge bg-secondary badge-primary">
+                                        {{ Auth::user()->company->phone }}</strong></p>
+                                <p>Company website: <strong class="badge bg-secondary badge-primary "><a target="_blank"
+                                            class="text-white" href="{{ Auth::user()->company->website }}">
+                                            {{ Auth::user()->company->website }}</a> </strong></p>
+                                <p>Company Jobs: <strong class="badge bg-secondary badge-primary "><a target="_blank"
+                                            class="text-white" href="company/{{ Auth::user()->company->slug }}"> View
+                                            jobs</a> </strong></p>
+                                <p><strong class="badge bg-secondary badge-primary ">Company Description: </strong>
+                                    {{ Auth::user()->company->description }}</p>
 
+                            </div>
                         </div>
-                    </div>
                     </form>
 
 
