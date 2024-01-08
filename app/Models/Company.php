@@ -9,19 +9,18 @@ class Company extends Model
 {
     use HasFactory;
 
-
-    protected $fillable =[
-        'cname','user_id', 'slug', 'address', 'phone', 'website',
-        'logo','banner', 'slogan', 'description','city_id','zip','business_type','state_id'
+    protected $fillable = [
+        'cname', 'user_id', 'slug', 'address', 'phone', 'website',
+        'logo', 'banner', 'slogan', 'description', 'city_id', 'zip', 'business_type', 'state_id',
     ];
 
-    public function jobs(){
+    public function jobs()
+    {
         return $this->hasMany(Job::class);
     }
+
     public function getRouteKeyName()
     {
         return 'slug';
     }
-
-
 }

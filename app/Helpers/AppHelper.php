@@ -1,0 +1,159 @@
+<?php
+
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Session;
+
+function formValue($model, $field_name)
+{
+    $value = '';
+    if (!empty(old($field_name)))
+    {
+        $value = old($field_name);
+    }
+    elseif (!empty($model->$field_name))
+    {
+        $value = $model->$field_name;
+    }
+
+    return $value;
+}
+
+function formMessage($key, $type = 'success')
+{
+    if (Session::has($key))
+    {
+        $html = '<div class="alert alert-' . $type . ' mt-3 alert-dismissible fade show" role="alert">';
+        $html .=  Session::get($key);
+        $html .= '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
+        $html .= '</div>';
+        echo $html;
+        Session::forget($key);
+    }
+}
+
+function formError($errors, $field_name)
+{
+    if ($errors->has($field_name))
+    {
+        echo '<div style="color:red">
+        <p class="mb-0">' . $errors->first($field_name) . '</p>
+            </div>';
+    }
+}
+
+function formDropdown($name, array $aOptions, $selected_value, $htmlOptions = [])
+{
+    $htmlOptions['id'] = $name;
+    $htmlOptions['name'] = $name;
+    $htmlOptions['class'] = empty($htmlOptions['class']) ? 'form-select' : $htmlOptions['class'];
+    $attribute = '';
+    foreach ($htmlOptions as $property => $value)
+    {
+        $attribute .= $property . '="' . $value . '" ';
+    }
+
+    $html = '<select ' . $attribute . '>';
+    foreach ($aOptions as $key => $value)
+    {
+        $selected = ($key == $selected_value) ? 'selected' : '';
+        $html .= '<option value="' . $key . '"  ' . $selected . '>' . $value . '</option>';
+    }
+    $html .= '</select>';
+
+    return $html;
+}
+
+function uploadMedia($file, $dir = '', $old_file_storage_path = '')
+{
+    $extenstion = $file->getClientOriginalExtension();
+    $filename = time() . '.' . $extenstion;
+    $upload_dir = env('UPLOAD_DIR') . '/' . $dir;
+    $upload_path = public_path($upload_dir);
+    if (!empty($old_file_storage_path))
+    {
+        deleteMedia($old_file_storage_path);
+    }
+    $file->move($upload_path, $filename);
+
+    return $upload_dir . '/' . $filename;
+}
+
+function deleteMedia($uploads_file_path)
+{
+    $file_path = public_path($uploads_file_path);
+    if (file_exists($file_path) && !is_dir($file_path))
+    {
+        File::delete($file_path);
+    }
+}
+
+/**
+ * Method showImage
+ *
+ *
+ * @return void
+ */
+function showImage(string $img_name, array $attributes = [], bool $is_responsive = false, $show_path = 0)
+{
+    $attr = '';
+    if (is_array($attributes))
+    {
+        if (empty($attributes['class']))
+        {
+            $attributes['class'] = 'thumbnail';
+        }
+        if (!$is_responsive)
+        {
+            if (empty($attributes['width']))
+            {
+                $attributes['width'] = '100';
+            }
+            if (empty($attributes['height']))
+            {
+                $attributes['height'] = '100';
+            }
+        }
+
+        foreach ($attributes as $prop => $value)
+        {
+            $attr .= $prop . '="' . $value . '"';
+        }
+    }
+
+    $file_path = public_path($img_name);
+    if ($show_path)
+    {
+        echo $file_path;
+    }
+    if (!file_exists($file_path) || is_dir($file_path))
+    {
+        $src = url('common/images/no-image.jpg');
+    }
+    else
+    {
+        $src = uploadedFileUrl($img_name);
+    }
+
+    $html = '<img src="' . $src . '"  ' . $attr . '/>';
+
+    echo $html;
+}
+
+function uploadedFileUrl($uploads_file_url)
+{
+    $url = '';
+    if (!empty($uploads_file_url))
+    {
+        $url = url($uploads_file_url);
+    }
+
+    return $url;
+}
+
+function debug($arg)
+{
+    echo '<pre>';
+    print_r($arg);
+    echo '</pre>';
+    exit(0);
+}

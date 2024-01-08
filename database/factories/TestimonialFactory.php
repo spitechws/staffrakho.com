@@ -23,7 +23,6 @@ class TestimonialFactory extends Factory
             'video_id' => '28959265',
             'status' => '1',
 
-            
         ];
     }
 }

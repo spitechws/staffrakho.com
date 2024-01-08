@@ -2,72 +2,50 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
+use App\Models\Base\UserBase;
+use Illuminate\Support\Facades\Auth;
 
-class User extends Authenticatable implements MustVerifyEmail
+class User extends UserBase
 {
-    use HasApiTokens, HasFactory, Notifiable;
-
-    const USER_TYPE_ADMIN = 'admin';
-    const USER_TYPE_EMPLOYER = 'employer';
-    const USER_TYPE_SEEKER = 'seeker';
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-    protected $fillable = [
-        'name',
-        'mobile',
-        'photo',
-        'email',
-        'password',
-        'user_type',
-        'status'
-    ];
-
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
-    protected $hidden = [
-        'password',
-        'remember_token',
-    ];
-
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
-    ];
-
-    public function profile()
+    public function employerDetails()
     {
-        return $this->hasOne(Profile::class);
-    }
-    public function company()
-    {
-        return $this->hasOne(Company::class);
+        $model = self::where(['id' => Auth::user()->id])->first();
+        if (! empty($model->company->id)) {
+            $model->address = $model->company->address;
+            $model->phone = $model->company->phone;
+            $model->website = $model->company->website;
+            $model->cname = $model->company->cname;
+            $model->slug = $model->company->slug;
+            $model->description = $model->company->description;
+            $model->slogan = $model->company->slogan;
+            $model->banner = $model->company->banner;
+            $model->logo = $model->company->logo;
+            $model->business_type = $model->company->business_type;
+            $model->city_id = $model->company->city_id;
+            $model->state_id = $model->company->state_id;
+            $model->zip = $model->company->zip;
+        }
+
+        return $model;
     }
 
-    public function favorites()
+    public function seekerDetails()
     {
-        return $this->belongsToMany(Job::class, 'favorites', 'user_id', 'job_id')->withTimestamps();
-    }
+        $model = self::where(['id' => Auth::user()->id])->first();
+        $model->address = '';
+        $model->phone = '';
+        if ($model->profile) {
+            $model->address = $model->profile->address;
+            $model->phone = $model->profile->phone;
+            $model->gender = $model->profile->gender;
+            $model->dob = $model->profile->dob;
+            $model->bio = $model->profile->bio;
+            $model->cover_letter = $model->profile->cover_letter;
+            $model->resume = $model->profile->resume;
+            $model->avatar = $model->profile->avatar;
+            $model->experience = $model->profile->experience;
+        }
 
-
-    public function roles()
-    {
-        return $this->belongsToMany(Role::class);
+        return $model;
     }
 }

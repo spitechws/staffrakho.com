@@ -1,12 +1,9 @@
 <?php
 
-
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
-
-Route::middleware('admin')->prefix('dashboard')->group(function ()
-{
+Route::middleware('admin')->prefix('dashboard')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/admins', [DashboardController::class, 'adminlist'])->name('dashboard.admin');
     Route::get('/job/show/{id}', [DashboardController::class, 'show'])->name('adminShow');
@@ -73,7 +70,6 @@ Route::middleware('admin')->prefix('dashboard')->group(function ()
 
     Route::get('/post/toggle/{id}', [DashboardController::class, 'postToggle'])->name('adminPostToggle');
 
-
     // Testimonial Route
     Route::get('/testimonials', [DashboardController::class, 'testimonials'])->name('adminTestimonials');
     Route::get('/testimonial/create', [DashboardController::class, 'testimonialCreate'])->name('adminTestimonial');
@@ -87,7 +83,6 @@ Route::middleware('admin')->prefix('dashboard')->group(function ()
     // Setting route
     Route::get('/settings', [DashboardController::class, 'settings'])->name('dashboard.settings');
 });
-
 
 // Single post route
 Route::get('/post/{id}/{slug}', [DashboardController::class, 'readPost'])->name('adminPostRead');

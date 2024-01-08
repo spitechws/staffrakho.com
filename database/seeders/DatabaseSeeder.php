@@ -49,16 +49,15 @@ class DatabaseSeeder extends Seeder
             'Environmental Services',
             'Social Services',
             'Agriculture and Farming',
-            'Construction and Skilled Trades'
+            'Construction and Skilled Trades',
         ];
 
-        foreach ($categories as $category)
-        {
+        foreach ($categories as $category) {
             Category::create(
                 [
                     'name' => $category,
                     'slug' => Str::slug($category),
-                    'status' => '1'
+                    'status' => '1',
                 ]
             );
         }
@@ -71,7 +70,7 @@ class DatabaseSeeder extends Seeder
             'user_type' => User::USER_TYPE_ADMIN,
             'status' => '1',
             'password' => bcrypt('Meta@190712'),
-            'email_verified_at' => NOW()
+            'email_verified_at' => NOW(),
         ]);
         $admin->roles()->attach($adminRole);
     }

@@ -4,33 +4,37 @@ namespace App\Http\Controllers;
 
 use App\Models\Company;
 use App\Models\Job;
+use App\Models\State;
+use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class CompanyController extends Controller
 {
-
     public function __construct()
     {
-        $this->middleware(['employer', 'verified'], ['except' => array('index', 'company')]);
+        $this->middleware(['employer', 'verified'], ['except' => ['index', 'company']]);
     }
-
 
     /**
      * Display a listing of the resource.
      */
-    public function index($id, Company $company)
+    public function index($id)
     {
-        $jobs = Job::where('user_id', $id)->get();
-        return view('frontend.company.index', compact('company'));
+        $data['company'] = Job::where('user_id', $id)->get();
+
+        return view('frontend.company.index', $data);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(User $user, State $state)
     {
-        return view('frontend.company.create');
+        $data['model'] = $user->employerDetails();
+        $data['aState'] = $state->indianStates();
+        $data['aCity'] = [];
+
+        return view('frontend.company.create', $data);
     }
 
     /**
@@ -53,7 +57,6 @@ class CompanyController extends Controller
 
         ]);
 
-
         Company::where('user_id', $user_id)->update([
             'address' => request('address'),
             'phone' => request('phone'),
@@ -65,83 +68,50 @@ class CompanyController extends Controller
             'business_type' => request('business_type'),
             'state_id' => request('state_id'),
 
-
         ]);
-
 
         return redirect()->back()->with('success', 'Company Info Successfully Updated.');
     }
 
     public function logo(Request $request)
     {
-        $user_id = auth()->user()->id;
-
         $request->validate([
             'logo' => 'required|mimes:jpeg,jpg,png|max:1024',
         ]);
 
-        if ($request->hasFile('logo')) {
+        if ($request->hasfile('logo')) {
+            $model = Company::where('user_id', auth()->user()->id)->first();
             $file = $request->file('logo');
-            $ext = $file->getClientOriginalExtension();
-            $filename = time() . '.' . $ext;
-
-            // Retrieve the old logo filename
-            $oldLogo = Company::where('user_id', $user_id)->value('logo');
-
-
-            // Delete the old logo file
-            if (is_file(public_path('uploads/logo/' . $oldLogo))) {
-                unlink(public_path('uploads/logo/' . $oldLogo));
-            }
-
-            $file->move('uploads/logo/', $filename);
-
-            Company::where('user_id', $user_id)->update([
-                'logo' => $filename
-            ]);
+            $model->logo = uploadMedia($file, 'employer', $model->logo);
+            $model->save();
 
             return redirect()->back()->with('logo', 'Logo updated...');
         }
     }
 
-
     public function banner(Request $request)
     {
-        $user_id = auth()->user()->id;
-
         $request->validate([
             'banner' => 'required|mimes:jpeg,jpg,png|max:2048',
         ]);
 
-        if ($request->hasFile('banner')) {
+        if ($request->hasfile('banner')) {
+            $model = Company::where('user_id', auth()->user()->id)->first();
             $file = $request->file('banner');
-            $ext = $file->getClientOriginalExtension();
-            $filename = time() . '.' . $ext;
+            $model->banner = uploadMedia($file, 'employer', $model->banner);
+            $model->save();
 
-            // Retrieve the old banner filename
-            $oldBanner = Company::where('user_id', $user_id)->value('banner');
-
-
-            // Delete the old banner file
-            if (is_file(public_path('uploads/banner/' . $oldBanner))) {
-                unlink(public_path('uploads/banner/' . $oldBanner));
-            }
-
-            $file->move('uploads/banner/', $filename);
-
-            Company::where('user_id', $user_id)->update([
-                'banner' => $filename
-            ]);
-
-            return redirect()->back()->with('banner', 'Banner updated...');
+            return redirect()->back()->with('banner', 'Logo updated...');
         }
     }
+
     /**
      * Compnay metod
      */
     public function company()
     {
         $companies = Company::latest()->paginate(12);
+
         return view('frontend.company.company', compact('companies'));
     }
 }
