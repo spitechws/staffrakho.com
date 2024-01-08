@@ -18,9 +18,9 @@ yarn-error.log
 
 
 
-storage/framework/views/*.php
-storage/framework/session/*.php
-storage/framework/cache/*.php
+storage/framework/views/*
+storage/framework/session/*
+storage/framework/cache/*
 storage/framework/cache/*
 
 #ENV
