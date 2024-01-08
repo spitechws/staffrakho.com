@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EmailController;
@@ -81,3 +82,11 @@ Route::get('/companies', [CompanyController::class, 'company'])->name('company')
 
 // Email Route
 Route::post('/job/mail', [EmailController::class, 'send'])->name('mail');
+
+//Ajax Call
+Route::prefix('ajax')->group(
+    function ()
+    {
+        Route::get('/get-city', [AjaxController::class, 'getCity']);
+    }
+);

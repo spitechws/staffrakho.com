@@ -5,8 +5,7 @@
 
     <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
         <div class="container text-center">
-            <h1 class="mb-0" style="    color: #fff;
-    font-size: 2.5rem;">Profile</h1>
+            <h1 class="mb-0" style="color: #fff;font-size: 2.5rem;">Profile</h1>
             <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('alljobs') }}">Jobs</a>
                 </span> <span><span class="sep m-0"> ></span> {{ formValue($model, 'cname') }}</span></p>
         </div>
@@ -38,7 +37,6 @@
                                         $htmlOptions = [
                                             'class' => 'form-control form-select',
                                         ];
-
                                         echo formDropdown('business_type', BUSINESS_TYPES, formValue($model, 'business_type'), $htmlOptions);
                                     @endphp
                                 </div>
@@ -60,6 +58,7 @@
                                         }
                                         $htmlOptions = [
                                             'class' => 'form-control form-select',
+                                            'onchange' => "getCity(this.value,'city_id')",
                                         ];
                                         echo formDropdown('state_id', $aOptions, formValue($model, 'state_id'), $htmlOptions);
                                     @endphp
@@ -103,12 +102,9 @@
                                     {{ formError($errors, 'slogan') }}
                                 </div>
 
-
                                 <div class="form-group mt-3">
                                     <label for="">Description<span class="required">*</span></label>
-                                    <textarea name="description" id="description" class="form-control" cols="30" rows="10">
-                                        {{ formValue($model, 'description') }}
-                                    </textarea>
+                                    <textarea name="description" class="form-control" rows="10">{{ formValue($model, 'description') }}</textarea>
                                     {{ formError($errors, 'description') }}
                                 </div>
 
@@ -133,8 +129,7 @@
 
                             <div class="card-body p-0 text-center">
 
-                                <input type="file" class="form-control{{ $errors->has('logo') ? ' is-invalid' : '' }}"
-                                    name="logo">
+                                <input type="file" class="form-control" name="logo" accept="images/*">
                                 <button class="btn btn-success w-100 mt-3">Update</button>
 
                                 {{ formError($errors, 'logo') }}
@@ -160,19 +155,9 @@
                                 <input type="file" class="form-control" name="banner" accept="application/pdf">
                                 <button class="btn btn-success mt-3">Update</button>
 
-                                @if (Session::has('banner'))
-                                    <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
-                                        <strong>Wow !</strong> {{ Session::get('banner') }}
-                                        <button type="button" class="btn-close" data-bs-dismiss="alert"
-                                            aria-label="Close"></button>
-                                    </div>
-                                @endif
+                                {{ formError($errors, 'banner') }}
 
-                                @if ($errors->has('banner'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('banner') }}</p>
-                                    </div>
-                                @endif
+                                {{ formMessage('banner') }}
 
                             </div>
                         </div>

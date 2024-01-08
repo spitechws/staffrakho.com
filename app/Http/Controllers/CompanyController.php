@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\City;
 use App\Models\Company;
 use App\Models\Job;
 use App\Models\State;
@@ -21,7 +22,6 @@ class CompanyController extends Controller
     public function index($id)
     {
         $data['company'] = Job::where('user_id', $id)->get();
-
         return view('frontend.company.index', $data);
     }
 
@@ -30,10 +30,14 @@ class CompanyController extends Controller
      */
     public function create(User $user, State $state)
     {
-        $data['model'] = $user->employerDetails();
+        $model  = $user->employerDetails();
+        $data['model'] = $model;
         $data['aState'] = $state->indianStates();
         $data['aCity'] = [];
-
+        if ($model->state_id)
+        {
+            $data['aCity'] = City::where(['state_id' => $model->state_id])->get();
+        }
         return view('frontend.company.create', $data);
     }
 
@@ -79,7 +83,8 @@ class CompanyController extends Controller
             'logo' => 'required|mimes:jpeg,jpg,png|max:1024',
         ]);
 
-        if ($request->hasfile('logo')) {
+        if ($request->hasfile('logo'))
+        {
             $model = Company::where('user_id', auth()->user()->id)->first();
             $file = $request->file('logo');
             $model->logo = uploadMedia($file, 'employer', $model->logo);
@@ -95,7 +100,8 @@ class CompanyController extends Controller
             'banner' => 'required|mimes:jpeg,jpg,png|max:2048',
         ]);
 
-        if ($request->hasfile('banner')) {
+        if ($request->hasfile('banner'))
+        {
             $model = Company::where('user_id', auth()->user()->id)->first();
             $file = $request->file('banner');
             $model->banner = uploadMedia($file, 'employer', $model->banner);

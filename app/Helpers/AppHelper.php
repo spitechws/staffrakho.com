@@ -157,3 +157,51 @@ function debug($arg)
     echo '</pre>';
     exit(0);
 }
+
+
+function titleMetaTags($title = '', $keywords = '')
+{
+    $title = ($title) ? $title : config('app.name');
+    $csrf_token = csrf_token();
+    $icon = '';
+    $description = '';
+    $author = config('app.name');
+    $robots = 'index, follow';
+
+    $og_title = $title;
+    $og_description = '';
+    $og_image = '';
+    $og_url = '';
+
+    $twitter_card = '';
+    $twitter_title = '';
+    $twitter_description = '';
+    $twitter_image = '';
+
+    $html = '<meta charset="UTF-8">';
+    $html .= '<meta name="viewport" content="width=device-width, initial-scale=1.0">';
+    $html .= '<meta name="csrf-token" content="' . $csrf_token . '">';
+    $html .= '<link rel="icon" href="' . $icon . '" type="image/x-icon">';
+    $html .= '<link rel="shortcut icon" href="' . $icon . '" type="image/x-icon">';
+    $html .= '<meta name="description" content="' . $description . '">';
+
+
+    $html .= '<meta name="keywords" content="' . $keywords . '">';
+    $html .= '<meta name="author" content="' . $author . '">';
+    $html .= '<meta name="robots" content="' . $robots . '">';
+
+    //opengraph for social media sharing
+    $html .= '<meta property="og:title" content="' . $og_title . '">';
+    $html .= '<meta property="og:description" content="' . $og_description . '">';
+    $html .= '<meta property="og:image" content="' . $og_image . '">';
+    $html .= '<meta property="og:url" content="' . $og_url . '">';
+
+    //Twitter Card Meta Tags
+    $html .= '<meta property="twitter::card" content="' . $twitter_card . '">';
+    $html .= '<meta property="twitter::title" content="' . $twitter_title . '">';
+    $html .= '<meta property="twitter::description" content="' . $twitter_description . '">';
+    $html .= '<meta property="twitter::image" content="' . $twitter_image . '">';
+
+    $html .= '<title>' . $title . '</title>';
+    echo $html;
+}

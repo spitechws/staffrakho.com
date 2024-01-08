@@ -77,9 +77,12 @@
 <script src="{{ asset('external/js/jquery.magnific-popup.min.js') }}"></script>
 <script src="{{ asset('external/js/bootstrap-datepicker.min.js') }}"></script>
 <script src="{{ asset('external/js/aos.js') }}"></script>
-
 <script src="{{ asset('external/js/mediaelement-and-player.min.js') }}"></script>
 <script src="{{ asset('external/js/main.js') }}"></script>
+<script>
+    var BASE_URL = "{{ config('app.url') }}";
+</script>
+<script src="{{ asset('common/js/common.js') }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         var mediaElements = document.querySelectorAll('video, audio'),
@@ -100,11 +103,6 @@
         }
     });
 </script>
-
-
-
-
-
 </body>
 
 </html>
