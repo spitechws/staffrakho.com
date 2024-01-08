@@ -19,7 +19,7 @@
 
         <div class="col-md-8">
             <div class="card">
-                <div class="card-header text-center"><h3 class="mt-1">{{ __('Employer Register') }}</h3></div>
+                <div class="card-header text-center"><h3 class="mt-1">{{ __('message.employer Register') }}</h3></div>
 
                 <div class="card-body">
                     <form method="POST" action="{{ route('empl.register') }}">
@@ -28,7 +28,7 @@
                         <input type="hidden" id="user_type" name="user_type" value="employer">
 
                         <div class="row mb-3">
-                            <label for="cname" class="col-md-4 col-form-label text-md-end">{{ __('Company Name') }}</label>
+                            <label for="cname" class="col-md-4 col-form-label text-md-end">{{ __('message.company Name') }}</label>
 
                             <div class="col-md-6">
                               
@@ -43,7 +43,7 @@
                         </div>
 
                         <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email Address') }}</label>
+                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('message.email Address') }}</label>
 
                             <div class="col-md-6">
                                 <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}"  autocomplete="email">
@@ -58,7 +58,7 @@
 
 
                         <div class="row mb-3">
-                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
+                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('message.password') }}</label>
 
                             <div class="col-md-6">
                                 <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password"  autocomplete="new-password">
@@ -72,7 +72,7 @@
                         </div>
 
                         <div class="row mb-3">
-                            <label for="password-confirm" class="col-md-4 col-form-label text-md-end">{{ __('Confirm Password') }}</label>
+                            <label for="password-confirm" class="col-md-4 col-form-label text-md-end">{{ __('message.confirm Password') }}</label>
 
                             <div class="col-md-6">
                                 <input id="password-confirm" type="password" class="form-control" name="password_confirmation"  autocomplete="new-password">
@@ -82,7 +82,7 @@
                         <div class="row mb-0">
                             <div class="col-md-6 offset-md-4">
                                 <button type="submit" class="btn btn-primary">
-                                    {{ __('Register as Employer') }}
+                                    {{ __('message.register as Employer') }}
                                 </button>
                             </div>
                         </div>

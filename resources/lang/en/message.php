@@ -41,7 +41,62 @@ return [
     'for employees' => 'For Employees',
     'all Companies' => 'All Companies',
     'featured Companies' => 'Featured Companies',
-    'visit company'=> 'Visit company',
+    'visit company' => 'Visit company',
+    'login' => 'Login',
+    'forgot Your Password' => 'क्या आप अपना पासवर्ड भूल गए',
+    'remember Me' => 'Remember Me',
+    'password' => 'Password',
+    'email Address' => 'Email Address',
+    'confirm Password' => 'Confirm Password',
+    'company Name' => 'Company Name',
+    'employer Register' => 'Employer Register',
+    'register as Employer' => 'Register as Employer',
+    'reset Password' => 'Reset Password',
+    'job Seeker Register' => 'Job Seeker Register',
+    'date of Birth' => 'Date of Birth',
+    'register as Seeker' => 'Register as Seeker',
+    'verify Your Email Address' => 'Verify Your Email Address',
+    'a fresh verification link has been sent to your email address.' => 'A fresh verification link has been sent to your email address.',
+    'before proceeding, please check your email for a verification link.' => 'Before proceeding, please check your email for a verification link.',
+    'if you did not receive the email' => 'If you did not receive the email',
+    'click here to request another' => 'click here to request another',
+    'logout' => 'Logout',
+    'type of Business' => 'Type of Business',
+    'phone' => 'Phone',
+    'state' => 'State',
+    'city' => 'City',
+    'website' => 'Website',
+    'slogan' => 'Slogan',
+    'upload Banner' => 'Upload Bannerरें',
+    'company Logo' => 'Company Logo',
+    'zip Code'=>'Zip Code',
+    'update'=>'Upadate',
+    'home'=>'Home',
+    'jobs'=>'Jobs',
+    'company Email'=>'Company Email',
+    'Company Phone'=>'Company Phone', 
+    'company website'=>'Company website',
+    'company Jobs'=>'Company Jobs',
+    'company Description'=>'Company Description',
+    'company info'=>'Company info',
+    ''=>'',
+    ''=>'',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
