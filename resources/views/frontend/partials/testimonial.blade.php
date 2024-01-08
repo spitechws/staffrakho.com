@@ -15,7 +15,7 @@
         </div>
         <div class="col-md-5 ml-auto">
           <div class="text-left mb-5 section-heading">
-            <h2>Testimonies</h2>
+            <h2>{{__('message.testimonies')}}</h2>
           </div>
 
           <p class="mb-4 h5 font-italic lineheight1-5">&ldquo;{{ $testimonial->content }}&rdquo;</p>

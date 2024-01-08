@@ -44,11 +44,11 @@
 
                                                         @if (Auth::user()->user_type === 'employer')
                                                             <li><a href="{{ route('job.create') }}">
-                                                                    {{ __('Create new Job') }}
+                                                                    {{ __('message.create new Job') }}
                                                                 </a>
                                                             </li>
                                                             <li><a href="{{ route('myjobs') }}">
-                                                                    {{ __('My Jobs') }}
+                                                                    {{ __('message.my Jobs') }}
                                                                 </a>
                                                             </li>
                                                             <li><a href="{{ route('company.create') }}">

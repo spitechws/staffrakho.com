@@ -82,6 +82,28 @@ return [
     'company Address'=>'कम्पनी का पता',
     'view Jobs'=>'नौकरियां देखें',
     'update company profile'=>'कंपनी प्रोफ़ाइल अपडेट करें',
+    'create new Job'=>'नई नौकरी बनाएँ',
+    'my Jobs'=>'मेरी जॉब्स ',
+    'is Waiting For You'=>'आपका  इंतज़ार कर रहा है',
+    'your Dream Job'=>'आप जो करना चाहते है वैसी नौकरी',
+    'why Choose Us'=>'हमें क्यों चुनें',
+    'more Jobs Every Day'=>'हर दिन नौकरियाँ ही नौकरियाँ',
+    'read More'=>'और पढ़ें',
+    'finance'=>'वित्त',
+    'accounting'=>'लेखांकन',
+    'healthcare'=>'स्वास्थ्य देखभाल',
+    'creative Jobs'=>'रचनात्मक नौकरियाँ',
+    'recent Jobs'=>'नौकरी हाल ही में',
+    'popular Categories'=>'लोकप्रिय श्रेणियां',
+    'recent Blog'=>'हाल ही का ब्लॉग  ',
+    'all Jobs'=>'सारी नौकरियां',
+    'show More Jobs'=>'अधिक नौकरियाँ दिखाएँ',
+    'job seeker'=>'नौकरी खोजने वाला',
+    'employer '=>'नियोक्ता',
+    'testimonies'=>' साक्ष्य',
+
+
+
 
 
     // Add more key-value pairs as needed

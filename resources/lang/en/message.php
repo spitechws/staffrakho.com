@@ -79,8 +79,29 @@ return [
     'company Jobs'=>'Company Jobs',
     'company Description'=>'Company Description',
     'company info'=>'Company info',
-    ''=>'',
-    ''=>'',
+    'company Address'=>'Company Address',
+    'view Jobs'=>'View Jobs',
+    'update company profile'=>'Update company profile',
+    'recent Jobs'=>'Recent Jobs',
+    'show More Jobs'=>'Show More Jobs',
+    'create new Job'=>'Create new Job',
+    'is Waiting For You'=>'Is Waiting For You',
+    'your Dream Job'=>'Your Dream Job',
+    'why Choose Us'=>'Why Choose Us',
+    'more Jobs Every Day'=>'More Jobs Every Day',
+    'read More'=>'Read More',
+    'finance'=>'Finance',
+    'accounting'=>'Accounting',
+    'healthcare'=>'Healthcare',
+    'creative Jobs'=>'Creative Jobs',
+    'popular Categories'=>'Popular Categories',
+    'recent Blog'=>'Recent Blog',
+    'testimonies'=>'Testimonies',
+    'all Jobs'=>'All Jobs',
+    'job seeker'=>'Job seeker',
+    'employer '=>'Employer ',
+
+
 
 
 
