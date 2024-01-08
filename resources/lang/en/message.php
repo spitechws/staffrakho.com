@@ -100,7 +100,12 @@ return [
     'all Jobs'=>'All Jobs',
     'job seeker'=>'Job seeker',
     'employer '=>'Employer ',
-
+    'no category job posted yet.'=>'No category job posted yet.',
+    'sl'=>'SL',
+    'logo'=>'Logo',
+    'job posted'=>'Job posted',
+    'action'=>'Action',
+    'type Jobs'=>'Type Jobs',
 
 
 
