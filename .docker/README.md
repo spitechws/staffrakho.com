@@ -49,17 +49,17 @@ https://github.com/refactorian/laravel-docker/blob/main/docker-compose.yml
 ### Basic docker compose commands
 
 -   Build or rebuild services
-    -   `docker compose build`
+    -   `docker-compose build`
 -   Create and start containers
-    -   `docker compose up -d`
+    -   `docker-compose up -d`
 -   Stop and remove containers, networks
-    -   `docker compose down`
+    -   `docker-compose down`
 -   Stop all services
-    -   `docker compose stop`
+    -   `docker-compose stop`
 -   Restart service containers
-    -   `docker compose restart`
+    -   `docker-compose restart`
 -   Run a command inside a container
-    -   `docker compose exec [container] [command]`
+    -   `docker-compose exec [container] [command]`
 
 ### Useful Laravel Commands
 

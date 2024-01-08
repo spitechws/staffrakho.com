@@ -11,8 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('city', function (Blueprint $table)
-        {
+        Schema::create('city', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('state_id');
             $table->string('city_name', 50);

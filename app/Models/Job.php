@@ -4,13 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class Job extends Model
 {
     use SoftDeletes;
-
     use HasFactory;
 
     public function getRouteKeyName()
@@ -18,28 +17,30 @@ class Job extends Model
         return 'slug';
     }
 
-    protected $guarded  = [];
+    protected $guarded = [];
 
-
-    public function company(){
+    public function company()
+    {
         return $this->belongsTo(Company::class);
     }
 
-    public function users(){
+    public function users()
+    {
         return $this->belongsToMany(User::class)->withTimestamps();
     }
 
-    public function checkApplication(){
+    public function checkApplication()
+    {
         return DB::table('job_user')->where('user_id', auth()->user()->id)->where('job_id', $this->id)->exists();
     }
 
-    public function favorites(){
+    public function favorites()
+    {
         return $this->belongsToMany(Job::class, 'favorites', 'job_id', 'user_id')->withTimestamps();
     }
 
-    public function checkSaved(){
+    public function checkSaved()
+    {
         return DB::table('favorites')->where('user_id', auth()->user()->id)->where('job_id', $this->id)->exists();
     }
-
-
 }

@@ -2,13 +2,11 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CompanyController;
-
 use App\Http\Controllers\EmailController;
 use App\Http\Controllers\EmployerRegisterController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobController;
-use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -25,7 +23,6 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::view('demo', 'demo');
-
 
 // Auth routes
 Auth::routes(['verify' => true]);

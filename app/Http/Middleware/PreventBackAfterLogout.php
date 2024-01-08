@@ -9,8 +9,7 @@ class PreventBackAfterLogout
 {
     public function handle($request, Closure $next)
     {
-        if (!Auth::check())
-        {
+        if (! Auth::check()) {
             // If the user is not logged in, prevent caching for the page
             return $next($request)->header('Cache-Control', 'no-cache, no-store, max-age=0, must-revalidate')
                 ->header('Pragma', 'no-cache')

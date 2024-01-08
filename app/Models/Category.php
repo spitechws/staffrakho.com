@@ -9,13 +9,13 @@ class Category extends Model
 {
     use HasFactory;
 
-    protected $guarded  = [];
-
+    protected $guarded = [];
 
     public function jobs()
     {
         return $this->hasMany(Job::class);
     }
+
     public function posts()
     {
         return $this->hasMany(Post::class);

@@ -10,12 +10,10 @@ use Illuminate\Http\Request;
 
 class CompanyController extends Controller
 {
-
     public function __construct()
     {
-        $this->middleware(['employer', 'verified'], ['except' => array('index', 'company')]);
+        $this->middleware(['employer', 'verified'], ['except' => ['index', 'company']]);
     }
-
 
     /**
      * Display a listing of the resource.
@@ -23,6 +21,7 @@ class CompanyController extends Controller
     public function index($id)
     {
         $data['company'] = Job::where('user_id', $id)->get();
+
         return view('frontend.company.index', $data);
     }
 
@@ -34,6 +33,7 @@ class CompanyController extends Controller
         $data['model'] = $user->employerDetails();
         $data['aState'] = $state->indianStates();
         $data['aCity'] = [];
+
         return view('frontend.company.create', $data);
     }
 
@@ -57,7 +57,6 @@ class CompanyController extends Controller
 
         ]);
 
-
         Company::where('user_id', $user_id)->update([
             'address' => request('address'),
             'phone' => request('phone'),
@@ -69,9 +68,7 @@ class CompanyController extends Controller
             'business_type' => request('business_type'),
             'state_id' => request('state_id'),
 
-
         ]);
-
 
         return redirect()->back()->with('success', 'Company Info Successfully Updated.');
     }
@@ -82,16 +79,15 @@ class CompanyController extends Controller
             'logo' => 'required|mimes:jpeg,jpg,png|max:1024',
         ]);
 
-        if ($request->hasfile('logo'))
-        {
+        if ($request->hasfile('logo')) {
             $model = Company::where('user_id', auth()->user()->id)->first();
             $file = $request->file('logo');
             $model->logo = uploadMedia($file, 'employer', $model->logo);
             $model->save();
+
             return redirect()->back()->with('logo', 'Logo updated...');
         }
     }
-
 
     public function banner(Request $request)
     {
@@ -99,21 +95,23 @@ class CompanyController extends Controller
             'banner' => 'required|mimes:jpeg,jpg,png|max:2048',
         ]);
 
-        if ($request->hasfile('banner'))
-        {
+        if ($request->hasfile('banner')) {
             $model = Company::where('user_id', auth()->user()->id)->first();
             $file = $request->file('banner');
             $model->banner = uploadMedia($file, 'employer', $model->banner);
             $model->save();
+
             return redirect()->back()->with('banner', 'Logo updated...');
         }
     }
+
     /**
      * Compnay metod
      */
     public function company()
     {
         $companies = Company::latest()->paginate(12);
+
         return view('frontend.company.company', compact('companies'));
     }
 }

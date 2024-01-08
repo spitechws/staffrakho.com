@@ -5,14 +5,14 @@ namespace App\Console\Commands;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
 
-class AppRestart extends Command
+class Clear extends Command
 {
     /**
      * The name and signature of the console command.
      *
      * @var string
      */
-    protected $signature = 'app:restart';
+    protected $signature = 'clear';
 
     /**
      * The console command description.
@@ -32,7 +32,6 @@ class AppRestart extends Command
         Artisan::call('view:clear');
         Artisan::call('optimize:clear');
         Artisan::call('view:cache');
-        $this->info("App refreshed and restared");
-        Artisan::call('serve');
+        $this->info('App refreshed and restared');
     }
 }

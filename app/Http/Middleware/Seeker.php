@@ -18,7 +18,7 @@ class Seeker
     {
         if (Auth::check() && Auth::user()->user_type == 'seeker') {
             return $next($request);
-        }else{
+        } else {
             return redirect('/');
         }
     }

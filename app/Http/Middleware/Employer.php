@@ -19,9 +19,9 @@ class Employer
 
         if (Auth::check() && Auth::user()->user_type == 'employer') {
             return $next($request);
-        }else{
+        } else {
             return redirect('/');
         }
-        
+
     }
 }

@@ -24,30 +24,27 @@ class EmployerRegisterController extends Controller
 
         $aWhere = ['email' => request('email'), 'user_type' => User::USER_TYPE_EMPLOYER];
         $user = User::where($aWhere)->first();
-        if (empty($user))
-        {
-            $user =  User::create([
+        if (empty($user)) {
+            $user = User::create([
                 'email' => request('email'),
                 'password' => Hash::make(request('password')),
                 'user_type' => User::USER_TYPE_EMPLOYER,
                 'status' => '1',
             ]);
-            if (!empty($user->id))
-            {
+            if (! empty($user->id)) {
                 Company::create([
                     'user_id' => $user->id,
                     'cname' => request('cname'),
-                    'slug' => Str::slug(request('cname'))
+                    'slug' => Str::slug(request('cname')),
                 ]);
                 $user->sendEmailVerificationNotification();
             }
+
             return redirect()->back()->with(
                 'message',
                 'A verification link is sent to your email. Please follow the link to verify it.'
             );
-        }
-        else
-        {
+        } else {
             return redirect()->back()->with(
                 'error',
                 'This email id is already registered'

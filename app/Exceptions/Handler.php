@@ -27,21 +27,20 @@ class Handler extends ExceptionHandler
      */
     public function register(): void
     {
-        $this->reportable(function (Throwable $e)
-        {
+        $this->reportable(function (Throwable $e) {
             //
         });
     }
 
     protected function unauthenticated($request, AuthenticationException $exception)
     {
-        if ($request->expectsJson() || Route::is('api.*'))
-        {
+        if ($request->expectsJson() || Route::is('api.*')) {
             return new JsonResponse([
                 'success' => false,
                 'message' => 'Token is expired',
             ], Response::HTTP_UNAUTHORIZED);
         }
+
         return redirect()->guest($exception->redirectTo() ?? route('login'));
     }
 }

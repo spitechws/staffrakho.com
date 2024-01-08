@@ -2,12 +2,12 @@
 
 namespace App\Models\Base;
 
-
 use Illuminate\Database\Eloquent\Model;
 
 abstract class CityBase extends Model
 {
     protected $table = 'city';
+
     protected $fillable = [
         'state_id',
         'city_name',
@@ -17,7 +17,7 @@ abstract class CityBase extends Model
     {
         return [
             'state_id' => 'required',
-            'city_name' => 'required|max:50|unique:city,city_name,' . $this->id,
+            'city_name' => 'required|max:50|unique:city,city_name,'.$this->id,
         ];
     }
 }

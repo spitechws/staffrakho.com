@@ -7,12 +7,10 @@ use Illuminate\Support\Facades\Auth;
 
 class User extends UserBase
 {
-
     public function employerDetails()
     {
         $model = self::where(['id' => Auth::user()->id])->first();
-        if (!empty($model->company->id))
-        {
+        if (! empty($model->company->id)) {
             $model->address = $model->company->address;
             $model->phone = $model->company->phone;
             $model->website = $model->company->website;
@@ -27,7 +25,8 @@ class User extends UserBase
             $model->state_id = $model->company->state_id;
             $model->zip = $model->company->zip;
         }
-        return  $model;
+
+        return $model;
     }
 
     public function seekerDetails()
@@ -35,8 +34,7 @@ class User extends UserBase
         $model = self::where(['id' => Auth::user()->id])->first();
         $model->address = '';
         $model->phone = '';
-        if ($model->profile)
-        {
+        if ($model->profile) {
             $model->address = $model->profile->address;
             $model->phone = $model->profile->phone;
             $model->gender = $model->profile->gender;
@@ -47,6 +45,7 @@ class User extends UserBase
             $model->avatar = $model->profile->avatar;
             $model->experience = $model->profile->experience;
         }
-        return  $model;
+
+        return $model;
     }
 }

@@ -17,8 +17,11 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
     use HasApiTokens, HasFactory, Notifiable;
 
     protected $table = 'users';
+
     const USER_TYPE_ADMIN = 'admin';
+
     const USER_TYPE_EMPLOYER = 'employer';
+
     const USER_TYPE_SEEKER = 'seeker';
 
     /**
@@ -33,7 +36,7 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
         'email',
         'password',
         'user_type',
-        'status'
+        'status',
     ];
 
     /**
@@ -70,7 +73,6 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
     {
         return $this->belongsToMany(Job::class, 'favorites', 'user_id', 'job_id')->withTimestamps();
     }
-
 
     public function roles()
     {
