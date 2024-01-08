@@ -19,7 +19,7 @@ yarn-error.log
 
 
 storage/framework/views/*
-storage/framework/session/*
+storage/framework/sessions/*
 storage/framework/cache/*
 storage/framework/cache/*
 
@@ -28,4 +28,3 @@ storage/framework/cache/*
 .env.backup
 .env.production
 .env.local
-storage/framework/sessions/T0Mp2EsYYsN994bQx8MttfHic8vo4nxutN8a52ou
