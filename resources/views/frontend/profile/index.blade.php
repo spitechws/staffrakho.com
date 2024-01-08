@@ -7,11 +7,9 @@
             <h1 class="mb-0" style="    color: #fff;
       font-size: 2.5rem;">Profile</strong></h1>
             <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('alljobs') }}">Jobs</a>
-                </span> <span><span class="sep m-0"> ></span>{{ Auth::user()->name }}</span></p>
+                </span> <span><span class="sep m-0"> ></span>{{ formValue($model, 'name') }}</span></p>
         </div>
     </div>
-
-
     <div class="site-section bg-light">
 
         <div class="container">
@@ -27,66 +25,35 @@
                                 @csrf
 
                                 <div class="form-group">
-                                    @php
-                                        $address = old('address') ? old('address') : Auth::user()->profile->address;
-                                    @endphp
+
                                     <label for="">Address:<span class="required">*</span></label>
-                                    <input type="text"
-                                        class="form-control{{ $errors->has('address') ? ' is-invalid' : '' }}"
-                                        name="address" value="{{ $address }}">
+                                    <input type="text" class="form-control" name="address"
+                                        value="{{ formValue($model, 'address') }}">
 
-                                    @if ($errors->has('address'))
-                                        <div style="color:red">
-                                            <p class="mb-0">{{ $errors->first('address') }}</p>
-                                        </div>
-                                    @endif
+                                    {{ formError($errors, 'address') }}
 
                                 </div>
                                 <div class="form-group mt-3">
-                                    @php
-                                        $phone = old('phone') ? old('phone') : Auth::user()->profile->phone;
-                                    @endphp
+
                                     <label for="">Phone number:<span class="required">*</span></label>
-                                    <input type="text"
-                                        class="form-control{{ $errors->has('phone') ? ' is-invalid' : '' }}" name="phone"
-                                        value="{{ $phone }}">
-                                    @if ($errors->has('phone'))
-                                        <div style="color:red">
-                                            <p class="mb-0">{{ $errors->first('phone') }}</p>
-                                        </div>
-                                    @endif
+                                    <input type="text" class="form-control" name="phone"
+                                        value="{{ formValue($model, 'phone') }}">
 
+                                    {{ formError($errors, 'phone') }}
 
                                 </div>
                                 <div class="form-group mt-3">
-                                    @php
-                                        $experience = old('experience') ? old('experience') : Auth::user()->profile->experience;
 
-                                    @endphp
                                     <label for="">Experience:<span class="required">*</span></label>
-                                    <input type="text"
-                                        class="form-control{{ $errors->has('experience') ? ' is-invalid' : '' }}"
-                                        name="experience" value="{{ $experience }}">
-                                    @if ($errors->has('experience'))
-                                        <div style="color:red">
-                                            <p class="mb-0">{{ $errors->first('experience') }}</p>
-                                        </div>
-                                    @endif
-
+                                    <input type="text" class="form-control" name="experience"
+                                        value="{{ formValue($model, 'experience') }}">
+                                    {{ formError($errors, 'experience') }}
                                 </div>
                                 <div class="form-group mt-3">
-                                    @php
-                                    $bio = old('bio') ? old('bio') : Auth::user()->profile->bio;
 
-                                @endphp
                                     <label for="">Bio:<span class="required">*</span></label>
-                                    <textarea name="bio" id="" style="height: 120px"
-                                        class="form-control{{ $errors->has('bio') ? ' is-invalid' : '' }}" cols="30" rows="10">{{$bio }}</textarea>
-                                    @if ($errors->has('bio'))
-                                        <div style="color:red">
-                                            <p class="mb-0">{{ $errors->first('bio') }}</p>
-                                        </div>
-                                    @endif
+                                    <textarea name="bio" id="" style="height: 120px" class="form-control" cols="30" rows="10">{{ formValue($model, 'bio') }}</textarea>
+                                    {{ formError($errors, 'bio') }}
 
                                 </div>
                                 <div class="form-group mt-3">
@@ -125,15 +92,12 @@
                             @endif
                             <div class="card-body p-0 text-center">
                                 <input type="hidden" name="avatar" value="avatar">
-                                <input type="file" class="form-control{{ $errors->has('avatar') ? ' is-invalid' : '' }}"
-                                    name="avatar">
+                                <input type="file" class="form-control" name="avatar">
                                 <button class="btn btn-success w-100 mt-3">Update</button>
 
-                                @if ($errors->has('avatar'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('avatar') }}</p>
-                                    </div>
-                                @endif
+                                {{ formError($errors, 'logo') }}
+
+                                {{ formMessage('logo') }}
 
 
                                 @if (Session::has('avatar'))
@@ -148,78 +112,6 @@
                         </div>
 
                     </form>
-
-                    <div class="card mt-3">
-                        <div class="card-header">
-                            Your info
-                        </div>
-                        <div class="card-body">
-                            <p>Name: <strong class="badge bg-secondary badge-primary">{{ Auth::user()->name }}</strong></p>
-                            <p>Email: <strong class="badge bg-secondary badge-primary">{{ Auth::user()->email }}</strong>
-                            </p>
-                            <p>Phone number: <strong
-                                    class="badge bg-secondary badge-primary">{{ Auth::user()->profile->phone }} </strong>
-                            </p>
-                            <p>Address: <strong class="badge bg-secondary badge-primary">
-                                    {{ Auth::user()->profile->address }}</strong> </p>
-                            <p>Gender: <strong class="badge bg-secondary badge-primary">
-                                    {{ Auth::user()->profile->gender }}</strong> </p>
-                            <p> <strong class="badge bg-secondary badge-primary">Experience:</strong>
-                                {{ Auth::user()->profile->experience }} </p>
-                            <p><strong class="badge bg-secondary badge-primary"> Bio: </strong>
-                                {{ Auth::user()->profile->bio }} </p>
-                            <p>Member On: <strong class="badge bg-secondary badge-primary">
-                                    {{ date('F d Y', strtotime(Auth::user()->created_at)) }}</strong> </p>
-
-                            @if (!empty(Auth::user()->profile->cover_letter))
-                                <p>Download cover letter: <strong class="badge bg-info badge-primary"><a
-                                            class="text-white" target="_blank"
-                                            href="{{ url('storage/' . Auth::user()->profile->cover_letter) }}"> Cover
-                                            letter</a></strong></p>
-                            @endif
-                            @if (!empty(Auth::user()->profile->resume))
-                                <p>Download resume: <strong class="badge bg-info badge-primary"><a
-                                            class="text-white"target="_blank"
-                                            href="{{ url('storage/' . Auth::user()->profile->resume) }}"> Resume</a>
-                                    </strong></p>
-                            @endif
-
-                        </div>
-                    </div>
-
-                    <form action="{{ route('cover.letter') }}" method="POST" enctype="multipart/form-data">
-                        @csrf
-                        <div class="card mt-3">
-                            <div class="card-header">
-                                Update Cover letter
-                            </div>
-                            <div class="card-body">
-                                <input type="file"
-                                    class="form-control{{ $errors->has('cover_letter') ? ' is-invalid' : '' }}"
-                                    name="cover_letter">
-                                <button class="btn btn-success mt-3">Update</button>
-
-                                @if (Session::has('coverletter'))
-                                    <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
-                                        <strong>Wow !</strong> {{ Session::get('coverletter') }}
-                                        <button type="button" class="btn-close" data-bs-dismiss="alert"
-                                            aria-label="Close"></button>
-                                    </div>
-                                @endif
-
-                                @if ($errors->has('cover_letter'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('cover_letter') }}</p>
-                                    </div>
-                                @endif
-
-
-                            </div>
-                        </div>
-                    </form>
-
-
-
                     <form action="{{ route('resume') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <div class="card mt-3">
@@ -228,9 +120,8 @@
                             </div>
                             <div class="card-body">
 
-                                <input type="file" accept="application/pdf"
-                                    class="form-control{{ $errors->has('resume') ? ' is-invalid' : '' }}" name="resume">
-                                <button class="btn btn-success mt-3">Update</button>
+                                <input type="file" accept="application/pdf" class="form-control" name="resume">
+                                <button class="btn btn-success w-100 mt-3">Update</button>
                                 @if (Session::has('resume'))
                                     <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
                                         <strong>Wow !</strong> {{ Session::get('resume') }}
@@ -238,22 +129,82 @@
                                             aria-label="Close"></button>
                                     </div>
                                 @endif
+                                {{ formError($errors, 'resume') }}
 
-                                @if ($errors->has('resume'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('resume') }}</p>
-                                    </div>
-                                @endif
+                                {{ formMessage('resume') }}
 
                             </div>
                         </div>
-
                     </form>
+                    <form action="{{ route('cover.letter') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                Update Cover letter
+                            </div>
+                            <div class="card-body">
+                                <input type="file" class="form-control,form-select" name="cover_letter">
+                                <button class="btn btn-success w-100 mt-3">Update</button>
 
+                                @if (Session::has('coverletter'))
+                                    <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
+                                        <strong>Wow !</strong> {{ Session::get('coverletter') }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                            aria-label="Close"></button>
+                                    </div>
+                                @endif
+                                {{ formError($errors, 'cover_letter') }}
+
+                                {{ formMessage('cover_letter') }}
+
+                            </div>
+                        </div>
+                    </form>
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            Your info
+                        </div>
+                        <div class="card-body">
+                            <p>Name: <strong
+                                    class="badge bg-secondary badge-primary">{{ formValue($model, 'name') }}</strong></p>
+                            <p>Email: <strong
+                                    class="badge bg-secondary badge-primary">{{ formValue($model, 'email') }}</strong>
+                            </p>
+                            <p>Phone number: <strong
+                                    class="badge bg-secondary badge-primary">{{ formValue($model, 'phone') }} </strong>
+                            </p>
+                            <p>Address: <strong class="badge bg-secondary badge-primary">
+                                    {{ formValue($model, 'address') }}</strong> </p>
+                            <p>Gender: <strong class="badge bg-secondary badge-primary">
+                                    {{ formValue($model, 'gender') }}</strong> </p>
+                            <p> <strong class="badge bg-secondary badge-primary">Experience:</strong>
+                                {{ formValue($model, 'experience') }} </p>
+                            <p><strong class="badge bg-secondary badge-primary"> Bio: </strong>
+                                {{ formValue($model, 'bio') }} </p>
+                            <p>Member On: <strong class="badge bg-secondary badge-primary">
+                                    {{ date('F d Y', strtotime(formValue($model, 'created_at'))) }}</strong> </p>
+
+                            @if (!empty(Auth::user()->profile->cover_letter))
+                                <p>Download cover letter: <strong class="badge bg-info badge-primary"><a class="text-white"
+                                            target="_blank"
+                                            href="{{ url('storage/' . formValue($model, 'cover_letter')) }}"> Cover
+                                            letter</a></strong></p>
+                            @endif
+                            @if (!empty(Auth::user()->profile->resume))
+                                <p>Download resume: <strong class="badge bg-info badge-primary"><a
+                                            class="text-white"target="_blank"
+                                            href="{{ url('storage/' . formValue($model, 'resume')) }}"> Resume</a>
+                                    </strong></p>
+                            @endif
+
+                        </div>
+                    </div>
+
+                
+
+                   
                 </div>
             </div>
         </div>
-
-
     </div>
 @endsection
