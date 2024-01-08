@@ -24,14 +24,14 @@ https://github.com/refactorian/laravel-docker/blob/main/docker-compose.yml
 
 ### For first time only !
 
--   `docker compose up -d`
--   `docker compose exec php bash`
--   `composer setup`
+-   docker compose up -d
+-   docker compose exec php bash
+-   composer setup
 
 ### From the second time onwards
 
--   `docker compose up -d`
--   `docker compose exec php bash`
+-   docker compose up -d
+-   docker compose exec php bash
 
 # Notes
 

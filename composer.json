@@ -37,7 +37,7 @@
             "Tests\\": "tests/"
         },
         "files": [
-            "app/Helpers/CommonHelper.php"
+            "app/Helpers/AppHelper.php"
         ]
     },
     "scripts": {
