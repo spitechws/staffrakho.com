@@ -8,6 +8,9 @@
 -   composer install
 -   php artisan db:seed
 -   php artisan db:seed SQLSeeder
+-   php artisan storage:link
+-   npm install
+-   npm run build
 
 ## Docker Commands
 
