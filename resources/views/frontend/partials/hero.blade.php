@@ -2,7 +2,7 @@
     <div class="container">
       <div class="row align-items-center">
         <div class="col-12" data-aos="fade">
-          <h1>Find Job</h1>
+          <h1>{{__('message.find Job')}}</h1>
           
             <div class="row mb-3">
               <div class="col-md-9">

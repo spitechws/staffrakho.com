@@ -29,16 +29,16 @@
                                     <ul class="site-menu js-clone-nav d-none d-lg-block">
 
                                         <li class="{{ request()->routeIs('company') ? 'active' : '' }}"><a
-                                                href="{{ route('company') }}">Company</a></li>
+                                                href="{{ route('company') }}">{{__('message.company')}}</a></li>
                                         @if (!Auth::check())
                                             <li class="{{ request()->routeIs('/register') ? 'active' : '' }}"><a
-                                                    href="/register">For Job Seeker</a></li>
+                                                    href="/register">{{__('message.for jobseeker')}}</a></li>
                                             <li class="{{ request()->routeIs('employer.register') ? 'active' : '' }}"><a
-                                                    href="{{ route('employer.register') }}">For Employees</a></li>
+                                                    href="{{ route('employer.register') }}">{{__('message.for employees')}}</a></li>
                                         @else
                                             @if (Auth::user()->user_type === 'employer' || Auth::user()->user_type === 'seeker')
                                                 <li class="has-children">
-                                                    <a href="/home">Dashboard</a>
+                                                    <a href="/home">{{__('message.dashboard')}}</a>
 
                                                     <ul class="dropdown arrow-top">
 
