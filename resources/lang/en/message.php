@@ -32,13 +32,17 @@ return [
     'description' => 'Description',
     'no of vacancy' => 'No of vacancy',
     'salary/year' => 'Salary/year',
-    'status'=>'Status',
-    'role'=>'Role',
-    'job apply last date'=>'Job apply last date',
-    'fulltime'=>'Fulltime',
-    'partime'=>'Partime',
-    'remote'=>'Remote',
-    'for employees'=>'For Employees',
+    'status' => 'Status',
+    'role' => 'Role',
+    'job apply last date' => 'Job apply last date',
+    'fulltime' => 'Fulltime',
+    'partime' => 'Partime',
+    'remote' => 'Remote',
+    'for employees' => 'For Employees',
+    'all Companies' => 'All Companies',
+    'featured Companies' => 'Featured Companies',
+    'visit company'=> 'Visit company',
+
 
 
 
