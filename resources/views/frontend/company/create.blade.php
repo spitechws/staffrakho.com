@@ -35,15 +35,11 @@
                                 <div class="form-group">
                                     <label for="business_type">Type of Business:<span class="required">*</span></label>
                                     @php
-                                        $aOptions = [
-                                            '1' => 'Distributer',
-                                            '2' => 'Whole Seller',
-                                            '3' => 'Retailer',
-                                        ];
                                         $htmlOptions = [
                                             'class' => 'form-control form-select',
                                         ];
-                                        echo formDropdown('business_type', $aOptions, formValue($model, 'business_type'), $htmlOptions);
+
+                                        echo formDropdown('business_type', BUSINESS_TYPES, formValue($model, 'business_type'), $htmlOptions);
                                     @endphp
                                 </div>
 
@@ -88,57 +84,39 @@
                                             <input type="text" class="form-control" name="zip"
                                                 value="{{ formValue($model, 'zip') }}">
                                             {{ formError($errors, 'zip') }}
-
                                         </div>
                                     </div>
 
                                 </div>
+
                                 <div class="form-group mt-3">
                                     <label for="">Website</label>
                                     <input type="text" class="form-control" name="website"
                                         value="{{ formValue($model, 'website') }}">
-
                                     {{ formError($errors, 'website') }}
-
-
                                 </div>
 
                                 <div class="form-group mt-3">
-
                                     <label for="">Slogan</label>
                                     <input type="text" class="form-control" name="slogan" id="slogan"
                                         value="{{ formValue($model, 'slogan') }}">
-
                                     {{ formError($errors, 'slogan') }}
-
-
                                 </div>
 
 
                                 <div class="form-group mt-3">
                                     <label for="">Description<span class="required">*</span></label>
-                                    <textarea name="description" id="description" style="height: 120px" class="form-control" cols="30" rows="10">
+                                    <textarea name="description" id="description" class="form-control" cols="30" rows="10">
                                         {{ formValue($model, 'description') }}
                                     </textarea>
                                     {{ formError($errors, 'description') }}
-
                                 </div>
 
                                 <div class="form-group mt-3">
                                     <button class="btn btn-success">Update</button>
                                 </div>
 
-                                @if (Session::has('message'))
-                                    <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
-                                        <strong>Wow awesome !</strong> {{ Session::get('message') }}
-                                        <button type="button" class="btn-close" data-bs-dismiss="alert"
-                                            aria-label="Close"></button>
-                                    </div>
-                                @endif
-
-
-
-
+                                {{ formMessage('message') }}
                             </form>
                         </div>
                     </div>
@@ -159,20 +137,9 @@
                                     name="logo">
                                 <button class="btn btn-success w-100 mt-3">Update</button>
 
-                                @if ($errors->has('logo'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('logo') }}</p>
-                                    </div>
-                                @endif
+                                {{ formError($errors, 'logo') }}
 
-
-                                @if (Session::has('logo'))
-                                    <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
-                                        {{ Session::get('logo') }}
-                                        <button type="button" class="btn-close" data-bs-dismiss="alert"
-                                            aria-label="Close"></button>
-                                    </div>
-                                @endif
+                                {{ formMessage('logo') }}
 
                             </div>
                         </div>
@@ -190,8 +157,7 @@
                                 <div>
                                     {{ showImage(formValue($model, 'banner'), ['class' => 'banner']) }}
                                 </div>
-                                <input type="file"
-                                    class="form-control{{ $errors->has('banner') ? ' is-invalid' : '' }}" name="banner">
+                                <input type="file" class="form-control" name="banner" accept="application/pdf">
                                 <button class="btn btn-success mt-3">Update</button>
 
                                 @if (Session::has('banner'))
@@ -207,7 +173,6 @@
                                         <p class="mb-0">{{ $errors->first('banner') }}</p>
                                     </div>
                                 @endif
-
 
                             </div>
                         </div>
