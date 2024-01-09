@@ -19,7 +19,7 @@
                     
                 <div class="card">
                     @foreach ($applicants as $applicant)
-                    <div class="card-header">{{__('message.job title')}}:  <a href="{{ route('job.show', [$applicant->id, $applicant->slug]) }}">{{ $applicant->title }}</a></div>
+                    <div class="card-header">{{__('message.job_title')}}:  <a href="{{ route('job.show', [$applicant->id, $applicant->slug]) }}">{{ $applicant->title }}</a></div>
 
                     <?php $i=0; ?>
                     @foreach ($applicant->users as $user)
@@ -38,7 +38,7 @@
                                     <th scope="col">{{__('message.gender')}}:</th>
                                
                                     <th scope="col">{{__('message.bio')}}:</th>
-                                    <th scope="col">{{__('message.cover letter')}}:</th>
+                                    <th scope="col">{{__('message.cover_letter')}}:</th>
                                     <th scope="col">{{__('message.resume')}}:</th>
                                 </tr>
                                 </thead>

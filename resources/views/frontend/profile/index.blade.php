@@ -185,7 +185,7 @@
                                     {{ date('F d Y', strtotime(formValue($model, 'created_at'))) }}</strong> </p>
 
                             @if (!empty(Auth::user()->profile->cover_letter))
-                                <p>Download cover letter: <strong class="badge bg-info badge-primary"><a class="text-white"
+                                <p>Download cover_letter: <strong class="badge bg-info badge-primary"><a class="text-white"
                                             target="_blank"
                                             href="{{ url('storage/' . formValue($model, 'cover_letter')) }}"> Cover
                                             letter</a></strong></p>

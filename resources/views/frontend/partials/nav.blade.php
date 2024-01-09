@@ -32,9 +32,9 @@
                                                 href="{{ route('company') }}">{{__('message.company')}}</a></li>
                                         @if (!Auth::check())
                                             <li class="{{ request()->routeIs('/register') ? 'active' : '' }}"><a
-                                                    href="/register">{{__('message.for jobseeker')}}</a></li>
+                                                    href="/register">{{__('message.for_jobseeker')}}</a></li>
                                             <li class="{{ request()->routeIs('employer.register') ? 'active' : '' }}"><a
-                                                    href="{{ route('employer.register') }}">{{__('message.for employees')}}</a></li>
+                                                    href="{{ route('employer.register') }}">{{__('message.for_employees')}}</a></li>
                                         @else
                                             @if (Auth::user()->user_type === 'employer' || Auth::user()->user_type === 'seeker')
                                                 <li class="has-children">
@@ -48,7 +48,7 @@
                                                                 </a>
                                                             </li>
                                                             <li><a href="{{ route('myjobs') }}">
-                                                                    {{ __('message.my Jobs') }}
+                                                                    {{ __('message.my_jobs') }}
                                                                 </a>
                                                             </li>
                                                             <li><a href="{{ route('company.create') }}">
@@ -66,7 +66,7 @@
                                                                     {{ __('message.profile') }}
                                                                 </a></li>
                                                             <li><a href="{{ route('home') }}">
-                                                                    {{ __('message.saved Jobs') }}
+                                                                    {{ __('message.saved_jobs') }}
                                                                 </a></li>
                                                         @endif
 

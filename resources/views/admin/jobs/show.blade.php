@@ -27,7 +27,7 @@
  
 
             <div class="form-group row">
-                <div class="col-md-2">{{__('message.job title')}}</div>
+                <div class="col-md-2">{{__('message.job_title')}}</div>
                 <div class="col-md-4">
                     <input type="text" readonly value="{{ $job->title }}" class="form-control">
    
