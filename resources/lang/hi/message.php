@@ -170,16 +170,23 @@ return [
     'create user'=>'उपयोगकर्ता बनाइये',
     'employers'=>'नियोक्ताओं',
     'testimonial'=>'गुणों का वर्ण-पत्र',
-    'back to jobs'=>'Back to jobs',
-    'trash job'=>'Trash job',
-    'job Description'=>'Job Description',
-    'job Position'=>'Job Position',
-    'year of experience'=>'Year of experience',
-    'number of vacancy'=>'Number of vacancy',
+    'back to jobs'=>'नौकरियों पर वापस जाएँ',
+    'trash job'=>'रद्दी का काम',
+    'job Description'=>'नौकरी का विवरण',
+    'job Position'=>'काम की स्थिति',
+    'year of experience'=>'अनुभव का वर्ष',
+    'number of vacancy'=>'रिक्ति की संख्या',
     'any' => 'कोई',
     'male' => 'पुरुष',
     'female' => 'स्त्री',
     'negotiable' => 'बातचीत योग्य',
+    'company details'=>'कंपनी का विवरण',
+    'company name'=>'कंपनी का नाम',
+    'other Jobs'=>'अन्य नौकरियाँ',
+    'apply Job'=>'जॉब अप्लाई  करे ',
+
+
+   
 
 
 
