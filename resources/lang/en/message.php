@@ -178,13 +178,11 @@ return [
     'male' => 'Male',
     'female' => 'Female',
     'negotiable' => 'Negotiable',
-    // ''=>'',
-    // ''=>'',
-    // ''=>'',
-    // ''=>'',
-    // ''=>'',
-    // ''=>'',
-
+    'company details'=>'Company details',
+    'company name'=>'Company Name',
+    'apply Job'=>'Apply Job',
+    'other Jobs'=>'Other Jobs',
+  
 
 
 
