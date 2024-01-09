@@ -5,9 +5,9 @@
     <div class="content-header">
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{_('message.home')}}</a></li>
             
-            <li class="breadcrumb-item active" aria-current="page">View post : {{ $post->title }} </li>
+            <li class="breadcrumb-item active" aria-current="page">{{_('message.view post')}}: {{ $post->title }} </li>
             </ol>
         </nav>
         <div class="create-item">
@@ -24,7 +24,7 @@
   
 
             <div class="form-group row">
-                <div class="col-md-2">Title</div>
+                <div class="col-md-2">{{('message.title')}}</div>
                 <div class="col-md-4">
                     <input id="name" readonly type="text" value="{{ $post->title }}" class="form-control"   autofocus="">
       
@@ -32,7 +32,7 @@
             </div>
             <div class="form-group row">
                 <div class="col-md-2">
-                    <label for="category">Category:</label>
+                    <label for="category">{{('message.category')}}:</label>
                 </div>
                 <div class="col-md-4">
                     <select readonly id="category_id" class="form-control">
@@ -46,7 +46,7 @@
             </div>
 
             <div class="form-group row">
-                <div class="col-md-2">Description</div>
+                <div class="col-md-2">{{('message.description')}}</div>
                 <div class="col-md-10">
 
                     <textarea name="description" readonly id="editor">{{ $post->description }}</textarea>
@@ -55,7 +55,7 @@
             </div>
             <div class="form-group row">
                 <div class="col-md-2">
-                    <label for="file-input-logo">Upload post Thumbnail:</label>
+                    <label for="file-input-logo">{{('message.upload post Thumbnail')}}:</label>
                 </div>
                 <div class="col-md-4">
                     <div class="set_thumb">
@@ -72,7 +72,7 @@
 
             <div class="form-group row">
                 <div class="col-md-2">
-                    <label for="status">Status:</label>
+                    <label for="status">{{('message.status')}}:</label>
                 </div>
                 <div class="col-md-4">
                     <select name="status" readonly id="status" class="form-control">
@@ -91,7 +91,7 @@
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
-                    <a href="/dashboard/posts" class="theme-primary-btn btn btn-success">Back to posts</a>
+                    <a href="/dashboard/posts" class="theme-primary-btn btn btn-success">{{('message.back to posts')}}</a>
                    
                  </div>
             </div>

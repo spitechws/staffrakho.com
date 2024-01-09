@@ -6,8 +6,8 @@
 <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
   <div class="container text-center">
     <h1 class="mb-0" style="    color: #fff;
-    font-size: 2.5rem;">{{$post->title}}</h1>
-    <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="/post">Blog</a> </span> <span><span class="sep m-0"> ></span> Post details</span></p>
+    font-size: 2.5rem;">{{$post->title}}</h1>post
+    <p class="mb-0 unit-6"><a href="/">{{_('message.home')}}</a> <span class="sep"> > <a href="/post">{{_('message.blog')}}</a> </span> <span><span class="sep m-0"> ></span>{{_('message.post details')}} </span></p>
   </div>
 </div>
 
@@ -40,7 +40,7 @@
             </div>
 
 
-          
+
             <div class="img-border mb-5">
                 @if ($post->post_thumbnail)
                 <img src="{{ asset('storage/'.$post->post_thumbnail)}}" alt="" class="img-fluid img-thumbnail">
@@ -60,8 +60,8 @@
 
         <div class="col-md-4 block-16" data-aos="fade-left" data-aos-delay="200">
           <div class="d-flex mb-0">
-            <h2 class="mb-5 h3 mb-0">Featured Jobs</h2>
-            <div class="ml-auto mt-1"><a href="#" class="owl-custom-prev">Prev</a> / <a href="#" class="owl-custom-next">Next</a></div>
+            <h2 class="mb-5 h3 mb-0">{{_('message.featured Jobs')}}</h2>
+            <div class="ml-auto mt-1"><a href="#" class="owl-custom-prev">{{_('message.prev')}}</a> / <a href="#" class="owl-custom-next">{{_('message.next')}}</a></div>
           </div>
 
           <div class="nonloop-block-16 owl-carousel">

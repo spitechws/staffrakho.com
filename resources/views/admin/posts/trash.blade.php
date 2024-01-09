@@ -8,7 +8,7 @@
        <div class="content-header">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{_('message.home')}}</a></li>
             
             <li class="breadcrumb-item active" aria-current="page">Trash post</li>
           </ol>
@@ -32,15 +32,15 @@
                           <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>SL</th>
-                                    <th>Post Thumbnail</th>
-                                    <th>Post Title</th>
-                                    <th>Post Description</th>
+                                    <th>{{_('message.sl')}}</th>
+                                    <th>{{_('message.post Thumbnail')}}</th>
+                                    <th>{{_('message.post Title')}}</th>
+                                    <th>{{_('message.post Description')}}</th>
                             
-                                    <th>Posted Date</th>
+                                    <th>{{_('message.posted Date')}}</th>
         
   
-                                    <th>Action</th>
+                                    <th>{{_('message.action')}}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -65,10 +65,10 @@
                                  
                                         <td style="width: 18%">
                                             
-                                            <a class="btn btn-sm btn-secondary" href="{{route('adminPostRestore', [$post->id])}}"><i class="material-icons">restore</i> Restore </a>
+                                            <a class="btn btn-sm btn-secondary" href="{{route('adminPostRestore', [$post->id])}}"><i class="material-icons">restore</i> {{_('message.restore')}} </a>
 
                                             
-                                            <button class="btn btn-sm btn-danger" data-toggle="modal" data-target="#postDeletePermanent-{{ $post->id }}" type="button">Delete</button>
+                                            <button class="btn btn-sm btn-danger" data-toggle="modal" data-target="#postDeletePermanent-{{ $post->id }}" type="button">{{_('message.delete')}}</button>
 
                                             <!-- Delete modal -->
                                             <div class="modal fade" id="postDeletePermanent-{{ $post->id }}" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel-{{ $post->id }}" aria-hidden="true">
@@ -81,7 +81,7 @@
                                                     </button>
                                                     </div>
                                                     <div class="modal-body text-center">
-                                                        <h4> Do you want to Delete post Permanantly?</h4>
+                                                        <h4>{{_('message.do you want to Delete post Permanantly')}}?</h4>
                                                     </div>
                                                     <form action="{{ route('adminPostDelPermanent') }}" method="POST">
                                                         @csrf

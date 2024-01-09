@@ -5,9 +5,9 @@
        <div class="content-header">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{_('message.home')}}</a></li>
             
-            <li class="breadcrumb-item active" aria-current="page">Create new Testimonial</li>
+            <li class="breadcrumb-item active" aria-current="page">{{_('message.create new Testimonial')}}</li>
           </ol>
         </nav>
         <div class="create-item">
@@ -26,7 +26,7 @@
             @csrf
 
             <div class="form-group row">
-                <div class="col-md-2">Author name</div>
+                <div class="col-md-2">{{_('message.author name')}}</div>
                 <div class="col-md-4">
                     <input id="name" type="text" placeholder="Name" value="{{ old('name') }}" class="form-control{{ $errors->has('name') ? ' is-invalid' : '' }}" name="name" value=""  autofocus="">
                     @if ($errors->has('name'))
@@ -39,7 +39,7 @@
                  </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">Author profession</div>
+                <div class="col-md-2">{{_('message.author profession')}}</div>
                 <div class="col-md-4">
                     <input id="profession" type="text" placeholder="Profession" value="{{ old('profession') }}" class="form-control{{ $errors->has('profession') ? ' is-invalid' : '' }}" name="profession" value=""  autofocus="">
                     @if ($errors->has('profession'))
@@ -54,7 +54,7 @@
 
 
             <div class="form-group row">
-                <div class="col-md-2">Author testimonial info</div>
+                <div class="col-md-2">{{_('message.author testimonial info')}}</div>
                 <div class="col-md-6">
 
                     <textarea name="content" style="height: 120px" class="form-control {{ $errors->has('content') ? ' is-invalid' : '' }}">{{ old('content') }}</textarea>
@@ -81,7 +81,7 @@
 
             <div class="form-group row">
                 <div class="col-md-2">
-                    <label for="status">Status:</label>
+                    <label for="status">{{_('message.status')}}:</label>
                 </div>
                 <div class="col-md-4">
                     <select name="status" id="status" class="form-control">
@@ -102,7 +102,7 @@
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
-                    <button class="theme-primary-btn btn btn-success" type="submit">Create post</button>
+                    <button class="theme-primary-btn btn btn-success" type="submit">{{_('message.create post')}}</button>
                    
                  </div>
             </div>

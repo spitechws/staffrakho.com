@@ -85,7 +85,7 @@
                                                         <div class="modal-footer">
                                                             <input type="hidden" name="id" value="{{ $job->id }}">
                                                             <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                                                            <button type="submit" class="btn btn-danger">Delete</button>
+                                                            <button type="submit" class="btn btn-danger">{{_('message.delete')}}Delete</button>
                                                         </div>
                                                     </form>
 
