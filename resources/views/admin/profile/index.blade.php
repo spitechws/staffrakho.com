@@ -8,14 +8,14 @@
        <div class="content-header">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{_('message.home')}}</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{__('message.home')}}</a></li>
             
-            <li class="breadcrumb-item active" aria-current="page">{{_('message.candidates')}}</li>
+            <li class="breadcrumb-item active" aria-current="page">{{__('message.candidates')}}</li>
           </ol>
         </nav>
         <div class="create-item">
-            <a href="#" class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;{{_('message.create new candidates')}}</a>
-            <a href="#" class="theme-secondary-btn btn btn-secondary"><i class="material-icons">import_export</i>&nbsp;{{_('message.export candidate')}}</a>
+            <a href="#" class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;{{__('message.create new candidates')}}</a>
+            <a href="#" class="theme-secondary-btn btn btn-secondary"><i class="material-icons">import_export</i>&nbsp;{{__('message.export candidate')}}</a>
            
           
         </div>
@@ -33,11 +33,11 @@
                                 <tr>
                                     <th>SL</th>
                                
-                                    <th>{{_('message.candidate Name')}}</th>
-                                    <th>{{_('message.email Verified')}}</th>
-                                    <th>{{_('message.status')}}</th>
+                                    <th>{{__('message.candidate_name')}}</th>
+                                    <th>{{__('message.email Verified')}}</th>
+                                    <th>{{__('message.status')}}</th>
                                    
-                                    <th>{{_('message.action')}}</th>
+                                    <th>{{__('message.action')}}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -79,7 +79,7 @@
                                         </td>
                                        
                                         <td style="width: 18%">
-                                            <a  class="btn btn-sm btn-info" href="{{route('adminEditCan',[$candidate->id])}}"><i class="material-icons">{{_('message.edit')}}</i></a> 
+                                            <a  class="btn btn-sm btn-info" href="{{route('adminEditCan',[$candidate->id])}}"><i class="material-icons">{{__('message.edit')}}</i></a> 
 
 
                                           <button class="btn btn-sm btn-danger" data-toggle="modal" data-target="#candidateDelete-{{ $candidate->id }}" type="button"><i class="material-icons">delete</i></button>
@@ -95,14 +95,14 @@
                                                     </button>
                                                     </div>
                                                     <div class="modal-body text-center">
-                                                        <h4> {{_('message.do you want to move candidate Trash')}}?</h4>
+                                                        <h4> {{__('message.do you want to move candidate Trash')}}?</h4>
                                                     </div>
                                                     <form action="{{ route('adminCanDelete',[$candidate->id]) }}" method="POST">
                                                         @csrf
                                                         <div class="modal-footer">
                                                             <input type="hidden" name="id" value="{{ $candidate->id }}">
-                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">{{_('message.cancel')}}</button>
-                                                            <button type="submit" class="btn btn-danger">{{_('message.delete')}}</button>
+                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">{{__('message.cancel')}}</button>
+                                                            <button type="submit" class="btn btn-danger">{{__('message.delete')}}</button>
                                                         </div>
                                                     </form>
 

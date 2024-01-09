@@ -107,7 +107,7 @@ return [
     'job posted' => 'नौकरी पोस्ट की गई',
     'action' => 'कार्रवाई',
     'type Jobs' => 'नौकरियां टाइप करें',
-    'candidate Name' => 'उम्मीदवार का नाम',
+    'candidate_name' => 'उम्मीदवार का नाम',
     'candidate Email' => 'उम्मीदवार का ईमेल',
     'candidate Address' => 'उम्मीदवार का पता',
     'candidate Gender' => 'उम्मीदवार का लिंग',

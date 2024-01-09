@@ -27,7 +27,7 @@
             @csrf
 
             <div class="form-group row">
-                <div class="col-md-2">{{_('message.candidate Name')}}</div>
+                <div class="col-md-2">{{__('message.candidate_name')}}</div>
                 <div class="col-md-4">
                     <input type="text" name="name" value="{{ $candidate->name }}" class="form-control{{ $errors->has('name') ? ' is-invalid' : '' }}">
                     @if ($errors->has('name'))
@@ -39,7 +39,7 @@
                  </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{_('message.candidate Email')}}</div>
+                <div class="col-md-2">{{__('message.candidate Email')}}</div>
                 <div class="col-md-4">
                     <input type="email" name="email" value="{{ $candidate->email }}" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}">
                     @if ($errors->has('email'))
@@ -52,7 +52,7 @@
             </div>
 
             <div class="form-group row">
-                <div class="col-md-2">{{_('message.candidate Address')}}</div>
+                <div class="col-md-2">{{__('message.candidate Address')}}</div>
                 <div class="col-md-4">
                     <input type="text" name="address" value="{{ $candidate->profile->address ?? '' }}" class="form-control{{ $errors->has('address') ? ' is-invalid' : '' }}">
                     @if ($errors->has('address'))
@@ -65,7 +65,7 @@
             </div>
 
             <div class="form-group row">
-                <div class="col-md-2">{{_('message.candidate Gender')}}</div>
+                <div class="col-md-2">{{__('message.candidate Gender')}}</div>
                 <div class="col-md-4">
                     <select class="form-control" name="gender">
                         <option value="any"{{ $candidate->profile->gender ?? '' =='any' ? 'selected':'' }}>Any</option>
@@ -77,7 +77,7 @@
             </div>
 
             <div class="form-group row">
-                <div class="col-md-2">{{_('message.candidate Date of Birth')}}</div>
+                <div class="col-md-2">{{__('message.candidate Date of Birth')}}</div>
                 <div class="col-md-4">
                     <input type="date" name="dob" value="{{ $candidate->profile->dob ?? '' }}" class="form-control{{ $errors->has('dob') ? ' is-invalid' : '' }}">
                     @if ($errors->has('dob'))
@@ -89,7 +89,7 @@
                  </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{_('message.candidate Experience')}}</div>
+                <div class="col-md-2">{{__('message.candidate Experience')}}</div>
                 <div class="col-md-4">
                     <input type="text" name="experience" value="{{ $candidate->profile->experience ?? '' }}" class="form-control{{ $errors->has('experience') ? ' is-invalid' : '' }}">
                     @if ($errors->has('experience'))
@@ -101,7 +101,7 @@
                  </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{_('message.candidate Phone number')}}</div>
+                <div class="col-md-2">{{__('message.candidate Phone number')}}</div>
                 <div class="col-md-4">
                     <input type="text" name="phone" value="{{ $candidate->profile->phone ?? '' }}" class="form-control{{ $errors->has('phone') ? ' is-invalid' : '' }}">
                     @if ($errors->has('phone'))
@@ -113,7 +113,7 @@
                  </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{_('message.candidate Bio')}}</div>
+                <div class="col-md-2">{{__('message.candidate Bio')}}</div>
                 <div class="col-md-6">
                     <textarea name="bio" style="height: 140px" class="form-control" >{{ $candidate->profile->bio ?? '' }}</textarea>
                     @if ($errors->has('bio'))
@@ -129,7 +129,7 @@
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
-                    <button class="theme-primary-btn btn btn-success" type="submit">{{_('message.Update profile')}}</button>
+                    <button class="theme-primary-btn btn btn-success" type="submit">{{__('message.Update profile')}}</button>
                  
                  </div>
             </div>

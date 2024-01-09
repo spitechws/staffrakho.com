@@ -107,7 +107,7 @@ return [
     'job posted' => 'Job posted',
     'action' => 'Action',
     'type Jobs' => 'Type Jobs',
-    'candidate Name' => 'Candidate Name',
+    'candidate_name' => 'Candidate Name',
     'candidate Email' => 'Candidate Email',
     'candidate Address' => ' Candidate Address',
     'candidate Gender' => ' Candidate Gender',

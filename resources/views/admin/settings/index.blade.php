@@ -8,7 +8,7 @@
         <div class="geleral-settings">
             <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
               <li class="nav-item">
-                <a class="nav-link active" id="home-tab" data-toggle="tab" href="#app-setting">{{_('message.app Settings')}}</a>
+                <a class="nav-link active" id="home-tab" data-toggle="tab" href="#app-setting">{{__('message.app Settings')}}</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" id="profile-tab" data-toggle="tab" href="#authotication" role="tab" aria-controls="profile" aria-selected="false">Auth Settings</a>
@@ -21,7 +21,7 @@
                     
                 
                     <div class="form-group row">
-                        <div class="col-md-2 text-right">{{_('message.app Name')}}</div>
+                        <div class="col-md-2 text-right">{{__('message.app Name')}}</div>
                         <div class="col-md-4">
                             <input id="name" type="text" placeholder="App Name" class="form-control" name="name" value=""  autofocus="">
 
@@ -29,7 +29,7 @@
                     </div>
 
                     <div class="form-group row">
-                        <div class="col-md-2 pt-5 text-right">{{_('message.upload favicon')}}</div>
+                        <div class="col-md-2 pt-5 text-right">{{__('message.upload favicon')}}</div>
                         <div class="col-md-4">
                           <div class="set_thumb">
 
@@ -45,7 +45,7 @@
                     </div>
 
                     <div class="form-group row">
-                        <div class="col-md-2 pt-5 text-right">{{_('message.upload Website Logo')}}</div>
+                        <div class="col-md-2 pt-5 text-right">{{__('message.upload Website Logo')}}</div>
                         <div class="col-md-4">
                           <div class="set_thumb">
 
@@ -62,7 +62,7 @@
                     <div class="form-group pt-2 row">
                         <div class="col-md-2"></div>
                         <div class="col-md-4">
-                            <button class="theme-primary-btn btn btn-success" type="button">{{_('message.update settings')}}</button>
+                            <button class="theme-primary-btn btn btn-success" type="button">{{__('message.update settings')}}</button>
                          </div>
                     </div>
 
@@ -135,7 +135,7 @@
                     <div class="form-group pt-2 row">
                         <div class="col-md-2"></div>
                         <div class="col-md-4">
-                            <button class="theme-primary-btn btn btn-success" type="button">{{_('message.update settings')}}</button>
+                            <button class="theme-primary-btn btn btn-success" type="button">{{__('message.update settings')}}</button>
                          </div>
                     </div>
 

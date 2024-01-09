@@ -7,7 +7,7 @@
   <div class="container text-center">
     <h1 class="mb-0" style="    color: #fff;
     font-size: 2.5rem;">{{$post->title}}</h1>post
-    <p class="mb-0 unit-6"><a href="/">{{_('message.home')}}</a> <span class="sep"> > <a href="/post">{{_('message.blog')}}</a> </span> <span><span class="sep m-0"> ></span>{{_('message.post details')}} </span></p>
+    <p class="mb-0 unit-6"><a href="/">{{__('message.home')}}</a> <span class="sep"> > <a href="/post">{{__('message.blog')}}</a> </span> <span><span class="sep m-0"> ></span>{{__('message.post details')}} </span></p>
   </div>
 </div>
 
@@ -60,8 +60,8 @@
 
         <div class="col-md-4 block-16" data-aos="fade-left" data-aos-delay="200">
           <div class="d-flex mb-0">
-            <h2 class="mb-5 h3 mb-0">{{_('message.featured Jobs')}}</h2>
-            <div class="ml-auto mt-1"><a href="#" class="owl-custom-prev">{{_('message.prev')}}</a> / <a href="#" class="owl-custom-next">{{_('message.next')}}</a></div>
+            <h2 class="mb-5 h3 mb-0">{{__('message.featured Jobs')}}</h2>
+            <div class="ml-auto mt-1"><a href="#" class="owl-custom-prev">{{__('message.prev')}}</a> / <a href="#" class="owl-custom-next">{{__('message.next')}}</a></div>
           </div>
 
           <div class="nonloop-block-16 owl-carousel">

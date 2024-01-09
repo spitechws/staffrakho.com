@@ -8,13 +8,13 @@
        <div class="content-header">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{_('message.home')}}</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{__('message.home')}}</a></li>
             
-            <li class="breadcrumb-item active" aria-current="page">{{_('message.trash job')}}</li>
+            <li class="breadcrumb-item active" aria-current="page">{{__('message.trash job')}}</li>
           </ol>
         </nav>
         <div class="create-item">
-            <a href="/dashboard/jobs" class="theme-primary-btn btn btn-primary"><i class="material-icons">arrow_back</i>&nbsp;{{_('message.back to jobs')}}</a>
+            <a href="/dashboard/jobs" class="theme-primary-btn btn btn-primary"><i class="material-icons">arrow_back</i>&nbsp;{{__('message.back to jobs')}}</a>
            
           
         </div>
@@ -34,12 +34,12 @@
                                 <tr>
                                     <th>SL</th>
                                    
-                                    <th>{{_('message.job Title')}}</th>
-                                    <th>{{_('message.job Description')}}</th>
+                                    <th>{{__('message.job Title')}}</th>
+                                    <th>{{__('message.job Description')}}</th>
                             
-                                    <th>{{_('message.posted Date')}}</th>
+                                    <th>{{__('message.posted Date')}}</th>
         
-                                    <th>{{_('message.action')}}</th>
+                                    <th>{{__('message.action')}}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -62,10 +62,10 @@
                      
                                         <td style="width: 18%">
                                             
-                                            <a class="btn btn-sm btn-secondary" href="{{route('adminJobRestore', [$job->id])}}"><i class="material-icons">restore</i> {{_('message.restore')}}</a>
+                                            <a class="btn btn-sm btn-secondary" href="{{route('adminJobRestore', [$job->id])}}"><i class="material-icons">restore</i> {{__('message.restore')}}</a>
 
                                             
-                                            <button class="btn btn-sm btn-danger" data-toggle="modal" data-target="#postDeletePermanent-{{ $job->id }}" type="button">{{_('message.delete')}}</button>
+                                            <button class="btn btn-sm btn-danger" data-toggle="modal" data-target="#postDeletePermanent-{{ $job->id }}" type="button">{{__('message.delete')}}</button>
 
                                             <!-- Delete modal -->
                                             <div class="modal fade" id="postDeletePermanent-{{ $job->id }}" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel-{{ $job->id }}" aria-hidden="true">
@@ -78,14 +78,14 @@
                                                     </button>
                                                     </div>
                                                     <div class="modal-body text-center">
-                                                        <h4>{{_('message.do you want to Delete job Permanantly')}}?</h4>
+                                                        <h4>{{__('message.do you want to Delete job Permanantly')}}?</h4>
                                                     </div>
                                                     <form action="{{ route('adminJobDelPermanent') }}" method="POST">
                                                         @csrf
                                                         <div class="modal-footer">
                                                             <input type="hidden" name="id" value="{{ $job->id }}">
-                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">{{_('message.cancel')}}</button>
-                                                            <button type="submit" class="btn btn-danger">{{_('message.delete')}}</button>
+                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">{{__('message.cancel')}}</button>
+                                                            <button type="submit" class="btn btn-danger">{{__('message.delete')}}</button>
                                                         </div>
                                                     </form>
 

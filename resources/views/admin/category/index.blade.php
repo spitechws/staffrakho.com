@@ -10,7 +10,7 @@
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>Home</a></li>
             
-            <li class="breadcrumb-item active" aria-current="page">{{_('message.category')}}</li>
+            <li class="breadcrumb-item active" aria-current="page">{{__('message.category')}}</li>
           </ol>
         </nav>
         <div class="create-item">
@@ -31,13 +31,13 @@
                           <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>{{_('message.sl')}}</th>
+                                    <th>{{__('message.sl')}}</th>
                                
-                                    <th>{{_('message.category Name')}}</th>
-                                    <th>{{_('message.created Date')}}</th>
-                                    <th>{{_('message.status')}}</th>
+                                    <th>{{__('message.category Name')}}</th>
+                                    <th>{{__('message.created Date')}}</th>
+                                    <th>{{__('message.status')}}</th>
                                    
-                                    <th>{{_('message.action')}}</th>
+                                    <th>{{__('message.action')}}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -97,8 +97,8 @@
                                                         @csrf
                                                         <div class="modal-footer">
                                                             <input type="hidden" name="id" value="{{ $category->id }}">
-                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">{{_('message.cancel')}}</button>
-                                                            <button type="submit" class="btn btn-danger">{{_('message.delete')}}</button>
+                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">{{__('message.cancel')}}</button>
+                                                            <button type="submit" class="btn btn-danger">{{__('message.delete')}}</button>
                                                         </div>
                                                     </form>
 

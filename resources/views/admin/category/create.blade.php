@@ -7,13 +7,13 @@
        <div class="content-header">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{_('message.home')}}</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{__('message.home')}}</a></li>
             
-            <li class="breadcrumb-item active" aria-current="page">{{_('message.create new')}}</li>
+            <li class="breadcrumb-item active" aria-current="page">{{__('message.create new')}}</li>
           </ol>
         </nav>
         <div class="create-item">
-            <a href="/dashboard/category" class="theme-primary-btn btn btn-primary"><i class="material-icons">arrow_back</i>&nbsp;{{_('message.back to category')}}</a>
+            <a href="/dashboard/category" class="theme-primary-btn btn btn-primary"><i class="material-icons">arrow_back</i>&nbsp;{{__('message.back to category')}}</a>
           
         </div>
     </div>
@@ -27,7 +27,7 @@
             @csrf
 
             <div class="form-group row">
-                <div class="col-md-2">{{_('message.category Name')}}</div>
+                <div class="col-md-2">{{__('message.category Name')}}</div>
                 <div class="col-md-4">
                     <input type="text" name="name" value="{{ old('name') }}" class="form-control{{ $errors->has('name') ? ' is-invalid' : '' }}">
                     @if ($errors->has('name'))
@@ -43,7 +43,7 @@
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
-                    <button class="theme-primary-btn btn btn-success" type="submit">{{_('message.create category')}}</button>
+                    <button class="theme-primary-btn btn btn-success" type="submit">{{__('message.create category')}}</button>
                  
                  </div>
             </div>
