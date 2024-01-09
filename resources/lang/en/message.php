@@ -2,6 +2,7 @@
 // resources/lang/en/messages.php
 return [
     'company' => 'Company',
+    'for employees'=>'For Employers',
     'for jobseeker' => 'For Jobseeker',
     'dashboard' => 'Dashboard',
     'create a new Job' => 'Create new Job',

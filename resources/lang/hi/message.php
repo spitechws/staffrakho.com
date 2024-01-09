@@ -38,7 +38,7 @@ return [
     'fulltime' => 'पूरे  समय के लिए ',
     'parttime' => 'पार्ट टाईम',
     'remote' => 'दूरस्थ नौकरी',
-    'for employees' => 'कर्मचारियों के लिए',
+    'for employees' => 'नियोक्ता के लिए',
     'all Companies' => 'सभी कंपनियाँ',
     'featured Companies' => 'विशेष रुप से प्रदर्शित कंपनियाँ',
     'visit company' => 'कंपनी पर जाएँ',
