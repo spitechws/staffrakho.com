@@ -170,7 +170,16 @@ return [
     'create user'=>'उपयोगकर्ता बनाइये',
     'employers'=>'नियोक्ताओं',
     'testimonial'=>'गुणों का वर्ण-पत्र',
-
+    'back to jobs'=>'Back to jobs',
+    'trash job'=>'Trash job',
+    'job Description'=>'Job Description',
+    'job Position'=>'Job Position',
+    'year of experience'=>'Year of experience',
+    'number of vacancy'=>'Number of vacancy',
+    'any' => 'कोई',
+    'male' => 'पुरुष',
+    'female' => 'स्त्री',
+    'negotiable' => 'बातचीत योग्य',
 
 
 
