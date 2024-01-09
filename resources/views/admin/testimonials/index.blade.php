@@ -8,13 +8,13 @@
        <div class="content-header">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{_('message.home')}}</a></li>
             
-            <li class="breadcrumb-item active" aria-current="page">Testimonials</li>
+            <li class="breadcrumb-item active" aria-current="page">{{_('message.testimonials')}}</li>
           </ol>
         </nav>
         <div class="create-item">
-            <a href={{ route('adminTestimonial') }} class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;Create new testimonial</a>
+            <a href={{ route('adminTestimonial') }} class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;{{_('message.create new testimonial')}}</a>
 
            
           
@@ -31,15 +31,15 @@
                           <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>SL</th>
+                                    <th>{{_('message.sl')}}</th>
                                
-                                    <th>Author Name</th>
-                                    <th>Author Profession</th>
-                                    <th>Author Info</th>
-                                    <th>Created Date</th>
-                                    <th>Status</th>
+                                    <th>{{_('message.author name')}}</th>
+                                    <th>{{_('message.author profession')}}</th>
+                                    <th>{{_('message.author Info')}}</th>
+                                    <th>{{_('message.created Date')}}</th>
+                                    <th>{{_('message.status')}}</th>
                                    
-                                    <th>Action</th>
+                                    <th>{{_('message.action')}}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -79,30 +79,30 @@
                                         </td>
                                        
                                         <td style="width: 18%">
-                                            <a  class="btn btn-sm btn-info" href="{{route('adminTestiUpdate',[$testimonial->id])}}"><i class="material-icons">edit</i></a> 
+                                            <a  class="btn btn-sm btn-info" href="{{route('adminTestiUpdate',[$testimonial->id])}}"><i class="material-icons">{{_('message.edit')}}</i></a> 
 
 
-                                          <button class="btn btn-sm btn-danger" data-toggle="modal" data-target="#testimonial-{{ $testimonial->id }}" type="button"><i class="material-icons">delete</i></button>
+                                          <button class="btn btn-sm btn-danger" data-toggle="modal" data-target="#testimonial-{{ $testimonial->id }}" type="button"><i class="material-icons">{{_('message.delete')}}</i></button>
 
                                             <!-- Delete modal -->
                                             <div class="modal fade" id="testimonial-{{ $testimonial->id }}" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel-{{ $testimonial->id }}" aria-hidden="true">
                                                 <div class="modal-dialog modal-dialog-centered">
                                                 <div class="modal-content">
                                                     <div class="modal-header">
-                                                    <h5 class="modal-title text-center" id="staticBackdropLabel-{{ $testimonial->id }}">Name: {{ $testimonial->name }}</h5>
+                                                    <h5 class="modal-title text-center" id="staticBackdropLabel-{{ $testimonial->id }}">{{_('message.name')}}: {{ $testimonial->name }}</h5>
                                                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                                         <span aria-hidden="true">&times;</span>
                                                     </button>
                                                     </div>
                                                     <div class="modal-body text-center">
-                                                        <h4> Do you want delete Testimonial?</h4>
+                                                        <h4> {{_('message.do you want delete Testimonial')}}?</h4>
                                                     </div>
                                                     <form action="{{ route('adminTestiDelete',[$testimonial->id]) }}" method="POST">
                                                         @csrf
                                                         <div class="modal-footer">
                                                             <input type="hidden" name="id" value="{{ $testimonial->id }}">
-                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                                                            <button type="submit" class="btn btn-danger">Delete</button>
+                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">{{_('message.cancel')}}</button>
+                                                            <button type="submit" class="btn btn-danger">{{_('message.delete')}}</button>
                                                         </div>
                                                     </form>
 

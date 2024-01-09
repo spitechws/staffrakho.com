@@ -8,14 +8,14 @@
        <div class="content-header">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{_('message.home')}}</a></li>
             
             <li class="breadcrumb-item active" aria-current="page">Posts</li>
           </ol>
         </nav>
         <div class="create-item">
-            <a href="{{ route('adminPostCreate') }}" class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;Create new post</a>
-            <a href="{{ route('adminPostTrash') }}" class="theme-danger-btn btn btn-danger"><i class="material-icons">delete</i>&nbsp;Restore posts</a>
+            <a href="{{ route('adminPostCreate') }}" class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;{{_('message.create new post')}}</a>
+            <a href="{{ route('adminPostTrash') }}" class="theme-danger-btn btn btn-danger"><i class="material-icons">delete</i>&nbsp;{{_('message.restore posts')}}</a>
           
         </div>
     </div>
@@ -32,15 +32,15 @@
                           <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>SL</th>
-                                    <th>Post Thumbnail</th>
-                                    <th>Post Title</th>
-                                    <th>Post Description</th>
+                                    <th>{{_('message.sl')}}</th>
+                                    <th>{{_('message.post Thumbnail')}}</th>
+                                    <th>{{_('message.post Title')}}</th>
+                                    <th>{{_('message.post Description')}}</th>
                             
-                                    <th>Posted Date</th>
+                                    <th>{{_('message.posted Date')}}</th>
         
-                                    <th>Status</th>
-                                    <th>Action</th>
+                                    <th>{{_('message.status')}}</th>
+                                    <th>{{_('message.action')}}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -93,14 +93,14 @@
                                                     </button>
                                                     </div>
                                                     <div class="modal-body text-center">
-                                                        <h4> Do you want to move post Trash?</h4>
+                                                        <h4> {{_('message.do you want to move post Trash')}}?</h4>
                                                     </div>
                                                     <form action="{{ route('adminPostDestroy') }}" method="POST">
                                                         @csrf
                                                         <div class="modal-footer">
                                                             <input type="hidden" name="id" value="{{ $post->id }}">
-                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                                                            <button type="submit" class="btn btn-danger">Delete</button>
+                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">{{_('message.cancel')}}</button>
+                                                            <button type="submit" class="btn btn-danger">{{_('message.delete')}}</button>
                                                         </div>
                                                     </form>
 
