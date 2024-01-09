@@ -29,44 +29,44 @@
                                     <ul class="site-menu js-clone-nav d-none d-lg-block">
 
                                         <li class="{{ request()->routeIs('company') ? 'active' : '' }}"><a
-                                                href="{{ route('company') }}">Company</a></li>
+                                                href="{{ route('company') }}">{{__('message.company')}}</a></li>
                                         @if (!Auth::check())
                                             <li class="{{ request()->routeIs('/register') ? 'active' : '' }}"><a
-                                                    href="/register">For Job Seeker</a></li>
+                                                    href="/register">{{__('message.for jobseeker')}}</a></li>
                                             <li class="{{ request()->routeIs('employer.register') ? 'active' : '' }}"><a
-                                                    href="{{ route('employer.register') }}">For Employees</a></li>
+                                                    href="{{ route('employer.register') }}">{{__('message.for employees')}}</a></li>
                                         @else
                                             @if (Auth::user()->user_type === 'employer' || Auth::user()->user_type === 'seeker')
                                                 <li class="has-children">
-                                                    <a href="/home">Dashboard</a>
+                                                    <a href="/home">{{__('message.dashboard')}}</a>
 
                                                     <ul class="dropdown arrow-top">
 
                                                         @if (Auth::user()->user_type === 'employer')
                                                             <li><a href="{{ route('job.create') }}">
-                                                                    {{ __('Create new Job') }}
+                                                                    {{ __('message.create new Job') }}
                                                                 </a>
                                                             </li>
                                                             <li><a href="{{ route('myjobs') }}">
-                                                                    {{ __('My Jobs') }}
+                                                                    {{ __('message.my Jobs') }}
                                                                 </a>
                                                             </li>
                                                             <li><a href="{{ route('company.create') }}">
-                                                                    {{ __('Company') }}
+                                                                    {{ __('message.company') }}
                                                                 </a>
                                                             </li>
 
                                                             <li><a href="{{ route('applicant') }}">
-                                                                    {{ __('Applicants') }}
+                                                                    {{ __('message.applicants') }}
                                                                 </a></li>
                                                         @endif
 
                                                         @if (Auth::user()->user_type === 'seeker')
                                                             <li><a href="{{ route('user.profile') }}">
-                                                                    {{ __('Profile') }}
+                                                                    {{ __('message.profile') }}
                                                                 </a></li>
                                                             <li><a href="{{ route('home') }}">
-                                                                    {{ __('Saved Jobs') }}
+                                                                    {{ __('message.saved Jobs') }}
                                                                 </a></li>
                                                         @endif
 
@@ -77,7 +77,7 @@
                                                     </ul>
                                                 </li>
                                             @else
-                                                <li><a href="/home">Dashboard</a></li>
+                                                <li><a href="/home"> {{ __('message.dashboard') }}</a></li>
 
                                             @endif
 
@@ -90,7 +90,7 @@
                                             <li>
                                                 <a href="{{ config('app.url') }}login"><span
                                                         class="bg-primary text-white py-3 px-3 rounded"><span
-                                                            class="icon-sign-in mr-3"></span>Login</span></a>
+                                                            class="icon-sign-in mr-3"></span>{{ __('message.login') }}</span></a>
                                             </li>
                                         @else
                                             <li>
@@ -98,7 +98,7 @@
                                                     href="{{ route('logout') }}"
                                                     onclick="event.preventDefault();
                                         document.getElementById('logout-form').submit();">
-                                                    <span class="icon-sign-out mr-3"></span>{{ __('Logout') }}
+                                                    <span class="icon-sign-out mr-3"></span>{{ __('message.logout') }}
                                                 </a>
                                             </li>
 
@@ -142,7 +142,7 @@
 
                                 <div class="row mb-3">
                                     <label for="email"
-                                        class="col-md-12 col-form-label text-md-start">{{ __('Email Address') }}</label>
+                                        class="col-md-12 col-form-label text-md-start">{{ __('message.email Address') }}</label>
 
                                     <div class="col-md-12">
                                         <input id="email" type="email"
@@ -159,7 +159,7 @@
 
                                 <div class="row mb-3">
                                     <label for="password"
-                                        class="col-md-12 col-form-label text-md-start">{{ __('Password') }}</label>
+                                        class="col-md-12 col-form-label text-md-start">{{ __('message.password') }}</label>
 
                                     <div class="col-md-12">
                                         <input id="password" type="password"
@@ -181,7 +181,7 @@
                                                 id="remember" {{ old('remember') ? 'checked' : '' }}>
 
                                             <label class="form-check-label" for="remember">
-                                                {{ __('Remember Me') }}
+                                                {{ __('message.remember Me') }}
                                             </label>
                                         </div>
                                     </div>
@@ -190,12 +190,12 @@
                                 <div class="row mb-0">
                                     <div class="col-md-12 ">
                                         <button type="submit" class="btn btn-primary">
-                                            {{ __('Login') }}
+                                            {{ __('message.login') }}
                                         </button>
 
                                         @if (Route::has('password.request'))
                                             <a class="btn btn-link" href="{{ route('password.request') }}">
-                                                {{ __('Forgot Your Password?') }}
+                                                {{ __('message.forgot Your Password?') }}
                                             </a>
                                         @endif
                                     </div>

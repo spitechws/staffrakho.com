@@ -33,11 +33,11 @@
                                 <tr>
                                     <th>SL</th>
                                
-                                    <th>Company Name</th>
-                                    <th>Email Verified</th>
-                                    <th>Status</th>
+                                    <th>{{_('message.company Name')}}</th>
+                                    <th>{{_('message.email Verified')}}</th>
+                                    <th>{{_('message.status')}}</th>
                                    
-                                    <th>Action</th>
+                                    <th>{{_('message.action')}}</th>
                                 </tr>
                             </thead>
                             <tbody>

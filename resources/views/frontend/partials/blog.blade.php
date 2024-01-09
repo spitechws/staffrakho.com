@@ -3,7 +3,7 @@
     <div class="container">
       <div class="row">
         <div class="col-md-6 mx-auto text-center mb-5 section-heading">
-          <h2>Recent Blog</h2>
+          <h2>{{__('message.recent Blog')}}</h2>
         </div>
       </div>
 
