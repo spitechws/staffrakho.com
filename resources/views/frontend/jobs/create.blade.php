@@ -21,7 +21,7 @@
                     @csrf
                     <div class="card">
                         <div class="card-header">
-                            <h3>{{__('message.create new job')}}</h3>
+                            <h3>{{__('message.create_new job')}}</h3>
                         </div>
         
                         <div class="card-body">
@@ -63,7 +63,7 @@
                            
         
                             <div class="form-group mt-3">
-                                <label for="type">{{__('message.job Type')}}:<span class="required">*</span> </label>
+                                <label for="type">{{__('message.job_Type')}}:<span class="required">*</span> </label>
                                 <select name="type" id="type" class="form-control">
                                     <option value="fulltime">{{__('message.fulltime')}}</option>
                                     <option value="partime">{{__('message.parttime')}}</option>
@@ -122,7 +122,7 @@
 
                             </div>
                             <div class="form-group mt-3">
-                                <label for="number_of_vacancy">{{__('message.no of vacancy')}}:<span class="required">*</span></label>
+                                <label for="number_of_vacancy">{{__('message.no_of_vacancy')}}:<span class="required">*</span></label>
                                 <input type="text" name="number_of_vacancy" class="form-control{{ $errors->has('number_of_vacancy') ? ' is-invalid' : '' }}"  value="{{ old('number_of_vacancy') }}">
                                 @if ($errors->has('number_of_vacancy'))
                                 <span class="invalid-feedback" role="alert">
@@ -172,7 +172,7 @@
         
                             
                             <div class="form-group mt-3">
-                                <label for="last_date">{{__('message.job apply last date')}}:<span class="required">*</span></label>
+                                <label for="last_date">{{__('message.job_apply_last_date')}}:<span class="required">*</span></label>
                                 <input type="date" name="last_date" value="{{ old('last_date') }}" class="form-control{{ $errors->has('last_date') ? ' is-invalid' : '' }}">
                                 @if ($errors->has('last_date'))
                                     <div style="color:red">

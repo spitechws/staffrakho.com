@@ -55,7 +55,7 @@
             </div>
             <div class="form-group row">
                 <div class="col-md-2">
-                    <label for="file-input-logo">{{('message.upload post Thumbnail')}}:</label>
+                    <label for="file-input-logo">{{('message.upload_post_Thumbnail')}}:</label>
                 </div>
                 <div class="col-md-4">
                     <div class="set_thumb">
@@ -91,7 +91,7 @@
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
-                    <a href="/dashboard/posts" class="theme-primary-btn btn btn-success">{{('message.back to posts')}}</a>
+                    <a href="/dashboard/posts" class="theme-primary-btn btn btn-success">{{('message.back_to_posts')}}</a>
                    
                  </div>
             </div>

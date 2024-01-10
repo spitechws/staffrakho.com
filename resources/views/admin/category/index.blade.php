@@ -33,8 +33,8 @@
                                 <tr>
                                     <th>{{__('message.sl')}}</th>
                                
-                                    <th>{{__('message.category Name')}}</th>
-                                    <th>{{__('message.created Date')}}</th>
+                                    <th>{{__('message.category_Name')}}</th>
+                                    <th>{{__('message.created_Date')}}</th>
                                     <th>{{__('message.status')}}</th>
                                    
                                     <th>{{__('message.action')}}</th>

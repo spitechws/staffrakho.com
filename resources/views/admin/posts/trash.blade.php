@@ -33,11 +33,11 @@
                             <thead>
                                 <tr>
                                     <th>{{__('message.sl')}}</th>
-                                    <th>{{__('message.post Thumbnail')}}</th>
-                                    <th>{{__('message.post Title')}}</th>
-                                    <th>{{__('message.post Description')}}</th>
+                                    <th>{{__('message.post_Thumbnail')}}</th>
+                                    <th>{{__('message.post_Title')}}</th>
+                                    <th>{{__('message.post_Description')}}</th>
                             
-                                    <th>{{__('message.posted Date')}}</th>
+                                    <th>{{__('message.posted_Date')}}</th>
         
   
                                     <th>{{__('message.action')}}</th>
@@ -81,7 +81,7 @@
                                                     </button>
                                                     </div>
                                                     <div class="modal-body text-center">
-                                                        <h4>{{__('message.do you want to Delete post Permanantly')}}?</h4>
+                                                        <h4>{{__('message.do_you_want_to_Delete_post_Permanantly')}}?</h4>
                                                     </div>
                                                     <form action="{{ route('adminPostDelPermanent') }}" method="POST">
                                                         @csrf

@@ -14,8 +14,8 @@
           </ol>
         </nav>
         <div class="create-item">
-            <a href="{{ route('adminPostCreate') }}" class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;{{__('message.create new post')}}</a>
-            <a href="{{ route('adminPostTrash') }}" class="theme-danger-btn btn btn-danger"><i class="material-icons">delete</i>&nbsp;{{__('message.restore posts')}}</a>
+            <a href="{{ route('adminPostCreate') }}" class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;{{__('message.create_new_post')}}</a>
+            <a href="{{ route('adminPostTrash') }}" class="theme-danger-btn btn btn-danger"><i class="material-icons">delete</i>&nbsp;{{__('message.restore_posts')}}</a>
           
         </div>
     </div>
@@ -33,11 +33,11 @@
                             <thead>
                                 <tr>
                                     <th>{{__('message.sl')}}</th>
-                                    <th>{{__('message.post Thumbnail')}}</th>
-                                    <th>{{__('message.post Title')}}</th>
-                                    <th>{{__('message.post Description')}}</th>
+                                    <th>{{__('message.post_Thumbnail')}}</th>
+                                    <th>{{__('message.post_Title')}}</th>
+                                    <th>{{__('message.post_Description')}}</th>
                             
-                                    <th>{{__('message.posted Date')}}</th>
+                                    <th>{{__('message.posted_Date')}}</th>
         
                                     <th>{{__('message.status')}}</th>
                                     <th>{{__('message.action')}}</th>
@@ -93,7 +93,7 @@
                                                     </button>
                                                     </div>
                                                     <div class="modal-body text-center">
-                                                        <h4> {{__('message.do you want to move post Trash')}}?</h4>
+                                                        <h4> {{__('message.do_you_want_to_move_post_Trash')}}?</h4>
                                                     </div>
                                                     <form action="{{ route('adminPostDestroy') }}" method="POST">
                                                         @csrf

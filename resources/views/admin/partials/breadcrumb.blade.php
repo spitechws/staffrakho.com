@@ -10,7 +10,7 @@
           </ol>
         </nav>
         <div class="create-item">
-            <a href="adduser.html" class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>{{__('message.create user')}}</a>
+            <a href="adduser.html" class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>{{__('message.create_user')}}</a>
           
         </div>
     </div>

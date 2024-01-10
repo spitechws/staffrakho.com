@@ -27,7 +27,7 @@
             @csrf
 
             <div class="form-group row">
-                <div class="col-md-2">{{__('message.company Name')}}</div>
+                <div class="col-md-2">{{__('message.company_Name')}}</div>
                 <div class="col-md-4">
                     <input type="text" name="cname" value="{{ $employer->company->cname }}" class="form-control{{ $errors->has('cname') ? ' is-invalid' : '' }}">
                     @if ($errors->has('cname'))
@@ -39,7 +39,7 @@
                  </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{__('message.company Email')}}</div>
+                <div class="col-md-2">{{__('message.company_Email')}}</div>
                 <div class="col-md-4">
                     <input type="email" name="email" value="{{ $employer->email }}" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}">
                     @if ($errors->has('email'))
@@ -52,7 +52,7 @@
             </div>
 
             <div class="form-group row">
-                <div class="col-md-2">{{__('message.company Address')}}</div>
+                <div class="col-md-2">{{__('message.company_Address')}}</div>
                 <div class="col-md-4">
                     <input type="text" name="address" value="{{ $employer->company->address ?? '' }}" class="form-control{{ $errors->has('address') ? ' is-invalid' : '' }}">
                     @if ($errors->has('address'))
@@ -79,7 +79,7 @@
             </div>
 
             <div class="form-group row">
-                <div class="col-md-2">{{__('message.company Phone number')}}</div>
+                <div class="col-md-2">{{__('message.company_Phone_number')}}</div>
                 <div class="col-md-4">
                     <input type="text" name="phone" value="{{ $employer->company->phone ?? '' }}" class="form-control{{ $errors->has('phone') ? ' is-invalid' : '' }}">
                     @if ($errors->has('phone'))
@@ -91,7 +91,7 @@
                  </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{__('message.company Description')}}</div>
+                <div class="col-md-2">{{__('message.company_Description')}}</div>
                 <div class="col-md-6">
                     <textarea name="description" style="height: 140px" class="form-control" >{{ $employer->company->description ?? '' }}</textarea>
                     @if ($errors->has('description'))
@@ -107,7 +107,7 @@
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
-                    <button class="theme-primary-btn btn btn-success" type="submit">{{__('message.update company')}}</button>
+                    <button class="theme-primary-btn btn btn-success" type="submit">{{__('message.update_company')}}</button>
                  
                  </div>
             </div>

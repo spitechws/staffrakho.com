@@ -9,7 +9,7 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card">
-                <div class="card-header">{{ __('message.confirm Password') }}</div>
+                <div class="card-header">{{ __('message.confirm_Password') }}</div>
 
                 <div class="card-body">
                     {{ __('Please confirm your password before continuing.') }}
@@ -34,12 +34,12 @@
                         <div class="row mb-0">
                             <div class="col-md-8 offset-md-4">
                                 <button type="submit" class="btn btn-primary">
-                                    {{ __('message.confirm Password') }}
+                                    {{ __('message.confirm_Password') }}
                                 </button>
 
                                 @if (Route::has('password.request'))
                                     <a class="btn btn-link" href="{{ route('password.request') }}">
-                                        {{ __('message.forgot Your Password?') }}
+                                        {{ __('message.forgot_Your_Password?') }}
                                     </a>
                                 @endif
                             </div>

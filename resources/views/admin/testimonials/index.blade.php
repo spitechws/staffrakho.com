@@ -14,7 +14,7 @@
           </ol>
         </nav>
         <div class="create-item">
-            <a href={{ route('adminTestimonial') }} class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;{{__('message.create new testimonial')}}</a>
+            <a href={{ route('adminTestimonial') }} class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;{{__('message.create_new_testimonial')}}</a>
 
            
           
@@ -33,10 +33,10 @@
                                 <tr>
                                     <th>{{__('message.sl')}}</th>
                                
-                                    <th>{{__('message.author name')}}</th>
+                                    <th>{{__('message.author_name')}}</th>
                                     <th>{{__('message.author profession')}}</th>
-                                    <th>{{__('message.author Info')}}</th>
-                                    <th>{{__('message.created Date')}}</th>
+                                    <th>{{__('message.author_Info')}}</th>
+                                    <th>{{__('message.created_Date')}}</th>
                                     <th>{{__('message.status')}}</th>
                                    
                                     <th>{{__('message.action')}}</th>
@@ -95,7 +95,7 @@
                                                     </button>
                                                     </div>
                                                     <div class="modal-body text-center">
-                                                        <h4> {{__('message.do you want delete Testimonial')}}?</h4>
+                                                        <h4> {{__('message.do_you_want_delete_Testimonial')}}?</h4>
                                                     </div>
                                                     <form action="{{ route('adminTestiDelete',[$testimonial->id]) }}" method="POST">
                                                         @csrf

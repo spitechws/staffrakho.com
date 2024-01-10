@@ -23,7 +23,7 @@
                         @csrf
 
                         <div class="row mb-3">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('message.email Address') }}</label>
+                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('message.email_Address') }}</label>
 
                             <div class="col-md-6">
                                 <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
@@ -56,7 +56,7 @@
                                     <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
 
                                     <label class="form-check-label" for="remember">
-                                        {{ __('message.remember Me') }}
+                                        {{ __('message.remember_Me') }}
                                     </label>
                                 </div>
                             </div>
@@ -70,7 +70,7 @@
 
                                 @if (Route::has('password.request'))
                                     <a class="btn btn-link" href="{{ route('password.request') }}">
-                                        {{ __('message.forgot Your Password?') }}
+                                        {{ __('message.forgot_Your_Password?') }}
                                     </a>
                                 @endif
                             </div>

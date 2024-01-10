@@ -44,7 +44,7 @@
 
                                                         @if (Auth::user()->user_type === 'employer')
                                                             <li><a href="{{ route('job.create') }}">
-                                                                    {{ __('message.create new Job') }}
+                                                                    {{ __('message.create_new_Job') }}
                                                                 </a>
                                                             </li>
                                                             <li><a href="{{ route('myjobs') }}">
@@ -142,7 +142,7 @@
 
                                 <div class="row mb-3">
                                     <label for="email"
-                                        class="col-md-12 col-form-label text-md-start">{{ __('message.email Address') }}</label>
+                                        class="col-md-12 col-form-label text-md-start">{{ __('message.email_Address') }}</label>
 
                                     <div class="col-md-12">
                                         <input id="email" type="email"
@@ -181,7 +181,7 @@
                                                 id="remember" {{ old('remember') ? 'checked' : '' }}>
 
                                             <label class="form-check-label" for="remember">
-                                                {{ __('message.remember Me') }}
+                                                {{ __('message.remember_Me') }}
                                             </label>
                                         </div>
                                     </div>
@@ -195,7 +195,7 @@
 
                                         @if (Route::has('password.request'))
                                             <a class="btn btn-link" href="{{ route('password.request') }}">
-                                                {{ __('message.forgot Your Password?') }}
+                                                {{ __('message.forgot_Your_Password?') }}
                                             </a>
                                         @endif
                                     </div>

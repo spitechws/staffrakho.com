@@ -7,7 +7,7 @@
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{__('message.home')}}</a></li>
             
-            <li class="breadcrumb-item active" aria-current="page">{{__('message.create new Testimonial')}}</li>
+            <li class="breadcrumb-item active" aria-current="page">{{__('message.create_new Testimonial')}}</li>
           </ol>
         </nav>
         <div class="create-item">
@@ -26,7 +26,7 @@
             @csrf
 
             <div class="form-group row">
-                <div class="col-md-2">{{__('message.author name')}}</div>
+                <div class="col-md-2">{{__('message.author_name')}}</div>
                 <div class="col-md-4">
                     <input id="name" type="text" placeholder="Name" value="{{ old('name') }}" class="form-control{{ $errors->has('name') ? ' is-invalid' : '' }}" name="name" value=""  autofocus="">
                     @if ($errors->has('name'))
@@ -54,7 +54,7 @@
 
 
             <div class="form-group row">
-                <div class="col-md-2">{{__('message.author testimonial info')}}</div>
+                <div class="col-md-2">{{__('message.author_testimonial_info')}}</div>
                 <div class="col-md-6">
 
                     <textarea name="content" style="height: 120px" class="form-control {{ $errors->has('content') ? ' is-invalid' : '' }}">{{ old('content') }}</textarea>
@@ -102,7 +102,7 @@
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
-                    <button class="theme-primary-btn btn btn-success" type="submit">{{__('message.create post')}}</button>
+                    <button class="theme-primary-btn btn btn-success" type="submit">{{__('message.create_post')}}</button>
                    
                  </div>
             </div>

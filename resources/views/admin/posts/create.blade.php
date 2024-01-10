@@ -7,7 +7,7 @@
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>{{__('message.home')}}</a></li>
             
-            <li class="breadcrumb-item active" aria-current="page">{{__('message.create new post')}}</li>
+            <li class="breadcrumb-item active" aria-current="page">{{__('message.create_new_post')}}</li>
           </ol>
         </nav>
         <div class="create-item">
@@ -72,7 +72,7 @@
             </div>
             <div class="form-group row">
                 <div class="col-md-2">
-                    <label for="file-input-logo">{{__('message.upload post Thumbnail')}}:</label>
+                    <label for="file-input-logo">{{__('message.upload_post_Thumbnail')}}:</label>
                 </div>
                 <div class="col-md-4">
                     <div class="set_thumb">
@@ -116,7 +116,7 @@
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
-                    <button class="theme-primary-btn btn btn-success" type="submit">{{__('message.create post')}}</button>
+                    <button class="theme-primary-btn btn btn-success" type="submit">{{__('message.create_post')}}</button>
                    
                  </div>
             </div>

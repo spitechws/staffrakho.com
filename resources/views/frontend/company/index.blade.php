@@ -7,10 +7,10 @@
         <div class="container text-center">
             <h1 class="mb-0" style="    color: #fff;
       font-size: 2.5rem;">
-                {{ _('message.company name') }}:<strong>&nbsp;{{ $company->cname }}</strong></h1>
+                {{ _('message.company_name') }}:<strong>&nbsp;{{ $company->cname }}</strong></h1>
             <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('alljobs') }}">
                     </a>
-                </span> <span><span class="sep m-0"> ></span> {{ _('message.company details') }}</span></p>
+                </span> <span><span class="sep m-0"> ></span> {{ _('message.company_details') }}</span></p>
         </div>
     </div>
 
@@ -35,7 +35,7 @@
                                             class="border  mb-3" alt="">
                                     @endif
 
-                                    <h3 class="mx-4 mb-0">{{ _('message.company name') }}:<strong>&nbsp;{{ $company->cname }}</strong> </h3>
+                                    <h3 class="mx-4 mb-0">{{ _('message.company_name') }}:<strong>&nbsp;{{ $company->cname }}</strong> </h3>
 
                                 </div>
                                 <p class="mt-3"><strong>{{ _('message.company Details') }}:</strong> &nbsp;{{ $company->description }}</p>
@@ -61,7 +61,7 @@
                     <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
                         <div class="p-4 bg-white">
                             <h3 class="mb-5 h3">{{ $company->cname }} <i style="color: #28a745;"
-                                    class="icon-hand-o-right"></i> {{ _('message.other Jobs') }}</h3>
+                                    class="icon-hand-o-right"></i> {{ _('message.other_Jobs') }}</h3>
                             <div class="rounded border jobs-wrap">
 
 
@@ -100,7 +100,7 @@
                                         <div class="job-category align-self-center">
                                             <div class="p-3">
 
-                                                <span class="text-info p-2 rounded border border-info">{{ _('message.apply Job') }}</span>
+                                                <span class="text-info p-2 rounded border border-info">{{ _('message.apply_Job') }}</span>
                                             </div>
                                         </div>
                                     </a>

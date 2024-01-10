@@ -35,7 +35,7 @@
                  </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{__('message.job Position')}}</div>
+                <div class="col-md-2">{{__('message.job_Position')}}</div>
                 <div class="col-md-4">
                     <input type="text" readonly value="{{ $job->position }}" class="form-control">
                    
@@ -43,7 +43,7 @@
             </div>
 
             <div class="form-group row">
-                <div class="col-md-2">{{__('message.year of experience')}}</div>
+                <div class="col-md-2">{{__('message.year_of_experience')}}</div>
                 <div class="col-md-4">
                     <input type="text" readonly class="form-control"  value="{{ $job->experience }}">
                   
@@ -99,7 +99,7 @@
                  </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{__('message.number of vacancy')}}</div>
+                <div class="col-md-2">{{__('message.number_of_vacancy')}}</div>
                 <div class="col-md-4">
                     <input type="text" readonly class="form-control"  value="{{ $job->number_of_vacancy }}">
                    
@@ -145,7 +145,7 @@
                  </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2 ">{{__('message.job apply last date')}}</div>
+                <div class="col-md-2 ">{{__('message.job_apply_last_date')}}</div>
                 <div class="col-md-4">
                     <input type="date" readonly value="{{ $job->last_date }}" class="form-control">
               
@@ -154,7 +154,7 @@
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
-                    <a href="/dashboard/jobs" class="theme-primary-btn btn btn-success">{{__('message.back to jobs')}}</a>
+                    <a href="/dashboard/jobs" class="theme-primary-btn btn btn-success">{{__('message.back_to_jobs')}}</a>
                  
                  </div>
             </div>

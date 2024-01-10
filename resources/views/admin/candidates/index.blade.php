@@ -14,8 +14,8 @@
           </ol>
         </nav>
         <div class="create-item">
-            <a href="#" class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;{{__('message.create new candidate')}}</a>
-            <a href="#" class="theme-secondary-btn btn btn-secondary"><i class="material-icons">import_export</i>&nbsp;{{__('message.export candidate')}}</a>
+            <a href="#" class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;{{__('message.create_new_candidate')}}</a>
+            <a href="#" class="theme-secondary-btn btn btn-secondary"><i class="material-icons">import_export</i>&nbsp;{{__('message.export_candidate')}}</a>
            
           
         </div>
@@ -34,7 +34,7 @@
                                     <th>{{__('message.sl')}}</th>
                                
                                     <th>{{__('message.candidate_name')}}</th>
-                                    <th>{{__('message.email Verified')}}</th>
+                                    <th>{{__('message.email_Verified')}}</th>
                                     <th>{{__('message.status')}}</th>
                                    
                                     <th>{{__('message.action')}}</th>
@@ -95,7 +95,7 @@
                                                     </button>
                                                     </div>
                                                     <div class="modal-body text-center">
-                                                        <h4>{{__('message.do you want to move candidate Trash')}}?</h4>
+                                                        <h4>{{__('message.do_you_want_to_move_candidate_Trash')}}?</h4>
                                                     </div>
                                                     <form action="{{ route('adminCanDelete',[$candidate->id]) }}" method="POST">
                                                         @csrf
