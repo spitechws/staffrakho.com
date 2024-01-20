@@ -2,7 +2,7 @@
 // resources/lang/en/messages.php
 return [
     'company' => 'Company',
-    'for employees'=>'For Employers',
+    'for employees' => 'For Employers',
     'for jobseeker' => 'For Jobseeker',
     'dashboard' => 'Dashboard',
     'create a new Job' => 'Create new Job',
@@ -179,33 +179,10 @@ return [
     'male' => 'Male',
     'female' => 'Female',
     'negotiable' => 'Negotiable',
-    'company details'=>'Company details',
-    'company name'=>'Company Name',
-    'apply Job'=>'Apply Job',
-    'other Jobs'=>'Other Jobs',
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    'company details' => 'Company details',
+    'company name' => 'Company Name',
+    'apply Job' => 'Apply Job',
+    'other Jobs' => 'Other Jobs'
 
 
     // Add more key-value pairs as needed

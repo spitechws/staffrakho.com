@@ -16,7 +16,10 @@ class JobController extends Controller
 {
     public function __construct()
     {
-        $this->middleware(['employer', 'verified'], ['except' => ['index', 'show', 'apply', 'allJobs', 'category', 'searchJobs']]);
+        $this->middleware(
+            ['employer', 'verified'],
+            ['except' => ['index', 'show', 'apply', 'allJobs', 'category', 'searchJobs']]
+        );
     }
 
     /**
@@ -25,16 +28,10 @@ class JobController extends Controller
     public function index()
     {
         $jobs = Job::latest()->limit(15)->where('status', 1)->get();
-
         $companies = Company::inRandomOrder()->take(12)->get();
-
-        // $companies = Company::get()->random(12);
-
         $posts = Post::where('status', 1)->get();
-
         $testimonial = Testimonial::where('status', 1)->get()->first();
         $categories = Category::has('jobs')->where('status', 1)->get();
-        // $allprosal = Job::has('users')->where('user_id', auth()->user()->id)->get();
         return view('welcome', compact('jobs', 'companies', 'categories', 'posts', 'testimonial'));
     }
 
@@ -86,32 +83,33 @@ class JobController extends Controller
         $category = $request->get('category_id');
         $address = $request->get('address');
 
-        if ($title || $type || $category || $address) {
-            $jobs = Job::where('title', 'LIKE', '%'.$title.'%')
+        if ($title || $type || $category || $address)
+        {
+            $jobs = Job::where('title', 'LIKE', '%' . $title . '%')
                 ->orWhere('type', $type)
                 ->orWhere('category_id', $category)
                 ->orWhere('address', $address)
                 ->paginate(25);
 
             return view('frontend.jobs.alljobs', compact('jobs'));
-        } else {
+        }
+        else
+        {
 
             $jobs = Job::latest()->paginate(25);
 
             return view('frontend.jobs.alljobs', compact('jobs'));
-
         }
-
     }
 
     /**
      * Display the specified resource.
      */
-    public function show($id, Job $job)
+    public function show($id)
     {
 
+        $job = Job::find($id);
         $jobRecommendation = $this->jobRecommendation($job);
-
         return view('frontend.jobs.show', compact('job', 'jobRecommendation'));
     }
 
@@ -138,7 +136,7 @@ class JobController extends Controller
             ->get();
         array_push($data, $jobBasedOnCompany);
         $jobBasedOnPosition = Job::latest()
-            ->where('position', 'LIKE', '%'.$job->position.'%')
+            ->where('position', 'LIKE', '%' . $job->position . '%')
             ->where('status', 1)
             ->limit(5);
 
@@ -166,7 +164,6 @@ class JobController extends Controller
         $job = Job::findOrFail($id);
 
         return view('frontend.jobs.edit', compact('job'));
-
     }
 
     /**
@@ -197,7 +194,6 @@ class JobController extends Controller
         $applicants = Job::has('users')->where('user_id', auth()->user()->id)->get();
 
         return view('frontend.jobs.applicants', compact('applicants'));
-
     }
 
     // Search Jobs in
@@ -205,20 +201,19 @@ class JobController extends Controller
     {
 
         $keyword = $request->get('keyword');
-        $users = Job::where('title', 'like', '%'.$keyword.'%')
-            ->orWhere('position', 'like', '%'.$keyword.'%')
-            ->orWhere('address', 'like', '%'.$keyword.'%')
+        $users = Job::where('title', 'like', '%' . $keyword . '%')
+            ->orWhere('position', 'like', '%' . $keyword . '%')
+            ->orWhere('address', 'like', '%' . $keyword . '%')
             ->get();
 
         return response()->json($users);
-
     }
 
     // Job active/deactive
     public function jobToggle($id)
     {
         $jobtoggle = Job::find($id);
-        $jobtoggle->status = ! $jobtoggle->status;
+        $jobtoggle->status = !$jobtoggle->status;
         $jobtoggle->save();
 
         return redirect('/jobs/myjobs')->with('success', 'Status Updated Successfully!');

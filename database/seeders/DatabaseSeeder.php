@@ -22,13 +22,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         Category::truncate();
-
         User::factory(50)->create();
         Company::factory(100)->create();
         Job::factory(200)->create();
         Post::factory(50)->create();
         Testimonial::factory(1)->create();
-
         $categories = [
             'Healthcare',
             'Medical Services',
@@ -52,7 +50,8 @@ class DatabaseSeeder extends Seeder
             'Construction and Skilled Trades',
         ];
 
-        foreach ($categories as $category) {
+        foreach ($categories as $category)
+        {
             Category::create(
                 [
                     'name' => $category,

@@ -7,10 +7,10 @@
         <div class="container text-center">
             <h1 class="mb-0" style="    color: #fff;
       font-size: 2.5rem;">
-                {{ _('message.company name') }}:<strong>&nbsp;{{ $company->cname }}</strong></h1>
+                {{ __('message.company name') }}:<strong>&nbsp;{{ $company->cname }}</strong></h1>
             <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('alljobs') }}">
                     </a>
-                </span> <span><span class="sep m-0"> ></span> {{ _('message.company details') }}</span></p>
+                </span> <span><span class="sep m-0"> ></span> {{ __('message.company details') }}</span></p>
         </div>
     </div>
 
@@ -35,14 +35,16 @@
                                             class="border  mb-3" alt="">
                                     @endif
 
-                                    <h3 class="mx-4 mb-0">{{ _('message.company name') }}:<strong>&nbsp;{{ $company->cname }}</strong> </h3>
+                                    <h3 class="mx-4 mb-0">
+                                        {{ __('message.company name') }}:<strong>&nbsp;{{ $company->cname }}</strong> </h3>
 
                                 </div>
-                                <p class="mt-3"><strong>{{ _('message.company Details') }}:</strong> &nbsp;{{ $company->description }}</p>
-                                <p><strong>{{ _('message.Slogan') }}:</strong>&nbsp;{{ $company->slogan }}</p>
-                                <p><strong>{{ _('message.address') }}:</strong>&nbsp;{{ $company->address }}</p>
-                                <p><strong>{{ _('message.phone') }}:</strong>&nbsp;{{ $company->phone }}</p>
-                                <p><strong>{{ _('message.website') }}: </strong>&nbsp;<a target="_blank"
+                                <p class="mt-3"><strong>{{ __('message.company Details') }}:</strong>
+                                    &nbsp;{{ $company->description }}</p>
+                                <p><strong>{{ __('message.Slogan') }}:</strong>&nbsp;{{ $company->slogan }}</p>
+                                <p><strong>{{ __('message.address') }}:</strong>&nbsp;{{ $company->address }}</p>
+                                <p><strong>{{ __('message.phone') }}:</strong>&nbsp;{{ $company->phone }}</p>
+                                <p><strong>{{ __('message.website') }}: </strong>&nbsp;<a target="_blank"
                                         href="{{ $company->website }}">{{ $company->website }}</a></p>
 
                             </div>
@@ -61,22 +63,22 @@
                     <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
                         <div class="p-4 bg-white">
                             <h3 class="mb-5 h3">{{ $company->cname }} <i style="color: #28a745;"
-                                    class="icon-hand-o-right"></i> {{ _('message.other Jobs') }}</h3>
+                                    class="icon-hand-o-right"></i> {{ __('message.other Jobs') }}</h3>
                             <div class="rounded border jobs-wrap">
 
 
                                 @foreach ($company->jobs as $job)
                                     <a href="{{ route('job.show', [$job->id, $job->slug]) }}"
-                                        class="job-item d-block d-md-flex align-items-center  border-bottom  
-                
+                                        class="job-item d-block d-md-flex align-items-center  border-bottom
+
                 @if ($job->type == 'fulltime') fulltime
-                @elseif($job->type == 'freelance') 
-                freelance  
-                @elseif($job->type == 'partime')   
-                partime  
-                @elseif($job->type == 'remote')   
+                @elseif($job->type == 'freelance')
+                freelance
+                @elseif($job->type == 'partime')
+                partime
+                @elseif($job->type == 'remote')
                 remote @endif
-  
+
                 ">
                                         @if ($job->company->logo)
                                             <div class="company-logo blank-logo text-center text-md-left pl-3">
@@ -100,7 +102,8 @@
                                         <div class="job-category align-self-center">
                                             <div class="p-3">
 
-                                                <span class="text-info p-2 rounded border border-info">{{ _('message.apply Job') }}</span>
+                                                <span
+                                                    class="text-info p-2 rounded border border-info">{{ __('message.apply Job') }}</span>
                                             </div>
                                         </div>
                                     </a>

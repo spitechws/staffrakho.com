@@ -7,12 +7,12 @@
     "css": [
       "assets/app-5520e0f1.css"
     ],
-    "file": "assets/app-4f1ae7cb.js",
+    "file": "assets/app-ef37e1d6.js",
     "isEntry": true,
     "src": "resources/js/app.js"
   },
   "resources/sass/app.scss": {
-    "file": "assets/app-71455456.css",
+    "file": "assets/app-041e359a.css",
     "isEntry": true,
     "src": "resources/sass/app.scss"
   }
