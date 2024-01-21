@@ -16,7 +16,8 @@ yarn-error.log
 /.vscode
 *.log
 
-
+.docker/db/data/*
+.scannerwork
 
 storage/framework/views/*
 storage/framework/sessions/*
