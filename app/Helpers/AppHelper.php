@@ -163,7 +163,7 @@ function titleMetaTags($title = '', $keywords = '')
 {
     $title = ($title) ? $title : config('app.name');
     $csrf_token = csrf_token();
-    $icon = '';
+    $icon = asset('common/images/logo.jpeg');
     $description = '';
     $author = config('app.name');
     $robots = 'index, follow';
