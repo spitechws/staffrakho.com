@@ -26,7 +26,6 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
 
-
         // Gate::define('admin', function (User $user) {
         //     if (Auth::check()) {
         //         $adminRole = Auth::user()->roles()->pluck('name');
@@ -47,7 +46,6 @@ class AppServiceProvider extends ServiceProvider
         // Blade::if('admin', function () {
         //     return request()->user()?->can('admin');
         // });
-
 
     }
 }

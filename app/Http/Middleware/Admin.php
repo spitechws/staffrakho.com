@@ -2,13 +2,10 @@
 
 namespace App\Http\Middleware;
 
-
-use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
 use Closure;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-
-
+use Symfony\Component\HttpFoundation\Response;
 
 class Admin
 {
@@ -23,9 +20,8 @@ class Admin
     //     $adminRole = Auth::user()->roles()->pluck('name');
     //     if ($adminRole->contains('admin')) {
     //         return $next($request);
-           
-    //     }
 
+    //     }
 
     // }
 
@@ -37,12 +33,8 @@ class Admin
                 return $next($request);
             }
         }
-    
+
         // Handle unauthorized access here
         return redirect()->to('/');
     }
-    
-
-
-
 }

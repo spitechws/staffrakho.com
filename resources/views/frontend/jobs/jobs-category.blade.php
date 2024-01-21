@@ -28,14 +28,14 @@
                         <table class="table table-responsive text-center">
                             <thead>
                             <tr>
-                                <th scope="col">SL</th>
-                                <th scope="col">Logo:</th>
-                                <th scope="col">Title:</th>
-                                <th scope="col">Address:</th>
-                                <th scope="col">Job Type:</th>
-                                <th scope="col">Job posted:</th>
+                                <th scope="col">{{__('message.sl')}}</th>
+                                <th scope="col">{{__('message.logo')}}:</th>
+                                <th scope="col">{{__('message.title')}}:</th>
+                                <th scope="col">{{__('message.address')}}:</th>
+                                <th scope="col">{{__('message.job Type')}}:</th>
+                                <th scope="col">{{__('message.job posted')}}:</th>
                             
-                                <th scope="col">Action:</th>
+                                <th scope="col">{{__('message.action')}}:</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -69,7 +69,7 @@
                         </table>
                         @else
 
-                        <h4 class="text-center">No category job posted yet.</h4>
+                        <h4 class="text-center">{{__('message.no category job posted yet')}}.</h4>
 
 
                         @endif

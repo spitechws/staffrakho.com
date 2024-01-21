@@ -28,11 +28,9 @@ export default {
     methods: {
         formSubmit(e) {
             e.preventDefault();
-            axios
-                .post("/jobfinder/applications/" + this.jobid, {})
-                .then((response) => {
-                    this.show = false;
-                });
+            axios.post("/applications/" + this.jobid, {}).then((response) => {
+                this.show = false;
+            });
         },
     },
 };

@@ -13,6 +13,7 @@ use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
+
 class DatabaseSeeder extends Seeder
 {
     /**
@@ -21,13 +22,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         Category::truncate();
-
         User::factory(50)->create();
         Company::factory(100)->create();
         Job::factory(200)->create();
         Post::factory(50)->create();
         Testimonial::factory(1)->create();
-
         $categories = [
             'Healthcare',
             'Medical Services',
@@ -48,38 +47,30 @@ class DatabaseSeeder extends Seeder
             'Environmental Services',
             'Social Services',
             'Agriculture and Farming',
-            'Construction and Skilled Trades'
+            'Construction and Skilled Trades',
         ];
-        
-        
-        
 
-        foreach($categories as $category){
+        foreach ($categories as $category)
+        {
             Category::create(
                 [
-                'name'=> $category, 
-                'slug'=> Str::slug($category),
-                'status'=> '1'
+                    'name' => $category,
+                    'slug' => Str::slug($category),
+                    'status' => '1',
                 ]
             );
         }
 
         Role::truncate();
-        $adminRole = Role::create(['name'=> 'admin']);
+        $adminRole = Role::create(['name' => 'admin']);
         $admin = User::create([
-            'name'=> 'admin',
-            'email'=> 'nababurdev@gmail.com',
-            'user_type'=> 'admin',
-            'status'=> '1',
-            'password'=> bcrypt('nababurdev123'),
-            'email_verified_at'=> NOW()
+            'name' => 'admin',
+            'email' => 'superadmin@pronero.in',
+            'user_type' => User::USER_TYPE_ADMIN,
+            'status' => '1',
+            'password' => bcrypt('Meta@190712'),
+            'email_verified_at' => NOW(),
         ]);
-
         $admin->roles()->attach($adminRole);
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
     }
 }

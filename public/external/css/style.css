@@ -1324,3 +1324,20 @@ a:hover {
 .list-group-item {
     border: 1px solid #ddd7d7 !important;
 }
+
+.required {
+    color: red;
+}
+
+.logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 100px;
+    object-fit: cover;
+    margin: 0px auto;
+}
+.banner {
+    width: 100%;
+    object-fit: cover;
+    margin: 0px auto;
+}

@@ -11,14 +11,16 @@ use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+
 class JobController extends Controller
 {
-
     public function __construct()
     {
-        $this->middleware(['employer','verified'], ['except'=> array('index', 'show', 'apply', 'allJobs', 'category', 'searchJobs')]);
+        $this->middleware(
+            ['employer', 'verified'],
+            ['except' => ['index', 'show', 'apply', 'allJobs', 'category', 'searchJobs']]
+        );
     }
-
 
     /**
      * Display a listing of the resource.
@@ -26,22 +28,12 @@ class JobController extends Controller
     public function index()
     {
         $jobs = Job::latest()->limit(15)->where('status', 1)->get();
-      
-       
         $companies = Company::inRandomOrder()->take(12)->get();
-
-        // $companies = Company::get()->random(12);
-
         $posts = Post::where('status', 1)->get();
-
         $testimonial = Testimonial::where('status', 1)->get()->first();
         $categories = Category::has('jobs')->where('status', 1)->get();
-        // $allprosal = Job::has('users')->where('user_id', auth()->user()->id)->get();
-        return view('welcome', compact('jobs','companies', 'categories', 'posts', 'testimonial'));
+        return view('welcome', compact('jobs', 'companies', 'categories', 'posts', 'testimonial'));
     }
-
-
-
 
     /**
      * Show the form for creating a new resource.
@@ -60,11 +52,9 @@ class JobController extends Controller
         $company = Company::where('user_id', $user_id)->first();
         $company_id = $company->id;
 
-
-
         Job::create([
-            'user_id'=> $user_id,
-            'company_id'=> $company_id,
+            'user_id' => $user_id,
+            'company_id' => $company_id,
             'title' => request('title'),
             'slug' => Str::slug(request('title')),
             'description' => request('description'),
@@ -80,85 +70,84 @@ class JobController extends Controller
             'last_date' => request('last_date'),
         ]);
 
-
         return redirect()->back()->with('success', 'Job posted Successfully.');
     }
 
     /**
      * Display All jobs.
      */
-    public function allJobs(Request $request )
+    public function allJobs(Request $request)
     {
         $title = $request->get('title');
         $type = $request->get('type');
         $category = $request->get('category_id');
         $address = $request->get('address');
-        
-        if($title || $type || $category || $address){
-            $jobs = Job::where('title', 'LIKE', '%'.$title.'%')
-            ->orWhere('type', $type)
-            ->orWhere('category_id', $category)
-            ->orWhere('address', $address)
-            ->paginate(25);
+
+        if ($title || $type || $category || $address)
+        {
+            $jobs = Job::where('title', 'LIKE', '%' . $title . '%')
+                ->orWhere('type', $type)
+                ->orWhere('category_id', $category)
+                ->orWhere('address', $address)
+                ->paginate(25);
 
             return view('frontend.jobs.alljobs', compact('jobs'));
-        }else{
-    
-            $jobs = Job::latest()->paginate(25);
-            return view('frontend.jobs.alljobs', compact('jobs'));
-
         }
+        else
+        {
 
+            $jobs = Job::latest()->paginate(25);
 
-
+            return view('frontend.jobs.alljobs', compact('jobs'));
+        }
     }
 
-    
     /**
      * Display the specified resource.
      */
-    public function show( $id, Job $job)
+    public function show($id)
     {
 
-        $jobRecommendation = $this->jobRecommendation ($job);
+        $job = Job::find($id);
+        $jobRecommendation = $this->jobRecommendation($job);
         return view('frontend.jobs.show', compact('job', 'jobRecommendation'));
     }
 
-    public function jobRecommendation ($job){
+    public function jobRecommendation($job)
+    {
         $data = [];
 
-       $jobBasedOnCategory = Job::latest()
-                            ->where('category_id', $job->category_id)
-                            ->whereDate('last_date', '>', date('y-m-d'))
-                            ->where('id', '!=', $job->id)
-                            ->where('status', 1)
-                            ->limit(5)
-                            ->get();
+        $jobBasedOnCategory = Job::latest()
+            ->where('category_id', $job->category_id)
+            ->whereDate('last_date', '>', date('y-m-d'))
+            ->where('id', '!=', $job->id)
+            ->where('status', 1)
+            ->limit(5)
+            ->get();
 
         array_push($data, $jobBasedOnCategory);
 
-       $jobBasedOnCompany = Job::latest()
-                            ->where('company_id', $job->company_id)
-                            ->whereDate('last_date', '>', date('y-m-d'))
-                            ->where('id', '!=', $job->id)
-                            ->where('status', 1)
-                            ->limit(5)
-                            ->get();
+        $jobBasedOnCompany = Job::latest()
+            ->where('company_id', $job->company_id)
+            ->whereDate('last_date', '>', date('y-m-d'))
+            ->where('id', '!=', $job->id)
+            ->where('status', 1)
+            ->limit(5)
+            ->get();
         array_push($data, $jobBasedOnCompany);
         $jobBasedOnPosition = Job::latest()
-                            ->where('position', 'LIKE', '%'.$job->position.'%')
-                            ->where('status', 1)
-                            ->limit(5);
-                            
+            ->where('position', 'LIKE', '%' . $job->position . '%')
+            ->where('status', 1)
+            ->limit(5);
 
         array_push($data, $jobBasedOnCompany, $jobBasedOnCategory, $jobBasedOnPosition);
 
         $collection = collect($data);
         $unique = $collection->unique('id');
         $jobRecommendation = $unique->values()->first();
+
         return $jobRecommendation;
     }
-
 
     /**
      * Single company all jobs
@@ -166,13 +155,15 @@ class JobController extends Controller
     public function myjob()
     {
         $jobs = Job::where('user_id', auth()->user()->id)->get();
+
         return view('frontend.jobs.myjobs', compact('jobs'));
     }
 
-    public function edit($id){
+    public function edit($id)
+    {
         $job = Job::findOrFail($id);
-        return view('frontend.jobs.edit', compact('job'));
 
+        return view('frontend.jobs.edit', compact('job'));
     }
 
     /**
@@ -182,44 +173,45 @@ class JobController extends Controller
     {
         $job = Job::findOrFail($id);
         $job->update($request->all());
-                
+
         return redirect()->back()->with('success', 'Job updated Successfully.');
     }
 
     /**
      * Job apply method.
      */
-    public function apply(Request $request,$id){
+    public function apply(Request $request, $id)
+    {
         $jobId = Job::find($id);
         $jobId->users()->attach(Auth::user()->id);
-    
+
         return redirect()->back()->with('message', 'Job applied Successfully.');
     }
 
-
-
-    // Job applicant method 
-    public function applicant(){
+    // Job applicant method
+    public function applicant()
+    {
         $applicants = Job::has('users')->where('user_id', auth()->user()->id)->get();
+
         return view('frontend.jobs.applicants', compact('applicants'));
-
     }
 
-    // Search Jobs in 
-    public function searchJobs(Request $request){
+    // Search Jobs in
+    public function searchJobs(Request $request)
+    {
 
-       
         $keyword = $request->get('keyword');
-        $users = Job::where('title','like','%'.$keyword.'%')
-                ->orWhere('position','like','%'.$keyword.'%')
-                ->orWhere('address','like','%'.$keyword.'%')
-                ->get();
-        return response()->json($users);
+        $users = Job::where('title', 'like', '%' . $keyword . '%')
+            ->orWhere('position', 'like', '%' . $keyword . '%')
+            ->orWhere('address', 'like', '%' . $keyword . '%')
+            ->get();
 
+        return response()->json($users);
     }
 
-    // Job active/deactive 
-    public function jobToggle($id){
+    // Job active/deactive
+    public function jobToggle($id)
+    {
         $jobtoggle = Job::find($id);
         $jobtoggle->status = !$jobtoggle->status;
         $jobtoggle->save();
@@ -227,12 +219,12 @@ class JobController extends Controller
         return redirect('/jobs/myjobs')->with('success', 'Status Updated Successfully!');
     }
 
-    // Job Deleted 
-    public function deleteJob(Request $request, string $id){
+    // Job Deleted
+    public function deleteJob(Request $request, string $id)
+    {
         $jobDel = Job::find($id);
         $jobDel->delete();
+
         return redirect('/jobs/create')->with('success', 'Job Deleted Successfully!');
     }
-
-
 }

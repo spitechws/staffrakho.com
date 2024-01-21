@@ -6,7 +6,7 @@
 <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
   <div class="container text-center">
     <h1 class="mb-0" style="    color: #fff;
-    font-size: 2.5rem;">Applicants</h1>
+    font-size: 2.5rem;">{{__('message.applicants')}}</h1>
     <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="#">Comapany</a> </span> <span><span class="sep m-0"> ></span> {{ Auth::user()->company->cname }}</span></p>
   </div>
 </div>
@@ -19,7 +19,7 @@
                     
                 <div class="card">
                     @foreach ($applicants as $applicant)
-                    <div class="card-header">Job Title:  <a href="{{ route('job.show', [$applicant->id, $applicant->slug]) }}">{{ $applicant->title }}</a></div>
+                    <div class="card-header">{{__('message.job title')}}:  <a href="{{ route('job.show', [$applicant->id, $applicant->slug]) }}">{{ $applicant->title }}</a></div>
 
                     <?php $i=0; ?>
                     @foreach ($applicant->users as $user)
@@ -30,15 +30,16 @@
                                 <tr>
                                     
                                   
-                                    <th scope="col">Sl:</th>
-                                    <th scope="col">Nababur:</th>
+                                    <th scope="col"> {{__('message.si')}}:</th>
+                                    {{-- {{ __('Create new Job') }} --}}
+                                    <th scope="col">{{__('message.name')}}:</th>
                                  
-                                    <th scope="col">Email:</th>
-                                    <th scope="col">Gender:</th>
+                                    <th scope="col">{{__('message.email')}}:</th>
+                                    <th scope="col">{{__('message.gender')}}:</th>
                                
-                                    <th scope="col">Bio:</th>
-                                    <th scope="col">Cover letter:</th>
-                                    <th scope="col">Resume:</th>
+                                    <th scope="col">{{__('message.bio')}}:</th>
+                                    <th scope="col">{{__('message.cover letter')}}:</th>
+                                    <th scope="col">{{__('message.resume')}}:</th>
                                 </tr>
                                 </thead>
                                 <tbody>
