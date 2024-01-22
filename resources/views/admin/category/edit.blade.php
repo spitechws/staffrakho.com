@@ -13,7 +13,7 @@
         </nav>
         <div class="create-item">
             <a href="/dashboard/category" class="theme-primary-btn btn btn-primary"><i
-                    class="material-icons">arrow_back</i>&nbsp;{{ _('message.back to category') }}</a>
+                    class="material-icons">arrow_back</i>&nbsp;{{ _('message.back') }}</a>
 
         </div>
     </div>
@@ -31,8 +31,12 @@
                     <div class="col-md-2">{{ _('message.parent') }}</div>
                     <div class="col-md-4">
                         @php
-                            $parent_id = 1;
-                            echo SPS\Form::select('parent_id', ['test'], $parent_id, ['class' => 'form-control']);
+                            $parent_id = SPS\Form::value('parent_id', $category);
+                            $aOption = [];
+                            foreach ($aParent as $item) {
+                                $aOption[$item->id] = $item->name;
+                            }
+                            echo SPS\Form::select('parent_id', $aOption, $parent_id, ['class' => 'form-control']);
                         @endphp
                     </div>
                 </div>

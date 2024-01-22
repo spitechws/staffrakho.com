@@ -26,6 +26,20 @@
                 @csrf
 
                 <div class="form-group row">
+                    <div class="col-md-2">{{ _('message.parent') }}</div>
+                    <div class="col-md-4">
+                        @php
+                            $parent_id = SPS\Form::value('parent_id');
+                            $aOption = [];
+                            foreach ($aParent as $item) {
+                                $aOption[$item->id] = $item->name;
+                            }
+                            echo SPS\Form::select('parent_id', $aOption, $parent_id, ['class' => 'form-control']);
+                        @endphp
+                    </div>
+                </div>
+
+                <div class="form-group row">
                     <div class="col-md-2">{{ __('message.category Name') }}</div>
                     <div class="col-md-4">
                         <input type="text" name="name" value="{{ old('name') }}"

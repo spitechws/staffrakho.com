@@ -27,6 +27,7 @@ class CategoryController extends Controller
     // Edit Category
     public function editCategory($id)
     {
+        $data['aParent'] = Category::where('parent_id', 0)->get();
         $data['category'] = Category::findOrFail($id);
         return view('admin.category.edit', $data);
     }
