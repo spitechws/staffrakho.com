@@ -27,8 +27,8 @@
                             <thead>
                                 <tr>
                                     <th>{{ __('message.sl') }}</th>
-                                    <th>{{ __('message.category Name') }}</th>
-                                    <th>{{ __('message.created Date') }}</th>
+                                    <th>{{ __('message.category') }}</th>
+                                    <th>{{ __('message.created_date') }}</th>
                                     <th>{{ __('message.status') }}</th>
                                     <th>{{ __('message.action') }}</th>
                                 </tr>
@@ -62,8 +62,9 @@
                                         echo '<tr>';
                                         echo "<td>{$item['id']}</td>";
                                         echo "<td>{$item['name']}</td>";
+                                        echo "<td>{$item['name']}</td>";
+                                        echo "<td>{$item['name']}</td>";
                                         echo '</tr>';
-                                
                                         if (!empty($item['children'])) {
                                             renderRows($item['children']);
                                         }
