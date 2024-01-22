@@ -26,7 +26,7 @@
                             href="{{ route('adminCategory') }}"><i
                                 class="material-icons">format_align_center</i>{{ __('message.category') }}</a></li>
                     <li><a class="{{ request()->routeIs('adminPostCreate') || request()->routeIs('adminPosts') || request()->routeIs('adminPostEdit') || request()->routeIs('adminPostShow') || request()->routeIs('adminPostTrash') ? 'active' : '' }}"
-                            href="{{ url('/dashboard/posts') }}"><i class="material-icons">collections</i>Posts</a>
+                            href="{{ url(ROUTE_POST) }}"><i class="material-icons">collections</i>Posts</a>
                     </li>
                     <li>
                         <a class="{{ request()->routeIs('adminShow') || request()->routeIs('adminEdit') || request()->routeIs('adminJobTrash') || request()->routeIs('adminJobs') || request()->routeIs('adminEdit') || request()->routeIs('adminShow') || request()->routeIs('adminCreate') ? 'active' : '' }}"

@@ -102,7 +102,7 @@ return [
     'job seeker' => 'Job seeker',
     'employer ' => 'Employer ',
     'no category job posted yet.' => 'No category job posted yet.',
-    'sl' => 'SL',
+    'sl' => 'SN#',
     'logo' => 'Logo',
     'job posted' => 'Job posted',
     'action' => 'Action',
@@ -179,11 +179,9 @@ return [
     'male' => 'Male',
     'female' => 'Female',
     'negotiable' => 'Negotiable',
-    'company details' => 'Company details',
-    'company name' => 'Company Name',
-    'apply Job' => 'Apply Job',
-    'other Jobs' => 'Other Jobs'
-
-
-    // Add more key-value pairs as needed
+    'company_details' => 'Company details',
+    'company_name' => 'Company Name',
+    'apply_job' => 'Apply Job',
+    'other_jobs' => 'Other Jobs',
+    'create_new_category' => 'Create New Category',
 ];

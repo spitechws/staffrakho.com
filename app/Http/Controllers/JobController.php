@@ -216,7 +216,7 @@ class JobController extends Controller
         $jobtoggle->status = !$jobtoggle->status;
         $jobtoggle->save();
 
-        return redirect('/jobs/myjobs')->with('success', 'Status Updated Successfully!');
+        return redirect('/jobs/myjobs')->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
     // Job Deleted

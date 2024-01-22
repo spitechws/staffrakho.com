@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Http\Requests\JobPostRequest;
 use App\Models\Category;
 use App\Models\Company;
@@ -13,11 +14,13 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use SPS\Form;
 
 class DashboardController extends Controller
 {
     public function index()
     {
+
         $jobs = Job::all();
         $companies = Company::all();
         $featuredJobs = Job::where('featured', 1)->get();
@@ -49,7 +52,6 @@ class DashboardController extends Controller
         $jobs = Job::latest()->get();
 
         return view('admin.jobs.index', compact('jobs'));
-
     }
 
     // Job create
@@ -64,7 +66,6 @@ class DashboardController extends Controller
         $job = Job::findOrFail($id);
 
         return view('admin.jobs.edit', compact('job'));
-
     }
 
     public function show($id)
@@ -72,7 +73,6 @@ class DashboardController extends Controller
         $job = Job::findOrFail($id);
 
         return view('admin.jobs.show', compact('job'));
-
     }
 
     /**
@@ -93,10 +93,10 @@ class DashboardController extends Controller
     public function jobFetureToggle($id)
     {
         $job = Job::find($id);
-        $job->featured = ! $job->featured;
+        $job->featured = !$job->featured;
         $job->save();
 
-        return redirect('/dashboard/jobs')->with('success', 'Featured Updated Successfully!');
+        return redirect(ROUTE_JOBS)->with('success', 'Featured Updated Successfully!');
     }
 
     /**
@@ -105,10 +105,10 @@ class DashboardController extends Controller
     public function jobToggle($id)
     {
         $job = Job::find($id);
-        $job->status = ! $job->status;
+        $job->status = !$job->status;
         $job->save();
 
-        return redirect('/dashboard/jobs')->with('success', 'Status Updated Successfully!');
+        return redirect(ROUTE_JOBS)->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
     /**
@@ -116,9 +116,6 @@ class DashboardController extends Controller
      */
     public function jobStore(JobPostRequest $request)
     {
-
-        //$job = $request->request->all();
-
         $company_id = request('company_id');
         $company = Company::findOrFail($company_id);
         $user_id = $company->user_id;
@@ -157,7 +154,7 @@ class DashboardController extends Controller
     {
         Job::onlyTrashed()->where('id', $id)->restore();
 
-        return redirect('/dashboard/jobs')->with('success', 'Job restored Successfully!');
+        return redirect(ROUTE_JOBS)->with('success', 'Job restored Successfully!');
     }
 
     /**
@@ -169,7 +166,7 @@ class DashboardController extends Controller
         $jobTrash = Job::find($id);
         $jobTrash->delete();
 
-        return redirect('/dashboard/jobs')->with('success', 'Job Trash Successfully!');
+        return redirect(ROUTE_JOBS)->with('success', 'Job Trash Successfully!');
     }
 
     // Job Delete permanantly method
@@ -179,7 +176,7 @@ class DashboardController extends Controller
         $id = $request->get('id');
         Job::onlyTrashed()->where('id', $id)->forceDelete();
 
-        return redirect('/dashboard/jobs')->with('success', 'Job Deleted Permanantly!');
+        return redirect(ROUTE_JOBS)->with('success', 'Job Deleted Permanantly!');
     }
 
     // Get All Employers
@@ -188,7 +185,6 @@ class DashboardController extends Controller
         $employers = User::latest()->where('user_type', 'employer')->get();
 
         return view('admin.employers.index', compact('employers'));
-
     }
 
     /**
@@ -197,10 +193,10 @@ class DashboardController extends Controller
     public function employerToggle($id)
     {
         $employer = User::find($id);
-        $employer->status = ! $employer->status;
+        $employer->status = !$employer->status;
         $employer->save();
 
-        return redirect('/dashboard/employers')->with('success', 'Status Updated Successfully!');
+        return redirect('/dashboard/employers')->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
     public function editEmployer($id)
@@ -209,7 +205,6 @@ class DashboardController extends Controller
         $company = Company::where('user_id', $id)->get();
 
         return view('admin.employers.edit', compact('employer', 'company'));
-
     }
 
     /**
@@ -255,18 +250,18 @@ class DashboardController extends Controller
         $oldBanner = Company::where('user_id', $id)->value('banner');
 
         // Delete the old banner file
-        if (is_file(public_path('uploads/banner/'.$oldBanner))) {
-            unlink(public_path('uploads/banner/'.$oldBanner));
-
+        if (is_file(public_path('uploads/banner/' . $oldBanner)))
+        {
+            unlink(public_path('uploads/banner/' . $oldBanner));
         }
 
         // Retrieve the old logo filename
         $oldLogo = Company::where('user_id', $id)->value('logo');
 
         // Delete the old logo file
-        if (is_file(public_path('uploads/logo/'.$oldLogo))) {
-            unlink(public_path('uploads/logo/'.$oldLogo));
-
+        if (is_file(public_path('uploads/logo/' . $oldLogo)))
+        {
+            unlink(public_path('uploads/logo/' . $oldLogo));
         }
 
         $employer->delete();
@@ -280,7 +275,6 @@ class DashboardController extends Controller
         $candidates = User::latest()->where('user_type', 'seeker')->get();
 
         return view('admin.candidates.index', compact('candidates'));
-
     }
 
     /**
@@ -289,10 +283,10 @@ class DashboardController extends Controller
     public function candidateToggle($id)
     {
         $candidate = User::find($id);
-        $candidate->status = ! $candidate->status;
+        $candidate->status = !$candidate->status;
         $candidate->save();
 
-        return redirect('/dashboard/candidates')->with('success', 'Status Updated Successfully!');
+        return redirect('/dashboard/candidates')->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
     public function editCandidate($id)
@@ -302,7 +296,6 @@ class DashboardController extends Controller
 
         //dd($profile);
         return view('admin.candidates.edit', compact('candidate', 'profile'));
-
     }
 
     /**
@@ -364,7 +357,8 @@ class DashboardController extends Controller
             'post_thumbnail' => 'required|mimes:jpeg,jpg,png|max:1024',
         ]);
 
-        if ($request->hasFile('post_thumbnail')) {
+        if ($request->hasFile('post_thumbnail'))
+        {
             $file = $request->file('post_thumbnail');
             $path = $file->store('uploads', 'public');
             Post::create([
@@ -377,48 +371,49 @@ class DashboardController extends Controller
             ]);
         }
 
-        return redirect('/dashboard/posts')->with('success', 'Post created Successfully!');
-
+        return redirect(ROUTE_POST)->with('success', 'Post created Successfully!');
     }
+
+    /********************
+     * Category
+     ********************/
 
     // Category create
     public function categoryCreate()
     {
-
-        return view('admin.category.create');
+        $data['aParent'] = Category::where('parent_id', 0)->get();
+        return view('admin.category.create', $data);
     }
 
     // Get all Category
     public function getAllCategory()
     {
-        $categories = Category::latest()->get();
-
-        return view('admin.category.index', compact('categories'));
+        $data['categories'] = Category::latest()->get();
+        return view('admin.category.index', $data);
     }
 
     // Edit Category
     public function editCategory($id)
     {
-        $category = Category::findOrFail($id);
-
-        return view('admin.category.edit', compact('category'));
+        $data['category'] = Category::findOrFail($id);
+        return view('admin.category.edit', $data);
     }
 
+    //update category
     public function updateCategory(Request $request, $id)
     {
 
         $this->validate($request, [
-            'name' => 'required|min:4',
+            'name' => REQUIRED_MIN4,
         ]);
 
         Category::where('id', $id)->update([
             'name' => $request->get('name'),
             'slug' => Str::slug($request->get('name')),
-
+            'parent_id' => $request->get('parent_id'),
         ]);
 
-        return redirect('/dashboard/category')->with('success', 'Category updated Successfully!');
-
+        return redirect(ROUTE_CATEGORY)->with('success', 'Category updated Successfully!');
     }
 
     /**
@@ -426,20 +421,18 @@ class DashboardController extends Controller
      */
     public function destroyCategory(Request $request, string $id)
     {
-        $Category = Category::find($id);
-        $Category->delete();
-
-        return redirect('/dashboard/category')->with('success', 'Category Deleted Successfully!');
+        Category::find($id)->delete();
+        return redirect(ROUTE_CATEGORY)->with('success', 'Category Deleted Successfully!');
     }
 
     // Category toggle method
     public function categoryToggle($id)
     {
         $categoryToggle = Category::find($id);
-        $categoryToggle->status = ! $categoryToggle->status;
+        $categoryToggle->status = !$categoryToggle->status;
         $categoryToggle->save();
 
-        return redirect('/dashboard/category')->with('success', 'Status Updated Successfully!');
+        return redirect(ROUTE_CATEGORY)->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
     /**
@@ -453,14 +446,18 @@ class DashboardController extends Controller
         ]);
 
         Category::create([
-            'name' => $name = $request->get('name'),
-            'slug' => Str::slug($name),
+            'name' => $request->get('name'),
+            'slug' => Str::slug($request->get('name')),
+            'parent_id' => $request->get('parent_id'),
             'status' => '1',
-
         ]);
 
-        return redirect('/dashboard/category')->with('success', 'Category created Successfully!');
+        return redirect(ROUTE_CATEGORY)->with('success', 'Category created Successfully!');
     }
+
+    /**********************
+     * Post
+     ********************/
 
     // Get all posts
     public function getAllPosts()
@@ -468,7 +465,6 @@ class DashboardController extends Controller
         $posts = Post::latest()->get();
 
         return view('admin.posts.index', compact('posts'));
-
     }
 
     // post single show method
@@ -486,7 +482,6 @@ class DashboardController extends Controller
         $post = Post::findOrFail($id);
 
         return view('admin.posts.show', compact('post'));
-
     }
 
     // Edit single post
@@ -495,7 +490,6 @@ class DashboardController extends Controller
         $post = Post::findOrFail($id);
 
         return view('admin.posts.edit', compact('post'));
-
     }
 
     // Update single post
@@ -503,24 +497,25 @@ class DashboardController extends Controller
     {
 
         $this->validate($request, [
-            'title' => 'required|min:4',
+            'title' => REQUIRED_MIN4,
             'description' => 'required',
         ]);
 
-        try {
+        try
+        {
 
-            if ($request->hasFile('post_thumbnail')) {
+            if ($request->hasFile('post_thumbnail'))
+            {
                 // Retrieve the old Cv filename
                 $oldThumb = Post::where('id', $id)->value('post_thumbnail');
 
                 // Delete the old Cv file
-                if ($oldThumb) {
+                if ($oldThumb)
+                {
                     Storage::delete($oldThumb);
                 }
 
                 $post_thumbnail = $request->file('post_thumbnail')->store('uploads');
-                //$file = $request->file('post_thumbnail');
-                // $path = $file->store('uploads', 'public');
                 Post::where('id', $id)->update([
                     'title' => $request->get('title'),
                     'description' => $request->get('description'),
@@ -528,7 +523,9 @@ class DashboardController extends Controller
                     'post_thumbnail' => $post_thumbnail,
                     'status' => $request->get('status'),
                 ]);
-            } else {
+            }
+            else
+            {
                 Post::where('id', $id)->update([
                     'title' => $request->get('title'),
                     'description' => $request->get('description'),
@@ -537,11 +534,12 @@ class DashboardController extends Controller
                 ]);
             }
 
-            return redirect('/dashboard/posts')->with('success', 'Post updated Successfully!');
-        } catch (\Exception $e) {
-            return redirect('/dashboard/posts')->with('errors', 'Something goes wrong while uploading file!');
+            return redirect(ROUTE_POST)->with('success', 'Post updated Successfully!');
         }
-
+        catch (\Exception $e)
+        {
+            return redirect(ROUTE_POST)->with('errors', 'Something goes wrong while uploading file!');
+        }
     }
 
     // Delete single post by id
@@ -560,7 +558,7 @@ class DashboardController extends Controller
 
         $post->delete();
 
-        return redirect('/dashboard/posts')->with('success', 'Post Trash Successfully!');
+        return redirect(ROUTE_POST)->with('success', 'Post Trash Successfully!');
     }
 
     // Post Restore method
@@ -576,7 +574,7 @@ class DashboardController extends Controller
     {
         Post::onlyTrashed()->where('id', $id)->restore();
 
-        return redirect('/dashboard/posts')->with('success', 'Post restored Successfully!');
+        return redirect(ROUTE_POST)->with('success', 'Post restored Successfully!');
     }
 
     // Post Delete post permanantly method
@@ -590,23 +588,24 @@ class DashboardController extends Controller
         $oldThumb = Post::onlyTrashed()->where('id', $id)->value('post_thumbnail');
 
         // Delete the old Cv file
-        if ($oldThumb) {
+        if ($oldThumb)
+        {
             Storage::delete($oldThumb);
         }
 
         Post::onlyTrashed()->where('id', $id)->forceDelete();
 
-        return redirect('/dashboard/posts')->with('success', 'Post Deleted Permanantly!');
+        return redirect(ROUTE_POST)->with('success', 'Post Deleted Permanantly!');
     }
 
     // Post toggle method
     public function postToggle($id)
     {
         $post = Post::find($id);
-        $post->status = ! $post->status;
+        $post->status = !$post->status;
         $post->save();
 
-        return redirect('/dashboard/posts')->with('success', 'Status Updated Successfully!');
+        return redirect(ROUTE_POST)->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
     // Testimonial index
@@ -628,8 +627,8 @@ class DashboardController extends Controller
     public function testimoniStore(Request $request)
     {
         $this->validate($request, [
-            'name' => 'required|min:4',
-            'profession' => 'required|min:4',
+            'name' => REQUIRED_MIN4,
+            'profession' => REQUIRED_MIN4,
             'content' => 'required|max:1500',
             'video_id' => 'required',
         ]);
@@ -643,17 +642,16 @@ class DashboardController extends Controller
         ]);
 
         return redirect('/dashboard/testimonials')->with('success', 'Testimonial created Successfully!');
-
     }
 
     // Testimonial toggle method
     public function testimoniToggle($id)
     {
         $testimoni = Testimonial::find($id);
-        $testimoni->status = ! $testimoni->status;
+        $testimoni->status = !$testimoni->status;
         $testimoni->save();
 
-        return redirect('/dashboard/testimonials')->with('success', 'Status Updated Successfully!');
+        return redirect('/dashboard/testimonials')->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
     public function editTestimoni($id)
@@ -661,15 +659,14 @@ class DashboardController extends Controller
         $testimonial = Testimonial::findOrFail($id);
 
         return view('admin.testimonials.edit', compact('testimonial'));
-
     }
 
     public function updateTestimoni(Request $request, $id)
     {
 
         $this->validate($request, [
-            'name' => 'required|min:4',
-            'profession' => 'required|min:4',
+            'name' => REQUIRED_MIN4,
+            'profession' => REQUIRED_MIN4,
             'content' => 'required|max:1500',
             'video_id' => 'required',
         ]);
@@ -684,7 +681,6 @@ class DashboardController extends Controller
         ]);
 
         return redirect('/dashboard/testimonials')->with('success', 'Testimonial updated Successfully!');
-
     }
 
     public function destroyTestimoni(Request $request, string $id)
