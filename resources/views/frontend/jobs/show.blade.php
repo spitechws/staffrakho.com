@@ -143,7 +143,7 @@
                         <p>Posted: {{ $job->created_at->diffForHumans() }}</p>
                         <p>Last date to apply: {{ date('F d, Y', strtotime($job->last_date)) }}</p>
 
-                        <p><a href="{{ route('company.index', [$job->company->id, $job->company->slug]) }}"
+                        <p><a href="{{ route('companyProfile', [$job->company->id, $job->company->slug]) }}"
                                 class="btn btn-warning" style="width: 100%;">Visit Company Page</a></p>
 
                         @if (Auth::check() && Auth::user()->user_type == 'seeker')

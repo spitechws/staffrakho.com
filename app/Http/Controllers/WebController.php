@@ -26,6 +26,25 @@ class WebController extends Controller
     }
 
     /**
+     * Display a listing of the resource.
+     */
+    public function companyProfile($id)
+    {
+        $data['company'] = Company::where('id', $id)->first();
+        return view('frontend.company.index', $data);
+    }
+
+    /**
+     * Compnay metod
+     */
+    public function company()
+    {
+        $companies = Company::latest()->paginate(12);
+
+        return view('frontend.company.company', compact('companies'));
+    }
+
+    /**
      * Display the specified resource.
      */
     public function show($id)
