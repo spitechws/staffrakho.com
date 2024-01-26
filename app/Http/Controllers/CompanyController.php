@@ -50,7 +50,7 @@ class CompanyController extends Controller
 
         $request->validate([
             'address' => 'required|min:20|max:450',
-            'phone' => 'required|digits:11',
+            'phone' => 'required|digits:10',
             'website' => 'required',
             'slogan' => 'required|min:10|max:100',
             'description' => 'required|min:100|max:4000',
