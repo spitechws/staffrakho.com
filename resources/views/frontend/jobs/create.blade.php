@@ -1,207 +1,244 @@
 @extends('layouts.main')
 
 @section('content')
-<div style="height: 94px;"></div>
+    <div style="height: 94px;"></div>
 
-<div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
-    <div class="container text-center">
-      <h1 class="mb-0" style="    color: #fff;
+    <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
+        <div class="container text-center">
+            <h1 class="mb-0" style="    color: #fff;
       font-size: 2.5rem;">Create new Job</h1>
-      <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('alljobs') }}">Jobs</a> </span> <span><span class="sep m-0"> ></span> create</span></p>
+            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('alljobs') }}">Jobs</a>
+                </span> <span><span class="sep m-0"> ></span> create</span></p>
+        </div>
     </div>
-  </div>
 
-<div class="site-section bg-light">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                
+    <div class="site-section bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
 
-                <form action="{{ route('job.store') }}" method="post">
-                    @csrf
-                    <div class="card">
-                        <div class="card-header">
-                            <h3>{{__('message.create new job')}}</h3>
-                        </div>
-        
-                        <div class="card-body">
 
-                            <div class="form-group">
-                                <label for="title">{{__('message.title')}}:<span class="required">*</span></label>
-                                <input type="text" name="title" value="{{ old('title') }}" class="form-control{{ $errors->has('title') ? ' is-invalid' : '' }}">
-                                @if ($errors->has('title'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('title') }}</p>
-                                    </div>
-                                @endif
-
+                    <form action="{{ route('job.store') }}" method="post">
+                        @csrf
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>{{ __('message.create_new_job') }}</h3>
                             </div>
-                            <div class="form-group mt-3">
-                                <div class="row">
-                                <div class="col-md-6">
-                                    <label for="position">{{__('message.position')}}:<span class="required">*</span></label>
-                                    <input type="text" name="position" value="{{ old('position') }}" class="form-control{{ $errors->has('position') ? ' is-invalid' : '' }}">
-                                    @if ($errors->has('position'))
+
+                            <div class="card-body">
+
+                                <div class="form-group">
+                                    <label for="title">{{ __('message.title') }}:<span class="required">*</span></label>
+                                    <input type="text" name="title" value="{{ old('title') }}"
+                                        class="form-control{{ $errors->has('title') ? ' is-invalid' : '' }}">
+                                    @if ($errors->has('title'))
                                         <div style="color:red">
-                                            <p class="mb-0">{{ $errors->first('position') }}</p>
+                                            <p class="mb-0">{{ $errors->first('title') }}</p>
                                         </div>
                                     @endif
-    
+
                                 </div>
-                                <div class="col-md-6">
-                                    <label for="experience">{{__('message.experience')}}:<span class="required">*</span></label>
-                                    <input type="text" name="experience" class="form-control{{ $errors->has('experience') ? ' is-invalid' : '' }}"  value="{{ old('experience') }}">
-                                    @if ($errors->has('experience'))
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $errors->first('experience') }}</strong>
-                                    </span>
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label for="position">{{ __('message.position') }}:<span
+                                                    class="required">*</span></label>
+                                            <input type="text" name="position" value="{{ old('position') }}"
+                                                class="form-control{{ $errors->has('position') ? ' is-invalid' : '' }}">
+                                            @if ($errors->has('position'))
+                                                <div style="color:red">
+                                                    <p class="mb-0">{{ $errors->first('position') }}</p>
+                                                </div>
+                                            @endif
+
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="experience">{{ __('message.experience') }}:<span
+                                                    class="required">*</span></label>
+                                            <input type="text" name="experience"
+                                                class="form-control{{ $errors->has('experience') ? ' is-invalid' : '' }}"
+                                                value="{{ old('experience') }}">
+                                            @if ($errors->has('experience'))
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $errors->first('experience') }}</strong>
+                                                </span>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="form-group mt-3">
+                                    <label for="type">{{ __('message.job_type') }}:<span class="required">*</span>
+                                    </label>
+                                    <select name="type" id="type" class="form-control">
+                                        <option value="fulltime">{{ __('message.fulltime') }}</option>
+                                        <option value="partime">{{ __('message.parttime') }}</option>
+                                        <option value="remote">{{ __('message.remote') }}</option>
+                                    </select>
+                                    @if ($errors->has('type'))
+                                        <div style="color:red">
+                                            <p class="mb-0">{{ $errors->first('type') }}</p>
+                                        </div>
+                                    @endif
+
+                                </div>
+
+                                <div class="form-group mt-3">
+                                    <label for="category">{{ __('message.category') }}:<span
+                                            class="required">*</span></label>
+                                    <select name="category" id="category" class="form-control">
+                                        @foreach ($aCategory as $cat)
+                                            <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    @if ($errors->has('category'))
+                                        <div style="color:red">
+                                            <p class="mb-0">{{ $errors->first('category') }}</p>
+                                        </div>
                                     @endif
                                 </div>
+
+                                <div class="form-group mt-3">
+                                    <label for="sub_category_id">{{ __('message.sub_category') }}:<span
+                                            class="required">*</span></label>
+                                    <select name="sub_category_id" id="sub_category_id" class="form-control">
+                                        @foreach ($aSubCategory as $cat)
+                                            <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    @if ($errors->has('sub_category_id'))
+                                        <div style="color:red">
+                                            <p class="mb-0">{{ $errors->first('sub_category_id') }}</p>
+                                        </div>
+                                    @endif
                                 </div>
-                            </div>
-                           
-                           
-        
-                            <div class="form-group mt-3">
-                                <label for="type">{{__('message.job Type')}}:<span class="required">*</span> </label>
-                                <select name="type" id="type" class="form-control">
-                                    <option value="fulltime">{{__('message.fulltime')}}</option>
-                                    <option value="partime">{{__('message.parttime')}}</option>
-                                    <option value="remote">{{__('message.remote')}}</option>
-                                </select>
-                                @if ($errors->has('type'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('type') }}</p>
-                                    </div>
-                                @endif
 
-                            </div>
-                            <div class="form-group mt-3">
-                                <label for="category">{{__('message.category')}}:<span class="required">*</span></label>
-                                <select name="category" id="category" class="form-control">
-                                    @foreach (App\Models\Category::all() as $cat)
-                                    <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-                                        
-                                    @endforeach
-                                </select>
-                                @if ($errors->has('category'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('category') }}</p>
-                                    </div>
-                                @endif
+                                <div class="form-group mt-3">
+                                    <label for="address">{{ __('message.address') }}:<span
+                                            class="required">*</span></label>
+                                    <input type="text" name="address" value="{{ old('address') }}"
+                                        class="form-control{{ $errors->has('address') ? ' is-invalid' : '' }}">
+                                    @if ($errors->has('address'))
+                                        <div style="color:red">
+                                            <p class="mb-0">{{ $errors->first('address') }}</p>
+                                        </div>
+                                    @endif
 
-                            </div>
-                            <div class="form-group mt-3">
-                                <label for="address">{{__('message.address')}}:<span class="required">*</span></label>
-                                <input type="text" name="address" value="{{ old('address') }}" class="form-control{{ $errors->has('address') ? ' is-invalid' : '' }}">
-                                @if ($errors->has('address'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('address') }}</p>
-                                    </div>
-                                @endif
-
-                            </div>
-        
-                            <div class="form-group mt-3">
-                                <label for="roles">{{__('message.role')}}:<span class="required">*</span></label>
-                                <textarea name="roles" id="roles" style="height: 80px" value="{{ old('roles') }}" class="form-control{{ $errors->has('roles') ? ' is-invalid' : '' }}" ></textarea>
-                                @if ($errors->has('roles'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('roles') }}</p>
-                                    </div>
-                                @endif
-                            </div>
-                            <div class="form-group mt-3">
-                                <label for="description">{{__('message.description')}}:<span class="required">*</span></label>
-                                <textarea name="description" id="description" style="height: 120px" value="{{ old('description') }}" class="form-control{{ $errors->has('description') ? ' is-invalid' : '' }}" ></textarea>
-                                @if ($errors->has('description'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('description') }}</p>
-                                    </div>
-                                @endif
-
-                            </div>
-                            <div class="form-group mt-3">
-                                <label for="number_of_vacancy">{{__('message.no of vacancy')}}:<span class="required">*</span></label>
-                                <input type="text" name="number_of_vacancy" class="form-control{{ $errors->has('number_of_vacancy') ? ' is-invalid' : '' }}"  value="{{ old('number_of_vacancy') }}">
-                                @if ($errors->has('number_of_vacancy'))
-                                <span class="invalid-feedback" role="alert">
-                                    <strong>{{ $errors->first('number_of_vacancy') }}</strong>
-                                </span>
-                                @endif
-                            </div>
-                
-
-                
-                            <div class="form-group mt-3">
-                                <label for="type">{{__('message.gender')}}:<span class="required">*</span></label>
-                                <select class="form-control" name="gender">
-                                    <option value="any">Any</option>
-                                    <option value="male">male</option>
-                                    <option value="female">female</option>
-                                </select>
-                            </div>
-                
-                            <div class="form-group mt-3">
-                                <label for="type">{{__('message.salary/year')}}:<span class="required">*</span></label>
-                                <select class="form-control" name="salary">
-                                    <option value="negotiable">Negotiable</option>
-                                    <option value="2000-5000">2000-5000</option>
-                                    <option value="50000-10000">5000-10000</option>
-                                    <option value="10000-20000">10000-20000</option>
-                                    <option value="30000-500000">50000-500000</option>
-                                    <option value="500000-600000">500000-600000</option>
-                
-                                    <option value="600000 plus">600000 plus</option>
-                                </select>
-                            </div>
-                
-                            <div class="form-group mt-3">
-                                <label for="status">{{__('message.status')}}:<span class="required">*</span> </label>
-                                <select name="status" id="status" class="form-control">
-                                    <option value="1">Live</option>
-                                    <option value="0">Draft</option>
-                                </select>
-                                @if ($errors->has('status'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('status') }}</p>
-                                    </div>
-                                @endif
-
-                            </div>
-        
-                            
-                            <div class="form-group mt-3">
-                                <label for="last_date">{{__('message.job apply last date')}}:<span class="required">*</span></label>
-                                <input type="date" name="last_date" value="{{ old('last_date') }}" class="form-control{{ $errors->has('last_date') ? ' is-invalid' : '' }}">
-                                @if ($errors->has('last_date'))
-                                    <div style="color:red">
-                                        <p class="mb-0">{{ $errors->first('last_date') }}</p>
-                                    </div>
-                                @endif
-
-                            </div>
-                            
-                            <div class="form-group mt-3">
-                                <button class=" btn btn-dark" type="submit">Post job</button>
-                            </div>
-                            
-                            @if (Session::has('message'))
-                                <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
-                                    <strong>Wow great !</strong> {{ Session::get('message') }}
-                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                                 </div>
-                            
-                            @endif
 
+                                <div class="form-group mt-3">
+                                    <label for="roles">{{ __('message.role') }}:<span class="required">*</span></label>
+                                    <textarea name="roles" id="roles" style="height: 80px" value="{{ old('roles') }}"
+                                        class="form-control{{ $errors->has('roles') ? ' is-invalid' : '' }}"></textarea>
+                                    @if ($errors->has('roles'))
+                                        <div style="color:red">
+                                            <p class="mb-0">{{ $errors->first('roles') }}</p>
+                                        </div>
+                                    @endif
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label for="description">{{ __('message.description') }}:<span
+                                            class="required">*</span></label>
+                                    <textarea name="description" id="description" style="height: 120px" value="{{ old('description') }}"
+                                        class="form-control{{ $errors->has('description') ? ' is-invalid' : '' }}"></textarea>
+                                    @if ($errors->has('description'))
+                                        <div style="color:red">
+                                            <p class="mb-0">{{ $errors->first('description') }}</p>
+                                        </div>
+                                    @endif
+
+                                </div>
+                                <div class="form-group mt-3">
+                                    <label for="number_of_vacancy">{{ __('message.no of vacancy') }}:<span
+                                            class="required">*</span></label>
+                                    <input type="text" name="number_of_vacancy"
+                                        class="form-control{{ $errors->has('number_of_vacancy') ? ' is-invalid' : '' }}"
+                                        value="{{ old('number_of_vacancy') }}">
+                                    @if ($errors->has('number_of_vacancy'))
+                                        <span class="invalid-feedback" role="alert">
+                                            <strong>{{ $errors->first('number_of_vacancy') }}</strong>
+                                        </span>
+                                    @endif
+                                </div>
+
+
+
+                                <div class="form-group mt-3">
+                                    <label for="type">{{ __('message.gender') }}:<span
+                                            class="required">*</span></label>
+                                    <select class="form-control" name="gender">
+                                        <option value="any">Any</option>
+                                        <option value="male">male</option>
+                                        <option value="female">female</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group mt-3">
+                                    <label for="type">{{ __('message.salary/year') }}:<span
+                                            class="required">*</span></label>
+                                    <select class="form-control" name="salary">
+                                        <option value="negotiable">Negotiable</option>
+                                        <option value="2000-5000">2000-5000</option>
+                                        <option value="50000-10000">5000-10000</option>
+                                        <option value="10000-20000">10000-20000</option>
+                                        <option value="30000-500000">50000-500000</option>
+                                        <option value="500000-600000">500000-600000</option>
+
+                                        <option value="600000 plus">600000 plus</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group mt-3">
+                                    <label for="status">{{ __('message.status') }}:<span class="required">*</span>
+                                    </label>
+                                    <select name="status" id="status" class="form-control">
+                                        <option value="1">Live</option>
+                                        <option value="0">Draft</option>
+                                    </select>
+                                    @if ($errors->has('status'))
+                                        <div style="color:red">
+                                            <p class="mb-0">{{ $errors->first('status') }}</p>
+                                        </div>
+                                    @endif
+
+                                </div>
+
+
+                                <div class="form-group mt-3">
+                                    <label for="last_date">{{ __('message.job_apply_last_date') }}:<span
+                                            class="required">*</span></label>
+                                    <input type="date" name="last_date" value="{{ old('last_date') }}"
+                                        class="form-control{{ $errors->has('last_date') ? ' is-invalid' : '' }}">
+                                    @if ($errors->has('last_date'))
+                                        <div style="color:red">
+                                            <p class="mb-0">{{ $errors->first('last_date') }}</p>
+                                        </div>
+                                    @endif
+
+                                </div>
+
+                                <div class="form-group mt-3">
+                                    <button class=" btn btn-dark" type="submit">Post job</button>
+                                </div>
+
+                                @if (Session::has('message'))
+                                    <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
+                                        <strong>Wow great !</strong> {{ Session::get('message') }}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                            aria-label="Close"></button>
+                                    </div>
+                                @endif
+
+                            </div>
                         </div>
-                    </div>
-                </form>
+                    </form>
 
 
 
+                </div>
             </div>
         </div>
     </div>
-</div>
 @endsection

@@ -9,6 +9,7 @@ use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\UserProfileController;
+use App\Http\Controllers\WebController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -16,9 +17,11 @@ use Illuminate\Support\Facades\Route;
 // Auth routes
 Auth::routes(['verify' => true]);
 
+//Web Routes
+Route::get('/', [WebController::class, 'index']);
+Route::get('/job/{id}/{job}', [WebController::class, 'show'])->name('job.show');
 
 // Home Routes
-Route::get('/', [JobController::class, 'index']);
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get('/jobs/create', [JobController::class, 'create'])->name('job.create');
 Route::post('/jobs/create', [JobController::class, 'store'])->name('job.store');
@@ -28,7 +31,7 @@ Route::post('/job/{id}/delete', [JobController::class, 'deleteJob'])->name('job.
 Route::get('/jobs/myjobs', [JobController::class, 'myjob'])->name('myjobs');
 Route::get('/jobs/alljobs', [JobController::class, 'allJobs'])->name('alljobs');
 Route::get('/jobs/applications', [JobController::class, 'applicant'])->name('applicant');
-Route::get('/job/{id}/{job}', [JobController::class, 'show'])->name('job.show');
+
 Route::get('/jobs/toggle/{id}', [JobController::class, 'jobToggle'])->name('job.toggle');
 
 // user profile

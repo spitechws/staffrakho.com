@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
+use App\Custom\AdminController;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
-class CategoryController extends Controller
+class CategoryController extends AdminController
 {
 
     // Get all Category
@@ -20,19 +20,17 @@ class CategoryController extends Controller
     // Category create
     public function categoryCreate()
     {
-        $data['aParent'] = Category::where('parent_id', 0)->get();
-        return view('admin.category.create', $data);
+        return view('admin.category.create');
     }
 
     // Edit Category
     public function editCategory($id)
     {
-        $data['aParent'] = Category::where('parent_id', 0)->get();
         $data['category'] = Category::findOrFail($id);
         return view('admin.category.edit', $data);
     }
 
-    //update category
+    //update_category
     public function updateCategory(Request $request, $id)
     {
 
@@ -42,8 +40,7 @@ class CategoryController extends Controller
 
         Category::where('id', $id)->update([
             'name' => $request->get('name'),
-            'slug' => Str::slug($request->get('name')),
-            'parent_id' => $request->get('parent_id'),
+            'slug' => Str::slug($request->get('name'))
         ]);
 
         return redirect(ROUTE_CATEGORY)->with('success', 'Category updated Successfully!');
@@ -80,9 +77,7 @@ class CategoryController extends Controller
 
         Category::create([
             'name' => $request->get('name'),
-            'slug' => Str::slug($request->get('name')),
-            'parent_id' => $request->get('parent_id'),
-            'status' => '1',
+            'slug' => Str::slug($request->get('name'))
         ]);
 
         return redirect(ROUTE_CATEGORY)->with('success', 'Category created Successfully!');

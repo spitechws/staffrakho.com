@@ -26,21 +26,7 @@
                 @csrf
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ _('message.parent') }}</div>
-                    <div class="col-md-4">
-                        @php
-                            $parent_id = SPS\Form::value('parent_id');
-                            $aOption = [];
-                            foreach ($aParent as $item) {
-                                $aOption[$item->id] = $item->name;
-                            }
-                            echo SPS\Form::select('parent_id', $aOption, $parent_id, ['class' => 'form-control']);
-                        @endphp
-                    </div>
-                </div>
-
-                <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.category Name') }}</div>
+                    <div class="col-md-2">{{ __('message.category_name') }}</div>
                     <div class="col-md-4">
                         <input type="text" name="name" value="{{ old('name') }}"
                             class="form-control{{ $errors->has('name') ? ' is-invalid' : '' }}">
@@ -49,7 +35,6 @@
                                 <p class="mb-0">{{ $errors->first('name') }}</p>
                             </div>
                         @endif
-
                     </div>
                 </div>
 
@@ -58,7 +43,7 @@
                     <div class="col-md-2"></div>
                     <div class="col-md-4">
                         <button class="theme-primary-btn btn btn-success"
-                            type="submit">{{ __('message.create category') }}</button>
+                            type="submit">{{ __('message.create_category') }}</button>
 
                     </div>
                 </div>

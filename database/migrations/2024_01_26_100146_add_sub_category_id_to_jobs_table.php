@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('categories', function (Blueprint $table)
+        Schema::table('jobs', function (Blueprint $table)
         {
-            $table->integer('parent_id')->default(0);
+            $table->integer('sub_category_id')->default(0);
         });
     }
 
@@ -22,9 +22,9 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('categories', function (Blueprint $table)
+        Schema::table('jobs', function (Blueprint $table)
         {
-            $table->dropColumn('parent_id');
+            $table->dropColumn('sub_category_id');
         });
     }
 };

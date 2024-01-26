@@ -2,20 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
-use App\Http\Requests\JobPostRequest;
-use App\Models\Category;
-use App\Models\Company;
+use App\Custom\AdminController;
 use App\Models\Job;
 use App\Models\Post;
-use App\Models\Profile;
-use App\Models\Testimonial;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
-class PostController extends Controller
+class PostController extends AdminController
 {
 
     // Get all posts

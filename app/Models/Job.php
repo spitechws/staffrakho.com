@@ -2,32 +2,19 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Base\JobBase;
+
 use Illuminate\Support\Facades\DB;
 
-class Job extends Model
+class Job extends JobBase
 {
-    use SoftDeletes;
-    use HasFactory;
+
 
     public function getRouteKeyName()
     {
         return 'slug';
     }
 
-    protected $guarded = [];
-
-    public function company()
-    {
-        return $this->belongsTo(Company::class);
-    }
-
-    public function users()
-    {
-        return $this->belongsToMany(User::class)->withTimestamps();
-    }
 
     public function checkApplication()
     {

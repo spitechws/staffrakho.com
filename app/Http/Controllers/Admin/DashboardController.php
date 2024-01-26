@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
+use App\Custom\AdminController;
 use App\Http\Requests\JobPostRequest;
 use App\Models\Category;
 use App\Models\Company;
@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use SPS\Form;
 
-class DashboardController extends Controller
+class DashboardController extends AdminController
 {
     public function index()
     {
@@ -196,7 +196,7 @@ class DashboardController extends Controller
         $employer->status = !$employer->status;
         $employer->save();
 
-        return redirect('/dashboard/employers')->with('success', STATUS_UPDATED_SUCCESSFULLY);
+        return redirect(ROUTE_EMPLOYER)->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
     public function editEmployer($id)
@@ -266,7 +266,7 @@ class DashboardController extends Controller
 
         $employer->delete();
 
-        return redirect('/dashboard/employers')->with('success', 'Employee Deleted Successfully!');
+        return redirect(ROUTE_EMPLOYER)->with('success', 'Employee Deleted Successfully!');
     }
 
     // // Get All candidates
@@ -399,7 +399,7 @@ class DashboardController extends Controller
         return view('admin.category.edit', $data);
     }
 
-    //update category
+    //update_category
     public function updateCategory(Request $request, $id)
     {
 

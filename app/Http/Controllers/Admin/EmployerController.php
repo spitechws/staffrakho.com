@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
+use App\Custom\AdminController;
 use App\Models\Company;
 use App\Models\User;
 use Illuminate\Http\Request;
 
-class EmployerController extends Controller
+class EmployerController extends AdminController
 {
 
     // Get All Employers
@@ -27,7 +27,7 @@ class EmployerController extends Controller
         $employer->status = !$employer->status;
         $employer->save();
 
-        return redirect('/dashboard/employers')->with('success', STATUS_UPDATED_SUCCESSFULLY);
+        return redirect(ROUTE_EMPLOYER)->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
     public function editEmployer($id)
@@ -97,6 +97,6 @@ class EmployerController extends Controller
 
         $employer->delete();
 
-        return redirect('/dashboard/employers')->with('success', 'Employee Deleted Successfully!');
+        return redirect(ROUTE_EMPLOYER)->with('success', 'Employee Deleted Successfully!');
     }
 }

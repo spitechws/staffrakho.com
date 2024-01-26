@@ -39,7 +39,7 @@
 
                                 <div class="row mb-3">
                                     <label for="email"
-                                        class="col-md-4 col-form-label text-md-end">{{ __('message.email Address') }}</label>
+                                        class="col-md-4 col-form-label text-md-end">{{ __('message.email_address') }}</label>
 
                                     <div class="col-md-6">
                                         <input id="email" type="email"
@@ -92,7 +92,7 @@
 
                                 <div class="row mb-3">
                                     <label for="password-confirm"
-                                        class="col-md-4 col-form-label text-md-end">{{ __('message.confirm Password') }}</label>
+                                        class="col-md-4 col-form-label text-md-end">{{ __('message.confirm_password') }}</label>
 
                                     <div class="col-md-6">
                                         <input id="password-confirm" type="password" class="form-control"
