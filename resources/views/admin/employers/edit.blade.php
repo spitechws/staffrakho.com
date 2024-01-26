@@ -8,14 +8,14 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i
-                            class="material-icons">home</i>{{ _('message.home') }}</a></li>
+                            class="material-icons">home</i>{{ __('message.home') }}</a></li>
 
                 <li class="breadcrumb-item active" aria-current="page">Edit : {{ $employer->company->cname ?? '' }}</li>
             </ol>
         </nav>
         <div class="create-item">
             <a href="/dashboard/employers" class="theme-primary-btn btn btn-primary"><i
-                    class="material-icons">arrow_back</i>&nbsp;{{ _('message.back to employers') }}</a>
+                    class="material-icons">arrow_back</i>&nbsp;{{ __('message.back to employers') }}</a>
 
         </div>
     </div>
@@ -29,7 +29,7 @@
                 @csrf
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ _('message.company_name') }}</div>
+                    <div class="col-md-2">{{ __('message.company_name') }}</div>
                     <div class="col-md-4">
                         <input type="text" name="cname" value="{{ $employer->company->cname }}"
                             class="form-control{{ $errors->has('cname') ? ' is-invalid' : '' }}">
@@ -42,7 +42,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <div class="col-md-2">{{ _('message.company Email') }}</div>
+                    <div class="col-md-2">{{ __('message.company Email') }}</div>
                     <div class="col-md-4">
                         <input type="email" name="email" value="{{ $employer->email }}"
                             class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}">
@@ -56,7 +56,7 @@
                 </div>
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ _('message.company Address') }}</div>
+                    <div class="col-md-2">{{ __('message.company Address') }}</div>
                     <div class="col-md-4">
                         <input type="text" name="address" value="{{ $employer->company->address ?? '' }}"
                             class="form-control{{ $errors->has('address') ? ' is-invalid' : '' }}">
@@ -71,7 +71,7 @@
 
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ _('message.company Website') }}</div>
+                    <div class="col-md-2">{{ __('message.company Website') }}</div>
                     <div class="col-md-4">
                         <input type="text" name="website" value="{{ $employer->company->website ?? '' }}"
                             class="form-control{{ $errors->has('website') ? ' is-invalid' : '' }}">
@@ -85,7 +85,7 @@
                 </div>
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ _('message.company Phone number') }}</div>
+                    <div class="col-md-2">{{ __('message.company Phone number') }}</div>
                     <div class="col-md-4">
                         <input type="text" name="phone" value="{{ $employer->company->phone ?? '' }}"
                             class="form-control{{ $errors->has('phone') ? ' is-invalid' : '' }}">
@@ -98,7 +98,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <div class="col-md-2">{{ _('message.company Description') }}</div>
+                    <div class="col-md-2">{{ __('message.company Description') }}</div>
                     <div class="col-md-6">
                         <textarea name="description" style="height: 140px" class="form-control">{{ $employer->company->description ?? '' }}</textarea>
                         @if ($errors->has('description'))
@@ -115,7 +115,7 @@
                     <div class="col-md-2"></div>
                     <div class="col-md-4">
                         <button class="theme-primary-btn btn btn-success"
-                            type="submit">{{ _('message.update company') }}</button>
+                            type="submit">{{ __('message.update company') }}</button>
 
                     </div>
                 </div>

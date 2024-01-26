@@ -26,7 +26,8 @@
 
                                 <div class="form-group">
 
-                                    <label for="">{{ _('message.address') }}:<span class="required">*</span></label>
+                                    <label for="">{{ __('message.address') }}:<span
+                                            class="required">*</span></label>
                                     <input type="text" class="form-control" name="address"
                                         value="{{ formValue($model, 'address') }}">
 

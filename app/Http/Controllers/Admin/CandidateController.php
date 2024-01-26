@@ -144,7 +144,7 @@ class CandidateController extends AdminController
         return view('admin.category.edit', $data);
     }
 
-    //update category
+    //update_category
     public function updateCategory(Request $request, $id)
     {
 

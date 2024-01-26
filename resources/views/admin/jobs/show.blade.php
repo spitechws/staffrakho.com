@@ -8,7 +8,7 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i
-                            class="material-icons">home</i>{{ _('message.home') }}</a></li>
+                            class="material-icons">home</i>{{ __('message.home') }}</a></li>
 
                 <li class="breadcrumb-item active" aria-current="page">View job : {{ $job->title }} </li>
             </ol>
@@ -29,7 +29,7 @@
 
 
             <div class="form-group row">
-                <div class="col-md-2">{{ _('message.job_title') }}</div>
+                <div class="col-md-2">{{ __('message.job_title') }}</div>
                 <div class="col-md-4">
                     <input type="text" readonly value="{{ $job->title }}" class="form-control">
 
@@ -37,7 +37,7 @@
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{ _('message.job Position') }}</div>
+                <div class="col-md-2">{{ __('message.job Position') }}</div>
                 <div class="col-md-4">
                     <input type="text" readonly value="{{ $job->position }}" class="form-control">
 
@@ -45,7 +45,7 @@
             </div>
 
             <div class="form-group row">
-                <div class="col-md-2">{{ _('message.year of experience') }}</div>
+                <div class="col-md-2">{{ __('message.year of experience') }}</div>
                 <div class="col-md-4">
                     <input type="text" readonly class="form-control" value="{{ $job->experience }}">
 
@@ -58,11 +58,11 @@
                 <div class="col-md-4">
                     <select readonly class="form-control">
                         <option value="Fulltime"{{ $job->type == 'Fulltime' ? 'selected' : '' }}>
-                            {{ _('message.fulltime') }}
+                            {{ __('message.fulltime') }}
                         </option>
-                        <option value="Partime"{{ $job->type == 'Partime' ? 'selected' : '' }}>{{ _('message.partime') }}
+                        <option value="Partime"{{ $job->type == 'Partime' ? 'selected' : '' }}>{{ __('message.partime') }}
                         </option>
-                        <option value="Remote"{{ $job->type == 'Remote' ? 'selected' : '' }}>{{ _('message.remote') }}
+                        <option value="Remote"{{ $job->type == 'Remote' ? 'selected' : '' }}>{{ __('message.remote') }}
                         </option>
 
                     </select>
@@ -70,7 +70,7 @@
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{ _('message.category') }}</div>
+                <div class="col-md-2">{{ __('message.category') }}</div>
                 <div class="col-md-4">
                     <select readonly id="category_id" class="form-control">
                         @foreach (App\Models\Category::all() as $cat)
@@ -82,7 +82,7 @@
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{ _('message.address') }}</div>
+                <div class="col-md-2">{{ __('message.address') }}</div>
                 <div class="col-md-4">
                     <input type="text" readonly value="{{ $job->address }}" class="form-control">
 
@@ -98,14 +98,14 @@
             </div>
 
             <div class="form-group row">
-                <div class="col-md-2">{{ _('message.description') }}</div>
+                <div class="col-md-2">{{ __('message.description') }}</div>
                 <div class="col-md-6">
                     <textarea readonly style="height: 120px" class="form-control">{{ $job->description }}</textarea>
 
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{ _('message.number of vacancy') }}</div>
+                <div class="col-md-2">{{ __('message.number of vacancy') }}</div>
                 <div class="col-md-4">
                     <input type="text" readonly class="form-control" value="{{ $job->number_of_vacancy }}">
 
@@ -113,26 +113,26 @@
             </div>
 
             <div class="form-group row">
-                <div class="col-md-2">{{ _('message.gender') }}</div>
+                <div class="col-md-2">{{ __('message.gender') }}</div>
                 <div class="col-md-4">
                     <select class="form-control" readonly>
-                        <option value="any"{{ $job->gender == 'any' ? 'selected' : '' }}>{{ _('message.any') }}
+                        <option value="any"{{ $job->gender == 'any' ? 'selected' : '' }}>{{ __('message.any') }}
                         </option>
-                        <option value="male"{{ $job->gender == 'male' ? 'selected' : '' }}>{{ _('message.male') }}
+                        <option value="male"{{ $job->gender == 'male' ? 'selected' : '' }}>{{ __('message.male') }}
                         </option>
-                        <option value="female"{{ $job->gender == 'female' ? 'selected' : '' }}>{{ _('message.female') }}
+                        <option value="female"{{ $job->gender == 'female' ? 'selected' : '' }}>{{ __('message.female') }}
                         </option>
 
                     </select>
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2">{{ _('message.salary/year') }}</div>
+                <div class="col-md-2">{{ __('message.salary/year') }}</div>
                 <div class="col-md-4">
 
                     <select class="form-control" readonly>
                         <option value="negotiable"{{ $job->salary == 'negotiable' ? 'selected' : '' }}>
-                            {{ _('message.negotiable') }}</option>
+                            {{ __('message.negotiable') }}</option>
                         <option value="2000-5000"{{ $job->salary == '2000-5000' ? 'selected' : '' }}>2000-5000</option>
                         <option value="50000-10000"{{ $job->salary == '50000-10000' ? 'selected' : '' }}>5000-10000
                         </option>
@@ -160,7 +160,7 @@
                 </div>
             </div>
             <div class="form-group row">
-                <div class="col-md-2 ">{{ _('message.job_apply_last_date') }}</div>
+                <div class="col-md-2 ">{{ __('message.job_apply_last_date') }}</div>
                 <div class="col-md-4">
                     <input type="date" readonly value="{{ $job->last_date }}" class="form-control">
 
@@ -170,7 +170,7 @@
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
                     <a href="/dashboard/jobs"
-                        class="theme-primary-btn btn btn-success">{{ _('message.back to jobs') }}</a>
+                        class="theme-primary-btn btn btn-success">{{ __('message.back to jobs') }}</a>
 
                 </div>
             </div>
