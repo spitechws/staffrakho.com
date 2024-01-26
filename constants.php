@@ -12,6 +12,7 @@ const REQUIRED_MIN4 = 'required|min:4';
 const ROUTE_CATEGORY = '/dashboard/category';
 const ROUTE_JOBS = '/dashboard/jobs';
 const ROUTE_POST = '/dashboard/posts';
+const ROUTE_TESTIMONIALS = '/dashboard/testimonials';
 
 
 #Message

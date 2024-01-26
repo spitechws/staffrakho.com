@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
+use App\Custom\AdminController;
 use App\Models\Company;
 use App\Models\User;
 use Illuminate\Http\Request;
 
-class EmployerController extends Controller
+class EmployerController extends AdminController
 {
 
     // Get All Employers

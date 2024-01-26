@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Custom\AdminController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\JobPostRequest;
 use App\Models\Category;
@@ -15,7 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
-class CandidateController extends Controller
+class CandidateController extends AdminController
 {
 
     // // Get All candidates

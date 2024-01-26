@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
+use App\Custom\AdminController;
 use App\Http\Requests\JobPostRequest;
 use App\Models\Category;
 use App\Models\Company;
@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use SPS\Form;
 
-class DashboardController extends Controller
+class DashboardController extends AdminController
 {
     public function index()
     {

@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
+use App\Custom\AdminController;
 use App\Http\Requests\JobPostRequest;
 use App\Models\Company;
 use App\Models\Job;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
-class JobController extends Controller
+class JobController extends AdminController
 {
 
     public function index()
