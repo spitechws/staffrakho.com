@@ -21,7 +21,7 @@ return [
     'about' => 'About',
     'read more' => 'Read more',
     'quick menu' => 'Quick Menu',
-    'categories' => 'categories',
+    'categories' => 'Categories',
     'social Icons' => 'Social Icons',
     'find Job' => 'Find Job',
     'experience' => 'Year of experience',
@@ -184,4 +184,6 @@ return [
     'apply_job' => 'Apply Job',
     'other_jobs' => 'Other Jobs',
     'create_new_category' => 'Create New Category',
+    'copyright' => 'Copyright',
+    'all_rights_reserved' => 'All Rights Reserved'
 ];

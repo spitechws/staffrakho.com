@@ -3,11 +3,10 @@
 ## Setup
 
 -   create database "staffrakho_new"
--   import "/sql/base/database.sql" to newly created
 -   Create ".env" from ".env.example" and update database and other settings needed
 -   composer install
--   php artisan db:seed
--   php artisan db:seed SQLSeeder
+-   php artisan migrate:fresh
+-   php artisan db:seed DatabaseSeeder
 -   php artisan storage:link
 -   npm install
 -   npm run build
