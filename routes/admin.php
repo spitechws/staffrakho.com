@@ -45,7 +45,7 @@ Route::middleware('admin')->prefix('dashboard')->group(function ()
         Route::post('/trash/permanant', [JobController::class, 'jobDeletePermanantly'])->name('adminJobDelPermanent');
     });
 
-    Route::prefix('employers')->group(function ()
+    Route::prefix('employer')->group(function ()
     {
         Route::get('/', [EmployerController::class, 'index'])->name('adminEmployers');
         Route::get('/toggle/{id}', [EmployerController::class, 'employerToggle'])->name('employerToggle');

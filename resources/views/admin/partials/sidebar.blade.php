@@ -13,12 +13,12 @@
                     </li>
                     <li>
                         <a class="{{ request()->routeIs('adminEmployers') || request()->routeIs('adminEditEmp') ? 'active' : '' }}"
-                            href="{{ url('/dashboard/employers') }}">
+                            href="{{ url(ROUTE_EMPLOYER) }}">
                             <i class="material-icons">supervisor_account</i>{{ __('message.employers') }}</a>
                     </li>
                     <li><a class="{{ request()->routeIs('adminCanTrash') || request()->routeIs('adminEditCan') || request()->routeIs('adminCandidates') ? 'active' : '' }}"
-                            href="{{ url('/dashboard/candidates') }}"><i
-                                class="material-icons">person</i>{{ __('message.candidates') }}</a></li>
+                            href="{{ url(ROUTE_CANDIDATE) }}"><i
+                                class="material-icons">person</i>{{ __('message.candidate') }}</a></li>
                     <li><a class="{{ request()->routeIs('adminTestiEdit') || request()->routeIs('adminTestimonial') || request()->routeIs('adminTestimonials') ? 'active' : '' }}"
                             href="{{ route('adminTestimonials') }}"><i
                                 class="material-icons">comment</i>{{ __('message.testimonial') }}</a></li>

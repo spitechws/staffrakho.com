@@ -10,9 +10,11 @@ const REQUIRED_MIN4 = 'required|min:4';
 
 #Routes
 const ROUTE_CATEGORY = '/dashboard/category';
-const ROUTE_JOBS = '/dashboard/jobs';
-const ROUTE_POST = '/dashboard/posts';
-const ROUTE_TESTIMONIALS = '/dashboard/testimonials';
+const ROUTE_JOBS = '/dashboard/job';
+const ROUTE_POST = '/dashboard/post';
+const ROUTE_CANDIDATE = '/dashboard/candidate';
+const ROUTE_TESTIMONIALS = '/dashboard/testimonial';
+const ROUTE_EMPLOYER = '/dashboard/employer';
 
 
 #Message
