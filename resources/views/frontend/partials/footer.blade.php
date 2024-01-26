@@ -58,7 +58,7 @@
                     {{ __('message.copyright') }} &copy;
                     <script>
                         document.write(new Date().getFullYear());
-                    </script> {{ __('all_rights_reserved') }}
+                    </script> {{ __('message.all_rights_reserved') }}
                 </p>
             </div>
         </div>

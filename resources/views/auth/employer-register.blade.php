@@ -14,7 +14,7 @@
                 <strong>Success !</strong> {{ Session::get('message') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
-        
+
         @endif
 
         <div class="col-md-8">
@@ -31,7 +31,7 @@
                             <label for="cname" class="col-md-4 col-form-label text-md-end">{{ __('message.company Name') }}</label>
 
                             <div class="col-md-6">
-                              
+
                                 <input id="cname" type="text" class="form-control @error('cname') is-invalid @enderror" name="cname" value="{{ old('cname') }}"  autocomplete="cname" autofocus>
 
                                 @error('cname')
@@ -78,7 +78,7 @@
                                 <input id="password-confirm" type="password" class="form-control" name="password_confirmation"  autocomplete="new-password">
                             </div>
                         </div>
- 
+
                         <div class="row mb-0">
                             <div class="col-md-6 offset-md-4">
                                 <button type="submit" class="btn btn-primary">

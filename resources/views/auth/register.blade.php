@@ -104,8 +104,8 @@
                                         class="col-md-4 col-form-label text-md-end">{{ __('message.gender') }}</label>
 
                                     <div class="col-md-6">
-                                        <input id="gender" type="radio" name="gender" value="male"> Male
-                                        <input id="gender" type="radio" name="gender" value="female"> Female
+                                        <input id="gender" type="radio" name="gender" value="male"> {{ __('message.male') }}
+                                        <input id="gender" type="radio" name="gender" value="female"> {{ __('message.female') }}
 
 
 

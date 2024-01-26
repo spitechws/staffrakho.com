@@ -23,22 +23,22 @@
       </div>
       <div class="row">
         <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
-          <h2 class="mb-5 h3">Recent Jobs</h2>
+          <h2 class="mb-5 h3">{{ __('message.recent_jobs') }}</h2>
           <div class="rounded border jobs-wrap">
 
-        
-            @foreach ($jobs as $job)
-          
 
-            <a href="{{ route('job.show', [$job->id, $job->slug]) }}" class="job-item d-block d-md-flex align-items-center  border-bottom  
-              
-              @if($job->type =='fulltime')         
+            @foreach ($jobs as $job)
+
+
+            <a href="{{ route('job.show', [$job->id, $job->slug]) }}" class="job-item d-block d-md-flex align-items-center  border-bottom
+
+              @if($job->type =='fulltime')
               fulltime
-              @elseif($job->type =='freelance') 
-              freelance  
-              @elseif($job->type =='partime')   
-              partime  
-              @elseif($job->type =='remote')   
+              @elseif($job->type =='freelance')
+              freelance
+              @elseif($job->type =='partime')
+              partime
+              @elseif($job->type =='remote')
               remote
               @endif
 
@@ -60,22 +60,22 @@
               </div>
               <div class="job-category align-self-center">
                 <div class="p-3">
-                  <span class=" p-2 rounded border 
+                  <span class=" p-2 rounded border
 
-                  @if($job->type =='fulltime')         
+                  @if($job->type =='fulltime')
                   text-info  border-info
-                  @elseif($job->type =='freelance') 
+                  @elseif($job->type =='freelance')
                   text-warning   border-warning
-                  @elseif($job->type =='partime')   
+                  @elseif($job->type =='partime')
                   text-danger   border-danger
-                  
-                  @elseif($job->type =='remote')   
+
+                  @elseif($job->type =='remote')
                   text-dark   border-dark
                   @endif
-                  
+
                   ">{{  Str::ucfirst($job->type)}}</span>
                 </div>
-              </div>  
+              </div>
             </a>
 
 
@@ -90,7 +90,7 @@
             {{ $jobs->links() }}
           </div>
         </div>
-  
+
       </div>
     </div>
   </div>

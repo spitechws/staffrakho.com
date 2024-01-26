@@ -8,16 +8,16 @@
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i class="material-icons">home</i>Home</a></li>
-            
+
             <li class="breadcrumb-item active" aria-current="page">Edit : {{ $candidate->name }}</li>
           </ol>
         </nav>
         <div class="create-item">
             <a href="/dashboard/candidates" class="theme-primary-btn btn btn-primary"><i class="material-icons">arrow_back</i>&nbsp;Back to candidates</a>
-          
+
         </div>
     </div>
-      <!--  Header BreadCrumb --> 
+      <!--  Header BreadCrumb -->
 
 
 <div class="card bg-white">
@@ -69,9 +69,10 @@
                 <div class="col-md-4">
                     <select class="form-control" name="gender">
                         <option value="any"{{ $candidate->profile->gender ?? '' =='any' ? 'selected':'' }}>Any</option>
-                        <option value="male"{{ $candidate->profile->gender ?? '' =='male' ? 'selected':'' }}>Male</option>
+                        <option value="male"{{ $candidate->profile->gender ?? '' =='male' ? 'selected':'' }}>
+                        {{ __('message.male') }} </option>
                         <option value="female"{{ $candidate->profile->gender ?? '' =='female' ? 'selected':'' }}>Female</option>
-                      
+
                     </select>
                  </div>
             </div>
@@ -125,18 +126,18 @@
                  </div>
             </div>
 
-      
+
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
                     <button class="theme-primary-btn btn btn-success" type="submit">{{_('message.Update profile')}}</button>
-                 
+
                  </div>
             </div>
 
         </form>
-  
+
     </div>
-</div>  
+</div>
 
 @endsection

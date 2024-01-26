@@ -183,7 +183,9 @@ return [
     'company details' => 'कंपनी का विवरण',
     'company_name' => 'कंपनी का नाम',
     'other_jobs' => 'अन्य नौकरियाँ',
-    'apply_Job' => 'जॉब अप्लाई  करे ',
+    'apply_job' => 'जॉब अप्लाई  करे ',
     'copyright' => 'कॉपीराइट',
-    'all_rights_reserved' => 'सर्वाधिकार सुरक्षित'
+    'all_rights_reserved' => 'सर्वाधिकार सुरक्षित',
+    'recent_jobs' => 'हाल की नौकरियाँ'
+
 ];
