@@ -39,7 +39,7 @@ return [
     'fulltime' => 'Fulltime',
     'partime' => 'Partime',
     'remote' => 'Remote',
-    'for employees' => 'For Employees',
+    'for employees' => 'For Employers',
     'all Companies' => 'All Companies',
     'featured Companies' => 'Featured Companies',
     'visit company' => 'Visit company',
