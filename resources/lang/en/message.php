@@ -179,7 +179,7 @@ return [
     'female' => 'Female',
     'negotiable' => 'Negotiable',
     'company_details' => 'Company details',
-    'company_name' => 'Company Name',
+    'sub_category' => 'Sub Category',
     'apply_job' => 'Apply Job',
     'other_jobs' => 'Other Jobs',
     'create_new_category' => 'Create New Category',

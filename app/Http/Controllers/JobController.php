@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Company;
 use App\Models\Job;
 use App\Models\Post;
+use App\Models\SubCategory;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -40,7 +41,14 @@ class JobController extends Controller
      */
     public function create()
     {
-        return view('frontend.jobs.create');
+        $data['aCategory'] = Category::all();
+        $data['aSubCategory'] = [];
+        if (!empty($_POST['category_id']))
+        {
+            $data['aSubCategory'] = SubCategory::where('category_id', $_POST['category_id'])->get();
+        }
+
+        return view('frontend.jobs.create', $data);
     }
 
     /**

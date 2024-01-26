@@ -84,11 +84,12 @@
                                     @endif
 
                                 </div>
+
                                 <div class="form-group mt-3">
                                     <label for="category">{{ __('message.category') }}:<span
                                             class="required">*</span></label>
                                     <select name="category" id="category" class="form-control">
-                                        @foreach (App\Models\Category::all() as $cat)
+                                        @foreach ($aCategory as $cat)
                                             <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                                         @endforeach
                                     </select>
@@ -97,8 +98,23 @@
                                             <p class="mb-0">{{ $errors->first('category') }}</p>
                                         </div>
                                     @endif
-
                                 </div>
+
+                                <div class="form-group mt-3">
+                                    <label for="sub_category_id">{{ __('message.sub_category') }}:<span
+                                            class="required">*</span></label>
+                                    <select name="sub_category_id" id="sub_category_id" class="form-control">
+                                        @foreach ($aSubCategory as $cat)
+                                            <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    @if ($errors->has('sub_category_id'))
+                                        <div style="color:red">
+                                            <p class="mb-0">{{ $errors->first('sub_category_id') }}</p>
+                                        </div>
+                                    @endif
+                                </div>
+
                                 <div class="form-group mt-3">
                                     <label for="address">{{ __('message.address') }}:<span
                                             class="required">*</span></label>
