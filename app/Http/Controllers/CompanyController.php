@@ -21,7 +21,8 @@ class CompanyController extends Controller
      */
     public function index($id)
     {
-        $data['company'] = Company::where('user_id', $id)->get();
+        $data['company'] = Company::where('id', $id)->first();
+        //debug($data['company']);
         return view('frontend.company.index', $data);
     }
 
