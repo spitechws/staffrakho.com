@@ -32,7 +32,7 @@ return [
     'address' => 'Address',
     'description' => 'Description',
     'no of vacancy' => 'No of vacancy',
-    'salary/year' => 'Salary/year',
+    'salary' => 'Salary/year',
     'status' => 'Status',
     'role' => 'Role',
     'job_apply_last_date' => 'Job apply last date',
@@ -43,7 +43,7 @@ return [
     'featured_companies' => 'Featured Companies',
     'visit_company' => 'Visit company',
     'login' => 'Login',
-    'forgot_your_password' => 'क्या आप अपना पासवर्ड भूल गए',
+    'forgot_your_password' => 'Forgot your password?',
     'remember_me' => 'Remember Me',
     'password' => 'Password',
     'email_address' => 'Email Address',
@@ -184,5 +184,8 @@ return [
     'other_jobs' => 'Other Jobs',
     'create_new_category' => 'Create New Category',
     'copyright' => 'Copyright',
-    'all_rights_reserved' => 'All Rights Reserved'
+    'all_rights_reserved' => 'All Rights Reserved',
+    'number_of_vacancy' => 'Number of Vacancy',
+    'parttime' => 'Part Time',
+    'post_job' => 'Post Job'
 ];

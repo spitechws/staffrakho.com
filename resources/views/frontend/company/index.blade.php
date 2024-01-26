@@ -23,7 +23,8 @@
                                     {{ showImage($company->logo, ['class' => 'company-logo border  mb-3']) }}
 
                                     <h3 class="mx-4 mb-0">
-                                        {{ __('message.company_name') }}:<strong>&nbsp;{{ $company->cname }}</strong> </h3>
+                                        {{ __('message.company_name') }}:<strong>&nbsp;{{ $company->cname }}</strong>
+                                    </h3>
 
                                 </div>
                                 <p class="mt-3"><strong>{{ __('message.ompany_details') }}:</strong>
@@ -56,21 +57,10 @@
 
                                 @foreach ($company->jobs as $job)
                                     <a href="{{ route('job.show', [$job->id, $job->slug]) }}"
-                                        class="job-item d-block d-md-flex align-items-center  border-bottom
-
-                @if ($job->type == 'fulltime') fulltime
-                @elseif($job->type == 'freelance')
-                freelance
-                @elseif($job->type == 'partime')
-                partime
-                @elseif($job->type == 'remote')
-                remote @endif
-
-                ">
+                                        class="job-item d-block d-md-flex align-items-center border-bottom {{ $job->type }}">
                                         @if ($job->company->logo)
                                             <div class="company-logo blank-logo text-center text-md-left pl-3">
-                                                <img src="{{ asset('/uploads/logo') }}/{{ $job->company->logo }}"
-                                                    alt="Image" class="img-fluid mx-auto">
+                                                {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}
                                             </div>
                                         @endif
                                         <div class="job-details h-100">
@@ -88,27 +78,18 @@
                                         </div>
                                         <div class="job-category align-self-center">
                                             <div class="p-3">
-
-                                                <span
-                                                    class="text-info p-2 rounded border border-info">{{ __('message.apply Job') }}</span>
+                                                <span class="text-info p-2 rounded border border-info">
+                                                    {{ __('message.apply Job') }}
+                                                </span>
                                             </div>
                                         </div>
                                     </a>
                                 @endforeach
-
-
-
-
                             </div>
                         </div>
                     </div>
-
                 </div>
             @endif
-
-
-
-
         </div>
     </div>
 

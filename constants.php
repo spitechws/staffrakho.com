@@ -15,6 +15,7 @@ const ROUTE_POST = '/dashboard/post';
 const ROUTE_CANDIDATE = '/dashboard/candidate';
 const ROUTE_TESTIMONIALS = '/dashboard/testimonial';
 const ROUTE_EMPLOYER = '/dashboard/employer';
+const ROUTE_MY_JOBS = '/jobs/myjobs';
 
 
 #Message

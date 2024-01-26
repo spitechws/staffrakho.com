@@ -53,6 +53,7 @@ class JobController extends Controller
             'description' => request('description'),
             'roles' => request('roles'),
             'category_id' => request('category'),
+            'sub_category_id' => request('sub_category_id'),
             'position' => request('position'),
             'address' => request('address'),
             'type' => request('type'),
@@ -63,7 +64,7 @@ class JobController extends Controller
             'last_date' => request('last_date'),
         ]);
 
-        return redirect()->back()->with('success', 'Job posted Successfully.');
+        return redirect(ROUTE_MY_JOBS)->with('success', 'Job posted Successfully.');
     }
 
     /**
@@ -72,14 +73,12 @@ class JobController extends Controller
     public function myjob()
     {
         $jobs = Job::where('user_id', auth()->user()->id)->get();
-
         return view('frontend.jobs.myjobs', compact('jobs'));
     }
 
     public function edit($id)
     {
         $job = Job::findOrFail($id);
-
         return view('frontend.jobs.edit', compact('job'));
     }
 
@@ -90,21 +89,15 @@ class JobController extends Controller
     {
         $job = Job::findOrFail($id);
         $job->update($request->all());
-
-        return redirect()->back()->with('success', 'Job updated Successfully.');
+        return redirect(ROUTE_MY_JOBS)->with('success', 'Job updated Successfully.');
     }
-
-
 
     // Job applicant method
     public function applicant()
     {
         $applicants = Job::has('users')->where('user_id', auth()->user()->id)->get();
-
         return view('frontend.jobs.applicants', compact('applicants'));
     }
-
-
 
     // Job active/deactive
     public function jobToggle($id)
@@ -112,8 +105,7 @@ class JobController extends Controller
         $jobtoggle = Job::find($id);
         $jobtoggle->status = !$jobtoggle->status;
         $jobtoggle->save();
-
-        return redirect('/jobs/myjobs')->with('success', STATUS_UPDATED_SUCCESSFULLY);
+        return redirect(ROUTE_MY_JOBS)->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
     // Job Deleted
@@ -121,7 +113,6 @@ class JobController extends Controller
     {
         $jobDel = Job::find($id);
         $jobDel->delete();
-
         return redirect('/jobs/create')->with('success', 'Job Deleted Successfully!');
     }
 }

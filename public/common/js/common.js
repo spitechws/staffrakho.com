@@ -20,3 +20,27 @@ function getCity(state_id, city_id)
         }
     });
 }
+
+function getSubCategory(category_id, sub_category_id)
+{
+    $.ajax({
+        url: BASE_URL + 'ajax/get-sub-category',
+        type: 'GET',
+        data: { category_id: category_id },
+        dataType: 'json',
+        success: function (response)
+        {
+            $('#' + sub_category_id).empty();
+            $.each(response.data, function (index, value)
+            {
+                $('#' + sub_category_id).append('<option value="' + value.id + '">' + value.name + '</option>');
+            });
+        },
+        error: function (error)
+        {
+            console.log("URL:" + BASE_URL);
+            console.log('Error fetching data:', error.statusText);
+        }
+    });
+}
+

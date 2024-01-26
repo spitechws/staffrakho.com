@@ -78,7 +78,7 @@
 
                                         @if (Route::has('password.request'))
                                             <a class="btn btn-link" href="{{ route('password.request') }}">
-                                                {{ __('message.forgot_your_password?') }}
+                                                {{ __('message.forgot_your_password') }}
                                             </a>
                                         @endif
                                     </div>
