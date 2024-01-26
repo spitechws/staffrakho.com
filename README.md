@@ -10,6 +10,9 @@
 -   php artisan storage:link
 -   npm install
 -   npm run build
+-   php artisan serve
+-   browse http://127.0.0.1:8000/
+-   Superadmin Login: superadmin@pronero.in / Meta@190712
 
 ## Docker Commands
 
