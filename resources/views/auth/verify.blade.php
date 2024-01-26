@@ -9,7 +9,7 @@
             <div class="row justify-content-center">
                 <div class="col-md-8">
                     <div class="card">
-                        <div class="card-header">{{ __('message.verify Your Email Address') }}</div>
+                        <div class="card-header">{{ __('message.verify_your_email_address') }}</div>
 
                         <div class="card-body">
                             @if (session('resent'))

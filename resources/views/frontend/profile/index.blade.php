@@ -26,7 +26,7 @@
 
                                 <div class="form-group">
 
-                                    <label for="">{{_('message.address')}}:<span class="required">*</span></label>
+                                    <label for="">{{ _('message.address') }}:<span class="required">*</span></label>
                                     <input type="text" class="form-control" name="address"
                                         value="{{ formValue($model, 'address') }}">
 
@@ -144,7 +144,7 @@
                             </div>
                             <div class="card-body">
                                 <input type="file" class="form-control,form-select" name="cover_letter">
-                                <button class="btn btn-success w-100 mt-3">{{__('message.update')}}</button>
+                                <button class="btn btn-success w-100 mt-3">{{ __('message.update') }}</button>
 
                                 @if (Session::has('coverletter'))
                                     <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
@@ -185,8 +185,8 @@
                                     {{ date('F d Y', strtotime(formValue($model, 'created_at'))) }}</strong> </p>
 
                             @if (!empty(Auth::user()->profile->cover_letter))
-                                <p>Download cover letter: <strong class="badge bg-info badge-primary"><a class="text-white"
-                                            target="_blank"
+                                <p>Download cover_letter: <strong class="badge bg-info badge-primary"><a
+                                            class="text-white" target="_blank"
                                             href="{{ url('storage/' . formValue($model, 'cover_letter')) }}"> Cover
                                             letter</a></strong></p>
                             @endif
@@ -200,9 +200,9 @@
                         </div>
                     </div>
 
-                
 
-                   
+
+
                 </div>
             </div>
         </div>
