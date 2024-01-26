@@ -128,7 +128,7 @@
                         @csrf
                         <div class="card">
                             <div class="card-header  mb-3">
-                                {{ __('message.company Logo') }}
+                                {{ __('message.company_ogo') }}
                             </div>
 
                             {{ showImage(formValue($model, 'logo'), ['class' => 'logo']) }}

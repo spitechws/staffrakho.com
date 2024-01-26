@@ -20,6 +20,9 @@ Auth::routes(['verify' => true]);
 //Web Routes
 Route::get('/', [WebController::class, 'index']);
 Route::get('/job/{id}/{job}', [WebController::class, 'show'])->name('job.show');
+Route::get('/company/{id}/{company}', [WebController::class, 'companyProfile'])->name('companyProfile');
+Route::get('/companies', [WebController::class, 'company'])->name('company');
+
 
 // Home Routes
 Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -42,7 +45,7 @@ Route::post('/user/resume', [UserProfileController::class, 'resume'])->name('res
 Route::post('/user/avatar', [UserProfileController::class, 'avatar'])->name('avatar')->middleware('seeker');
 
 // Company
-Route::get('/company/{id}/{company}', [CompanyController::class, 'index'])->name('company.index');
+
 Route::get('/company/create', [CompanyController::class, 'create'])->name('company.create');
 Route::post('/company/create', [CompanyController::class, 'store'])->name('company.store');
 Route::post('/company/logo', [CompanyController::class, 'logo'])->name('logo');
@@ -65,8 +68,7 @@ Route::get('/jobs/search', [JobController::class, 'searchJobs']);
 // Category route
 Route::get('/category/{id}/{slug}', [CategoryController::class, 'index'])->name('category.index');
 
-// Company route
-Route::get('/companies', [CompanyController::class, 'company'])->name('company');
+
 
 // Email Route
 Route::post('/job/mail', [EmailController::class, 'send'])->name('mail');

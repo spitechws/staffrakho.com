@@ -68,7 +68,7 @@ return [
     'website' => 'Website',
     'slogan' => 'Slogan',
     'upload_banner' => 'Upload Banner',
-    'company Logo' => 'Company Logo',
+    'company_ogo' => 'Company Logo',
     'zip Code' => 'Zip Code',
     'update' => 'Upadate',
     'home' => 'Home',
