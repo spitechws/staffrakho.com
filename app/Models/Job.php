@@ -8,13 +8,10 @@ use Illuminate\Support\Facades\DB;
 
 class Job extends JobBase
 {
-
-
     public function getRouteKeyName()
     {
         return 'slug';
     }
-
 
     public function checkApplication()
     {
