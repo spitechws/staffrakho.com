@@ -6,14 +6,14 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i
-                            class="material-icons">home</i>{{ _('message.home') }}</a></li>
+                            class="material-icons">home</i>{{ __('message.home') }}</a></li>
 
-                <li class="breadcrumb-item active" aria-current="page">{{ _('message.trash job') }}</li>
+                <li class="breadcrumb-item active" aria-current="page">{{ __('message.trash job') }}</li>
             </ol>
         </nav>
         <div class="create-item">
             <a href="/dashboard/jobs" class="theme-primary-btn btn btn-primary"><i
-                    class="material-icons">arrow_back</i>&nbsp;{{ _('message.back to jobs') }}</a>
+                    class="material-icons">arrow_back</i>&nbsp;{{ __('message.back to jobs') }}</a>
 
 
         </div>
@@ -33,12 +33,12 @@
                                 <tr>
                                     <th>SL</th>
 
-                                    <th>{{ _('message.job Title') }}</th>
-                                    <th>{{ _('message.job Description') }}</th>
+                                    <th>{{ __('message.job Title') }}</th>
+                                    <th>{{ __('message.job Description') }}</th>
 
-                                    <th>{{ _('message.posted_date') }}</th>
+                                    <th>{{ __('message.posted_date') }}</th>
 
-                                    <th>{{ _('message.action') }}</th>
+                                    <th>{{ __('message.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -65,12 +65,12 @@
 
                                             <a class="btn btn-sm btn-secondary"
                                                 href="{{ route('adminJobRestore', [$job->id]) }}"><i
-                                                    class="material-icons">restore</i> {{ _('message.restore') }}</a>
+                                                    class="material-icons">restore</i> {{ __('message.restore') }}</a>
 
 
                                             <button class="btn btn-sm btn-danger" data-toggle="modal"
                                                 data-target="#postDeletePermanent-{{ $job->id }}"
-                                                type="button">{{ _('message.delete') }}</button>
+                                                type="button">{{ __('message.delete') }}</button>
 
                                             <!-- Delete modal -->
                                             <div class="modal fade" id="postDeletePermanent-{{ $job->id }}"
@@ -89,7 +89,7 @@
                                                             </button>
                                                         </div>
                                                         <div class="modal-body text-center">
-                                                            <h4>{{ _('message.do you want to Delete job Permanantly') }}?
+                                                            <h4>{{ __('message.do you want to Delete job Permanantly') }}?
                                                             </h4>
                                                         </div>
                                                         <form action="{{ route('adminJobDelPermanent') }}" method="POST">
@@ -98,9 +98,9 @@
                                                                 <input type="hidden" name="id"
                                                                     value="{{ $job->id }}">
                                                                 <button type="button" class="btn btn-secondary"
-                                                                    data-dismiss="modal">{{ _('message.cancel') }}</button>
+                                                                    data-dismiss="modal">{{ __('message.cancel') }}</button>
                                                                 <button type="submit"
-                                                                    class="btn btn-danger">{{ _('message.delete') }}</button>
+                                                                    class="btn btn-danger">{{ __('message.delete') }}</button>
                                                             </div>
                                                         </form>
 

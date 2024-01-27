@@ -6,9 +6,9 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i
-                            class="material-icons">home</i>{{ _('message.home') }}</a></li>
+                            class="material-icons">home</i>{{ __('message.home') }}</a></li>
 
-                <li class="breadcrumb-item active" aria-current="page">{{ _('message.create_new_post') }}</li>
+                <li class="breadcrumb-item active" aria-current="page">{{ __('message.create_new_post') }}</li>
             </ol>
         </nav>
         <div class="create-item">
@@ -28,7 +28,7 @@
                 @csrf
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ _('message.title') }}</div>
+                    <div class="col-md-2">{{ __('message.title') }}</div>
                     <div class="col-md-4">
                         <input id="name" type="text" placeholder="Post Title" value="{{ old('title') }}"
                             class="form-control{{ $errors->has('title') ? ' is-invalid' : '' }}" name="title"
@@ -44,7 +44,7 @@
                 </div>
                 <div class="form-group row">
                     <div class="col-md-2">
-                        <label for="category">{{ _('message.category') }}:</label>
+                        <label for="category">{{ __('message.category') }}:</label>
                     </div>
                     <div class="col-md-4">
                         <select name="category_id" id="category_id"
@@ -63,7 +63,7 @@
                 </div>
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ _('message.description') }}</div>
+                    <div class="col-md-2">{{ __('message.description') }}</div>
                     <div class="col-md-10">
 
                         <textarea name="description" id="editor" class="{{ $errors->has('description') ? ' is-invalid' : '' }}">{{ old('description') }}</textarea>
@@ -76,7 +76,7 @@
                 </div>
                 <div class="form-group row">
                     <div class="col-md-2">
-                        <label for="file-input-logo">{{ _('message.upload post_thumbnail') }}:</label>
+                        <label for="file-input-logo">{{ __('message.upload post_thumbnail') }}:</label>
                     </div>
                     <div class="col-md-4">
                         <div class="set_thumb">
@@ -101,7 +101,7 @@
 
                 <div class="form-group row">
                     <div class="col-md-2">
-                        <label for="status">{{ _('message.status') }}:</label>
+                        <label for="status">{{ __('message.status') }}:</label>
                     </div>
                     <div class="col-md-4">
                         <select name="status" id="status" class="form-control">
@@ -123,7 +123,7 @@
                     <div class="col-md-2"></div>
                     <div class="col-md-4">
                         <button class="theme-primary-btn btn btn-success"
-                            type="submit">{{ _('message.create post') }}</button>
+                            type="submit">{{ __('message.create post') }}</button>
 
                     </div>
                 </div>

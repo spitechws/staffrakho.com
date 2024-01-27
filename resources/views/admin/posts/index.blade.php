@@ -6,16 +6,16 @@
         <nav aria-label="breadcrumb">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i
-                            class="material-icons">home</i>{{ _('message.home') }}</a></li>
+                            class="material-icons">home</i>{{ __('message.home') }}</a></li>
 
                 <li class="breadcrumb-item active" aria-current="page">Posts</li>
             </ol>
         </nav>
         <div class="create-item">
             <a href="{{ route('adminPostCreate') }}" class="theme-primary-btn btn btn-primary"><i
-                    class="material-icons">add</i>&nbsp;{{ _('message.create_new_post') }}</a>
+                    class="material-icons">add</i>&nbsp;{{ __('message.create_new_post') }}</a>
             <a href="{{ route('adminPostTrash') }}" class="theme-danger-btn btn btn-danger"><i
-                    class="material-icons">delete</i>&nbsp;{{ _('message.restore posts') }}</a>
+                    class="material-icons">delete</i>&nbsp;{{ __('message.restore posts') }}</a>
 
         </div>
     </div>
@@ -32,15 +32,15 @@
                         <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>{{ _('message.sl') }}</th>
-                                    <th>{{ _('message.post_thumbnail') }}</th>
-                                    <th>{{ _('message.post_title') }}</th>
-                                    <th>{{ _('message.post_description') }}</th>
+                                    <th>{{ __('message.sl') }}</th>
+                                    <th>{{ __('message.post_thumbnail') }}</th>
+                                    <th>{{ __('message.post_title') }}</th>
+                                    <th>{{ __('message.post_description') }}</th>
 
-                                    <th>{{ _('message.posted_date') }}</th>
+                                    <th>{{ __('message.posted_date') }}</th>
 
-                                    <th>{{ _('message.status') }}</th>
-                                    <th>{{ _('message.action') }}</th>
+                                    <th>{{ __('message.status') }}</th>
+                                    <th>{{ __('message.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -106,7 +106,7 @@
                                                             </button>
                                                         </div>
                                                         <div class="modal-body text-center">
-                                                            <h4> {{ _('message.do you want to move post Trash') }}?</h4>
+                                                            <h4> {{ __('message.do you want to move post Trash') }}?</h4>
                                                         </div>
                                                         <form action="{{ route('adminPostDestroy') }}" method="POST">
                                                             @csrf
@@ -114,9 +114,9 @@
                                                                 <input type="hidden" name="id"
                                                                     value="{{ $post->id }}">
                                                                 <button type="button" class="btn btn-secondary"
-                                                                    data-dismiss="modal">{{ _('message.cancel') }}</button>
+                                                                    data-dismiss="modal">{{ __('message.cancel') }}</button>
                                                                 <button type="submit"
-                                                                    class="btn btn-danger">{{ _('message.delete') }}</button>
+                                                                    class="btn btn-danger">{{ __('message.delete') }}</button>
                                                             </div>
                                                         </form>
 
