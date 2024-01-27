@@ -1,18 +1,19 @@
 <?php
 
-namespace App\Http\Controllers\API;
+namespace App\Custom;
 
 use App\Http\Controllers\Controller;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
-abstract class ApiBaseController extends Controller
+abstract class ApiController extends Controller
 {
     protected function successResponse(
         array|object|null $data,
         $message = null,
         $statusCode = Response::HTTP_OK
-    ): JsonResponse {
+    ): JsonResponse
+    {
         return new JsonResponse([
             'success' => true,
             'message' => $message,

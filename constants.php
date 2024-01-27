@@ -20,3 +20,9 @@ const ROUTE_MY_JOBS = '/jobs/myjobs';
 
 #Message
 const STATUS_UPDATED_SUCCESSFULLY = 'Status Updated Successfully!';
+
+
+#Validation
+const VALIDATE_MOBILE = 'required|digits:10';
+const VALIDATE_EMAIL = 'required|string|email|max:255';
+const VALIDATE_PASSWORD = 'required|min:8|regex:/[A-Z]/|regex:/[a-z]/|regex:/[0-9]/|regex:/[@$!%*#?&]/';

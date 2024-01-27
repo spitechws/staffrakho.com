@@ -34,7 +34,7 @@ class UserController extends Controller
 
         $request->validate([
             'address' => 'required',
-            'phone' => 'required|digits:10',
+            'phone' => VALIDATE_MOBILE,
             'experience' => 'required',
             'bio' => 'required',
         ]);
