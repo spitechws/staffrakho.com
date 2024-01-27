@@ -8,14 +8,11 @@
             </div>
         </div>
         <div class="form-group row">
-            <div class="col-md-2 pt-5 text-right">{{ __('message.upload Website Logo') }}</div>
+            <div class="col-md-2 pt-5 text-right">{{ __('message.upload_website_logo') }}</div>
             <div class="col-md-4">
                 <div class="set_thumb">
-
                     <div id='settings-logo'>
-                        <img id="preview-thumb"
-                            align='middle'src="{{ asset('backend/assets/images/icons/favicon.png') }}" alt="your image"
-                            title='' />
+                        {{ showImage(config('global.faviocn')) }}
                     </div>
                     <div class="fileUploadInput">
                         <input type="file" id="file-input-logo" />
