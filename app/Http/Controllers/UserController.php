@@ -33,9 +33,9 @@ class UserController extends Controller
         $user_id = auth()->user()->id;
 
         $request->validate([
-            'address' => 'required|min:20|max:255',
-            'phone' => 'required|digits:11',
-            'experience' => 'required|min:10|max:255',
+            'address' => 'required',
+            'phone' => 'required|digits:10',
+            'experience' => 'required',
             'bio' => 'required',
         ]);
 
