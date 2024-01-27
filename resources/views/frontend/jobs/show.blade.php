@@ -62,11 +62,7 @@
             <div class="row">
 
                 <div class="col-md-12 col-lg-8 mb-5">
-
-
-
                     <div class="p-5 bg-white">
-
                         <div class="mb-4 mb-md-4 mr-5">
                             <div class="job-post-item-header d-flex align-items-center">
                                 <h2 class="mr-3 text-black h4">{{ $job->position }}</h2>
@@ -105,7 +101,7 @@
                         <div class=" mb-8 bg-white">
                             <h3 class="h5 text-black mb-3"><i class="icon-users" style="color: #28a745;">&nbsp;</i>Number of
                                 vacancy</h3>
-                            <p>{{ $job->number_of_vacancy }} Year of Experience.</p>
+                            <p>{{ $job->number_of_vacancy }}</p>
 
                         </div>
                         <div class=" mb-8 bg-white">

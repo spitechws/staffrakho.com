@@ -8,25 +8,14 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
-                <h2 class="mb-5 h3">{{ __('message.recent Jobs') }}</h2>
+                <h2 class="mb-5 h3">{{ __('message.recent_jobs') }}</h2>
                 <div class="rounded border jobs-wrap">
                     @foreach ($jobs as $job)
                         <a href="{{ route('job.show', [$job->id, $job->slug]) }}"
-                            class="job-item d-block d-md-flex align-items-center  border-bottom
-
-                @if ($job->type == 'fulltime') fulltime
-                @elseif($job->type == 'freelance')
-                freelance
-                @elseif($job->type == 'partime')
-                partime
-                @elseif($job->type == 'remote')
-                remote @endif
-
-                ">
+                            class="job-item d-block d-md-flex align-items-center  border-bottom {{ $job->type }}">
                             @if ($job->company->logo ?? '')
                                 <div class="company-logo blank-logo text-center text-md-left pl-3">
-                                    <img src="{{ asset('/uploads/logo') }}/{{ $job->company->logo ?? '' }}"
-                                        alt="Image" class="img-fluid mx-auto">
+                                    {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}
                                 </div>
                             @endif
                             <div class="job-details h-100">
@@ -38,7 +27,6 @@
                                         <div class="mr-3"><span class="icon-room mr-1"></span>
                                             {{ Str::limit($job->address, 20) }}</div>
                                         <div><span class="icon-money mr-1"></span> ${{ $job->salary }}</div>
-                                        {{-- <div><span class="icon-eye ml-3 mr-1"></span> ${{ $job->salary }}</div> --}}
                                     </div>
                                 </div>
                             </div>
@@ -62,14 +50,11 @@
                         </a>
                     @endforeach
 
-
-
-
                 </div>
 
                 <div class="col-md-12 text-center mt-5">
                     <a href="{{ route('alljobs') }}" class="btn btn-primary rounded py-3 px-5"><span
-                            class="icon-plus-circle"></span>{{ __('message.show More Jobs') }}</a>
+                            class="icon-plus-circle"></span>{{ __('message.show_more_jobs') }}</a>
                 </div>
             </div>
 
@@ -86,10 +71,10 @@
         <div class="row align-items-center justify-content-center">
             <div class="col-md-6 text-center" data-aos="fade">
                 <h1 class="h3 mb-0">{{ __('message.your Dream Job') }}</h1>
-                <p class="h3 text-white mb-5">{{ __('message.is Waiting For You') }}</p>
-                <p><a href="/register" class="btn btn-outline-warning py-3 px-4">{{ __('message.employer ') }}</a> <a
+                <p class="h3 text-white mb-5">{{ __('message.is_waiting_for_you') }}</p>
+                <p><a href="/register" class="btn btn-outline-warning py-3 px-4">{{ __('message.employer') }}</a> <a
                         href="{{ route('employer.register') }}"
-                        class="btn btn-warning py-3 px-4">{{ __('message.job seeker') }}</a></p>
+                        class="btn btn-warning py-3 px-4">{{ __('message.job_seeker') }}</a></p>
 
             </div>
         </div>

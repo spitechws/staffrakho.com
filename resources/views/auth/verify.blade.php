@@ -23,7 +23,7 @@
                             <form class="d-inline" method="POST" action="{{ route('verification.resend') }}">
                                 @csrf
                                 <button type="submit"
-                                    class="btn btn-link p-0 m-0 align-baseline">{{ __('message.click here to request another') }}</button>.
+                                    class="btn btn-link p-0 m-0 align-baseline">{{ __('message.click_here_to_request another') }}</button>.
                             </form>
                         </div>
                     </div>

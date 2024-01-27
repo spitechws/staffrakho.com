@@ -51,7 +51,7 @@
                     <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
                         <div class="p-4 bg-white">
                             <h3 class="mb-5 h3">{{ $company->cname }} <i style="color: #28a745;"
-                                    class="icon-hand-o-right"></i> {{ __('message.other Jobs') }}</h3>
+                                    class="icon-hand-o-right"></i> {{ __('message.other_jobs') }}</h3>
                             <div class="rounded border jobs-wrap">
 
 
@@ -79,7 +79,7 @@
                                         <div class="job-category align-self-center">
                                             <div class="p-3">
                                                 <span class="text-info p-2 rounded border border-info">
-                                                    {{ __('message.apply Job') }}
+                                                    {{ __('message.apply_job') }}
                                                 </span>
                                             </div>
                                         </div>

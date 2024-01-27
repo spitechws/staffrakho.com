@@ -30,7 +30,7 @@
                     </li>
                     <li>
                         <a class="{{ request()->routeIs('adminShow') || request()->routeIs('adminEdit') || request()->routeIs('adminJobTrash') || request()->routeIs('adminJobs') || request()->routeIs('adminEdit') || request()->routeIs('adminShow') || request()->routeIs('adminCreate') ? 'active' : '' }}"
-                            href="{{ url('/dashboard/jobs') }}"><i
+                            href="{{ url('/dashboard/job') }}"><i
                                 class="material-icons">business_center</i>{{ __('message.jobs') }}</a>
                     </li>
 

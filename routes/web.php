@@ -14,10 +14,10 @@ use Illuminate\Support\Facades\Route;
 
 // Home Routes
 Route::get('/home', [HomeController::class, 'index'])->name('home');
-Route::get('/jobs/create', [JobController::class, 'create'])->name('job.create');
-Route::post('/jobs/create', [JobController::class, 'store'])->name('job.store');
-Route::get('/job/{id}/edit', [JobController::class, 'edit'])->name('job.edit');
-Route::post('/job/{id}/edit', [JobController::class, 'update'])->name('job.update');
+
+Route::get('/jobs/{id}/manage', [JobController::class, 'manage'])->name('job.manage');
+Route::post('/job/save/{id}', [JobController::class, 'save'])->name('job.save');
+
 Route::post('/job/{id}/delete', [JobController::class, 'deleteJob'])->name('job.delete');
 Route::get('/jobs/myjobs', [JobController::class, 'myjob'])->name('myjobs');
 Route::get('/jobs/alljobs', [JobController::class, 'allJobs'])->name('alljobs');
