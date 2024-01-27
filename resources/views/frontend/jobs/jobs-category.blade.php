@@ -35,7 +35,7 @@
                                             <th scope="col">{{ __('message.title') }}:</th>
                                             <th scope="col">{{ __('message.address') }}:</th>
                                             <th scope="col">{{ __('message.job_type') }}:</th>
-                                            <th scope="col">{{ __('message.job posted') }}:</th>
+                                            <th scope="col">{{ __('message.job_posted') }}:</th>
 
                                             <th scope="col">{{ __('message.action') }}:</th>
                                         </tr>
@@ -76,7 +76,7 @@
                                     </tbody>
                                 </table>
                             @else
-                                <h4 class="text-center">{{ __('message.no category job posted yet') }}.</h4>
+                                <h4 class="text-center">{{ __('message.no category job_posted yet') }}.</h4>
                             @endif
 
 

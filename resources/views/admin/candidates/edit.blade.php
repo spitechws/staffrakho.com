@@ -41,7 +41,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.candidate Email') }}</div>
+                    <div class="col-md-2">{{ __('message.candidate_email') }}</div>
                     <div class="col-md-4">
                         <input type="email" name="email" value="{{ $candidate->email }}"
                             class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}">
@@ -55,7 +55,7 @@
                 </div>
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.candidate Address') }}</div>
+                    <div class="col-md-2">{{ __('message.candidate_address') }}</div>
                     <div class="col-md-4">
                         <input type="text" name="address" value="{{ $candidate->profile->address ?? '' }}"
                             class="form-control{{ $errors->has('address') ? ' is-invalid' : '' }}">
@@ -69,7 +69,7 @@
                 </div>
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.candidate Gender') }}</div>
+                    <div class="col-md-2">{{ __('message.candidate_gender') }}</div>
                     <div class="col-md-4">
                         <select class="form-control" name="gender">
                             <option value="any"{{ $candidate->profile->gender ?? '' == 'any' ? 'selected' : '' }}>Any
@@ -85,7 +85,7 @@
                 </div>
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.candidate Date of Birth') }}</div>
+                    <div class="col-md-2">{{ __('message.candidate_date_of_birth') }}</div>
                     <div class="col-md-4">
                         <input type="date" name="dob" value="{{ $candidate->profile->dob ?? '' }}"
                             class="form-control{{ $errors->has('dob') ? ' is-invalid' : '' }}">
@@ -98,7 +98,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.candidate Experience') }}</div>
+                    <div class="col-md-2">{{ __('message.candidate_experience') }}</div>
                     <div class="col-md-4">
                         <input type="text" name="experience" value="{{ $candidate->profile->experience ?? '' }}"
                             class="form-control{{ $errors->has('experience') ? ' is-invalid' : '' }}">
@@ -111,7 +111,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.candidate Phone number') }}</div>
+                    <div class="col-md-2">{{ __('message.candidate_phone_number') }}</div>
                     <div class="col-md-4">
                         <input type="text" name="phone" value="{{ $candidate->profile->phone ?? '' }}"
                             class="form-control{{ $errors->has('phone') ? ' is-invalid' : '' }}">
@@ -124,7 +124,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.candidate Bio') }}</div>
+                    <div class="col-md-2">{{ __('message.candidate_bio') }}</div>
                     <div class="col-md-6">
                         <textarea name="bio" style="height: 140px" class="form-control">{{ $candidate->profile->bio ?? '' }}</textarea>
                         @if ($errors->has('bio'))

@@ -8,7 +8,7 @@
                 <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i
                             class="material-icons">home</i>{{ __('message.home') }}</a></li>
 
-                <li class="breadcrumb-item active" aria-current="page">{{ __('message.create new Testimonial') }}</li>
+                <li class="breadcrumb-item active" aria-current="page">{{ __('message.create_new_testimonial') }}</li>
             </ol>
         </nav>
         <div class="create-item">
@@ -28,7 +28,7 @@
                 @csrf
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.author name') }}</div>
+                    <div class="col-md-2">{{ __('message.author_name') }}</div>
                     <div class="col-md-4">
                         <input id="name" type="text" placeholder="Name" value="{{ old('name') }}"
                             class="form-control{{ $errors->has('name') ? ' is-invalid' : '' }}" name="name"

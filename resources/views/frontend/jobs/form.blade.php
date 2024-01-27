@@ -6,9 +6,9 @@
     <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
         <div class="container text-center">
             <h1 class="mb-0" style="    color: #fff;
-      font-size: 2.5rem;">Create new Job</h1>
+      font-size: 2.5rem;">{{ $page_title }}</h1>
             <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('alljobs') }}">Jobs</a>
-                </span> <span><span class="sep m-0"> ></span> create</span></p>
+                </span> <span><span class="sep m-0"> ></span> {{ $button_action }}</span></p>
         </div>
     </div>
 
@@ -84,7 +84,7 @@
                                 {!! SPS\Form::label(__('message.category'), 'category_id', true) !!}
                                 @php
                                     $value = SPS\Form::value('category_id', $aContentInfo);
-                                    $aOption = [];
+                                    $aOption = ['' => '--Select--'];
                                     foreach ($aCategory as $item) {
                                         $aOption[$item->id] = $item->name;
                                     }
@@ -101,7 +101,7 @@
                                 {!! SPS\Form::label(__('message.sub_category'), 'sub_category_id', true) !!}
                                 @php
                                     $value = SPS\Form::value('sub_category_id', $aContentInfo);
-                                    $aOption = [];
+                                    $aOption = ['' => '--Select--'];
                                     foreach ($aSubCategory as $item) {
                                         $aOption[$item->id] = $item->name;
                                     }
@@ -206,7 +206,7 @@
                             </div>
 
                             <div class="form-group mt-3">
-                                <button class=" btn btn-dark" type="submit">{{ __('message.post_job') }}</button>
+                                <button class=" btn btn-dark" type="submit">{{ $button_action }}</button>
                             </div>
 
                             @if (Session::has('message'))

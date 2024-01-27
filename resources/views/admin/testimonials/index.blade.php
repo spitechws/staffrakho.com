@@ -34,10 +34,10 @@
                                 <tr>
                                     <th>{{ __('message.sl') }}</th>
 
-                                    <th>{{ __('message.author name') }}</th>
+                                    <th>{{ __('message.author_name') }}</th>
                                     <th>{{ __('message.author profession') }}</th>
                                     <th>{{ __('message.author Info') }}</th>
-                                    <th>{{ __('message.created Date') }}</th>
+                                    <th>{{ __('message.created_date') }}</th>
                                     <th>{{ __('message.status') }}</th>
 
                                     <th>{{ __('message.action') }}</th>

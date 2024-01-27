@@ -19,11 +19,11 @@
                             @endif
 
                             {{ __('message.verification_link_sent') }}
-                            {{ __('message.if you did not receive the email') }},
+                            {{ __('message.did_not_receive_the_email') }},
                             <form class="d-inline" method="POST" action="{{ route('verification.resend') }}">
                                 @csrf
                                 <button type="submit"
-                                    class="btn btn-link p-0 m-0 align-baseline">{{ __('message.click_here_to_request another') }}</button>.
+                                    class="btn btn-link p-0 m-0 align-baseline">{{ __('message.click_here_to_request_another') }}</button>.
                             </form>
                         </div>
                     </div>

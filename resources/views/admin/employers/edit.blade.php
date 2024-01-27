@@ -42,7 +42,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.company Email') }}</div>
+                    <div class="col-md-2">{{ __('message.company_email') }}</div>
                     <div class="col-md-4">
                         <input type="email" name="email" value="{{ $employer->email }}"
                             class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}">
@@ -56,7 +56,7 @@
                 </div>
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.company Address') }}</div>
+                    <div class="col-md-2">{{ __('message.company_address') }}</div>
                     <div class="col-md-4">
                         <input type="text" name="address" value="{{ $employer->company->address ?? '' }}"
                             class="form-control{{ $errors->has('address') ? ' is-invalid' : '' }}">
@@ -85,7 +85,7 @@
                 </div>
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.company Phone number') }}</div>
+                    <div class="col-md-2">{{ __('message.company_phone number') }}</div>
                     <div class="col-md-4">
                         <input type="text" name="phone" value="{{ $employer->company->phone ?? '' }}"
                             class="form-control{{ $errors->has('phone') ? ' is-invalid' : '' }}">
@@ -98,7 +98,7 @@
                     </div>
                 </div>
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.company Description') }}</div>
+                    <div class="col-md-2">{{ __('message.company_description') }}</div>
                     <div class="col-md-6">
                         <textarea name="description" style="height: 140px" class="form-control">{{ $employer->company->description ?? '' }}</textarea>
                         @if ($errors->has('description'))

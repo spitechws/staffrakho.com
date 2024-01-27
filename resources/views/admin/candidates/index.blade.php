@@ -87,7 +87,7 @@
                                                             </button>
                                                         </div>
                                                         <div class="modal-body text-center">
-                                                            <h4>{{ __('message.do you want to move candidate Trash') }}?
+                                                            <h4>{{ __('message.do_you_want_to_move_ candidate_trash') }}?
                                                             </h4>
                                                         </div>
                                                         <form action="{{ route('adminCanDelete', [$candidate->id]) }}"

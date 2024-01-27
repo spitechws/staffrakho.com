@@ -28,7 +28,7 @@
                 @csrf
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.author name') }}</div>
+                    <div class="col-md-2">{{ __('message.author_name') }}</div>
                     <div class="col-md-4">
                         <input id="name" type="text" value="{{ $testimonial->name }}"
                             class="form-control{{ $errors->has('name') ? ' is-invalid' : '' }}" name="name"

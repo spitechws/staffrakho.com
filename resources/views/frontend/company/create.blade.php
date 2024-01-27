@@ -20,7 +20,7 @@
                 <div class="col-md-8">
                     <div class="card bg-white">
                         <div class="card-header">
-                            {{ __('message.update company profile') }}
+                            {{ __('message.update_company_profile') }}
 
                         </div>
                         <div class="card-body">
@@ -176,22 +176,22 @@
                                     {{ formValue($model, 'slogan') }}</p>
                                 <p>{{ __('message.company_name') }}: <strong class="badge bg-secondary badge-primary">
                                         {{ formValue($model, 'cname') }}</p></strong></p>
-                                <p>{{ __('message.company Address') }} : <strong class="badge bg-secondary badge-primary">
+                                <p>{{ __('message.company_address') }} : <strong class="badge bg-secondary badge-primary">
                                         {{ formValue($model, 'address') }}</strong></p>
-                                <p>{{ __('message.company Email') }} : <strong class="badge bg-secondary badge-primary">
+                                <p>{{ __('message.company_email') }} : <strong class="badge bg-secondary badge-primary">
                                         {{ formValue($model, 'email') }}</strong></p>
-                                <p>{{ __('message.company Phone') }} : <strong class="badge bg-secondary badge-primary">
+                                <p>{{ __('message.company_phone') }} : <strong class="badge bg-secondary badge-primary">
                                         {{ formValue($model, 'phone') }}</strong></p>
-                                <p>{{ __('message.company website') }}: <strong
+                                <p>{{ __('message.company_website') }}: <strong
                                         class="badge bg-secondary badge-primary "><a target="_blank" class="text-white"
                                             href="{{ formValue($model, 'website') }}">
                                             {{ formValue($model, 'website') }}</a> </strong></p>
-                                <p>{{ __('message.company Jobs') }}: <strong class="badge bg-secondary badge-primary "><a
+                                <p>{{ __('message.company_jobs') }}: <strong class="badge bg-secondary badge-primary "><a
                                             target="_blank" class="text-white"
                                             href="company/{{ formValue($model, 'slug') }}">
-                                            {{ __('message.view Jobs') }}</a> </strong></p>
+                                            {{ __('message.view_jobs') }}</a> </strong></p>
                                 <p><strong
-                                        class="badge bg-secondary badge-primary ">{{ __('message.company Description') }}:
+                                        class="badge bg-secondary badge-primary ">{{ __('message.company_description') }}:
                                     </strong>
                                     {{ formValue($model, 'description') }}</p>
 

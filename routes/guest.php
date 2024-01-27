@@ -14,6 +14,7 @@ Route::get('/', [WebController::class, 'index']);
 Route::get('/job/{id}/{job}', [WebController::class, 'show'])->name('job.show');
 Route::get('/company/{id}/{company}', [WebController::class, 'companyProfile'])->name('companyProfile');
 Route::get('/companies', [WebController::class, 'company'])->name('company');
+Route::get('/jobs/alljobs', [WebController::class, 'allJobs'])->name('alljobs');
 
 
 //Ajax Call

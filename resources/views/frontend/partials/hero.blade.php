@@ -16,7 +16,7 @@
                     </div>
                     <div class="col-md-3">
                         <input type="button" class="btn btn-search btn-primary btn-block"
-                            value={{ __('message.type Jobs') }}>
+                            value={{ __('message.type_jobs') }}>
                     </div>
                 </div>
                 {{-- <div class="row">

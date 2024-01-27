@@ -12,7 +12,7 @@
         </nav>
         <div class="create-item">
             <a href="/dashboard/category" class="theme-primary-btn btn btn-primary">
-                <i class="material-icons">arrow_back</i>&nbsp;{{ __('message.back to category') }}
+                <i class="material-icons">arrow_back</i>&nbsp;{{ __('message.back_to_category') }}
             </a>
         </div>
     </div>
