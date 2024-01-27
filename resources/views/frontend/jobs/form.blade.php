@@ -1,0 +1,227 @@
+@extends('layouts.main')
+
+@section('content')
+    <div style="height: 94px;"></div>
+
+    <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
+        <div class="container text-center">
+            <h1 class="mb-0" style="    color: #fff;
+      font-size: 2.5rem;">Create new Job</h1>
+            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('alljobs') }}">Jobs</a>
+                </span> <span><span class="sep m-0"> ></span> create</span></p>
+        </div>
+    </div>
+
+    <div class="site-section bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    @php
+                        $action = route('job.save', 0);
+                        if (!empty($aContentInfo->id)) {
+                            $action = route('job.save', $aContentInfo->id);
+                        }
+                        $extra = ['action' => $action, 'method' => 'post', 'enctype' => 'multipart/form-data'];
+                        echo SPS\Form::open($extra);
+                    @endphp
+                    @csrf
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>{{ __('message.create_new_job') }}</h3>
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="form-group">
+                                {!! SPS\Form::label(__('message.title'), 'title', true) !!}
+                                @php
+                                    $value = SPS\Form::value('title', $aContentInfo);
+                                    echo SPS\Form::input('title', $value, ['class' => 'form-control']);
+                                @endphp
+                                {!! SPS\Form::error($errors, 'title') !!}
+                            </div>
+                            <div class="form-group mt-3">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        {!! SPS\Form::label(__('message.position'), 'position', true) !!}
+                                        @php
+                                            $value = SPS\Form::value('position', $aContentInfo);
+                                            echo SPS\Form::input('position', $value, ['class' => 'form-control']);
+                                        @endphp
+                                        {!! SPS\Form::error($errors, 'position') !!}
+                                    </div>
+                                    <div class="col-md-6">
+                                        {!! SPS\Form::label(__('message.experience'), 'experience', true) !!}
+                                        @php
+                                            $value = SPS\Form::value('experience', $aContentInfo);
+                                            $extra = [
+                                                'type' => 'number',
+                                                'class' => 'form-control',
+                                            ];
+                                            echo SPS\Form::input('experience', $value, $extra);
+                                        @endphp
+                                        {!! SPS\Form::error($errors, 'experience') !!}
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="form-group mt-3">
+                                {!! SPS\Form::label(__('message.job_type'), 'type', true) !!}
+                                @php
+                                    $value = SPS\Form::value('type', $aContentInfo);
+                                    $aOption = [
+                                        'fulltime' => __('message.fulltime'),
+                                        'partime' => __('message.parttime'),
+                                        'remote' => __('message.remote'),
+                                    ];
+                                    $extra = ['class' => 'form-control form-select'];
+                                    echo SPS\Form::select('type', $aOption, $value, $extra);
+                                @endphp
+                            </div>
+
+                            <div class="form-group mt-3">
+                                {!! SPS\Form::label(__('message.category'), 'category_id', true) !!}
+                                @php
+                                    $value = SPS\Form::value('category_id', $aContentInfo);
+                                    $aOption = [];
+                                    foreach ($aCategory as $item) {
+                                        $aOption[$item->id] = $item->name;
+                                    }
+                                    $extra = [
+                                        'class' => 'form-control form-select',
+                                        'onchange' => 'getSubCategory(this.value,\'sub_category_id\')',
+                                    ];
+                                    echo SPS\Form::select('category_id', $aOption, $value, $extra);
+                                @endphp
+                                {!! SPS\Form::error($errors, 'category_id') !!}
+                            </div>
+
+                            <div class="form-group mt-3">
+                                {!! SPS\Form::label(__('message.sub_category'), 'sub_category_id', true) !!}
+                                @php
+                                    $value = SPS\Form::value('sub_category_id', $aContentInfo);
+                                    $aOption = [];
+                                    foreach ($aSubCategory as $item) {
+                                        $aOption[$item->id] = $item->name;
+                                    }
+                                    $extra = ['class' => 'form-control form-select'];
+                                    echo SPS\Form::select('sub_category_id', $aOption, $value, $extra);
+                                @endphp
+                                {!! SPS\Form::error($errors, 'sub_category_id') !!}
+                            </div>
+
+                            <div class="form-group mt-3">
+                                {!! SPS\Form::label(__('message.address'), 'address', true) !!}
+                                @php
+                                    $value = SPS\Form::value('address', $aContentInfo);
+                                    echo SPS\Form::input('address', $value, ['class' => 'form-control']);
+                                @endphp
+                                {!! SPS\Form::error($errors, 'address') !!}
+                            </div>
+
+                            <div class="form-group mt-3">
+                                {!! SPS\Form::label(__('message.role'), 'roles', true) !!}
+                                @php
+                                    $value = SPS\Form::value('roles', $aContentInfo);
+                                    echo SPS\Form::textarea('roles', $value, ['class' => 'form-control']);
+                                @endphp
+                                {!! SPS\Form::error($errors, 'roles') !!}
+                            </div>
+
+                            <div class="form-group mt-3">
+                                {!! SPS\Form::label(__('message.description'), 'description', true) !!}
+                                @php
+                                    $value = SPS\Form::value('description', $aContentInfo);
+                                    echo SPS\Form::textarea('description', $value, ['class' => 'form-control']);
+                                @endphp
+                                {!! SPS\Form::error($errors, 'description') !!}
+                            </div>
+
+                            <div class="form-group mt-3">
+                                {!! SPS\Form::label(__('message.number_of_vacancy'), 'number_of_vacancy', true) !!}
+                                @php
+                                    $value = SPS\Form::value('number_of_vacancy', $aContentInfo);
+                                    $extra = [
+                                        'type' => 'number',
+                                        'class' => 'form-control',
+                                    ];
+                                    echo SPS\Form::input('number_of_vacancy', $value, $extra);
+                                @endphp
+                                {!! SPS\Form::error($errors, 'number_of_vacancy') !!}
+                            </div>
+
+                            <div class="form-group mt-3">
+                                {!! SPS\Form::label(__('message.gender'), 'gender', true) !!}
+                                @php
+                                    $value = SPS\Form::value('gender', $aContentInfo);
+                                    $aOption = [
+                                        'any' => 'Any',
+                                        'male' => 'Male',
+                                        'female' => 'Female',
+                                    ];
+                                    $extra = ['class' => 'form-control form-select'];
+                                    echo SPS\Form::select('gender', $aOption, $value, $extra);
+                                @endphp
+                            </div>
+
+                            <div class="form-group mt-3">
+                                {!! SPS\Form::label(__('message.salary'), 'salary', true) !!}
+                                @php
+                                    $value = SPS\Form::value('salary', $aContentInfo);
+                                    $aOption = [
+                                        'negotiable' => 'Negotiable',
+                                        '2000-5000' => '2000-5000',
+                                        '5000-10000' => '5000-10000',
+                                        '10000-20000' => '10000-20000',
+                                        '50000-500000' => '50000-500000',
+                                        '600000 plus' => '600000 plus',
+                                    ];
+                                    $extra = ['class' => 'form-control form-select'];
+                                    echo SPS\Form::select('salary', $aOption, $value, $extra);
+                                @endphp
+                            </div>
+
+                            <div class="form-group mt-3">
+                                {!! SPS\Form::label(__('message.status'), 'status', true) !!}
+                                @php
+                                    $value = SPS\Form::value('status', $aContentInfo);
+                                    $aOption = [
+                                        '1' => 'Live',
+                                        '0' => 'Draft',
+                                    ];
+                                    $extra = ['class' => 'form-control form-select'];
+                                    echo SPS\Form::select('status', $aOption, $value, $extra);
+                                @endphp
+                            </div>
+
+                            <div class="form-group mt-3">
+                                {!! SPS\Form::label(__('message.job_apply_last_date'), 'last_date', true) !!}
+                                @php
+                                    $value = SPS\Form::value('last_date', $aContentInfo);
+                                    $extra = ['type' => 'date', 'class' => 'form-control'];
+                                    echo SPS\Form::input('last_date', $value, $extra);
+                                @endphp
+                                {!! SPS\Form::error($errors, 'last_date') !!}
+                            </div>
+
+                            <div class="form-group mt-3">
+                                <button class=" btn btn-dark" type="submit">{{ __('message.post_job') }}</button>
+                            </div>
+
+                            @if (Session::has('message'))
+                                <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
+                                    <strong>Wow great !</strong> {{ Session::get('message') }}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                        aria-label="Close"></button>
+                                </div>
+                            @endif
+
+                        </div>
+                    </div>
+                    {!! SPS\Form::close() !!}
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

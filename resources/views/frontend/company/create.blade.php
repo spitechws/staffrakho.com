@@ -34,7 +34,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="business_type">{{ __('message.type of Business') }}:<span
+                                    <label for="business_type">{{ __('message.type_of_business') }}:<span
                                             class="required">*</span></label>
                                     @php
                                         $htmlOptions = [

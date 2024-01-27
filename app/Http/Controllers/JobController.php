@@ -24,47 +24,50 @@ class JobController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function manage($id = 0)
     {
+        $model = Job::findOrFail($id);
+        $category_id = \SPS\Form::value('category_id', $model);
         $data['aCategory'] = Category::all();
-        $data['aSubCategory'] = [];
-        if (!empty($_POST['category_id']))
-        {
-            $data['aSubCategory'] = SubCategory::where('category_id', $_POST['category_id'])->get();
-        }
-
-        return view('frontend.jobs.create', $data);
+        $data['aContentInfo'] = $model;
+        $data['aSubCategory'] = SubCategory::where('category_id', $category_id)->get();
+        return view('frontend.jobs.form', $data);
     }
+
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(JobPostRequest $request)
+    public function save($id = 0)
     {
         $user_id = auth()->user()->id;
         $company = Company::where('user_id', $user_id)->first();
         $company_id = $company->id;
 
-        Job::create([
-            'user_id' => $user_id,
-            'company_id' => $company_id,
-            'title' => request('title'),
-            'slug' => Str::slug(request('title')),
-            'description' => request('description'),
-            'roles' => request('roles'),
-            'category_id' => request('category'),
-            'sub_category_id' => request('sub_category_id'),
-            'position' => request('position'),
-            'address' => request('address'),
-            'type' => request('type'),
-            'experience' => request('experience'),
-            'number_of_vacancy' => request('number_of_vacancy'),
-            'gender' => request('gender'),
-            'salary' => request('salary'),
-            'last_date' => request('last_date'),
-        ]);
-
-        return redirect(ROUTE_MY_JOBS)->with('success', 'Job posted Successfully.');
+        $model = Job::where(['user_id' => $user_id, 'company_id' => $company_id, 'id' => $id])->first();
+        $msg = 'Job updated Successfully.';
+        if (empty($model))
+        {
+            $model = new Job();
+            $model->user_id = $user_id;
+            $model->company_id = $company_id;
+            $msg = 'Job posted Successfully.';
+        }
+        $model->title = request('title');
+        $model->description = request('description');
+        $model->slug = Str::slug(request('title'));
+        $model->category_id = request('category_id');
+        $model->sub_category_id = request('sub_category_id');
+        $model->position = request('position');
+        $model->address = request('address');
+        $model->type = request('type');
+        $model->experience = request('experience');
+        $model->number_of_vacancy = request('number_of_vacancy');
+        $model->gender = request('gender');
+        $model->salary = request('salary');
+        $model->last_date = request('last_date');
+        $model->save();
+        return redirect(ROUTE_MY_JOBS)->with('success', $msg);
     }
 
     /**
@@ -76,21 +79,8 @@ class JobController extends Controller
         return view('frontend.jobs.myjobs', compact('jobs'));
     }
 
-    public function edit($id)
-    {
-        $job = Job::findOrFail($id);
-        return view('frontend.jobs.edit', compact('job'));
-    }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        $job = Job::findOrFail($id);
-        $job->update($request->all());
-        return redirect(ROUTE_MY_JOBS)->with('success', 'Job updated Successfully.');
-    }
+
 
     // Job applicant method
     public function applicant()

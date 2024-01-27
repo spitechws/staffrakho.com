@@ -44,7 +44,7 @@
                                                     <ul class="dropdown arrow-top">
 
                                                         @if (Auth::user()->user_type === 'employer')
-                                                            <li><a href="{{ route('job.create') }}">
+                                                            <li><a href="{{ route('job.manage', [0]) }}">
                                                                     {{ __('message.create new Job') }}
                                                                 </a>
                                                             </li>

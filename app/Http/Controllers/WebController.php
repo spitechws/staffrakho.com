@@ -18,6 +18,7 @@ class WebController extends Controller
     public function index()
     {
         $jobs = Job::latest()->limit(15)->where('status', 1)->get();
+        //dd($jobs);
         $companies = Company::inRandomOrder()->take(12)->get();
         $posts = Post::where('status', 1)->get();
         $testimonial = Testimonial::where('status', 1)->get()->first();
