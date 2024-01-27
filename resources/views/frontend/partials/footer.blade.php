@@ -5,7 +5,7 @@
         <div class="row">
             <div class="col-md-4">
                 <h3 class="footer-heading mb-4 text-white">{{ __('message.about') }}</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repellat quos rem ullam, placeat amet.</p>
+                {{ config('global.site_name') }}
                 <p><a href="#" class="btn btn-primary pill text-white px-4">{{ __('message.read_more') }}</a></p>
             </div>
             <div class="col-md-6">
