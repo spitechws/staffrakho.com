@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\AjaxController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EmailController;
@@ -8,7 +7,7 @@ use App\Http\Controllers\EmployerRegisterController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobController;
-use App\Http\Controllers\UserProfileController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -26,11 +25,16 @@ Route::get('/jobs/applications', [JobController::class, 'applicant'])->name('app
 Route::get('/jobs/toggle/{id}', [JobController::class, 'jobToggle'])->name('job.toggle');
 
 // user profile
-Route::get('/user/profile', [UserProfileController::class, 'index'])->name('user.profile')->middleware('seeker');
-Route::post('/user/profile/create', [UserProfileController::class, 'store'])->name('profile.create')->middleware('seeker');
-Route::post('/user/coverletter', [UserProfileController::class, 'coverletter'])->name('cover.letter')->middleware('seeker');
-Route::post('/user/resume', [UserProfileController::class, 'resume'])->name('resume')->middleware('seeker');
-Route::post('/user/avatar', [UserProfileController::class, 'avatar'])->name('avatar')->middleware('seeker');
+Route::middleware('seeker')->group(function ()
+{
+    Route::get('/user/saved-jobs', [UserController::class, 'savedJobs'])->name('user.saved_jobs');
+    Route::get('/user/profile', [UserController::class, 'index'])->name('user.profile');
+    Route::post('/user/profile/create', [UserController::class, 'store'])->name('profile.create');
+    Route::post('/user/coverletter', [UserController::class, 'coverletter'])->name('cover.letter');
+    Route::post('/user/resume', [UserController::class, 'resume'])->name('resume');
+    Route::post('/user/avatar', [UserController::class, 'avatar'])->name('avatar');
+});
+
 
 // Company
 

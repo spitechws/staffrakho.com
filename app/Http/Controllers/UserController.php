@@ -6,8 +6,9 @@ use App\Models\Profile;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
 
-class UserProfileController extends Controller
+class UserController extends Controller
 {
     public function __construct()
     {
@@ -21,7 +22,7 @@ class UserProfileController extends Controller
     {
         $model  = $user->seekerDetails();
         $data['model'] = $model;
-        return view('frontend.profile.index',$data);
+        return view('frontend.profile.index', $data);
     }
 
     /**
@@ -57,13 +58,15 @@ class UserProfileController extends Controller
             'cover_letter' => 'required|mimes:pdf|max:1024',
         ]);
 
-        try {
+        try
+        {
 
             // Retrieve the old Cv filename
             $oldCv = Profile::where('user_id', $user_id)->value('cover_letter');
 
             // Delete the old Cv file
-            if ($oldCv) {
+            if ($oldCv)
+            {
                 Storage::delete($oldCv);
             }
 
@@ -73,7 +76,9 @@ class UserProfileController extends Controller
             ]);
 
             return redirect()->back()->with('success', 'Cover Letter Successfully Updated.');
-        } catch (\Exception $e) {
+        }
+        catch (\Exception $e)
+        {
             return redirect()->back()->with('errors', 'Something goes wrong while uploading file!');
         }
     }
@@ -86,13 +91,15 @@ class UserProfileController extends Controller
             'resume' => 'required|mimes:pdf|max:1024',
         ]);
 
-        try {
+        try
+        {
 
             // Retrieve the old resume filename
             $oldResume = Profile::where('user_id', $user_id)->value('resume');
 
             // Delete the old resume file
-            if ($oldResume) {
+            if ($oldResume)
+            {
                 Storage::delete($oldResume);
             }
 
@@ -102,7 +109,9 @@ class UserProfileController extends Controller
             ]);
 
             return redirect()->back()->with('success', 'Resume Successfully Updated.');
-        } catch (\Exception $e) {
+        }
+        catch (\Exception $e)
+        {
             return redirect()->back()->with('errors', 'Something goes wrong while uploading file!');
         }
     }
@@ -115,17 +124,19 @@ class UserProfileController extends Controller
             'avatar' => 'required|mimes:jpeg,jpg,png|max:1024',
         ]);
 
-        if ($request->hasFile('avatar')) {
+        if ($request->hasFile('avatar'))
+        {
             $file = $request->file('avatar');
             $ext = $file->getClientOriginalExtension();
-            $filename = time().'.'.$ext;
+            $filename = time() . '.' . $ext;
 
             // Retrieve the old avatar filename
             $oldAvatar = Profile::where('user_id', $user_id)->value('avatar');
 
             // Delete the old avatar file
-            if (is_file(public_path('uploads/avatar/'.$oldAvatar))) {
-                unlink(public_path('uploads/avatar/'.$oldAvatar));
+            if (is_file(public_path('uploads/avatar/' . $oldAvatar)))
+            {
+                unlink(public_path('uploads/avatar/' . $oldAvatar));
             }
 
             $file->move('uploads/avatar/', $filename);
@@ -136,5 +147,11 @@ class UserProfileController extends Controller
 
             return redirect()->back()->with('success', 'Avatar updated...');
         }
+    }
+
+    public function savedJobs()
+    {
+        $jobs = Auth::user()->favorites;
+        return view('home', compact('jobs'));
     }
 }

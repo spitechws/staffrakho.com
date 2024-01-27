@@ -123,7 +123,7 @@
                     <div class="col-md-2"></div>
                     <div class="col-md-4">
                         <button class="theme-primary-btn btn btn-success"
-                            type="submit">{{ __('message.create post') }}</button>
+                            type="submit">{{ __('message.create_post') }}</button>
 
                     </div>
                 </div>

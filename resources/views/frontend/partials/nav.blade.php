@@ -66,7 +66,7 @@
                                                             <li><a href="{{ route('user.profile') }}">
                                                                     {{ __('message.profile') }}
                                                                 </a></li>
-                                                            <li><a href="{{ route('home') }}">
+                                                            <li><a href="{{ route('user.saved_jobs') }}">
                                                                     {{ __('message.saved_jobs') }}
                                                                 </a></li>
                                                         @endif

@@ -179,7 +179,7 @@ function titleMetaTags($title = '', $keywords = '')
     $twitter_image = '';
 
     $html = '<meta charset="UTF-8">';
-    $html .= '<meta name="viewport" content="width=device-width, initial-scale=1.0">';
+    $html .= '<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">';
     $html .= '<meta name="csrf-token" content="' . $csrf_token . '">';
     $html .= '<link rel="icon" href="' . $icon . '" type="image/x-icon">';
     $html .= '<link rel="shortcut icon" href="' . $icon . '" type="image/x-icon">';
