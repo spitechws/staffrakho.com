@@ -8,13 +8,13 @@ const BUSINESS_TYPES = [
 ];
 const SETTINGS = [
     'site_name' => 'Staff Rakho',
-    'about' => 'Staff Rakho',
-    'facebook' => '',
-    'instagram' => '',
-    'linkedin' => '',
-    'youtube' => '',
+    'about' => 'Staff Rakho" platform is useful for each and every businesses to grow through providing employers and job seekers',
+    'facebook' => 'https://www.facebook.com/profile.php?id=100093998520684',
+    'instagram' => 'https://instagram.com/staffrakho?igshid=MzRlODBiNWFlZA==',
+    'whatsapp' => '6263588143 , 7000857454',
+    'youtube' => 'https://youtube.com/@StaffRakho',
     'site_email' => 'info@staffrakho.com',
-    'site_contact' => ''
+    'site_contact' => '6263588143 , 7000857454'
 ];
 
 

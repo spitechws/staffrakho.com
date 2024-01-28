@@ -210,5 +210,6 @@ return [
     'share_job' => 'Share Job',
     'share_job_to_friend' => 'Send job to your friend.',
     'your_email' => 'Your friend email *',
-    'connect_with_us' => 'Connect with Us'
+    'connect_with_us' => 'Connect with Us',
+    'whatsapp' => 'WhatsApp'
 ];
