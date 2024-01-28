@@ -12,7 +12,7 @@ const SETTINGS = [
     'facebook' => '',
     'instagram' => '',
     'linkedin' => '',
-    'twitter' => '',
+    'youtube' => '',
     'site_email' => 'info@staffrakho.com',
     'site_contact' => ''
 ];
