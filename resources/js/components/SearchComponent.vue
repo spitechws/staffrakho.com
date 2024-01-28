@@ -8,32 +8,8 @@
             class="mr-3 form-control border px-4"
         />
 
-        <div
-            class="card-footer"
-            v-if="results.length"
-            style="
-                position: absolute;
-                z-index: 12;
-                width: 100%;
-                left: 0;
-                right: 0;
-                height: auto;
-                background: transparent;
-                /* border: 2px solid#ccc;
-                background: #fff; */
-            "
-        >
-            <div
-                class="list-group"
-                style="
-                    height: 350px !important;
-                    border: 1px solid#efefef;
-                    overflow: auto;
-                    -webkit-box-shadow: 4px 0 40px 0 rgba(0, 0, 0, 0.1);
-                    box-shadow: 4px 0 40px 0 rgba(0, 0, 0, 0.1);
-                    background: #fff;
-                "
-            >
+        <div class="card-footer search-list" v-if="results.length">
+            <div class="list-group search-list-inner">
                 <a
                     :href="'/job/' + result.id + '/' + result.slug + '/'"
                     class="list-group-item list-group-item-action"
@@ -42,7 +18,6 @@
                 >
                     <div class="d-flex w-100 justify-content-between">
                         <h5 class="mb-1">Job Title: {{ result.title }}</h5>
-                        <!-- <small>{{ result.created_at }}</small> -->
                     </div>
                     <small class="badge bg-success badge-primary"
                         >Job Position: {{ result.position }}</small

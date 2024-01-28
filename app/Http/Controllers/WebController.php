@@ -120,23 +120,24 @@ class WebController extends FrontendController
     public function allJobs(Request $request)
     {
         $data = $this->commonData();
-        $title = $request->get('title');
+        $keyword = $request->get('keyword');
         $type = $request->get('type');
-        $category = $request->get('category_id');
-        $address = $request->get('address');
+        $category_id = $request->get('category_id');
 
-        if ($title || $type || $category || $address)
+        if ($keyword || $type || $category_id)
         {
-            $data['jobs'] = Job::where('title', 'LIKE', '%' . $title . '%')
+            $data['jobs'] = Job::where('title', 'LIKE', '%' . $keyword . '%')
+                ->orWhere('position', 'like', '%' . $keyword . '%')
+                ->orWhere('address', 'like', '%' . $keyword . '%')
                 ->orWhere('type', $type)
-                ->orWhere('category_id', $category)
-                ->orWhere('address', $address)
+                ->orWhere('category_id', $category_id)
                 ->paginate(25);
         }
         else
         {
             $data['jobs'] = Job::latest()->paginate(25);
         }
+        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
         return view('frontend.jobs.alljobs', $data);
     }
 
@@ -154,11 +155,11 @@ class WebController extends FrontendController
     public function searchJobs(Request $request)
     {
         $keyword = $request->get('keyword');
-        $users = Job::where('title', 'like', '%' . $keyword . '%')
+        $jobs = Job::where('title', 'like', '%' . $keyword . '%')
             ->orWhere('position', 'like', '%' . $keyword . '%')
             ->orWhere('address', 'like', '%' . $keyword . '%')
             ->get();
-        return response()->json($users);
+        return response()->json($jobs);
     }
 
     public function employerRegister(Request $request)

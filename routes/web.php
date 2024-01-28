@@ -54,7 +54,7 @@ Route::post('/save/{id}', [FavoriteController::class, 'saveJob']);
 Route::post('/unsave/{id}', [FavoriteController::class, 'unSaveJob']);
 
 // Search route
-Route::get('/jobs/search', [JobController::class, 'searchJobs']);
+
 
 // Category route
 Route::get('/category/{id}/{slug}', [CategoryController::class, 'index'])->name('category.index');

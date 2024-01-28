@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\JobPostRequest;
+
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\Job;

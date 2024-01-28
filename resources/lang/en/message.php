@@ -198,4 +198,6 @@ return [
     'user_settings' => 'User Settings',
     'site_name' => 'Site Name',
     'site_logo' => 'Site Logo',
+    'administrator' => 'Administrator',
+    'find' => 'Find'
 ];
