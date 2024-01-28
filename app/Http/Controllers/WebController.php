@@ -2,28 +2,51 @@
 
 namespace App\Http\Controllers;
 
+use App\Custom\FrontendController;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\Job;
 use App\Models\Post;
 use App\Models\Testimonial;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use Throwable;
 
-class WebController extends Controller
+class WebController extends FrontendController
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $jobs = Job::latest()->limit(15)->where('status', 1)->get();
-        //dd($jobs);
-        $companies = Company::inRandomOrder()->take(12)->get();
-        $posts = Post::where('status', 1)->get();
-        $testimonial = Testimonial::where('status', 1)->get()->first();
-        $categories = Category::has('jobs')->where('status', 1)->get();
-        return view('welcome', compact('jobs', 'companies', 'categories', 'posts', 'testimonial'));
+        $data = $this->commonData();
+        $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
+        $data['companies'] = Company::inRandomOrder()->take(12)->get();
+        $data['posts'] = Post::where('status', 1)->get();
+        $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
+        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+        return view('welcome', $data);
+    }
+
+    public function aboutUs()
+    {
+        $data = $this->commonData();
+        return view('frontend.about', $data);
+    }
+
+    public function privacyPolicy()
+    {
+        $data = $this->commonData();
+        return view('frontend.privacy-policy', $data);
+    }
+
+    public function serviceTermsConditions()
+    {
+        $data = $this->commonData();
+        return view('frontend.terms-conditions', $data);
     }
 
     /**
@@ -31,6 +54,7 @@ class WebController extends Controller
      */
     public function companyProfile($id)
     {
+        $data = $this->commonData();
         $data['company'] = Company::where('id', $id)->first();
         return view('frontend.company.index', $data);
     }
@@ -40,9 +64,9 @@ class WebController extends Controller
      */
     public function company()
     {
-        $companies = Company::latest()->paginate(12);
-
-        return view('frontend.company.company', compact('companies'));
+        $data = $this->commonData();
+        $data['companies'] = Company::latest()->paginate(12);
+        return view('frontend.company.company', $data);
     }
 
     /**
@@ -50,9 +74,10 @@ class WebController extends Controller
      */
     public function show($id)
     {
-        $job = Job::find($id);
-        $jobRecommendation = $this->jobRecommendation($job);
-        return view('frontend.jobs.show', compact('job', 'jobRecommendation'));
+        $data = $this->commonData();
+        $data['job'] = Job::find($id);
+        $data['jobRecommendation'] = $this->jobRecommendation($data['job']);
+        return view('frontend.jobs.show', $data);
     }
 
     private function jobRecommendation($job)
@@ -94,6 +119,7 @@ class WebController extends Controller
      */
     public function allJobs(Request $request)
     {
+        $data = $this->commonData();
         $title = $request->get('title');
         $type = $request->get('type');
         $category = $request->get('category_id');
@@ -101,19 +127,17 @@ class WebController extends Controller
 
         if ($title || $type || $category || $address)
         {
-            $jobs = Job::where('title', 'LIKE', '%' . $title . '%')
+            $data['jobs'] = Job::where('title', 'LIKE', '%' . $title . '%')
                 ->orWhere('type', $type)
                 ->orWhere('category_id', $category)
                 ->orWhere('address', $address)
                 ->paginate(25);
-
-            return view('frontend.jobs.alljobs', compact('jobs'));
         }
         else
         {
-            $jobs = Job::latest()->paginate(25);
-            return view('frontend.jobs.alljobs', compact('jobs'));
+            $data['jobs'] = Job::latest()->paginate(25);
         }
+        return view('frontend.jobs.alljobs', $data);
     }
 
     /**
@@ -123,20 +147,63 @@ class WebController extends Controller
     {
         $jobId = Job::find($id);
         $jobId->users()->attach(Auth::user()->id);
-
         return redirect()->back()->with('message', 'Job applied Successfully.');
     }
 
     // Search Jobs in
     public function searchJobs(Request $request)
     {
-
         $keyword = $request->get('keyword');
         $users = Job::where('title', 'like', '%' . $keyword . '%')
             ->orWhere('position', 'like', '%' . $keyword . '%')
             ->orWhere('address', 'like', '%' . $keyword . '%')
             ->get();
-
         return response()->json($users);
+    }
+
+    public function employerRegister(Request $request)
+    {
+        $data = $this->commonData();
+        if ($request->method() == "POST")
+        {
+            $request->validate([
+                'email' => ['required', 'string', 'email'],
+                'cname' => 'required|unique:companies,cname|max:50',
+                'password' => ['required', 'string', 'min:8', 'confirmed'],
+            ], [
+                'cname.required' => 'The Company name field is required.',
+                'cname.unique' => 'The Company name has already been taken.',
+                'cname.max' => 'The Company name must not be greater than :max characters.',
+            ]);
+
+            $user = User::where(['email' => request('email')])->first();
+            if (empty($user))
+            {
+                $user = User::create([
+                    'email' => request('email'),
+                    'password' => Hash::make(request('password')),
+                    'user_type' => User::USER_TYPE_EMPLOYER,
+                    'status' => '1',
+                ]);
+                if (!empty($user->id))
+                {
+                    Company::create([
+                        'user_id' => $user->id,
+                        'cname' => request('cname'),
+                        'slug' => Str::slug(request('cname')),
+                    ]);
+                    $user->sendEmailVerificationNotification();
+                }
+                return redirect()->back()->with(
+                    'message',
+                    'A verification link is sent to your email. Please follow the link to verify it.'
+                );
+            }
+            else
+            {
+                return redirect()->back()->withInput()->withErrors(['error' => 'This email id is already registered']);
+            }
+        }
+        return view('auth.employer-register', $data);
     }
 }

@@ -48,7 +48,7 @@ return [
     'email_address' => 'ई-मेल एड्रेस',
     'confirm_password' => 'पासवर्ड की पुष्टि कीजिये',
     'company_name' => 'कंपनी का नाम',
-    'employer Register' => 'नियोक्ता रजिस्टर',
+    'employer_register' => 'नियोक्ता रजिस्टर',
     'register as Employer' => 'नियोक्ता के रूप में पंजीकरण करें',
     'reset_password' => 'पासवर्ड रीसेट',
     'job_seeker_register' => 'अकाउंट बनाए ',

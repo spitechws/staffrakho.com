@@ -19,11 +19,11 @@
                 <div class="col-md-8">
                     <div class="card">
                         <div class="card-header text-center">
-                            <h3 class="mt-1">{{ __('message.employer Register') }}</h3>
+                            <h3 class="mt-1">{{ __('message.employer_register') }}</h3>
                         </div>
 
                         <div class="card-body">
-                            <form method="POST" action="{{ route('empl.register') }}">
+                            <form method="POST" action="{{ route('employer.register') }}">
                                 @csrf
 
                                 <input type="hidden" id="user_type" name="user_type" value="employer">

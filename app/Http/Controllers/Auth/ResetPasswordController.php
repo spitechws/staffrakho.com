@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
+use App\Custom\FrontendController;
+use Illuminate\Http\Request;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\ResetsPasswords;
 
-class ResetPasswordController extends Controller
+class ResetPasswordController extends FrontendController
 {
     /*
     |--------------------------------------------------------------------------
@@ -27,4 +28,13 @@ class ResetPasswordController extends Controller
      * @var string
      */
     protected $redirectTo = RouteServiceProvider::HOME;
+
+    public function showResetForm(Request $request)
+    {
+        $data = $this->commonData();
+        $token = $request->route()->parameter('token');
+        $data['token'] = $token;
+        $data['email'] = $request->email;
+        return view('auth.passwords.reset')->with($data);
+    }
 }

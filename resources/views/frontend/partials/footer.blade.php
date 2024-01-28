@@ -13,22 +13,19 @@
                     <div class="col-md-6">
                         <h3 class="footer-heading mb-4 text-white">{{ __('message.quick_menu') }}</h3>
                         <ul class="list-unstyled">
-
-                            @foreach (App\Models\Category::has('jobs')->limit(5)->where('status', 1)->orderBy('name', 'desc')->get() as $cat)
-                                <li><a href="{{ route('category.index', [$cat->id, $cat->slug]) }}">{{ $cat->name }}
-                                        ({{ $cat->jobs->count() }})
-                                    </a></li>
-                            @endforeach
-
-
+                            <li><a href="{{ route('about_us') }}">{{ __('message.about_us') }}</a></li>
+                            <li><a href="{{ route('privacy_policy') }}">{{ __('message.privacy_policy') }}</a></li>
+                            <li><a
+                                    href="{{ route('service_terms_conditions') }}">{{ __('message.service_terms_conditions') }}</a>
+                            </li>
                         </ul>
                     </div>
                     <div class="col-md-6">
                         <h3 class="footer-heading mb-4 text-white">{{ __('message.categories') }}</h3>
                         <ul class="list-unstyled">
-                            @foreach (App\Models\Category::has('jobs')->limit(5)->where('status', 1)->orderBy('name', 'asc')->get() as $cat)
-                                <li><a href="{{ route('category.index', [$cat->id, $cat->slug]) }}">{{ $cat->name }}
-                                        ({{ $cat->jobs->count() }})
+                            @foreach ($categoryJobs as $cat)
+                                <li><a href="{{ route('category.index', [$cat->id, $cat->slug]) }}">
+                                        {{ $cat->name }}({{ $cat->jobs->count() }})
                                     </a></li>
                             @endforeach
                         </ul>

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Http\Controllers\Controller;
+use App\Custom\FrontendController;
 use App\Models\Profile;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
@@ -10,7 +10,7 @@ use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
-class RegisterController extends Controller
+class RegisterController extends FrontendController
 {
     /*
     |--------------------------------------------------------------------------
@@ -54,6 +54,12 @@ class RegisterController extends Controller
             'email' => VALIDATE_EMAIL . '|unique:users',
             'password' => VALIDATE_PASSWORD . '|confirmed',
         ]);
+    }
+
+    public function showRegistrationForm()
+    {
+        $data = $this->commonData();
+        return view('auth.register', $data);
     }
 
     /**
