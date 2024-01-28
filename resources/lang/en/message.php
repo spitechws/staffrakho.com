@@ -190,5 +190,12 @@ return [
     'update_job' => 'Update Job',
     'employer' => 'Employer',
     'category_jobs' => 'Category Jobs',
-    'job_posted_at' => 'Posted At'
+    'job_posted_at' => 'Posted At',
+    'about_us' => 'About Us',
+    'privacy_policy' => 'Privacy Policy',
+    'service_terms_conditions' => 'Service Terms & Conditions',
+    'site_settings' => 'Site Settings',
+    'user_settings' => 'User Settings',
+    'site_name' => 'Site Name',
+    'site_logo' => 'Site Logo',
 ];

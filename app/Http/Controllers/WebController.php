@@ -33,20 +33,20 @@ class WebController extends FrontendController
 
     public function aboutUs()
     {
-        $data = $this->commonData();
-        return view('frontend.about', $data);
+        $data = $this->commonData('about-us');
+        return view('cms', $data);
     }
 
     public function privacyPolicy()
     {
-        $data = $this->commonData();
-        return view('frontend.privacy-policy', $data);
+        $data = $this->commonData('privacy-policy');
+        return view('cms', $data);
     }
 
     public function serviceTermsConditions()
     {
-        $data = $this->commonData();
-        return view('frontend.terms-conditions', $data);
+        $data = $this->commonData('service-terms-and-conditions');
+        return view('cms', $data);
     }
 
     /**

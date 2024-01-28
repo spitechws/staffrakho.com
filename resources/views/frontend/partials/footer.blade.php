@@ -1,12 +1,11 @@
 <footer class="site-footer">
     <div class="container">
-
-
         <div class="row">
             <div class="col-md-4">
                 <h3 class="footer-heading mb-4 text-white">{{ __('message.about') }}</h3>
-                {{ config('global.site_name') }}
-                <p><a href="#" class="btn btn-primary pill text-white px-4">{{ __('message.read_more') }}</a></p>
+                {{ config('global.about') }}
+                <p><a href="{{ route('about_us') }}"
+                        class="btn btn-primary pill text-white px-4">{{ __('message.read_more') }}</a></p>
             </div>
             <div class="col-md-6">
                 <div class="row">
@@ -15,8 +14,10 @@
                         <ul class="list-unstyled">
                             <li><a href="{{ route('about_us') }}">{{ __('message.about_us') }}</a></li>
                             <li><a href="{{ route('privacy_policy') }}">{{ __('message.privacy_policy') }}</a></li>
-                            <li><a
-                                    href="{{ route('service_terms_conditions') }}">{{ __('message.service_terms_conditions') }}</a>
+                            <li>
+                                <a href="{{ route('service_terms_conditions') }}">
+                                    {{ __('message.service_terms_conditions') }}
+                                </a>
                             </li>
                         </ul>
                     </div>

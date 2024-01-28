@@ -13,3 +13,7 @@
 .hide {
     display: none !important;
 }
+.page-title {
+    color: #fff;
+    font-size: 2.5rem;
+}

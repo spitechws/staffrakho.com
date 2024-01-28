@@ -9,6 +9,7 @@ use App\Models\Company;
 use App\Models\Job;
 use App\Models\Post;
 use App\Models\Profile;
+use App\Models\Settings;
 use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -360,8 +361,14 @@ class DashboardController extends AdminController
     }
 
     // Setting method
-    public function settings()
+    public function settings(Request $request, Settings $model)
     {
-        return view('admin.settings.index');
+        if ($request->method() == 'POST')
+        {
+            $model->saveSettings($request->all());
+            return redirect('dashboard/settings')->with('success', 'Settings updated Successfully!');
+        }
+        $data['page_title'] = 'Settings';
+        return view('admin.settings.index', $data);
     }
 }

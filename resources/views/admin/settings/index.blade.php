@@ -9,13 +9,13 @@
                             href="#site-setting">{{ __('message.site_settings') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" id="profile-tab" data-toggle="tab" href="#account-setting" role="tab"
-                            aria-controls="profile" aria-selected="false">{{ __('message.account_settings') }}</a>
+                        <a class="nav-link" id="profile-tab" data-toggle="tab" href="#user-setting" role="tab"
+                            aria-controls="profile" aria-selected="false">{{ __('message.user_settings') }}</a>
                     </li>
                 </ul>
                 <div class="tab-content">
                     @include('admin.settings.site')
-                    @include('admin.settings.account')
+                    @include('admin.settings.user')
                 </div>
             </div>
         </div>

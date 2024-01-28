@@ -1,4 +1,4 @@
-<div class="tab-pane fade" id="account-setting" role="tabpanel" aria-labelledby="tab-account-setting">
+<div class="tab-pane fade" id="user-setting" role="tabpanel" aria-labelledby="tab-user-setting">
     <form action="">
 
         <div class="form-group row">

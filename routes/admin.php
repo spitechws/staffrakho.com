@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('admin')->prefix('dashboard')->group(function ()
 {
+    Route::post('/settings', [DashboardController::class, 'settings']);
     Route::get('/settings', [DashboardController::class, 'settings'])->name('dashboard.settings');
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/admins', [DashboardController::class, 'adminlist'])->name('dashboard.admin');

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Category;
 use App\Models\Role;
+use App\Models\Settings;
 use App\Models\SubCategory;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -17,6 +18,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+
+        //Settings
+        Settings::truncate();
+        foreach (SETTINGS as $key => $value)
+        {
+            $model = new Settings();
+            $model->name = $key;
+            $model->value = $value;
+            $model->save();
+        }
+
         //Super Admin
         Role::truncate();
         $adminRole = Role::create(['name' => 'admin']);
