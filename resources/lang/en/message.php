@@ -198,6 +198,15 @@ return [
     'user_settings' => 'User Settings',
     'site_name' => 'Site Name',
     'site_logo' => 'Site Logo',
+    'site_contact' => 'Site Contact',
+    'site_email' => 'Site Email',
+    'facebook' => 'Facebook',
+    'instagram' => 'Instagram',
+    'linkedin' => 'Linkedin',
+    'twitter' => 'Twitter',
     'administrator' => 'Administrator',
-    'find' => 'Find'
+    'find' => 'Find',
+    'share_job' => 'Share Job',
+    'share_job_to_friend' => 'Send job to your friend.',
+    'your_email' => 'Your friend email *',
 ];

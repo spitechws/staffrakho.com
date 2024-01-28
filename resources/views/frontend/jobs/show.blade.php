@@ -67,11 +67,15 @@
                             <div class="job-post-item-header d-flex align-items-center">
                                 <h2 class="mr-3 text-black h4">{{ $job->position }}</h2>
                                 <div class="badge-wrap">
-                                    <span
-                                        class="border border-warning text-warning py-2 px-4 rounded">{{ Str::ucfirst($job->type) }}</span>
-                                    <span class="border ml-3 bg-primary border-primary text-white py-2 px-4 rounded"><a
-                                            href="#"data-toggle="modal" data-target="#recomend-job-modal"><i
-                                                class="icon-envelope-o" style="font-size: 20px;color:#fff"></i></a></span>
+                                    <span class="border border-warning text-warning py-2 px-4 rounded">
+                                        {{ Str::ucfirst($job->type) }}
+                                    </span>
+                                    <span class="border ml-3 bg-primary border-primary text-white py-2 px-4 rounded"
+                                        title="{{ __('message.share_job') }}">
+                                        <a href="#"data-toggle="modal" data-target="#recomend-job-modal">
+                                            <i class="icon-envelope-o" style="font-size: 20px;color:#fff"></i>
+                                        </a>
+                                    </span>
                                 </div>
                             </div>
                             <div class="job-post-item-body d-block d-md-flex">
@@ -232,7 +236,7 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content pb-4">
                 <div class="modal-header mt-2 mb-2">
-                    <h5 class="modal-title" id="recomend-job-modal">{{ __('Send job to your friend.') }}</h5>
+                    <h5 class="modal-title" id="recomend-job-modal">{{ __('message.share_job_to_friend') }}</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -302,8 +306,9 @@
                                     </div>
                                 </div>
                                 <div class="row mb-2">
-                                    <label for="friend_email"
-                                        class="col-md-12 col-form-label text-md-start">{{ __('Your friend email *') }}</label>
+                                    <label for="friend_email" class="col-md-12 col-form-label text-md-start">
+                                        {{ __('message.your_email') }}
+                                    </label>
 
                                     <div class="col-md-12">
                                         <input id="friend_email" type="email"
@@ -322,7 +327,7 @@
                                 <div class="row mb-0">
                                     <div class="col-md-12 ">
                                         <button type="submit" class="btn btn-primary">
-                                            {{ __('Mail this job') }}
+                                            {{ __('message.share_job') }}
                                         </button>
 
 
