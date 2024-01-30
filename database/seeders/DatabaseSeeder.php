@@ -35,6 +35,7 @@ class DatabaseSeeder extends Seeder
         $admin = User::create([
             'name' => 'admin',
             'email' => 'superadmin@pronero.in',
+            'mobile' => '7828796979',
             'user_type' => User::USER_TYPE_ADMIN,
             'status' => '1',
             'password' => bcrypt('Meta@190712'),
