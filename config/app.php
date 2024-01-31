@@ -183,7 +183,7 @@ return [
     */
 
     'aliases' => Facade::defaultAliases()->merge([
-        'Html' => Spatie\Html\Facades\Html::class,
+        //'Html' => Spatie\Html\Facades\Html::class,
     ])->toArray(),
 
 ];

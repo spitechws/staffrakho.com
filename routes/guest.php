@@ -12,6 +12,7 @@ Auth::routes(['verify' => true]);
 //Web Routes
 Route::controller(WebController::class)->middleware('guest')->group(function ()
 {
+
     Route::get('/', 'index');
     Route::get('/about-us', 'aboutUs')->name('about_us');
     Route::get('/privacy-policy', 'privacyPolicy')->name('privacy_policy');

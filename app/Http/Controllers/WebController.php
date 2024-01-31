@@ -22,6 +22,7 @@ class WebController extends FrontendController
      */
     public function index()
     {
+
         $data = $this->commonData();
         $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
         $data['companies'] = Company::inRandomOrder()->take(12)->get();
