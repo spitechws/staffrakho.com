@@ -106,7 +106,7 @@
                                                             </button>
                                                         </div>
                                                         <div class="modal-body text-center">
-                                                            <h4> {{ __('message.do you want to move post Trash') }}?</h4>
+                                                            <h4> {{ __('message.do_you_want_to_move_post_trash') }}?</h4>
                                                         </div>
                                                         <form action="{{ route('adminPostDestroy') }}" method="POST">
                                                             @csrf

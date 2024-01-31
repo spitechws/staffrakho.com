@@ -59,7 +59,7 @@
             </div>
             <div class="form-group row">
                 <div class="col-md-2">
-                    <label for="file-input-logo">{{ 'message.upload post_thumbnail' }}:</label>
+                    <label for="file-input-logo">{{ 'message.upload_post_thumbnail' }}:</label>
                 </div>
                 <div class="col-md-4">
                     <div class="set_thumb">

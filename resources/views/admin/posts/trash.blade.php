@@ -93,7 +93,7 @@
                                                             </button>
                                                         </div>
                                                         <div class="modal-body text-center">
-                                                            <h4>{{ __('message.do you want to Delete post Permanantly') }}?
+                                                            <h4>{{ __('message.do_you_want_to_delete_post_Permanantly') }}?
                                                             </h4>
                                                         </div>
                                                         <form action="{{ route('adminPostDelPermanent') }}" method="POST">
