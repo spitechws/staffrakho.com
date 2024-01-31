@@ -1,88 +1,93 @@
 <?php
 
-use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Admin\CandidateController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EmployerController;
+use App\Http\Controllers\Admin\JobController;
+use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\TestimonialController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('admin')->prefix('dashboard')->group(function () {
+Route::middleware('admin')->prefix('dashboard')->group(function ()
+{
+    Route::post('/settings', [DashboardController::class, 'settings']);
+    Route::get('/settings', [DashboardController::class, 'settings'])->name('dashboard.settings');
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/admins', [DashboardController::class, 'adminlist'])->name('dashboard.admin');
-    Route::get('/job/show/{id}', [DashboardController::class, 'show'])->name('adminShow');
-    Route::get('/jobs', [DashboardController::class, 'getAllJobs'])->name('adminJobs');
-    Route::get('/job/create', [DashboardController::class, 'create'])->name('adminCreate');
-    Route::post('/job/create', [DashboardController::class, 'jobStore'])->name('adminJobStore');
-    Route::get('/job/edit/{id}', [DashboardController::class, 'edit'])->name('adminEdit');
-    Route::post('/job/edit/{id}', [DashboardController::class, 'update'])->name('adminUpdate');
-    Route::get('/job/featured/{id}', [DashboardController::class, 'jobFetureToggle'])->name('adminJobFeatureToggle');
-    Route::get('/job/toggle/{id}', [DashboardController::class, 'jobToggle'])->name('adminJobToggle');
 
-    Route::get('/job/trash', [DashboardController::class, 'jobTrash'])->name('adminJobTrash');
-    Route::get('/job/trash/{id}', [DashboardController::class, 'jobRestore'])->name('adminJobRestore');
-    Route::post('/job/delete', [DashboardController::class, 'destroy'])->name('adminDelete');
+    Route::prefix('category')->group(function ()
+    {
+        // All Categroy
+        Route::get('/', [CategoryController::class, 'index'])->name('adminCategory');
+        Route::get('/create', [CategoryController::class, 'categoryCreate'])->name('adminCatCreate');
+        Route::post('/create', [CategoryController::class, 'categoryStore'])->name('adminCatStore');
+        Route::get('/toggle/{id}', [CategoryController::class, 'categoryToggle'])->name('adminCatToggle');
+        Route::get('/edit/{id}', [CategoryController::class, 'editCategory'])->name('adminEditCat');
+        Route::post('/edit/{id}', [CategoryController::class, 'updateCategory'])->name('adminCatUpdate');
+        Route::post('/delete/{id}', [CategoryController::class, 'destroyCategory'])->name('adminCatDelete');
+    });
 
-    Route::post('/job/trash/permanant', [DashboardController::class, 'jobDeletePermanantly'])->name('adminJobDelPermanent');
-    // All Candidates
-    Route::get('/candidates', [DashboardController::class, 'getAllCatedidates'])->name('adminCandidates');
-    Route::get('/candidate/toggle/{id}', [DashboardController::class, 'candidateToggle'])->name('adminCanToggle');
+    Route::prefix('job')->group(function ()
+    {
+        Route::get('/show/{id}', [JobController::class, 'show'])->name('adminShow');
+        Route::get('/', [JobController::class, 'index'])->name('adminJobs');
+        Route::get('/create', [JobController::class, 'create'])->name('adminCreate');
+        Route::post('/create', [JobController::class, 'jobStore'])->name('adminJobStore');
+        Route::get('/edit/{id}', [JobController::class, 'edit'])->name('adminEdit');
+        Route::post('/edit/{id}', [JobController::class, 'update'])->name('adminUpdate');
+        Route::get('/featured/{id}', [JobController::class, 'jobFetureToggle'])->name('adminJobFeatureToggle');
+        Route::get('/toggle/{id}', [JobController::class, 'jobToggle'])->name('adminJobToggle');
 
-    Route::get('/candidate/edit/{id}', [DashboardController::class, 'editCandidate'])->name('adminEditCan');
-    Route::post('/candidate/edit/{id}', [DashboardController::class, 'updateCandidate'])->name('adminCanUpdate');
+        Route::get('/trash', [JobController::class, 'jobTrash'])->name('adminJobTrash');
+        Route::get('/trash/{id}', [JobController::class, 'jobRestore'])->name('adminJobRestore');
+        Route::post('/delete', [JobController::class, 'destroy'])->name('adminDelete');
 
-    Route::post('/candidate/delete/{id}', [DashboardController::class, 'destroyCandidate'])->name('adminCanDelete');
+        Route::post('/trash/permanant', [JobController::class, 'jobDeletePermanantly'])->name('adminJobDelPermanent');
+    });
 
-    // All Employer
-    Route::get('/employers', [DashboardController::class, 'getEmployers'])->name('adminEmployers');
-    Route::get('/employer/toggle/{id}', [DashboardController::class, 'employerToggle'])->name('employerToggle');
+    Route::prefix('employer')->group(function ()
+    {
+        Route::get('/', [EmployerController::class, 'index'])->name('adminEmployers');
+        Route::get('/toggle/{id}', [EmployerController::class, 'employerToggle'])->name('employerToggle');
+        Route::get('/edit/{id}', [EmployerController::class, 'editEmployer'])->name('adminEditEmp');
+        Route::post('/edit/{id}', [EmployerController::class, 'updateEmployer'])->name('adminEmpUpdate');
+        Route::post('/delete', [EmployerController::class, 'destroyEmployer'])->name('adminEmpDelete');
+    });
 
-    Route::get('/employer/edit/{id}', [DashboardController::class, 'editEmployer'])->name('adminEditEmp');
-    Route::post('/employer/edit/{id}', [DashboardController::class, 'updateEmployer'])->name('adminEmpUpdate');
+    Route::prefix('candidate')->group(function ()
+    {
+        Route::get('/', [CandidateController::class, 'index'])->name('adminCandidates');
+        Route::get('/toggle/{id}', [DashboardController::class, 'candidateToggle'])->name('adminCanToggle');
+        Route::get('/edit/{id}', [DashboardController::class, 'editCandidate'])->name('adminEditCan');
+        Route::post('/edit/{id}', [DashboardController::class, 'updateCandidate'])->name('adminCanUpdate');
+        Route::post('/delete/{id}', [DashboardController::class, 'destroyCandidate'])->name('adminCanDelete');
+    });
 
-    Route::post('/employer/delete', [DashboardController::class, 'destroyEmployer'])->name('adminEmpDelete');
-    // All Categroy
-    Route::get('/category', [DashboardController::class, 'getAllCategory'])->name('adminCategory');
-    Route::get('/category/create', [DashboardController::class, 'categoryCreate'])->name('adminCatCreate');
-    Route::post('/category/create', [DashboardController::class, 'categoryStore'])->name('adminCatStore');
-    Route::get('/category/toggle/{id}', [DashboardController::class, 'categoryToggle'])->name('adminCatToggle');
-    Route::get('/category/edit/{id}', [DashboardController::class, 'editCategory'])->name('adminEditCat');
-    Route::post('/category/edit/{id}', [DashboardController::class, 'updateCategory'])->name('adminCatUpdate');
-    Route::post('/category/delete/{id}', [DashboardController::class, 'destroyCategory'])->name('adminCatDelete');
+    Route::prefix('post')->group(function ()
+    {
+        Route::get('/', [PostController::class, 'index'])->name('adminPosts');
+        Route::get('/create', [PostController::class, 'postCreate'])->name('adminPostCreate');
+        Route::post('/create', [PostController::class, 'postStore'])->name('adminPostStore');
+        Route::post('/destroy', [PostController::class, 'postDestroy'])->name('adminPostDestroy');
+        Route::get('/edit/{id}', [PostController::class, 'editPost'])->name('adminPostEdit');
+        Route::post('/edit/{id}', [PostController::class, 'updatePost'])->name('adminPostUpdate');
+        Route::get('/show/{id}', [PostController::class, 'showPost'])->name('adminPostShow');
+        Route::get('/trash', [PostController::class, 'postTrash'])->name('adminPostTrash');
+        Route::get('/trash/{id}', [PostController::class, 'postRestore'])->name('adminPostRestore');
+        Route::post('/trash/permanant', [PostController::class, 'deletePermanantly'])->name('adminPostDelPermanent');
+        Route::get('/toggle/{id}', [PostController::class, 'postToggle'])->name('adminPostToggle');
+        Route::get('/{id}/{slug}', [PostController::class, 'readPost'])->name('adminPostRead');
+    });
 
-    // All Categroy
-    Route::get('/category', [DashboardController::class, 'getAllCategory'])->name('adminCategory');
-    Route::get('/category/create', [DashboardController::class, 'categoryCreate'])->name('adminCatCreate');
-    Route::post('/category/create', [DashboardController::class, 'categoryStore'])->name('adminCatStore');
-    Route::get('/category/toggle/{id}', [DashboardController::class, 'categoryToggle'])->name('adminCatToggle');
-    Route::get('/category/edit/{id}', [DashboardController::class, 'editCategory'])->name('adminEditCat');
-    Route::post('/category/edit/{id}', [DashboardController::class, 'updateCategory'])->name('adminCatUpdate');
-    Route::post('/category/delete/{id}', [DashboardController::class, 'destroyCategory'])->name('adminCatDelete');
-    // Posts Route
-    Route::get('/posts', [DashboardController::class, 'getAllPosts'])->name('adminPosts');
-    Route::get('/post/create', [DashboardController::class, 'postCreate'])->name('adminPostCreate');
-    Route::post('/post/create', [DashboardController::class, 'postStore'])->name('adminPostStore');
-    Route::post('/post/destroy', [DashboardController::class, 'postDestroy'])->name('adminPostDestroy');
-    Route::get('/post/edit/{id}', [DashboardController::class, 'editPost'])->name('adminPostEdit');
-    Route::post('/post/edit/{id}', [DashboardController::class, 'updatePost'])->name('adminPostUpdate');
-    Route::get('/post/show/{id}', [DashboardController::class, 'showPost'])->name('adminPostShow');
-
-    Route::get('/post/trash', [DashboardController::class, 'postTrash'])->name('adminPostTrash');
-    Route::get('/post/trash/{id}', [DashboardController::class, 'postRestore'])->name('adminPostRestore');
-
-    Route::post('/post/trash/permanant', [DashboardController::class, 'postDeletePermanantly'])->name('adminPostDelPermanent');
-
-    Route::get('/post/toggle/{id}', [DashboardController::class, 'postToggle'])->name('adminPostToggle');
-
-    // Testimonial Route
-    Route::get('/testimonials', [DashboardController::class, 'testimonials'])->name('adminTestimonials');
-    Route::get('/testimonial/create', [DashboardController::class, 'testimonialCreate'])->name('adminTestimonial');
-    Route::post('/testimonial/create', [DashboardController::class, 'testimoniStore'])->name('adminTestimoniStore');
-
-    Route::get('/testimonial/toggle/{id}', [DashboardController::class, 'testimoniToggle'])->name('adminTestiToggle');
-    Route::get('/testimonial/edit/{id}', [DashboardController::class, 'editTestimoni'])->name('adminTestiEdit');
-    Route::post('/testimonial/edit/{id}', [DashboardController::class, 'updateTestimoni'])->name('adminTestiUpdate');
-    Route::post('/testimonial/delete/{id}', [DashboardController::class, 'destroyTestimoni'])->name('adminTestiDelete');
-
-    // Setting route
-    Route::get('/settings', [DashboardController::class, 'settings'])->name('dashboard.settings');
+    Route::prefix('testimonial')->group(function ()
+    {
+        Route::get('/', [TestimonialController::class, 'index'])->name('adminTestimonials');
+        Route::get('/create', [TestimonialController::class, 'testimonialCreate'])->name('adminTestimonial');
+        Route::post('/create', [TestimonialController::class, 'testimoniStore'])->name('adminTestimoniStore');
+        Route::get('/toggle/{id}', [TestimonialController::class, 'testimoniToggle'])->name('adminTestiToggle');
+        Route::get('/edit/{id}', [TestimonialController::class, 'editTestimoni'])->name('adminTestiEdit');
+        Route::post('/edit/{id}', [TestimonialController::class, 'updateTestimoni'])->name('adminTestiUpdate');
+        Route::post('/delete/{id}', [TestimonialController::class, 'destroyTestimoni'])->name('adminTestiDelete');
+    });
 });
-
-// Single post route
-Route::get('/post/{id}/{slug}', [DashboardController::class, 'readPost'])->name('adminPostRead');

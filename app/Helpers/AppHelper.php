@@ -93,9 +93,31 @@ function deleteMedia($uploads_file_path)
  *
  * @return void
  */
-function showImage(string $img_name, array $attributes = [], bool $is_responsive = false, $show_path = 0)
+function showImage(string $img_name = null, array $attributes = [], bool $is_responsive = false, $show_path = 0)
 {
+    $noImage = 'common/images/no-image.jpg';
     $attr = '';
+    if ($img_name)
+    {
+        $file_path = public_path($img_name);
+        if ($show_path)
+        {
+            echo $file_path;
+        }
+        if (!file_exists($file_path) || is_dir($file_path))
+        {
+            $src = url($noImage);
+        }
+        else
+        {
+            $src = uploadedFileUrl($img_name);
+        }
+    }
+    else
+    {
+        $src = url($noImage);
+    }
+
     if (is_array($attributes))
     {
         if (empty($attributes['class']))
@@ -119,21 +141,6 @@ function showImage(string $img_name, array $attributes = [], bool $is_responsive
             $attr .= $prop . '="' . $value . '"';
         }
     }
-
-    $file_path = public_path($img_name);
-    if ($show_path)
-    {
-        echo $file_path;
-    }
-    if (!file_exists($file_path) || is_dir($file_path))
-    {
-        $src = url('common/images/no-image.jpg');
-    }
-    else
-    {
-        $src = uploadedFileUrl($img_name);
-    }
-
     $html = '<img src="' . $src . '"  ' . $attr . '/>';
 
     echo $html;
@@ -163,7 +170,7 @@ function titleMetaTags($title = '', $keywords = '')
 {
     $title = ($title) ? $title : config('app.name');
     $csrf_token = csrf_token();
-    $icon = '';
+    $icon = asset('common/images/logo.jpeg');
     $description = '';
     $author = config('app.name');
     $robots = 'index, follow';
@@ -179,7 +186,7 @@ function titleMetaTags($title = '', $keywords = '')
     $twitter_image = '';
 
     $html = '<meta charset="UTF-8">';
-    $html .= '<meta name="viewport" content="width=device-width, initial-scale=1.0">';
+    $html .= '<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">';
     $html .= '<meta name="csrf-token" content="' . $csrf_token . '">';
     $html .= '<link rel="icon" href="' . $icon . '" type="image/x-icon">';
     $html .= '<link rel="shortcut icon" href="' . $icon . '" type="image/x-icon">';

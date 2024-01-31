@@ -1,52 +1,54 @@
 <footer class="site-footer">
     <div class="container">
-
-
         <div class="row">
-            <div class="col-md-4">
-                <h3 class="footer-heading mb-4 text-white">{{__('message.about')}}</h3>
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Repellat quos rem ullam, placeat amet.</p>
-                <p><a href="#" class="btn btn-primary pill text-white px-4">{{__('message.read_more')}}</a></p>
+            <div class="col-md-3">
+                <h3 class="footer-heading mb-4 text-white">{{ __('message.about') }}</h3>
+                {{ config('global.about') }}
+                <p><a href="{{ route('about_us') }}"
+                        class="btn btn-primary pill text-white px-4">{{ __('message.read_more') }}</a></p>
             </div>
-            <div class="col-md-6">
-                <div class="row">
-                    <div class="col-md-6">
-                        <h3 class="footer-heading mb-4 text-white">{{__('message.quick_menu')}}</h3>
-                        <ul class="list-unstyled">
-
-                            @foreach (App\Models\Category::has('jobs')->limit(5)->where('status', 1)->orderBy('name', 'desc')->get() as $cat)
-                                <li><a href="{{ route('category.index', [$cat->id, $cat->slug]) }}">{{ $cat->name }}
-                                        ({{ $cat->jobs->count() }})
-                                    </a></li>
-                            @endforeach
-
-
-                        </ul>
-                    </div>
-                    <div class="col-md-6">
-                        <h3 class="footer-heading mb-4 text-white">{{__('message.categories')}}</h3>
-                        <ul class="list-unstyled">
-                            @foreach (App\Models\Category::has('jobs')->limit(5)->where('status', 1)->orderBy('name', 'asc')->get() as $cat)
-                                <li><a href="{{ route('category.index', [$cat->id, $cat->slug]) }}">{{ $cat->name }}
-                                        ({{ $cat->jobs->count() }})
-                                    </a></li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </div>
+            <div class="col-md-3">
+                <h3 class="footer-heading mb-4 text-white">{{ __('message.quick_menu') }}</h3>
+                <ul class="list-unstyled">
+                    <li><a href="{{ route('about_us') }}">{{ __('message.about_us') }}</a></li>
+                    <li><a href="{{ route('privacy_policy') }}">{{ __('message.privacy_policy') }}</a></li>
+                    <li>
+                        <a href="{{ route('service_terms_conditions') }}">
+                            {{ __('message.service_terms_conditions') }}
+                        </a>
+                    </li>
+                </ul>
             </div>
-
-
-            <div class="col-md-2">
+            <div class="col-md-3">
+                <h3 class="footer-heading mb-4 text-white">{{ __('message.categories') }}</h3>
+                <ul class="list-unstyled">
+                    @php
+                        $categoryJobs = App\Models\Category::has('jobs')
+                            ->limit(5)
+                            ->where('status', 1)
+                            ->orderBy('name', 'asc')
+                            ->get();
+                    @endphp
+                    @foreach ($categoryJobs as $cat)
+                        <li><a href="{{ route('category.index', [$cat->id, $cat->slug]) }}">
+                                {{ $cat->name }}({{ $cat->jobs->count() }})
+                            </a></li>
+                    @endforeach
+                </ul>
+            </div>
+            <div class="col-md-3">
                 <div class="col-md-12">
-                    <h3 class="footer-heading mb-4 text-white">{{__('message.social_Icons')}}</h3>
+                    <h3 class="footer-heading mb-4 text-white">{{ __('message.connect_with_us') }}</h3>
                 </div>
                 <div class="col-md-12">
                     <p>
-                        <a href="#" class="pb-2 pr-2 pl-0"><span class="icon-facebook"></span></a>
-                        <a href="#" class="p-2"><span class="icon-twitter"></span></a>
-                        <a href="#" class="p-2"><span class="icon-instagram"></span></a>
-                        <a href="#" class="p-2"><span class="icon-vimeo"></span></a>
+                        <a href="{{ config('global.facebook') }}" class="pb-2 pr-2 pl-0"><span
+                                class="icon-facebook"></span></a>
+                        <a href="{{ config('global.linkedin') }}" class="p-2"><span
+                                class="icon-linkedin"></span></a>
+                        <a href="{{ config('global.instagram') }}" class="p-2"><span
+                                class="icon-instagram"></span></a>
+                        <a href="{{ config('global.youtube') }}" class="p-2"><span class="icon-youtube"></span></a>
 
                     </p>
                 </div>
@@ -55,10 +57,10 @@
         <div class="row pt-5 mt-5 text-center">
             <div class="col-md-12">
                 <p>
-                    Copyright &copy;
+                    {{ __('message.copyright') }} &copy;
                     <script>
                         document.write(new Date().getFullYear());
-                    </script> All Rights Reserved
+                    </script> {{ __('message.all_rights_reserved') }}
                 </p>
             </div>
         </div>

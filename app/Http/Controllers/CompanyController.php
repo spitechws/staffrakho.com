@@ -13,16 +13,7 @@ class CompanyController extends Controller
 {
     public function __construct()
     {
-        $this->middleware(['employer', 'verified'], ['except' => ['index', 'company']]);
-    }
-
-    /**
-     * Display a listing of the resource.
-     */
-    public function index($id)
-    {
-        $data['company'] = Company::where('user_id', $id)->get();
-        return view('frontend.company.index', $data);
+        $this->middleware(['employer', 'verified']);
     }
 
     /**
@@ -50,7 +41,7 @@ class CompanyController extends Controller
 
         $request->validate([
             'address' => 'required|min:20|max:450',
-            'phone' => 'required|digits:11',
+            'phone' => 'required|digits:10',
             'website' => 'required',
             'slogan' => 'required|min:10|max:100',
             'description' => 'required|min:100|max:4000',
@@ -109,15 +100,5 @@ class CompanyController extends Controller
 
             return redirect()->back()->with('banner', 'Logo updated...');
         }
-    }
-
-    /**
-     * Compnay metod
-     */
-    public function company()
-    {
-        $companies = Company::latest()->paginate(12);
-
-        return view('frontend.company.company', compact('companies'));
     }
 }

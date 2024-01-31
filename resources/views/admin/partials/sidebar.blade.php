@@ -1,26 +1,46 @@
-
 <!--====== Start Left Sidebar Section======-->
 <section id="left-sidebar-area">
-  <!--   Left Sidebar  -->
-        <div id="left-sidebar-section">
+    <!--   Left Sidebar  -->
+    <div id="left-sidebar-section">
 
-          
-            <aside>
-              <div class="left-sidebar" id="wrapper-sidebar">
+
+        <aside>
+            <div class="left-sidebar" id="wrapper-sidebar">
                 <ul>
-                  <li><a class="{{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ url('/dashboard') }}"><i class="material-icons">home</i>{{__('message.dashboard')}}</a></li>
-                  <li><a  class="{{ request()->routeIs('adminEmployers') || request()->routeIs('adminEditEmp') ? 'active' : '' }}" href="{{ url('/dashboard/employers') }}"><i class="material-icons">supervisor_account</i>{{__('message.employers')}}</a></li>
-                  <li><a  class="{{request()->routeIs('adminCanTrash') || request()->routeIs('adminEditCan') || request()->routeIs('adminCandidates') ? 'active' : '' }}" href="{{ url('/dashboard/candidates') }}"><i class="material-icons">person</i>{{__('message.candidates')}}</a></li>
-                  <li><a class="{{  request()->routeIs('adminTestiEdit') || request()->routeIs('adminTestimonial') || request()->routeIs('adminTestimonials') ? 'active' : '' }}" href="{{ route('adminTestimonials') }}"><i class="material-icons">comment</i>{{__('message.testimonial')}}</a></li>
-                  <li><a class="{{ request()->routeIs('adminEditCat') || request()->routeIs('adminCategory')? 'active' : '' }}" href="{{ route('adminCategory') }}"><i class="material-icons">format_align_center</i>{{__('message.category')}}</a></li>
-                  <li><a class="{{ request()->routeIs('adminPostCreate') || request()->routeIs('adminPosts') || request()->routeIs('adminPostEdit') || request()->routeIs('adminPostShow') || request()->routeIs('adminPostTrash') ? 'active' : '' }}" href="{{ url('/dashboard/posts') }}"><i class="material-icons">collections</i>Posts</a></li>
-                  <li><a class="{{  request()->routeIs('adminShow') || request()->routeIs('adminEdit') || request()->routeIs('adminJobTrash') || request()->routeIs('adminJobs') || request()->routeIs('adminEdit') || request()->routeIs('adminShow') || request()->routeIs('adminCreate')   ? 'active' : '' }}" href="{{ url('/dashboard/jobs') }}"><i class="material-icons">business_center</i>{{__('message.jobs')}}</a></li>
-         
-                  <li><a class="{{  request()->routeIs('dashboard.settings')   ? 'active' : '' }}" href="{{ route('dashboard.settings') }}"><i class="material-icons">settings</i>General Settings</a></li>
-                  </ul>
-              </div>  
-            </aside>
-        </div>
-  <!--   Left Sidebar  -->
-  </section>
+                    <li>
+                        <a class="{{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ url('/dashboard') }}">
+                            <i class="material-icons">home</i>{{ __('message.dashboard') }}</a>
+                    </li>
+                    <li>
+                        <a class="{{ request()->routeIs('adminEmployers') || request()->routeIs('adminEditEmp') ? 'active' : '' }}"
+                            href="{{ url(ROUTE_EMPLOYER) }}">
+                            <i class="material-icons">supervisor_account</i>{{ __('message.employers') }}</a>
+                    </li>
+                    <li><a class="{{ request()->routeIs('adminCanTrash') || request()->routeIs('adminEditCan') || request()->routeIs('adminCandidates') ? 'active' : '' }}"
+                            href="{{ url(ROUTE_CANDIDATE) }}"><i
+                                class="material-icons">person</i>{{ __('message.candidate') }}</a></li>
+                    <li><a class="{{ request()->routeIs('adminTestiEdit') || request()->routeIs('adminTestimonial') || request()->routeIs('adminTestimonials') ? 'active' : '' }}"
+                            href="{{ route('adminTestimonials') }}"><i
+                                class="material-icons">comment</i>{{ __('message.testimonial') }}</a></li>
+                    <li><a class="{{ request()->routeIs('adminEditCat') || request()->routeIs('adminCategory') ? 'active' : '' }}"
+                            href="{{ route('adminCategory') }}"><i
+                                class="material-icons">format_align_center</i>{{ __('message.category') }}</a></li>
+                    <li><a class="{{ request()->routeIs('adminPostCreate') || request()->routeIs('adminPosts') || request()->routeIs('adminPostEdit') || request()->routeIs('adminPostShow') || request()->routeIs('adminPostTrash') ? 'active' : '' }}"
+                            href="{{ url(ROUTE_POST) }}"><i class="material-icons">collections</i>Posts</a>
+                    </li>
+                    <li>
+                        <a class="{{ request()->routeIs('adminShow') || request()->routeIs('adminEdit') || request()->routeIs('adminJobTrash') || request()->routeIs('adminJobs') || request()->routeIs('adminEdit') || request()->routeIs('adminShow') || request()->routeIs('adminCreate') ? 'active' : '' }}"
+                            href="{{ url('/dashboard/job') }}"><i
+                                class="material-icons">business_center</i>{{ __('message.jobs') }}</a>
+                    </li>
+
+                    <li><a class="{{ request()->routeIs('dashboard.settings') ? 'active' : '' }}"
+                            href="{{ route('dashboard.settings') }}"><i class="material-icons">settings</i>General
+                            Settings</a></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+    <!--   Left Sidebar  -->
+</section>
 <!--====== End Left Sidebar Section======-->

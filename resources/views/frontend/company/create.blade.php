@@ -6,7 +6,8 @@
     <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
         <div class="container text-center">
             <h1 class="mb-0" style="color: #fff;font-size: 2.5rem;">{{ __('message.profile') }}</h1>
-            <p class="mb-0 unit-6"><a href="/">{{ __('message.home') }}</a> <span class="sep"> > <a href="{{ route('alljobs') }}">{{ __('message.jobs') }}</a>
+            <p class="mb-0 unit-6"><a href="/">{{ __('message.home') }}</a> <span class="sep"> > <a
+                        href="{{ route('alljobs') }}">{{ __('message.jobs') }}</a>
                 </span> <span><span class="sep m-0"> ></span> {{ formValue($model, 'cname') }}</span></p>
         </div>
     </div>
@@ -20,7 +21,7 @@
                     <div class="card bg-white">
                         <div class="card-header">
                             {{ __('message.update_company_profile') }}
-                           
+
                         </div>
                         <div class="card-body">
                             <form action="{{ route('company.store') }}" method="POST">
@@ -33,7 +34,8 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="business_type">{{ __('message.type of Business') }}:<span class="required">*</span></label>
+                                    <label for="business_type">{{ __('message.type_of_business') }}:<span
+                                            class="required">*</span></label>
                                     @php
                                         $htmlOptions = [
                                             'class' => 'form-control form-select',
@@ -68,7 +70,8 @@
                                 <div class="form-group mt-3">
                                     <div class="row">
                                         <div class="col-md-6 col-12">
-                                            <label for="city_id">{{ __('message.city') }}:<span class="required">*</span></label>
+                                            <label for="city_id">{{ __('message.city') }}:<span
+                                                    class="required">*</span></label>
                                             @php
                                                 foreach ($aCity as $item) {
                                                     $aOptions[$item->id] = $item->city_name;
@@ -80,7 +83,8 @@
                                             @endphp
                                         </div>
                                         <div class="col-md-6 col-12">
-                                            <label for="zip">{{ __('message.zip_Code') }}<span class="required">*</span></label>
+                                            <label for="zip">{{ __('message.zip Code') }}<span
+                                                    class="required">*</span></label>
                                             <input type="text" class="form-control" name="zip"
                                                 value="{{ formValue($model, 'zip') }}">
                                             {{ formError($errors, 'zip') }}
@@ -104,7 +108,8 @@
                                 </div>
 
                                 <div class="form-group mt-3">
-                                    <label for="">{{ __('message.description') }}<span class="required">*</span></label>
+                                    <label for="">{{ __('message.description') }}<span
+                                            class="required">*</span></label>
                                     <textarea name="description" class="form-control" rows="10">{{ formValue($model, 'description') }}</textarea>
                                     {{ formError($errors, 'description') }}
                                 </div>
@@ -123,7 +128,7 @@
                         @csrf
                         <div class="card">
                             <div class="card-header  mb-3">
-                                {{ __('message.company_Logo') }}
+                                {{ __('message.company_ogo') }}
                             </div>
 
                             {{ showImage(formValue($model, 'logo'), ['class' => 'logo']) }}
@@ -147,13 +152,13 @@
                         @csrf
                         <div class="card mt-3">
                             <div class="card-header">
-                                {{ __('message.upload_Banner') }}
+                                {{ __('message.upload_banner') }}
                             </div>
                             <div class="card-body">
                                 <div>
                                     {{ showImage(formValue($model, 'banner'), ['class' => 'banner']) }}
                                 </div>
-                                <input type="file" class="form-control" name="banner" accept="application/pdf">
+                                <input type="file" class="form-control" name="banner" accept="image/*">
                                 <button class="btn btn-success mt-3">{{ __('message.update') }}</button>
 
                                 {{ formError($errors, 'banner') }}
@@ -169,20 +174,25 @@
                             <div class="card-body">
                                 <p><strong class="badge bg-secondary badge-primary">{{ __('message.slogan') }}: </strong>
                                     {{ formValue($model, 'slogan') }}</p>
-                                <p>{{ __('message.company_Name') }}: <strong class="badge bg-secondary badge-primary">
+                                <p>{{ __('message.company_name') }}: <strong class="badge bg-secondary badge-primary">
                                         {{ formValue($model, 'cname') }}</p></strong></p>
-                                <p>{{ __('message.company_Address') }} : <strong class="badge bg-secondary badge-primary">
+                                <p>{{ __('message.company_address') }} : <strong class="badge bg-secondary badge-primary">
                                         {{ formValue($model, 'address') }}</strong></p>
-                                <p>{{ __('message.company_Email') }} : <strong class="badge bg-secondary badge-primary">
+                                <p>{{ __('message.company_email') }} : <strong class="badge bg-secondary badge-primary">
                                         {{ formValue($model, 'email') }}</strong></p>
-                                <p>{{ __('message.company Phone') }} : <strong class="badge bg-secondary badge-primary">
+                                <p>{{ __('message.company_phone') }} : <strong class="badge bg-secondary badge-primary">
                                         {{ formValue($model, 'phone') }}</strong></p>
-                                <p>{{ __('message.company_website') }}: <strong class="badge bg-secondary badge-primary "><a target="_blank"
-                                            class="text-white" href="{{ formValue($model, 'website') }}">
+                                <p>{{ __('message.company_website') }}: <strong
+                                        class="badge bg-secondary badge-primary "><a target="_blank" class="text-white"
+                                            href="{{ formValue($model, 'website') }}">
                                             {{ formValue($model, 'website') }}</a> </strong></p>
-                                <p>{{ __('message.company_Jobs') }}: <strong class="badge bg-secondary badge-primary "><a target="_blank"
-                                            class="text-white" href="company/{{ formValue($model, 'slug') }}"> {{ __('message.view_Jobs') }}</a> </strong></p>
-                                <p><strong class="badge bg-secondary badge-primary ">{{ __('message.company_Description') }}: </strong>
+                                <p>{{ __('message.company_jobs') }}: <strong class="badge bg-secondary badge-primary "><a
+                                            target="_blank" class="text-white"
+                                            href="company/{{ formValue($model, 'slug') }}">
+                                            {{ __('message.view_jobs') }}</a> </strong></p>
+                                <p><strong
+                                        class="badge bg-secondary badge-primary ">{{ __('message.company_description') }}:
+                                    </strong>
                                     {{ formValue($model, 'description') }}</p>
 
                             </div>

@@ -1341,3 +1341,22 @@ a:hover {
     object-fit: cover;
     margin: 0px auto;
 }
+.search-listing {
+    position: absolute;
+    z-index: 12;
+    width: 100%;
+    left: 0;
+    right: 0;
+    height: auto;
+    background: transparent;
+    border: 2px solid#ccc;
+    background: #fff;
+}
+.search-list-inner {
+    height: 350px !important;
+    border: 1px solid#efefef;
+    overflow: auto;
+    -webkit-box-shadow: 4px 0 40px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: 4px 0 40px 0 rgba(0, 0, 0, 0.1);
+    background: #fff;
+}
