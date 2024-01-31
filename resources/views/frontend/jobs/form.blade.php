@@ -72,7 +72,7 @@
                                     $value = SPS\Form::value('type', $aContentInfo);
                                     $aOption = [
                                         'fulltime' => __('message.fulltime'),
-                                        'partime' => __('message.parttime'),
+                                        'partime' => __('message.part_time'),
                                         'remote' => __('message.remote'),
                                     ];
                                     $extra = ['class' => 'form-control form-select'];

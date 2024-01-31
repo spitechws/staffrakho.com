@@ -182,7 +182,7 @@ return [
     'create_new_category' => 'Create New Category',
     'copyright' => 'Copyright',
     'all_rights_reserved' => 'All Rights Reserved',
-    'parttime' => 'Part Time',
+    'part_time' => 'Part Time',
     'post_job' => 'Post Job',
     'candidate' => 'Candidates',
     'create' => 'Create',
