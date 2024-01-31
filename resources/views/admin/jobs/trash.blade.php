@@ -8,12 +8,12 @@
                 <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i
                             class="material-icons">home</i>{{ __('message.home') }}</a></li>
 
-                <li class="breadcrumb-item active" aria-current="page">{{ __('message.trash job') }}</li>
+                <li class="breadcrumb-item active" aria-current="page">{{ __('message.trash_job') }}</li>
             </ol>
         </nav>
         <div class="create-item">
             <a href="/dashboard/jobs" class="theme-primary-btn btn btn-primary"><i
-                    class="material-icons">arrow_back</i>&nbsp;{{ __('message.back to jobs') }}</a>
+                    class="material-icons">arrow_back</i>&nbsp;{{ __('message.back_to_jobs') }}</a>
 
 
         </div>
@@ -34,7 +34,7 @@
                                     <th>SL</th>
 
                                     <th>{{ __('message.job Title') }}</th>
-                                    <th>{{ __('message.job Description') }}</th>
+                                    <th>{{ __('message.job_description') }}</th>
 
                                     <th>{{ __('message.posted_date') }}</th>
 
@@ -89,7 +89,7 @@
                                                             </button>
                                                         </div>
                                                         <div class="modal-body text-center">
-                                                            <h4>{{ __('message.do you want to Delete job Permanantly') }}?
+                                                            <h4>{{ __('message.do_you_want_to_delete_ job_permanantly') }}?
                                                             </h4>
                                                         </div>
                                                         <form action="{{ route('adminJobDelPermanent') }}" method="POST">

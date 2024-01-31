@@ -20,7 +20,7 @@
             <div class="col-md-3"></div>
             <div class="col-md-6">
                 <button class="theme-primary-btn btn btn-success"
-                    type="submit">{{ __('message.update settings') }}</button>
+                    type="submit">{{ __('message.update_settings') }}</button>
             </div>
         </div>
     </form>

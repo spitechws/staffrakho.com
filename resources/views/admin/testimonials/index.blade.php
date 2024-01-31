@@ -36,7 +36,7 @@
 
                                     <th>{{ __('message.author_name') }}</th>
                                     <th>{{ __('message.author_profession') }}</th>
-                                    <th>{{ __('message.author Info') }}</th>
+                                    <th>{{ __('message.author_Info') }}</th>
                                     <th>{{ __('message.created_date') }}</th>
                                     <th>{{ __('message.status') }}</th>
 
@@ -101,7 +101,7 @@
                                                             </button>
                                                         </div>
                                                         <div class="modal-body text-center">
-                                                            <h4> {{ __('message.do you want delete Testimonial') }}?</h4>
+                                                            <h4> {{ __('message.do_you_want_delete_testimonial') }}?</h4>
                                                         </div>
                                                         <form action="{{ route('adminTestiDelete', [$testimonial->id]) }}"
                                                             method="POST">

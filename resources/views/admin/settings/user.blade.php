@@ -62,7 +62,7 @@
             <div class="col-md-2"></div>
             <div class="col-md-4">
                 <button class="theme-primary-btn btn btn-success"
-                    type="button">{{ __('message.update settings') }}</button>
+                    type="button">{{ __('message.update_settings') }}</button>
             </div>
         </div>
 
