@@ -12,7 +12,17 @@ use Illuminate\Support\Facades\Route;
 
 
 // Home Routes
-Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::controller(HomeController::class)->middleware('guest')->group(function () {
+    Route::get('/home', 'index')->name('home');
+    Route::get('/about-us', 'aboutUs')->name('about_us');
+    Route::get('/privacy-policy', 'privacyPolicy')->name('privacy_policy');
+    Route::get('/service-terms-and-conditions', 'serviceTermsConditions')->name('service_terms_conditions');
+    Route::get('/job/{id}/{job}', 'show')->name('job.show');
+    Route::get('/company/{id}/{company}', 'companyProfile')->name('companyProfile');
+    Route::get('/companies', 'company')->name('company');
+    Route::get('/jobs/alljobs', 'allJobs')->name('alljobs');
+    Route::get('/jobs/search', 'searchJobs')->name('search');
+});
 
 Route::get('/job/{id}/manage', [JobController::class, 'manage'])->name('job.manage');
 Route::post('/job/save/{id}', [JobController::class, 'save'])->name('job.save');
@@ -25,8 +35,7 @@ Route::get('/jobs/applications', [JobController::class, 'applicant'])->name('app
 Route::get('/jobs/toggle/{id}', [JobController::class, 'jobToggle'])->name('job.toggle');
 
 // user profile
-Route::middleware('seeker')->group(function ()
-{
+Route::middleware('seeker')->group(function () {
     Route::get('/user/saved-jobs', [UserController::class, 'savedJobs'])->name('user.saved_jobs');
     Route::get('/user/profile', [UserController::class, 'index'])->name('user.profile');
     Route::post('/user/profile/create', [UserController::class, 'store'])->name('profile.create');

@@ -6,6 +6,7 @@ const BUSINESS_TYPES = [
     '2' => 'Whole Seller',
     '3' => 'Retailer',
 ];
+
 const SETTINGS = [
     'site_name' => 'Staff Rakho',
     'about' => 'Staff Rakho" platform is useful for each and every businesses to grow through providing employers and job seekers',
@@ -17,6 +18,7 @@ const SETTINGS = [
     'site_contact' => '6263588143 , 7000857454'
 ];
 
+const ROLE_COOKIE = 'staffrakho_role';
 
 #Routes
 const ROUTE_CATEGORY = '/dashboard/category';
