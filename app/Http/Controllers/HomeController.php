@@ -48,11 +48,7 @@ class HomeController extends FrontendController
         $data['posts'] = Post::where('status', 1)->get();
         $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
         $data['categories'] = Category::has('jobs')->where('status', 1)->get();
-        if ($request->cookie(ROLE_COOKIE)) {
-            return view('welcome', $data);
-        } else {
-            return view('index', $data);
-        }
+        return view('index', $data);
     }
 
     public function aboutUs()

@@ -22,7 +22,7 @@ class WebController extends FrontendController
     public function index(Request $request)
     {
         Cookie::make(ROLE_COOKIE, null, -1);
-        return view('index');
+        return view('welcome');
     }
 
     public function switchRole(Request $request, $role)
