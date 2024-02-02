@@ -22,7 +22,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
-        $locale = !empty($_COOKIE[COOKIE_ACTIVE_LANG]) ? $_COOKIE[COOKIE_ACTIVE_LANG] : 'en';
+        $locale = !empty($_COOKIE[COOKIE_ACTIVE_LANG]) ? $_COOKIE[COOKIE_ACTIVE_LANG] : DEFAULT_LANG;
         app()->setLocale($locale);
         if (Schema::hasTable('settings')) {
             $settings = \App\Models\Settings::all();

@@ -18,6 +18,8 @@ const SETTINGS = [
     'site_contact' => '6263588143 , 7000857454'
 ];
 
+const DEFAULT_LANG = 'hi';
+
 const COOKIE_USER_ROLE = 'staffrakho_role';
 const COOKIE_ACTIVE_LANG = 'active_lang';
 
