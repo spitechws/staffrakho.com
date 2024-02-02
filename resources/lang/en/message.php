@@ -187,7 +187,6 @@ return [
     'candidate' => 'Candidates',
     'create' => 'Create',
     'update_job' => 'Update Job',
-    'employer' => 'Employer',
     'category_jobs' => 'Category Jobs',
     'job_posted_at' => 'Posted At',
     'about_us' => 'About Us',
@@ -210,5 +209,11 @@ return [
     'share_job_to_friend' => 'Send job to your friend.',
     'your_email' => 'Your friend email *',
     'connect_with_us' => 'Connect with Us',
-    'whatsapp' => 'WhatsApp'
+    'whatsapp' => 'WhatsApp',
+    'i_need_staff_for_my_business' => 'I Need Staff For My Business',
+    'i_m_looking_for_a_job' => "I'm Looking For A Job.",
+    'register' => 'REGISTER',
+    'login' => 'LOGIN',
+    'employer' => 'EMPLOYER',
+    'job_seeker' => 'JOB SEEKER',
 ];

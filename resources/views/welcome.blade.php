@@ -66,10 +66,14 @@
             transition: 0.5s;
         }
 
-        @media only screen and (min-width: 600px) {
+        @media only screen and (min-width: 397px) {
             .col-md-6 {
                 margin-top: 35px;
             }
+        }
+
+        .welcome-logo {
+            width: 100px;
         }
     </style>
 </head>
@@ -78,6 +82,15 @@
     <section>
         <div class="container mt-5">
             <div class="row">
+                <div class="col-md-12 text-center">
+                    <img src="{{ asset('common/images/logo.jpeg') }}" class="welcome-logo" />
+                    <div class="text-center">
+                        <a href="{{ url('/switch-lang/hi') }}">हिंदी</a>|<a
+                            href="{{ url('/switch-lang/en') }}">English</a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
                 <div class="col-md-6">
                     <div class="card">
                         <div class="position-relative">
@@ -85,23 +98,20 @@
                                 class="card-img-top" alt="Image" />
                             <div class="btn-group-vertical position-absolute" style="top: 0; left: 0; padding: 10px">
                                 <a href="#"><button type="button" class="btn  but1">
-                                        EMPLOYER
+                                        {{ __('message.employer') }}
                                     </button></a>
-                                <a href="{{ url('/employer?action=register') }}"><button type="button"
-                                        class="btn  but2 mt-2">
-                                        REGISTER
+                                <a href="{{ url('/employer?action=register') }}">
+                                    <button type="button" class="btn  but2 mt-2">
+                                        {{ __('message.register') }}
                                     </button></a>
-                                <a href="{{ url('/employer?action=login') }}"><button type="button"
-                                        class="btn  but3 mt-2">
-                                        LOGIN
+                                <a href="{{ url('/employer?action=login') }}">
+                                    <button type="button" class="btn  but3 mt-2">
+                                        {{ __('message.login') }}
                                     </button></a>
                             </div>
                         </div>
                         <div class="card-body">
-                            <h4 class="card-title">I Need Staff For <span>My Business. </span></h4>
-                            <p class="card-text">
-                                मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है |
-                            </p>
+                            <h4 class="card-title">{{ __('message.i_need_staff_for_my_business') }}</h4>
                         </div>
                     </div>
                 </div>
@@ -111,25 +121,19 @@
                             <img src="{{ asset('external/images/job_seeker.jpg') }}" class="card-img-top"
                                 style="width: 100%; height: 270px;" alt="Image" />
                             <div class="btn-group-vertical position-absolute" style="top: 0; left: 0; padding: 10px">
-                                <a href="#"><button type="button" class="btn  but1">
-                                        JOB SEEKER
+                                <button type="button" class="btn  but1"> {{ __('message.job_seeker') }}</button>
+                                <a href="{{ url('/seeker?action=register') }}">
+                                    <button type="button" class="btn  but2 mt-2">
+                                        {{ __('message.register') }}
                                     </button></a>
-                                <a href="{{ url('/seeker?action=register') }}"><button type="button"
-                                        class="btn  but2 mt-2">
-                                        REGISTER
+                                <a href="{{ url('/seeker?action=login') }}">
+                                    <button type="button" class="btn  but3 mt-2">
+                                        {{ __('message.login') }}
                                     </button></a>
-                                <a href="{{ url('/seeker?action=login') }}"><button type="button"
-                                        class="btn  but3 mt-2">
-                                        LOGIN
-                                    </button></a>
-
                             </div>
 
                             <div class="card-body">
-                                <h4 class="card-title">I'm Looking For <span>A Job.</span> </h4>
-                                <p class="card-text">
-                                    मैं अपने लिए नौकरी ढूंढ रहा हू।
-                                </p>
+                                <h4 class="card-title">{{ __('message.i_m_looking_for_a_job') }}</h4>
                             </div>
                         </div>
                     </div>

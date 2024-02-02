@@ -22,11 +22,11 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrapFive();
-        if (Schema::hasTable('settings'))
-        {
+        $locale = !empty($_COOKIE[COOKIE_ACTIVE_LANG]) ? $_COOKIE[COOKIE_ACTIVE_LANG] : 'en';
+        app()->setLocale($locale);
+        if (Schema::hasTable('settings')) {
             $settings = \App\Models\Settings::all();
-            foreach ($settings as $setting)
-            {
+            foreach ($settings as $setting) {
                 config(["global.$setting->name" => $setting->value]);
             }
         }

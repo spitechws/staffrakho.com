@@ -3,15 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Custom\FrontendController;
-use App\Models\Category;
 use App\Models\Company;
-use App\Models\Job;
-use App\Models\Post;
 use App\Models\Role;
-use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Cookie;
@@ -21,7 +16,7 @@ class WebController extends FrontendController
 
     public function index(Request $request)
     {
-        Cookie::make(ROLE_COOKIE, null, -1);
+        Cookie::make(COOKIE_USER_ROLE, null, -1);
         return view('welcome');
     }
 
@@ -33,15 +28,14 @@ class WebController extends FrontendController
         } else {
             $role =  Role::ROLE_SEEKER;
         }
-        $minutes = 24 * 60; // 24 hour  
         if ($action != 'login') {
             if ($role == Role::ROLE_EMPLOYER) {
-                $action = 'register';
-            } else {
                 $action = 'employer/register';
+            } else {
+                $action = 'register';
             }
         }
-        return redirect($action)->withCookie(Cookie::make(ROLE_COOKIE, $role, $minutes));
+        return redirect($action)->withCookie(Cookie::make(COOKIE_USER_ROLE, $role, 24 * 60)); // 24 hrs
     }
 
     public function employerRegister(Request $request)

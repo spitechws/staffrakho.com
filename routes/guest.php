@@ -12,6 +12,7 @@ Auth::routes(['verify' => true]);
 //Web Routes
 Route::controller(WebController::class)->middleware('guest')->group(function () {
     Route::get('/', 'index');
+    Route::get('/switch-lang/{lang}', 'switchLang');
     Route::get('/{role}', 'switchRole');
     Route::get('/employer/register', 'employerRegister')->name('employer.register');
     Route::post('/employer/register', 'employerRegister')->name('employer.register');

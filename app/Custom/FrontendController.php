@@ -5,11 +5,18 @@ namespace App\Custom;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Cms;
+use Illuminate\Support\Facades\Cookie;
 use stdClass;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 abstract class FrontendController extends Controller
 {
+    protected function switchLang($lang = 'en')
+    {
+        setcookie(COOKIE_ACTIVE_LANG, $lang, time() + 24 * 3600, '/');
+        return redirect()->back(); // 24 hrs
+    }
+
     protected function sendResponse($data, $message = '', $success = true): JsonResponse
     {
         return new JsonResponse([
@@ -21,11 +28,9 @@ abstract class FrontendController extends Controller
 
     protected function commonData($pageSlug = '')
     {
-        if ($pageSlug)
-        {
+        if ($pageSlug) {
             $cms = Cms::where('slug', $pageSlug)->first();
-            if (empty($cms->id))
-            {
+            if (empty($cms->id)) {
                 $cms = new stdClass;
                 $cms->page_title = config('app.name');
                 $cms->page_content = config('app.name');

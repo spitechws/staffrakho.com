@@ -18,7 +18,8 @@ const SETTINGS = [
     'site_contact' => '6263588143 , 7000857454'
 ];
 
-const ROLE_COOKIE = 'staffrakho_role';
+const COOKIE_USER_ROLE = 'staffrakho_role';
+const COOKIE_ACTIVE_LANG = 'active_lang';
 
 #Routes
 const ROUTE_CATEGORY = '/dashboard/category';

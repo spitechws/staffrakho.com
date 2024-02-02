@@ -211,6 +211,11 @@ return [
     'candidate' => 'उम्मीदवार',
     'create' => 'बनाएं',
     'update_job' => 'नौकरी अद्यतन करें',
+    'no_category_job_posted_yet' => 'अभी तक कोई श्रेणी जॉब पोस्ट नहीं की गई.',
+    'i_need_staff_for_my_business' => 'मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है |',
+    'i_m_looking_for_a_job' => " मैं अपने लिए नौकरी ढूंढ रहा हू।",
+    'register' => 'पंजीकरण करें',
+    'login' => 'लॉग इन करें',
     'employer' => 'नियोक्ता',
-    'no_category_job_posted_yet' => 'अभी तक कोई श्रेणी जॉब पोस्ट नहीं की गई.',   
+    'job_seeker' => 'नौकरी खोजने वाला'
 ];
