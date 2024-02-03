@@ -19,13 +19,17 @@ class HomeController extends FrontendController
      */
     public function index(Request $request)
     {
-        $data = $this->commonData();
-        $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
-        $data['companies'] = Company::inRandomOrder()->take(12)->get();
-        $data['posts'] = Post::where('status', 1)->get();
-        $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
-        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
-        return view('index', $data);
+        if (Auth::user()->user_type == USER_TYPE_ADMIN) {
+            return redirect()->to('/dashboard')->with('success', 'Admin Logged in Successfully.');
+        } else {
+            $data = $this->commonData();
+            $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
+            $data['companies'] = Company::inRandomOrder()->take(12)->get();
+            $data['posts'] = Post::where('status', 1)->get();
+            $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
+            $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+            return view('index', $data);
+        }
     }
 
 
