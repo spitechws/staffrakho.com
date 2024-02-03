@@ -1360,3 +1360,29 @@ a:hover {
     box-shadow: 4px 0 40px 0 rgba(0, 0, 0, 0.1);
     background: #fff;
 }
+
+.g-login-btn {
+    background-color: #28a745;
+    border: none;
+    padding: 8px 22px;
+    border-radius: 5px;
+    color: white;
+    text-transform: uppercase;
+}
+
+.g-login-btn img {
+    margin-right: 10px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+}
+
+.lang-btn {
+    border: none;
+}
+
+@media (min-width: 768px) {
+    .site-mobile-menu .site-nav-wrap li {
+        padding-top: 10px;
+    }
+}

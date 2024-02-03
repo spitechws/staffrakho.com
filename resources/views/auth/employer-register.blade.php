@@ -94,16 +94,17 @@
                                 <div class="row mb-0">
                                     <div class="col-md-6 offset-md-4">
                                         <button type="submit" class="btn btn-primary">
-                                            {{ __('message.register as Employer') }}
+                                            {{ __('message.register_as_employer') }}
                                         </button>
                                     </div>
                                 </div>
 
-                                <div class="row mb-0">
+                                <div class="row mb-0 mt-4">
                                     <div class="col-md-8 offset-md-4">
-                                        <a href="{{ route('google_login') }}" class="btn btn-warning">
-                                            {{ __('message.google_login') }}
-                                        </a>
+                                    <a href="{{ route('google_login') }}"><button class="g-login-btn">
+                                            <img src="{{ asset('external/images/g-1.png') }}" alt="google-logo"> {{ __('message.google_login') }}
+                                        </button>
+                                    </a>
                                     </div>
                                 </div>
 
