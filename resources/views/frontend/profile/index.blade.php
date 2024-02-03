@@ -18,7 +18,7 @@
                 <div class="col-md-8">
                     <div class="card">
                         <div class="card-header">
-                            Update your profile
+                            {{ __('message.update_your_profile') }}
                         </div>
                         <div class="card-body">
                             <form action="{{ route('profile.create') }}" method="POST">
@@ -36,7 +36,8 @@
                                 </div>
                                 <div class="form-group mt-3">
 
-                                    <label for="">Phone number:<span class="required">*</span></label>
+                                    <label for="">{{ __('message.phone_number') }}:<span
+                                            class="required">*</span></label>
                                     <input type="text" class="form-control" name="phone"
                                         value="{{ formValue($model, 'phone') }}">
 
@@ -45,20 +46,21 @@
                                 </div>
                                 <div class="form-group mt-3">
 
-                                    <label for="">Experience:<span class="required">*</span></label>
+                                    <label for="">{{ __('message.experience') }}:<span
+                                            class="required">*</span></label>
                                     <input type="text" class="form-control" name="experience"
                                         value="{{ formValue($model, 'experience') }}">
                                     {{ formError($errors, 'experience') }}
                                 </div>
                                 <div class="form-group mt-3">
 
-                                    <label for="">Bio:<span class="required">*</span></label>
+                                    <label for="">{{ __('message.about') }}:<span class="required">*</span></label>
                                     <textarea name="bio" id="" style="height: 120px" class="form-control" cols="30" rows="10">{{ formValue($model, 'bio') }}</textarea>
                                     {{ formError($errors, 'bio') }}
 
                                 </div>
                                 <div class="form-group mt-3">
-                                    <button class="btn btn-success">Update</button>
+                                    <button class="btn btn-success">{{ __('message.update') }}</button>
                                 </div>
                                 @if (Session::has('message'))
                                     <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">

@@ -98,6 +98,15 @@
                                         </button>
                                     </div>
                                 </div>
+
+                                <div class="row mb-0">
+                                    <div class="col-md-8 offset-md-4">
+                                        <a href="{{ route('google_login') }}" class="btn btn-warning">
+                                            {{ __('message.google_login') }}
+                                        </a>
+                                    </div>
+                                </div>
+
                             </form>
                         </div>
                     </div>

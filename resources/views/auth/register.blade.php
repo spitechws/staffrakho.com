@@ -104,8 +104,10 @@
                                         class="col-md-4 col-form-label text-md-end">{{ __('message.gender') }}</label>
 
                                     <div class="col-md-6">
-                                        <input id="gender" type="radio" name="gender" value="male"> {{ __('message.male') }}
-                                        <input id="gender" type="radio" name="gender" value="female"> {{ __('message.female') }}
+                                        <input id="gender" type="radio" name="gender" value="male">
+                                        {{ __('message.male') }}
+                                        <input id="gender" type="radio" name="gender" value="female">
+                                        {{ __('message.female') }}
 
 
 
@@ -116,11 +118,18 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="row mb-0">
+                                <div class="row mb-10">
                                     <div class="col-md-6 offset-md-4">
                                         <button type="submit" class="btn btn-primary">
                                             {{ __('message.register_as_seeker') }}
                                         </button>
+                                    </div>
+                                </div>
+                                <div class="row mb-0">
+                                    <div class="col-md-8 offset-md-4">
+                                        <a href="{{ route('google_login') }}" class="btn btn-warning">
+                                            {{ __('message.google_login') }}
+                                        </a>
                                     </div>
                                 </div>
                             </form>

@@ -46,3 +46,8 @@ const VALIDATE_PASSWORD = 'required|min:8|regex:/[A-Z]/|regex:/[a-z]/|regex:/[0-
 const DEFAULT_LANG = 'hi';
 const AUTH_TYPE_APP = 'staffrakho';
 const AUTH_TYPE_GOOGLE = 'google';
+const USER_ROLE = 'user_role';
+
+const USER_TYPE_ADMIN = 'admin';
+const USER_TYPE_EMPLOYER = 'employer';
+const USER_TYPE_SEEKER = 'seeker';

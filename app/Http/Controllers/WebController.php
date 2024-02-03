@@ -20,26 +20,27 @@ class WebController extends FrontendController
 
     public function index(Request $request)
     {
-        Cookie::make(COOKIE_USER_ROLE, null, -1);
+        setcookie(COOKIE_USER_ROLE, null, -1); // 24 hrs
         return view('welcome');
     }
 
     public function switchRole(Request $request, $role)
     {
         $action = !empty($request->get('action')) ? $request->get('action') : 'login';
-        if ($role == Role::ROLE_EMPLOYER) {
-            $role =  Role::ROLE_EMPLOYER;
+        if ($role == USER_TYPE_EMPLOYER) {
+            $role =  USER_TYPE_EMPLOYER;
         } else {
-            $role =  Role::ROLE_SEEKER;
+            $role =  USER_TYPE_SEEKER;
         }
         if ($action != 'login') {
-            if ($role == Role::ROLE_EMPLOYER) {
+            if ($role == USER_TYPE_EMPLOYER) {
                 $action = 'employer/register';
             } else {
                 $action = 'register';
             }
         }
-        return redirect($action)->withCookie(Cookie::make(COOKIE_USER_ROLE, $role, 24 * 60)); // 24 hrs
+        setcookie(COOKIE_USER_ROLE, $role, time() + 24 * 3600, '/'); // 24 hrs
+        return redirect($action); // 24 hrs
     }
 
     public function employerRegister(Request $request)
@@ -61,7 +62,7 @@ class WebController extends FrontendController
                 $user = User::create([
                     'email' => request('email'),
                     'password' => Hash::make(request('password')),
-                    'user_type' => User::USER_TYPE_EMPLOYER,
+                    'user_type' => USER_TYPE_EMPLOYER,
                     'status' => '1',
                 ]);
                 if (!empty($user->id)) {
@@ -97,7 +98,9 @@ class WebController extends FrontendController
                 Auth::login($finduser, true);
                 return redirect(RouteServiceProvider::HOME);
             } else {
+                $user_type = !empty($_COOKIE[COOKIE_USER_ROLE]) ? $_COOKIE[COOKIE_USER_ROLE] : USER_TYPE_SEEKER;
                 $newUser = User::create([
+                    'user_type' => $user_type,
                     'name' => $user->name,
                     'email' => $user->email,
                     'social_id' => $user->id,

@@ -216,4 +216,10 @@ return [
     'login' => 'LOGIN',
     'employer' => 'EMPLOYER',
     'job_seeker' => 'JOB SEEKER',
+    'google_login' => 'Google Login',
+    'google_login' => 'Google Login',
+    'update_your_profile' => 'Update your profile',
+    'phone_number' => 'Phone Number',
+    'experience' => 'Experience',
+    'about' => 'About'
 ];

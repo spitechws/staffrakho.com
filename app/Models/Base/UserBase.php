@@ -18,11 +18,6 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
 
     protected $table = 'users';
 
-    const USER_TYPE_ADMIN = 'admin';
-
-    const USER_TYPE_EMPLOYER = 'employer';
-
-    const USER_TYPE_SEEKER = 'seeker';
 
     /**
      * The attributes that are mass assignable.

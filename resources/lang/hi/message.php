@@ -217,5 +217,11 @@ return [
     'register' => 'पंजीकरण करें',
     'login' => 'लॉग इन करें',
     'employer' => 'नियोक्ता',
-    'job_seeker' => 'नौकरी खोजने वाला'
+    'job_seeker' => 'नौकरी खोजने वाला',
+    'google_login' => 'गूगल लॉगिन',
+    'saved_jobs' => 'सुरक्षित नौकरियाँ',
+    'update_your_profile' => 'अपने प्रालेख का अद्यतन करें',
+    'phone_number' => 'फ़ोन नंबर',
+    'experience' => 'अनुभव',
+    'about' => 'अपने बारे में'
 ];
