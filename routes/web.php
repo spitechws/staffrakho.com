@@ -14,7 +14,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Home Routes
     Route::controller(HomeController::class)->group(function () {
         Route::get('/home', 'index')->name('home');
-        Route::get('/job/{id}/{job}', 'show')->name('job.show');
+        Route::get('/job/{<int>:id}/{job}', 'show')->name('job.show');
         Route::get('/company/{id}/{company}', 'companyProfile')->name('companyProfile');
         Route::get('/companies', 'company')->name('company');
         Route::get('/jobs/alljobs', 'allJobs')->name('alljobs');
@@ -23,7 +23,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Job Routes
     Route::controller(JobController::class)->group(function () {
-        Route::get('/job/{id}/manage', 'manage')->name('job.manage');
+        Route::get('/job/manage/{id}', 'manage')->name('job.manage');
         Route::post('/job/save/{id}', 'save')->name('job.save');
         Route::post('/job/{id}/delete', 'deleteJob')->name('job.delete');
         Route::get('/jobs/myjobs', 'myjob')->name('myjobs');
