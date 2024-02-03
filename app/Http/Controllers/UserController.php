@@ -10,10 +10,6 @@ use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware(['seeker', 'verified']);
-    }
 
     /**
      * Display a listing of the resource.
@@ -58,15 +54,13 @@ class UserController extends Controller
             'cover_letter' => 'required|mimes:pdf|max:1024',
         ]);
 
-        try
-        {
+        try {
 
             // Retrieve the old Cv filename
             $oldCv = Profile::where('user_id', $user_id)->value('cover_letter');
 
             // Delete the old Cv file
-            if ($oldCv)
-            {
+            if ($oldCv) {
                 Storage::delete($oldCv);
             }
 
@@ -76,9 +70,7 @@ class UserController extends Controller
             ]);
 
             return redirect()->back()->with('success', 'Cover Letter Successfully Updated.');
-        }
-        catch (\Exception $e)
-        {
+        } catch (\Exception $e) {
             return redirect()->back()->with('errors', 'Something goes wrong while uploading file!');
         }
     }
@@ -91,15 +83,13 @@ class UserController extends Controller
             'resume' => 'required|mimes:pdf|max:1024',
         ]);
 
-        try
-        {
+        try {
 
             // Retrieve the old resume filename
             $oldResume = Profile::where('user_id', $user_id)->value('resume');
 
             // Delete the old resume file
-            if ($oldResume)
-            {
+            if ($oldResume) {
                 Storage::delete($oldResume);
             }
 
@@ -109,9 +99,7 @@ class UserController extends Controller
             ]);
 
             return redirect()->back()->with('success', 'Resume Successfully Updated.');
-        }
-        catch (\Exception $e)
-        {
+        } catch (\Exception $e) {
             return redirect()->back()->with('errors', 'Something goes wrong while uploading file!');
         }
     }
@@ -124,8 +112,7 @@ class UserController extends Controller
             'avatar' => 'required|mimes:jpeg,jpg,png|max:1024',
         ]);
 
-        if ($request->hasFile('avatar'))
-        {
+        if ($request->hasFile('avatar')) {
             $file = $request->file('avatar');
             $ext = $file->getClientOriginalExtension();
             $filename = time() . '.' . $ext;
@@ -134,8 +121,7 @@ class UserController extends Controller
             $oldAvatar = Profile::where('user_id', $user_id)->value('avatar');
 
             // Delete the old avatar file
-            if (is_file(public_path('uploads/avatar/' . $oldAvatar)))
-            {
+            if (is_file(public_path('uploads/avatar/' . $oldAvatar))) {
                 unlink(public_path('uploads/avatar/' . $oldAvatar));
             }
 

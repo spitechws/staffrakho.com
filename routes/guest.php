@@ -18,6 +18,9 @@ Route::controller(WebController::class)->middleware('guest')->group(function () 
     Route::post('/employer/register', 'employerRegister')->name('employer.register');
     Route::get('/auth/google', 'redirectToGoogle')->name('google_login');
     Route::get('/callback/google', 'handleGoogleLoginCallback');
+    Route::get('/about-us', 'aboutUs')->name('about_us');
+    Route::get('/privacy-policy', 'privacyPolicy')->name('privacy_policy');
+    Route::get('/service-terms-and-conditions', 'serviceTermsConditions')->name('service_terms_conditions');
 });
 
 //Ajax Call

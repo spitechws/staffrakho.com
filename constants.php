@@ -18,7 +18,7 @@ const SETTINGS = [
     'site_contact' => '6263588143 , 7000857454'
 ];
 
-const DEFAULT_LANG = 'hi';
+
 
 const COOKIE_USER_ROLE = 'staffrakho_role';
 const COOKIE_ACTIVE_LANG = 'active_lang';
@@ -41,3 +41,8 @@ const REQUIRED_MIN4 = 'required|min:4';
 const VALIDATE_MOBILE = 'required|digits:10';
 const VALIDATE_EMAIL = 'required|string|email|max:255';
 const VALIDATE_PASSWORD = 'required|min:8|regex:/[A-Z]/|regex:/[a-z]/|regex:/[0-9]/|regex:/[@$!%*#?&]/';
+
+#Other
+const DEFAULT_LANG = 'hi';
+const AUTH_TYPE_APP = 'staffrakho';
+const AUTH_TYPE_GOOGLE = 'google';

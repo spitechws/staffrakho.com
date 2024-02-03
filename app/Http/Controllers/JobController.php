@@ -12,14 +12,6 @@ use Illuminate\Support\Str;
 
 class JobController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware(
-            ['employer', 'verified'],
-            ['except' => ['category']]
-        );
-    }
-
 
     /**
      * Show the form for creating a new resource.
@@ -31,13 +23,10 @@ class JobController extends Controller
         $data['aCategory'] = Category::all();
         $data['aContentInfo'] = $model;
         $data['aSubCategory'] = SubCategory::where('category_id', $category_id)->get();
-        if (!empty($model->id))
-        {
+        if (!empty($model->id)) {
             $data['page_title'] = __('message.update_job');
             $data['button_action'] = __('message.update');
-        }
-        else
-        {
+        } else {
             $data['page_title'] = __('message.create_new_job');
             $data['button_action'] = __('message.create');
         }
@@ -71,8 +60,7 @@ class JobController extends Controller
 
         $model = Job::where(['user_id' => $user_id, 'company_id' => $company_id, 'id' => $id])->first();
         $msg = 'Job updated Successfully.';
-        if (empty($model))
-        {
+        if (empty($model)) {
             $model = new Job();
             $model->user_id = $user_id;
             $model->company_id = $company_id;

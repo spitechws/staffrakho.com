@@ -6,6 +6,7 @@ use App\Custom\FrontendController;
 use App\Models\Company;
 use App\Models\Role;
 use App\Models\User;
+use App\Providers\RouteServiceProvider;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -93,20 +94,18 @@ class WebController extends FrontendController
             $user = Socialite::driver('google')->user();
             $finduser = User::where('social_id', $user->id)->orWhere('email', $user->email)->first();
             if ($finduser) {
-                Auth::login($finduser);
-                return redirect('/home');
+                Auth::login($finduser, true);
+                return redirect(RouteServiceProvider::HOME);
             } else {
                 $newUser = User::create([
                     'name' => $user->name,
                     'email' => $user->email,
                     'social_id' => $user->id,
-                    'social_type' => 'google',
+                    'social_type' => AUTH_TYPE_GOOGLE,
                     'password' => encrypt('my-google')
                 ]);
-
-                Auth::login($newUser);
-
-                return redirect('/home');
+                Auth::login($newUser, true);
+                return redirect(RouteServiceProvider::HOME);
             }
         } catch (Exception $e) {
             dd($e->getMessage());

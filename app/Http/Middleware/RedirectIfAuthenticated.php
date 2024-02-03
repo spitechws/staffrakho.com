@@ -20,7 +20,10 @@ class RedirectIfAuthenticated
         $guards = empty($guards) ? [null] : $guards;
 
         foreach ($guards as $guard) {
-            if (Auth::guard($guard)->check()) {
+            if (
+                Auth::guard($guard)->check() ||
+                ($request->user() && $request->user()->social_type === AUTH_TYPE_GOOGLE)
+            ) {
                 return redirect(RouteServiceProvider::HOME);
             }
         }
