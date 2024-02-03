@@ -10,10 +10,10 @@ use Illuminate\Support\Facades\Route;
 Auth::routes(['verify' => true]);
 
 //Web Routes
-Route::controller(WebController::class)->middleware('guest')->group(function () {
+Route::controller(WebController::class)->group(function () {
     Route::get('/', 'index');
     Route::get('/switch-lang/{lang}', 'switchLang');
-    Route::get('/{role}', 'switchRole');
+    Route::get('/switch-role/{role}', 'switchRole');
     Route::get('/employer/register', 'employerRegister')->name('employer.register');
     Route::post('/employer/register', 'employerRegister')->name('employer.register');
     Route::get('/auth/google', 'redirectToGoogle')->name('google_login');

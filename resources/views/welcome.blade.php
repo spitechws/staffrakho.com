@@ -100,11 +100,11 @@
                                 <a href="#"><button type="button" class="btn  but1">
                                         {{ __('message.employer') }}
                                     </button></a>
-                                <a href="{{ url('/employer?action=register') }}">
+                                <a href="{{ url('/switch-role/employer?action=register') }}">
                                     <button type="button" class="btn  but2 mt-2">
                                         {{ __('message.register') }}
                                     </button></a>
-                                <a href="{{ url('/employer?action=login') }}">
+                                <a href="{{ url('/switch-role/employer?action=login') }}">
                                     <button type="button" class="btn  but3 mt-2">
                                         {{ __('message.login') }}
                                     </button></a>
@@ -122,11 +122,11 @@
                                 style="width: 100%; height: 270px;" alt="Image" />
                             <div class="btn-group-vertical position-absolute" style="top: 0; left: 0; padding: 10px">
                                 <button type="button" class="btn  but1"> {{ __('message.job_seeker') }}</button>
-                                <a href="{{ url('/seeker?action=register') }}">
+                                <a href="{{ url('/switch-role/seeker?action=register') }}">
                                     <button type="button" class="btn  but2 mt-2">
                                         {{ __('message.register') }}
                                     </button></a>
-                                <a href="{{ url('/seeker?action=login') }}">
+                                <a href="{{ url('/switch-role/seeker?action=login') }}">
                                     <button type="button" class="btn  but3 mt-2">
                                         {{ __('message.login') }}
                                     </button></a>

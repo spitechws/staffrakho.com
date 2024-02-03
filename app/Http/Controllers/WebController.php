@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Custom\FrontendController;
 use App\Models\Company;
-use App\Models\Role;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Exception;
@@ -12,7 +11,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Cookie;
 use Laravel\Socialite\Facades\Socialite;
 
 class WebController extends FrontendController
@@ -42,6 +40,25 @@ class WebController extends FrontendController
         setcookie(COOKIE_USER_ROLE, $role, time() + 24 * 3600, '/'); // 24 hrs
         return redirect($action); // 24 hrs
     }
+
+    public function aboutUs()
+    {
+        $data = $this->commonData('about-us');
+        return view('cms', $data);
+    }
+
+    public function privacyPolicy()
+    {
+        $data = $this->commonData('privacy-policy');
+        return view('cms', $data);
+    }
+
+    public function serviceTermsConditions()
+    {
+        $data = $this->commonData('service-terms-and-conditions');
+        return view('cms', $data);
+    }
+
 
     public function employerRegister(Request $request)
     {

@@ -8,13 +8,8 @@ use App\Models\Category;
 use App\Models\Company;
 use App\Models\Job;
 use App\Models\Post;
-use App\Models\Role;
 use App\Models\Testimonial;
-use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Cookie;
 
 class HomeController extends FrontendController
 {
@@ -33,23 +28,7 @@ class HomeController extends FrontendController
         return view('index', $data);
     }
 
-    public function aboutUs()
-    {
-        $data = $this->commonData('about-us');
-        return view('cms', $data);
-    }
 
-    public function privacyPolicy()
-    {
-        $data = $this->commonData('privacy-policy');
-        return view('cms', $data);
-    }
-
-    public function serviceTermsConditions()
-    {
-        $data = $this->commonData('service-terms-and-conditions');
-        return view('cms', $data);
-    }
 
     /**
      * Display a listing of the resource.
