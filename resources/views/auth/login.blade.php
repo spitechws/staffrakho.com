@@ -70,7 +70,7 @@
                                     </div>
                                 </div>
 
-                                <div class="row mb-0">
+                                <div class="row mb-5">
                                     <div class="col-md-8 offset-md-4">
                                         <button type="submit" class="btn btn-primary">
                                             {{ __('message.login') }}
@@ -83,6 +83,15 @@
                                         @endif
                                     </div>
                                 </div>
+
+                                <div class="row mb-0">
+                                    <div class="col-md-8 offset-md-4">
+                                        <a href="{{ route('google_login') }}" class="btn btn-success">
+                                            {{ __('message.google_login') }}
+                                        </a>
+                                    </div>
+                                </div>
+
                             </form>
                         </div>
                     </div>

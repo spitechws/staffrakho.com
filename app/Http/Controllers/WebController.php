@@ -6,10 +6,13 @@ use App\Custom\FrontendController;
 use App\Models\Company;
 use App\Models\Role;
 use App\Models\User;
+use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Cookie;
+use Laravel\Socialite\Facades\Socialite;
 
 class WebController extends FrontendController
 {
@@ -77,5 +80,36 @@ class WebController extends FrontendController
             }
         }
         return view('auth.employer-register', $data);
+    }
+
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')->redirect();
+    }
+
+    public function handleGoogleLoginCallback()
+    {
+        try {
+            $user = Socialite::driver('google')->user();
+            $finduser = User::where('social_id', $user->id)->first();
+            if ($finduser) {
+                Auth::login($finduser);
+                return redirect('/home');
+            } else {
+                $newUser = User::create([
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'social_id' => $user->id,
+                    'social_type' => 'google',
+                    'password' => encrypt('my-google')
+                ]);
+
+                Auth::login($newUser);
+
+                return redirect('/home');
+            }
+        } catch (Exception $e) {
+            dd($e->getMessage());
+        }
     }
 }

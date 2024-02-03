@@ -37,6 +37,8 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
         'password',
         'user_type',
         'status',
+        'social_id',
+        'social_type'
     ];
 
     /**

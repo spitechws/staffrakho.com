@@ -16,6 +16,8 @@ Route::controller(WebController::class)->middleware('guest')->group(function () 
     Route::get('/{role}', 'switchRole');
     Route::get('/employer/register', 'employerRegister')->name('employer.register');
     Route::post('/employer/register', 'employerRegister')->name('employer.register');
+    Route::get('/auth/google', 'redirectToGoogle')->name('google_login');
+    Route::get('/callback/google', 'handleGoogleLoginCallback');
 });
 
 //Ajax Call
