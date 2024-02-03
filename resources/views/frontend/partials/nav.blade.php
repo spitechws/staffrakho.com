@@ -109,6 +109,14 @@
                                             </form>
                                         @endif
 
+                                        <li class="has-children lang px-4">
+                                        <img width="38" height="38" src="{{ asset('external/images/lang.png') }}" alt="language switch">
+                                        <ul class="dropdown arrow-top">
+                                        <li><a href="{{ url('/switch-lang/hi') }}"> <img width="25" height="25" src="{{ asset('external/images/india.png') }}" alt="india"/> &nbsp; हिंदी</a></li>
+                                        <li><a href="{{ url('/switch-lang/en') }}"> <img width="25" height="25" src="{{ asset('external/images/usa.png') }}" alt="english"> &nbsp;English</a></li>
+                                        </ul>
+                                        </li>
+
 
                                     </ul>
                                 </div>

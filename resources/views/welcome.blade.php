@@ -10,7 +10,7 @@
 
     <style>
         body {
-            background-color: rgb(165, 234, 211);
+            background-color: #659DBD;
         }
 
         .but1 {
@@ -47,6 +47,33 @@
             color: #28A745;
         }
 
+        .lang-btn{
+            border: none;
+            padding: 9px 22px;
+            border-radius: 18px;
+            background-color: #28a745;
+        }
+
+
+        .lang-btn a {
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-size: 17px;
+        }
+
+        .lang-btn a span{
+            font-weight: bold;
+            letter-spacing: 0.4px;
+        }
+
+
+
+        .lang-btn a:hover{
+            text-decoration: none;
+            color: black;
+            transition: 0.4s;
+        }
 
         .but1:hover {
             color: black;
@@ -84,9 +111,12 @@
             <div class="row">
                 <div class="col-md-12 text-center">
                     <img src="{{ asset('common/images/logo.jpeg') }}" class="welcome-logo" />
-                    <div class="text-center">
-                        <a href="{{ url('/switch-lang/hi') }}">हिंदी</a>|<a
-                            href="{{ url('/switch-lang/en') }}">English</a>
+                    <div class="text-center mt-3">
+                        <button class="lang-btn">
+                        <a href="{{ url('/switch-lang/en') }}"> English &nbsp;</a>|
+                        <a href="{{ url('/switch-lang/hi') }}"> &nbsp; <span>हिंदी</span></a>
+                        </button>
+
                     </div>
                 </div>
             </div>
@@ -94,7 +124,7 @@
                 <div class="col-md-6">
                     <div class="card">
                         <div class="position-relative">
-                            <img src="{{ asset('external/images/employer.png') }}" style="width: 100%; height: 270px;"
+                            <img src="{{ asset('external/images/employer2.png') }}" style="width: 100%; height: 270px;"
                                 class="card-img-top" alt="Image" />
                             <div class="btn-group-vertical position-absolute" style="top: 0; left: 0; padding: 10px">
                                 <a href="#"><button type="button" class="btn  but1">
@@ -118,7 +148,7 @@
                 <div class="col-md-6">
                     <div class="card">
                         <div class="position-relative">
-                            <img src="{{ asset('external/images/job_seeker.jpg') }}" class="card-img-top"
+                            <img src="{{ asset('external/images/job_seeker2.png') }}" class="card-img-top"
                                 style="width: 100%; height: 270px;" alt="Image" />
                             <div class="btn-group-vertical position-absolute" style="top: 0; left: 0; padding: 10px">
                                 <button type="button" class="btn  but1"> {{ __('message.job_seeker') }}</button>
