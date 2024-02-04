@@ -223,5 +223,6 @@ return [
     'update_your_profile' => 'अपने प्रालेख का अद्यतन करें',
     'phone_number' => 'फ़ोन नंबर',
     'experience' => 'अनुभव',
-    'about' => 'अपने बारे में'
+    'about' => 'अपने बारे में',
+    'recent_candidates' => 'हाल के उम्मीदवार'
 ];

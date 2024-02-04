@@ -221,5 +221,6 @@ return [
     'update_your_profile' => 'Update your profile',
     'phone_number' => 'Phone Number',
     'experience' => 'Experience',
-    'about' => 'About'
+    'about' => 'About',
+    'recent_candidates' => 'Recent Candidates'
 ];

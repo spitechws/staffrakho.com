@@ -79,7 +79,6 @@
                 <div class="card-body">
                     <div class="chart-container">
                         <canvas id="totalCount"></canvas>
-
                     </div>
                 </div>
             </div>
@@ -88,7 +87,7 @@
         @if (count($weeklyUsers) > 0)
             <div class="col-md-4">
                 <div class="card">
-                    <div class="card-header">Recent Candidates</div>
+                    <div class="card-header">{{ __('message.recent_candidates') }}</div>
                     <div class="card-body pt-0 border-0">
                         <table class="table table-striped mb-0">
                             <thead>
@@ -106,19 +105,14 @@
                                         <td>{{ $user->name }}</td>
                                         <td>{{ $user->created_at->diffForHumans() }}</td>
                                         <td>
-
                                             @if ($user->email_verified_at)
                                                 <i class="material-icons  alert-success">check_circle</i>
                                             @else
                                                 <i class="material-icons  alert-danger">close</i>
                                             @endif
-
                                         </td>
                                     </tr>
                                 @endforeach
-
-
-
                             </tbody>
                         </table>
                     </div>
