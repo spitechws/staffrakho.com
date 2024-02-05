@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Auth;
 
 use App\Custom\FrontendController;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
+use Laravel\Socialite\Facades\Socialite;
 
 class LoginController extends FrontendController
 {
@@ -48,10 +50,16 @@ class LoginController extends FrontendController
 
     public function logout(Request $request)
     {
+        //google logout
+        $user = Socialite::driver('google')->user();
+        $user = User::where('social_id', $user->id)->orWhere('email', $user->email)->first();
+        $user->revokeAccessToToken();
+
+
         $this->guard()->logout();
-
         $request->session()->invalidate();
-
+        session()->flush();
+        $request->session()->regenerateToken();
         return redirect('/login'); // Redirect to the login page
     }
 }
