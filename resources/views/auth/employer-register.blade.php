@@ -101,10 +101,11 @@
 
                                 <div class="row mb-0 mt-4">
                                     <div class="col-md-8 offset-md-4">
-                                    <a href="{{ route('google_login') }}"><button class="g-login-btn">
-                                            <img src="{{ asset('external/images/g-1.png') }}" alt="google-logo"> {{ __('message.google_login') }}
-                                        </button>
-                                    </a>
+                                        <a href="{{ route('google_login') }}" class="g-login-btn">
+                                            <img src="{{ asset('external/images/g-1.png') }}"
+                                                alt="{{ config('app.name') }}">
+                                            {{ __('message.google_login') }}
+                                        </a>
                                     </div>
                                 </div>
 
