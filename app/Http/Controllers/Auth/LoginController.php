@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
 
 class LoginController extends FrontendController
@@ -50,12 +51,8 @@ class LoginController extends FrontendController
 
     public function logout(Request $request)
     {
-        //google logout
-        $user = Socialite::driver('google')->user();
-        $user = User::where('social_id', $user->id)->orWhere('email', $user->email)->first();
-        $user->revokeAccessToToken();
-
-
+        //google logout      
+        Auth::logout();
         $this->guard()->logout();
         $request->session()->invalidate();
         session()->flush();
