@@ -2,8 +2,6 @@
 
 @section('content')
     <div style="height: 94px;"></div>
-
-
     <div class="site-section bg-light">
         <div class="container">
             <div class="row justify-content-center">

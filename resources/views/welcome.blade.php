@@ -47,7 +47,7 @@
             color: #28A745;
         }
 
-        .lang-btn{
+        .lang-btn {
             border: none;
             padding: 9px 22px;
             border-radius: 18px;
@@ -62,14 +62,14 @@
             font-size: 17px;
         }
 
-        .lang-btn a span{
+        .lang-btn a span {
             font-weight: bold;
             letter-spacing: 0.4px;
         }
 
 
 
-        .lang-btn a:hover{
+        .lang-btn a:hover {
             text-decoration: none;
             color: black;
             transition: 0.4s;
@@ -113,8 +113,8 @@
                     <img src="{{ asset('common/images/logo.jpeg') }}" class="welcome-logo" />
                     <div class="text-center mt-3">
                         <button class="lang-btn">
-                        <a href="{{ url('/switch-lang/en') }}"> English &nbsp;</a>|
-                        <a href="{{ url('/switch-lang/hi') }}"> &nbsp; <span>हिंदी</span></a>
+                            <a href="{{ url('/switch-lang/en') }}"> English &nbsp;</a>|
+                            <a href="{{ url('/switch-lang/hi') }}"> &nbsp; <span>हिंदी</span></a>
                         </button>
 
                     </div>
@@ -127,9 +127,11 @@
                             <img src="{{ asset('external/images/employer2.png') }}" style="width: 100%; height: 270px;"
                                 class="card-img-top" alt="Image" />
                             <div class="btn-group-vertical position-absolute" style="top: 0; left: 0; padding: 10px">
-                                <a href="#"><button type="button" class="btn  but1">
+                                <a href="{{ url('/switch-role/employer?action=register') }}">
+                                    <button type="button" class="btn  but1">
                                         {{ __('message.employer') }}
-                                    </button></a>
+                                    </button>
+                                </a>
                                 <a href="{{ url('/switch-role/employer?action=register') }}">
                                     <button type="button" class="btn  but2 mt-2">
                                         {{ __('message.register') }}
@@ -151,7 +153,9 @@
                             <img src="{{ asset('external/images/job_seeker2.png') }}" class="card-img-top"
                                 style="width: 100%; height: 270px;" alt="Image" />
                             <div class="btn-group-vertical position-absolute" style="top: 0; left: 0; padding: 10px">
-                                <button type="button" class="btn  but1"> {{ __('message.job_seeker') }}</button>
+                                <a href="{{ url('/switch-role/seeker?action=register') }}">
+                                    <button type="button" class="btn  but1"> {{ __('message.job_seeker') }}</button>
+                                </a>
                                 <a href="{{ url('/switch-role/seeker?action=register') }}">
                                     <button type="button" class="btn  but2 mt-2">
                                         {{ __('message.register') }}
