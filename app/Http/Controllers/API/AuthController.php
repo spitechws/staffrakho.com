@@ -23,11 +23,13 @@ class AuthController extends ApiController
                 'email' => VALIDATE_EMAIL,
                 'social_id' => 'required',
                 'social_type' => 'required',
+                'user_type'=> Rule::in([USER_TYPE_SEEKER,USER_TYPE_EMPLOYER])
             ]);
 
             $user = User::where('email', $request->email)->first();
             if (empty($user->id)) {
                 $user = new User();
+                $user->user_type = $request->user_type;
             }
             $user->name = $request->name;
             $user->email = $request->email;
@@ -46,16 +48,17 @@ class AuthController extends ApiController
         try {
             $request->validate([
                 'name' => 'required|string|max:255',
-                'mobile' => VALIDATE_MOBILE,
+                'mobile' => VALIDATE_MOBILE.'|unique:users',
                 'email' => 'required|string|email|max:255|unique:users',
                 'password' => VALIDATE_PASSWORD,
+                'user_type'=> Rule::in([USER_TYPE_SEEKER,USER_TYPE_EMPLOYER])
             ]);
             $user = User::create([
                 'name' => $request->name,
                 'mobile' => $request->mobile,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
-                'user_type' => USER_TYPE_SEEKER,
+                'user_type' =>  $request->user_type,
             ]);
             $user->token = $user->createToken('api-token')->plainTextToken;
 
@@ -71,7 +74,7 @@ class AuthController extends ApiController
             $request->validate([
                 'username' => 'required',
                 'password' => VALIDATE_PASSWORD,
-                'user_type'=> Rule::in(['seeker','employer'])
+                'user_type'=> Rule::in([USER_TYPE_SEEKER,USER_TYPE_EMPLOYER])
             ]);
 
             $field = filter_var($request->username, FILTER_VALIDATE_EMAIL) ? 'email' : 'mobile';
