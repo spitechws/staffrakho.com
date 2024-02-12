@@ -224,5 +224,8 @@ return [
     'phone_number' => 'फ़ोन नंबर',
     'experience' => 'अनुभव',
     'about' => 'अपने बारे में',
-    'recent_candidates' => 'हाल के उम्मीदवार'
+    'recent_candidates' => 'हाल के उम्मीदवार',
+    'password_reset_link_sent'=>'We have emailed your password reset link.',
+    'sent_password_reset_link'=>'Send Password Reset Link',
+    'reset_password'=>'Reset Password'
 ];

@@ -19,16 +19,16 @@ class AuthController extends ApiController
         {
             $request->validate([
                 'name' => 'required|string|max:255',
-                'mobile' => 'required|string|max:10',
+                'mobile' => VALIDATE_MOBILE,
                 'email' => 'required|string|email|max:255|unique:users',
-                'password' => 'required|string|min:8',
+                'password' => VALIDATE_PASSWORD,
             ]);
             $user = User::create([
                 'name' => $request->name,
                 'mobile' => $request->mobile,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
-                'user_type' => User::USER_TYPE_SEEKER,
+                'user_type' => USER_TYPE_SEEKER,
             ]);
             $user->token = $user->createToken('api-token')->plainTextToken;
 
@@ -45,16 +45,23 @@ class AuthController extends ApiController
         try
         {
             $request->validate([
-                'mobile' => VALIDATE_MOBILE,
+                'username' => VALIDATE_MOBILE,
                 'password' => VALIDATE_PASSWORD,
             ]);
 
             if (Auth::attempt(['mobile' => $request->mobile, 'password' => $request->password]))
             {
-                $user = User::where('mobile', $request->mobile)->first();
+                $user = User::where('mobile', $request->username)->first();
+               
+            }elseif(Auth::attempt(['email' => $request->username, 'password' => $request->password])){
+                $user = User::where('email', $request->username)->first();
+            }
+
+            if($user){
                 $user->token = $user->createToken('api-token')->plainTextToken;
                 return $this->successResponse($user, 'User login successfully');
             }
+          
 
             return $this->errorResponse('Invalid credentials', Response::HTTP_UNAUTHORIZED);
         }

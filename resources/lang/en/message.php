@@ -222,5 +222,8 @@ return [
     'phone_number' => 'Phone Number',
     'experience' => 'Experience',
     'about' => 'About',
-    'recent_candidates' => 'Recent Candidates'
+    'recent_candidates' => 'Recent Candidates',
+    'password_reset_link_sent'=>'We have emailed your password reset link.',
+    'sent_password_reset_link'=>'Send Password Reset Link',
+    'reset_password'=>'Reset Password'
 ];
