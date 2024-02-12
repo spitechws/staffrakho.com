@@ -151,7 +151,7 @@
 
                                 <div class="row mb-3">
                                     <label for="email"
-                                        class="col-md-12 col-form-label text-md-start">{{ __('message.email_address') }}</label>
+                                        class="col-md-12 col-form-label text-md-start">{{ __('message.email_or_mobile') }}</label>
 
                                     <div class="col-md-12">
                                         <input id="email" type="email"

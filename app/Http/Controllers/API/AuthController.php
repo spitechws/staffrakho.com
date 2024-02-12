@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
@@ -70,20 +71,20 @@ class AuthController extends ApiController
             $request->validate([
                 'username' => 'required',
                 'password' => VALIDATE_PASSWORD,
+                'user_type'=> Rule::in(['seeker','employer'])
             ]);
 
-            if (Auth::attempt(['mobile' => $request->mobile, 'password' => $request->password])) {
-                $user = User::where('mobile', $request->username)->first();
-            } elseif (Auth::attempt(['email' => $request->username, 'password' => $request->password])) {
-                $user = User::where('email', $request->username)->first();
-            }
-
-            if ($user) {
+            $field = filter_var($request->username, FILTER_VALIDATE_EMAIL) ? 'email' : 'mobile';
+            $credentials=[
+                $field => $request->username,
+                'password' => $request->password,
+                'user_type'=>$request->user_type
+            ];
+            if (Auth::attempt($credentials)) {
+                $user = User::where(['mobile'=>$request->username])->first();
                 $user->token = $user->createToken('api-token')->plainTextToken;
                 return $this->successResponse($user, 'User login successfully');
             }
-
-
             return $this->errorResponse('Invalid credentials', Response::HTTP_UNAUTHORIZED);
         } catch (Throwable $ex) {
             return $this->errorResponse($ex->getMessage());

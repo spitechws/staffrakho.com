@@ -45,7 +45,7 @@ return [
     'forgot_your_password' => 'क्या आप अपना पासवर्ड भूल गए?',
     'remember_me' => 'मुझे याद रखना ',
     'password' => 'पासवर्ड',
-    'email_address' => 'ई-मेल एड्रेस',
+    'email_or_mobile' => 'ई-मेल एड्रेस / मोबाइल नंबर',
     'confirm_password' => 'पासवर्ड की पुष्टि कीजिये',
     'company_name' => 'कंपनी का नाम',
     'employer_register' => 'नियोक्ता रजिस्टर',

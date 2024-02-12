@@ -46,7 +46,7 @@ return [
     'forgot_your_password' => 'Forgot your password?',
     'remember_me' => 'Remember Me',
     'password' => 'Password',
-    'email_address' => 'Email Address',
+    'email_or_mobile' => 'Email Address / Mobile Number',
     'confirm_password' => 'Confirm Password',
     'company_name' => 'Company Name',
     'employer_register' => 'Employer Register',
