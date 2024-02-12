@@ -29,8 +29,9 @@
                                 <input type="hidden" id="user_type" name="user_type" value="employer">
 
                                 <div class="row mb-3">
-                                    <label for="cname"
-                                        class="col-md-4 col-form-label text-md-end">{{ __('message.company_name') }}</label>
+                                    <label for="cname" class="col-md-4 col-form-label text-md-end">
+                                        {{ __('message.company_name') }}
+                                    </label>
 
                                     <div class="col-md-6">
 
@@ -47,12 +48,12 @@
                                 </div>
 
                                 <div class="row mb-3">
-                                    <label for="email"
-                                        class="col-md-4 col-form-label text-md-end">{{ __('message.email_or_mobile') }}</label>
+                                    <label for="email" class="col-md-4 col-form-label text-md-end">
+                                        {{ __('message.email_or_mobile') }}
+                                    </label>
 
                                     <div class="col-md-6">
-                                        <input id="email" type="email"
-                                            class="form-control @error('email') is-invalid @enderror" name="email"
+                                        <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email"
                                             value="{{ old('email') }}" autocomplete="email">
 
                                         @error('email')
