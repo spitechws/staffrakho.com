@@ -45,7 +45,7 @@ class AuthController extends ApiController
         try
         {
             $request->validate([
-                'username' => VALIDATE_MOBILE,
+                'username' => 'required',
                 'password' => VALIDATE_PASSWORD,
             ]);
 
