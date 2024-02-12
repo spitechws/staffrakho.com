@@ -13,10 +13,35 @@ use Throwable;
 
 class AuthController extends ApiController
 {
+
+    public function soscialLogin(Request $request): JsonResponse
+    {
+        try {
+            $request->validate([
+                'name' => 'requried',
+                'email' => VALIDATE_EMAIL,
+                'social_id' => 'requried',
+                'social_type' => 'requried',
+            ]);
+
+            $user = User::where('email', $request->name)->first();
+            if (empty($user->id)) {
+                $user = new User();
+            }
+            $user->name = $request->name;
+            $user->email = $request->email;
+            $user->social_id = $request->social_id;
+            $user->social_type = $request->social_type;
+            $user->token = $user->createToken('api-token')->plainTextToken;
+            return $this->successResponse($user, 'User login successfully');
+        } catch (Throwable $ex) {
+            return $this->errorResponse($ex->getMessage());
+        }
+    }
+
     public function register(Request $request): JsonResponse
     {
-        try
-        {
+        try {
             $request->validate([
                 'name' => 'required|string|max:255',
                 'mobile' => VALIDATE_MOBILE,
@@ -33,53 +58,43 @@ class AuthController extends ApiController
             $user->token = $user->createToken('api-token')->plainTextToken;
 
             return $this->successResponse($user, 'User registered successfully');
-        }
-        catch (Throwable $ex)
-        {
+        } catch (Throwable $ex) {
             return $this->errorResponse($ex->getMessage());
         }
     }
 
     public function login(Request $request): JsonResponse
     {
-        try
-        {
+        try {
             $request->validate([
                 'username' => 'required',
                 'password' => VALIDATE_PASSWORD,
             ]);
 
-            if (Auth::attempt(['mobile' => $request->mobile, 'password' => $request->password]))
-            {
+            if (Auth::attempt(['mobile' => $request->mobile, 'password' => $request->password])) {
                 $user = User::where('mobile', $request->username)->first();
-               
-            }elseif(Auth::attempt(['email' => $request->username, 'password' => $request->password])){
+            } elseif (Auth::attempt(['email' => $request->username, 'password' => $request->password])) {
                 $user = User::where('email', $request->username)->first();
             }
 
-            if($user){
+            if ($user) {
                 $user->token = $user->createToken('api-token')->plainTextToken;
                 return $this->successResponse($user, 'User login successfully');
             }
-          
+
 
             return $this->errorResponse('Invalid credentials', Response::HTTP_UNAUTHORIZED);
-        }
-        catch (Throwable $ex)
-        {
+        } catch (Throwable $ex) {
             return $this->errorResponse($ex->getMessage());
         }
     }
 
     public function logout(Request $request): JsonResponse
     {
-        try
-        {
+        try {
             $request->user()->currentAccessToken()->delete();
             return $this->successResponse(null, 'User logout successfully');
-        }
-        catch (Throwable $ex)
-        {
+        } catch (Throwable $ex) {
             return $this->errorResponse($ex->getMessage());
         }
     }
