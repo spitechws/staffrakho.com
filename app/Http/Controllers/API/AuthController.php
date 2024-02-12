@@ -24,7 +24,7 @@ class AuthController extends ApiController
                 'social_type' => 'required',
             ]);
 
-            $user = User::where('email', $request->name)->first();
+            $user = User::where('email', $request->email)->first();
             if (empty($user->id)) {
                 $user = new User();
             }
