@@ -18,10 +18,10 @@ class AuthController extends ApiController
     {
         try {
             $request->validate([
-                'name' => 'requried',
+                'name' => 'required',
                 'email' => VALIDATE_EMAIL,
-                'social_id' => 'requried',
-                'social_type' => 'requried',
+                'social_id' => 'required',
+                'social_type' => 'required',
             ]);
 
             $user = User::where('email', $request->name)->first();
