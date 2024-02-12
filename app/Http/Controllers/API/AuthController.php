@@ -32,6 +32,7 @@ class AuthController extends ApiController
             $user->email = $request->email;
             $user->social_id = $request->social_id;
             $user->social_type = $request->social_type;
+            $user->save();
             $user->token = $user->createToken('api-token')->plainTextToken;
             return $this->successResponse($user, 'User login successfully');
         } catch (Throwable $ex) {
