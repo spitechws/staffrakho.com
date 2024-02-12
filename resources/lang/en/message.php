@@ -225,5 +225,9 @@ return [
     'recent_candidates' => 'Recent Candidates',
     'password_reset_link_sent'=>'We have emailed your password reset link.',
     'sent_password_reset_link'=>'Send Password Reset Link',
-    'reset_password'=>'Reset Password'
+    'reset_password'=>'Reset Password',
+    'job_position'=>'Job Position',
+    'last_date' => 'Last Date',
+    'applied_jobs' => 'Applied Jobs',
+    'success' => 'Success',
 ];
