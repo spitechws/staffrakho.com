@@ -232,4 +232,5 @@ return [
     'last_date' => 'Last Date',
     'applied_jobs' => 'Applied Jobs',
     'success' => 'Success',
+    'mobile' => 'Mobile',
 ];
