@@ -51,6 +51,7 @@ class RegisterController extends FrontendController
     {
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
+            'mobile' => VALIDATE_MOBILE . '|unique:users',
             'email' => VALIDATE_EMAIL . '|unique:users',
             'password' => VALIDATE_PASSWORD . '|confirmed',
         ]);
@@ -72,6 +73,7 @@ class RegisterController extends FrontendController
         $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
+            'mobile' => $data['mobile'],
             'password' => Hash::make($data['password']),
             'user_type' => $data['user_type'],
             'status' => '1',

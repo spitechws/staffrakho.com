@@ -39,12 +39,12 @@
 
                                 <div class="row mb-3">
                                     <label for="email"
-                                        class="col-md-4 col-form-label text-md-end">{{ __('message.email_or_mobile') }}</label>
+                                        class="col-md-4 col-form-label text-md-end">{{ __('message.email') }}</label>
 
                                     <div class="col-md-6">
                                         <input id="email" type="email"
-                                            class="form-control @error('email') is-invalid @enderror" name="email"
-                                            value="{{ old('email') }}" autocomplete="email">
+                                            class="form-control" name="email"
+                                            value="{{ old('email') }}">
 
                                         @error('email')
                                             <span class="invalid-feedback" role="alert">
@@ -53,6 +53,24 @@
                                         @enderror
                                     </div>
                                 </div>
+
+                                <div class="row mb-3">
+                                    <label for="mobile"
+                                        class="col-md-4 col-form-label text-md-end">{{ __('message.mobile') }}</label>
+
+                                    <div class="col-md-6">
+                                        <input id="mobile" type="mobile"
+                                            class="form-control" name="mobile"
+                                            value="{{ old('mobile') }}">
+
+                                        @error('mobile')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+
 
                                 <div class="row mb-3">
                                     <label for="dob"

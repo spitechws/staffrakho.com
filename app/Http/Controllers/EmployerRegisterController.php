@@ -20,7 +20,8 @@ class EmployerRegisterController extends Controller
         try
         {
             $request->validate([
-                'email' => ['required', 'string', 'email'],
+                'mobile' => VALIDATE_MOBILE . '|unique:users',
+                'email' => VALIDATE_EMAIL . '|unique:users',
                 'cname' => 'required|unique:companies,cname|max:50',
                 'password' => ['required', 'string', 'min:8', 'confirmed'],
             ], [
@@ -29,33 +30,26 @@ class EmployerRegisterController extends Controller
                 'cname.max' => 'The Company name must not be greater than :max characters.',
             ]);
 
-            $user = User::where(['email' => request('email')])->first();
-            if (empty($user))
+            $user = User::create([
+                'email' => request('email'),
+                'mobile' => request('mobile'),
+                'password' => Hash::make(request('password')),
+                'user_type' => USER_TYPE_EMPLOYER,
+                'status' => '1',
+            ]);
+            if (!empty($user->id))
             {
-                $user = User::create([
-                    'email' => request('email'),
-                    'password' => Hash::make(request('password')),
-                    'user_type' => User::USER_TYPE_EMPLOYER,
-                    'status' => '1',
+                Company::create([
+                    'user_id' => $user->id,
+                    'cname' => request('cname'),
+                    'slug' => Str::slug(request('cname')),
                 ]);
-                if (!empty($user->id))
-                {
-                    Company::create([
-                        'user_id' => $user->id,
-                        'cname' => request('cname'),
-                        'slug' => Str::slug(request('cname')),
-                    ]);
-                    $user->sendEmailVerificationNotification();
-                }
-                return redirect()->back()->with(
-                    'message',
-                    'A verification link is sent to your email. Please follow the link to verify it.'
-                );
+                $user->sendEmailVerificationNotification();
             }
-            else
-            {
-                return redirect()->back()->withInput()->withErrors(['error' => 'This email id is already registered']);
-            }
+            return redirect()->back()->with(
+                'message',
+                'A verification link is sent to your email. Please follow the link to verify it.'
+            );
         }
         catch (Throwable $e)
         {

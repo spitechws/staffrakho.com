@@ -49,7 +49,7 @@ class AuthController extends ApiController
             $request->validate([
                 'name' => 'required|string|max:255',
                 'mobile' => VALIDATE_MOBILE.'|unique:users',
-                'email' => 'required|string|email|max:255|unique:users',
+                'email' => VALIDATE_EMAIL.'|unique:users',
                 'password' => VALIDATE_PASSWORD,
                 'user_type'=> Rule::in([USER_TYPE_SEEKER,USER_TYPE_EMPLOYER])
             ]);
