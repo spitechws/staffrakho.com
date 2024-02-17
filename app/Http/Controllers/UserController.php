@@ -29,6 +29,40 @@ class UserController extends Controller
         return view('frontend.profile.index', $data);
     }
 
+    //Work Experience
+    public function workExperienceAdd($id=0)
+    {
+        $data['model'] = Family::find($id);
+        $data['id'] = $id;
+        return view('frontend.profile.work-experience.form', $data);
+    }
+
+    public function workExperienceStore(Request $request,$id=0)
+    {
+        $user_id = auth()->user()->id;
+
+        $request->validate([
+            'name' => 'required',
+            'relation' => 'required',
+            'living_with_you' => 'required',
+        ]);
+
+        $model = Family::find($id);
+        if(empty($model->id)){
+            $model= new Family();
+            $model->user_id= $user_id;
+            $msg='Family member addedd successfully.';
+        }else{
+            $msg='Family member updaed successfully.';
+        }
+        $model->name=request('name');
+        $model->relation=request('relation');
+        $model->living_with_you=request('living_with_you');
+        $model->save();
+        return redirect()->back()->with('success',$msg);
+    }
+
+    //Family Background
     public function familiyAdd($id=0)
     {
         $data['model'] = Family::find($id);

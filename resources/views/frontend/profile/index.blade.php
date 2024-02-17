@@ -17,88 +17,10 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-8">
-                    <div class="card mb-3">
-                        <div class="card-header">
-                            {{ __('message.personal_details') }}
-                        </div>
-                        <div class="card-body">
-                            <table width="100%">
-                                <tr>
-                                    <th width="30%">{{ __('message.name') }}</th>
-                                    <td width="*">{{ SPS\Form::value('name', $model) }}</td>
-                                </tr>
-                                <tr>
-                                    <th width="30%">{{ __('message.gender') }}</th>
-                                    <td width="*">{{ SPS\Form::value('gender', $model) }}</td>
-                                </tr>
-                                <tr>
-                                    <th width="30%">{{ __('message.dob') }}</th>
-                                    <td width="*">{{ SPS\Form::value('dob', $model) }}</td>
-                                </tr>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="card mb-3">
-                        <div class="card-header">
-                            {{ __('message.work_experience') }}
-                        </div>
-                        <div class="card-body">
-
-                        </div>
-                    </div>
-                    <div class="card mb-3">
-                        <div class="card-header">
-                           <div class="row">
-                            <div class="col-md-6 col-12">
-                                {{ __('message.family_background') }}
-                            </div>
-                            <div class="col-md-6 col-12 text-end">
-                                <button type="button" class="btn btn-primary"
-                                    onclick="loadCommonModal('{{ route('user.family.add', [0]) }}', '{{__('message.add_family_member')}}')">+{{__('message.add')}}</button>
-                            </div>
-                           </div>
-                        </div>
-                        <div class="card-body">
-                            <table class="table">
-                                <thead>
-                                    <tr>
-                                        <th>{{ __('message.sn') }}</th>
-                                        <th>{{ __('message.name') }}</th>
-                                        <th>{{ __('message.relation') }}</th>
-                                        <th>{{ __('message.living_with_you') }}</th>
-                                        <th>{{ __('message.action') }}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @php
-                                        $i = 1;
-                                    @endphp
-                                    @foreach ($model->family as $item)
-                                        <tr>
-                                            <td>{{ $i++ }}</td>
-                                            <td>{{ $item->name }}</td>
-                                            <td>{{ $item->relation }}</td>
-                                            <td>{{ $item->living_with_you }}</td>
-                                            <td>
-                                                <button type="button" class="btn btn-warning"
-                                                    onclick="loadCommonModal('{{ route('user.family.add', [$item->id]) }}', '{{__('message.edit_family_member')}}')">
-                                                    {{ __('message.edit') }}
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="card mb-3">
-                        <div class="card-header">
-                            {{ __('message.account_details') }}
-                        </div>
-                        <div class="card-body">
-
-                        </div>
-                    </div>
+                    @include('frontend.profile.personal-details.index')
+                    @include('frontend.profile.work-experience.index')
+                    @include('frontend.profile.family.index')
+                    @include('frontend.profile.account.index')
                 </div>
                 <div class="col-md-4">
                     @include('frontend.profile.sidebar')

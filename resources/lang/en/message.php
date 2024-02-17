@@ -260,4 +260,6 @@ return [
     'add'=>'Add',
     'edit_family_member'=>'Edit Family Member',
     'add_family_member'=>'Add Family Member',
+    'edit_work_experience'=>'Edit Work Experience',
+    'add_work_experience'=>'Add Work Experience',
 ];
