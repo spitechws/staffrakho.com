@@ -246,4 +246,11 @@ return [
     'cover_letter'=>'Cover Letter',
     'download_resume'=>'Download resume',
     'resume'=>'Resume',
+    'family_background'=>'Family Background',
+    'work_experience'=>'Work Experience',
+    'account_details'=>'Account Details',
+    'living_with_you'=>'Living With You',
+    'relation'=>'Relation',
+    'sn'=>'SN',
+    'action'=>'Action'
 ];

@@ -10,7 +10,7 @@ class User extends UserBase
     public function employerDetails()
     {
         $model = self::where(['id' => Auth::user()->id])->first();
-        if (! empty($model->company->id)) {
+        if (!empty($model->company->id)) {
             $model->address = $model->company->address;
             $model->phone = $model->company->phone;
             $model->website = $model->company->website;
@@ -48,6 +48,7 @@ class User extends UserBase
             $model->physically_fit = $model->profile->physically_fit;
             $model->transport_facility = $model->profile->transport_facility;
         }
+        $model->family = Family::where('user_id', Auth::user()->id)->get();
         return $model;
     }
 }

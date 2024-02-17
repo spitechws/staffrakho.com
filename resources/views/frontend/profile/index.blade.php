@@ -22,22 +22,70 @@
                             {{ __('message.personal_details') }}
                         </div>
                         <div class="card-body">
-                            <form action="{{ route('profile.create') }}" method="POST">
-                                @csrf
+                            <table width="100%">
+                                <tr>
+                                    <th width="30%">{{ __('message.name') }}</th>
+                                    <td width="*">{{ SPS\Form::value('name', $model) }}</td>
+                                </tr>
+                                <tr>
+                                    <th width="30%">{{ __('message.gender') }}</th>
+                                    <td width="*">{{ SPS\Form::value('gender', $model) }}</td>
+                                </tr>
+                                <tr>
+                                    <th width="30%">{{ __('message.dob') }}</th>
+                                    <td width="*">{{ SPS\Form::value('dob', $model) }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            {{ __('message.work_experience') }}
+                        </div>
+                        <div class="card-body">
 
-                                @include('frontend.profile.personal_details')
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            {{ __('message.family_background') }}
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>{{ __('message.sn') }}</th>
+                                        <th>{{ __('message.name') }}</th>
+                                        <th>{{ __('message.relation') }}</th>
+                                        <th>{{ __('message.living_with_you') }}</th>
+                                        <th>{{ __('message.action') }}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @php
+                                        $i = 1;
+                                    @endphp
+                                    @if ($model->family && is_array($model->family))
+                                        @foreach ($model->family as $item)
+                                            <tr>
+                                                <td>{{ $i++ }}</td>
+                                                <td>{{ $item->name }}</td>
+                                                <td>{{ $item->relation }}</td>
+                                                <td>{{ $item->living_with_you }}</td>
+                                                <td><a class="btn btn-sm btn-primary">Edit</a></td>
+                                            </tr>
+                                        @endforeach
+                                    @endif
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            {{ __('message.account_details') }}
+                        </div>
+                        <div class="card-body">
 
-                                <div class="form-group mt-3">
-                                    <button class="btn btn-success">{{ __('message.update') }}</button>
-                                </div>
-                                @if (Session::has('message'))
-                                    <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
-                                        <strong>Wow awesome !</strong> {{ Session::get('message') }}
-                                        <button type="button" class="btn-close" data-bs-dismiss="alert"
-                                            aria-label="Close"></button>
-                                    </div>
-                                @endif
-                            </form>
                         </div>
                     </div>
                 </div>
