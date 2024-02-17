@@ -2,7 +2,7 @@
     <div class="card-header">
        <div class="row">
         <div class="col-md-6 col-12">
-            {{ __('message.family_background') }}
+            {{ __('message.account') }}
         </div>
         <div class="col-md-6 col-12 text-end">
             <button type="button" class="btn btn-primary"

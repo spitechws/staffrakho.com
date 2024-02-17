@@ -29,9 +29,9 @@ class User extends UserBase
         return $model;
     }
 
-    public function seekerDetails()
-    {
-        $model = self::with(['profile'])->where(['id' => Auth::user()->id])->first();
+    public function seekerDetails($userId)
+    {       
+        $model = self::with(['profile'])->where(['id' => $userId])->first();
         if ($model->profile) {
             $model->address = $model->profile->address;
             $model->gender = $model->profile->gender;
@@ -48,7 +48,8 @@ class User extends UserBase
             $model->physically_fit = $model->profile->physically_fit;
             $model->transport_facility = $model->profile->transport_facility;
         }
-        $model->family = Family::where('user_id', Auth::user()->id)->get();
+        $model->family = Family::where('user_id', $userId)->get();
+        $model->jobExperience = JobExperience::where('user_id', $userId)->get();
         return $model;
     }
 }

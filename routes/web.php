@@ -36,16 +36,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/user/saved-jobs', 'savedJobs')->name('user.saved_jobs');
         Route::get('/user/profile', 'index')->name('user.profile');       
         Route::post('/user/profile/create', 'store')->name('profile.create');
-        Route::post('/user/coverletter', 'coverletter')->name('cover.letter');
-        Route::post('/user/resume', 'resume')->name('resume');
-        Route::post('/user/avatar','avatar')->name('avatar');
+       
+      
+        Route::post('/user/upload','upload')->name('upload');
        
         #Family Background
         Route::get('/user/familiy/add/{id}','familiyAdd')->name('user.family.add');
         Route::post('/user/familiy/add/{id}', 'familiyStore')->name('user.family.store');
         #Work Experience
-        Route::get('/user/work_experience/add/{id}','workExperienceAdd')->name('user.work_experience.add');
-        Route::post('/user/work_experience/add/{id}', 'workExperienceStore')->name('user.work_experience.store');
+        Route::get('/user/job_experience/add/{id}','jobExperienceAdd')->name('user.job_experience.add');
+        Route::post('/user/job_experience/add/{id}', 'jobExperienceStore')->name('user.job_experience.store');
     });
 
     // Company

@@ -1,4 +1,4 @@
-<form action="{{ route('user.family.store',[$id]) }}" method="POST">
+<form action="{{ route('user.job_experience.store',[$id]) }}" method="POST">
     @csrf
     <div class="form-group">
         {!! SPS\Form::label(__('message.name'), 'name', true) !!}

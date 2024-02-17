@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\City;
 use App\Models\Family;
+use App\Models\JobExperience;
 use App\Models\Profile;
 use App\Models\State;
 use App\Models\User;
@@ -19,7 +20,7 @@ class UserController extends Controller
      */
     public function index(User $user, State $state)
     {
-        $model  = $user->seekerDetails();
+        $model  = $user->seekerDetails(Auth::user()->id);
         $data['model'] = $model;
         $data['aState'] = $state->indianStates();
         $data['aCity'] = [];
@@ -30,47 +31,29 @@ class UserController extends Controller
     }
 
     //Work Experience
-    public function workExperienceAdd($id=0)
+    public function jobExperienceAdd($id = 0)
     {
         $data['model'] = Family::find($id);
         $data['id'] = $id;
-        return view('frontend.profile.work-experience.form', $data);
+        return view('frontend.profile.job_experience.form', $data);
     }
 
-    public function workExperienceStore(Request $request,$id=0)
+    public function jobExperienceStore(Request $request, JobExperience $model, $id = 0)
     {
-        $user_id = auth()->user()->id;
-
-        $request->validate([
-            'name' => 'required',
-            'relation' => 'required',
-            'living_with_you' => 'required',
-        ]);
-
-        $model = Family::find($id);
-        if(empty($model->id)){
-            $model= new Family();
-            $model->user_id= $user_id;
-            $msg='Family member addedd successfully.';
-        }else{
-            $msg='Family member updaed successfully.';
-        }
-        $model->name=request('name');
-        $model->relation=request('relation');
-        $model->living_with_you=request('living_with_you');
-        $model->save();
-        return redirect()->back()->with('success',$msg);
+        $request->validate($model->rules());
+        $msg = $model->saveJobExperience(auth()->user()->id, $id);
+        return redirect()->back()->with('success', $msg);
     }
 
     //Family Background
-    public function familiyAdd($id=0)
+    public function familiyAdd($id = 0)
     {
         $data['model'] = Family::find($id);
         $data['id'] = $id;
-        return view('frontend.profile.family-form', $data);
+        return view('frontend.profile.family.form', $data);
     }
 
-    public function familiyStore(Request $request,$id=0)
+    public function familiyStore(Request $request, $id = 0)
     {
         $user_id = auth()->user()->id;
 
@@ -81,18 +64,18 @@ class UserController extends Controller
         ]);
 
         $model = Family::find($id);
-        if(empty($model->id)){
-            $model= new Family();
-            $model->user_id= $user_id;
-            $msg='Family member addedd successfully.';
-        }else{
-            $msg='Family member updaed successfully.';
+        if (empty($model->id)) {
+            $model = new Family();
+            $model->user_id = $user_id;
+            $msg = 'Family member addedd successfully.';
+        } else {
+            $msg = 'Family member updaed successfully.';
         }
-        $model->name=request('name');
-        $model->relation=request('relation');
-        $model->living_with_you=request('living_with_you');
+        $model->name = request('name');
+        $model->relation = request('relation');
+        $model->living_with_you = request('living_with_you');
         $model->save();
-        return redirect()->back()->with('success',$msg);
+        return redirect()->back()->with('success', $msg);
     }
 
     /**
@@ -176,7 +159,7 @@ class UserController extends Controller
         }
     }
 
-    public function avatar(Request $request)
+    public function upload(Request $request)
     {
         $user_id = auth()->user()->id;
 

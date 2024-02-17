@@ -262,4 +262,10 @@ return [
     'add_family_member'=>'Add Family Member',
     'edit_work_experience'=>'Edit Work Experience',
     'add_work_experience'=>'Add Work Experience',
+    'job_category'=>'Category',
+    'job_sub_category'=>'Sub Category',
+    'shop_name'=>'Shop Name',
+    'reason_for_change'=>'Reason For change',
+    'duration'=>'Duration',
+    'account'=>'Account',
 ];

@@ -16,14 +16,12 @@
     <div class="site-section bg-light">
         <div class="container">
             <div class="row">
-                <div class="col-md-8">
-                    @include('frontend.profile.personal-details.index')
-                    @include('frontend.profile.work-experience.index')
+                <div class="col-md-12">
+                    @include('frontend.profile.uploads')
+                    @include('frontend.profile.personal_details.index')
+                    @include('frontend.profile.job_experience.index')
                     @include('frontend.profile.family.index')
                     @include('frontend.profile.account.index')
-                </div>
-                <div class="col-md-4">
-                    @include('frontend.profile.sidebar')
                 </div>
             </div>
         </div>
