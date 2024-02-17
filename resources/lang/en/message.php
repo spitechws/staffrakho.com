@@ -252,5 +252,12 @@ return [
     'living_with_you'=>'Living With You',
     'relation'=>'Relation',
     'sn'=>'SN',
-    'action'=>'Action'
+    'action'=>'Action',
+    'yes'=>'Yes',
+    'no'=>'No',
+    'save'=>'Save',
+    'edit'=>'Edit',
+    'add'=>'Add',
+    'edit_family_member'=>'Edit Family Member',
+    'add_family_member'=>'Add Family Member',
 ];

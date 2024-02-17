@@ -32,13 +32,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     // user profile
-    Route::middleware(['seeker', 'verified'])->group(function () {
-        Route::get('/user/saved-jobs', [UserController::class, 'savedJobs'])->name('user.saved_jobs');
-        Route::get('/user/profile', [UserController::class, 'index'])->name('user.profile');
-        Route::post('/user/profile/create', [UserController::class, 'store'])->name('profile.create');
-        Route::post('/user/coverletter', [UserController::class, 'coverletter'])->name('cover.letter');
-        Route::post('/user/resume', [UserController::class, 'resume'])->name('resume');
-        Route::post('/user/avatar', [UserController::class, 'avatar'])->name('avatar');
+    Route::middleware(['seeker', 'verified'])->controller(UserController::class)->group(function () {
+        Route::get('/user/saved-jobs', 'savedJobs')->name('user.saved_jobs');
+        Route::get('/user/profile', 'index')->name('user.profile');
+        Route::get('/user/familiy/add/{id}','familiyAdd')->name('user.family.add');
+        Route::post('/user/familiy/add/{id}', 'familiyStore')->name('user.family.store');
+        Route::post('/user/profile/create', 'store')->name('profile.create');
+        Route::post('/user/coverletter', 'coverletter')->name('cover.letter');
+        Route::post('/user/resume', 'resume')->name('resume');
+        Route::post('/user/avatar','avatar')->name('avatar');
     });
 
     // Company

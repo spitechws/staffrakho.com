@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\City;
+use App\Models\Family;
 use App\Models\Profile;
 use App\Models\State;
 use App\Models\User;
@@ -16,17 +17,48 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(User $user,State $state)
+    public function index(User $user, State $state)
     {
         $model  = $user->seekerDetails();
         $data['model'] = $model;
         $data['aState'] = $state->indianStates();
         $data['aCity'] = [];
-        if ($model->state_id)
-        {
+        if ($model->state_id) {
             $data['aCity'] = City::where(['state_id' => $model->state_id])->get();
         }
         return view('frontend.profile.index', $data);
+    }
+
+    public function familiyAdd($id=0)
+    {
+        $data['model'] = Family::find($id);
+        $data['id'] = $id;
+        return view('frontend.profile.family-form', $data);
+    }
+
+    public function familiyStore(Request $request,$id=0)
+    {
+        $user_id = auth()->user()->id;
+
+        $request->validate([
+            'name' => 'required',
+            'relation' => 'required',
+            'living_with_you' => 'required',
+        ]);
+
+        $model = Family::find($id);
+        if(empty($model->id)){
+            $model= new Family();
+            $model->user_id= $user_id;
+            $msg='Family member addedd successfully.';
+        }else{
+            $msg='Family member updaed successfully.';
+        }
+        $model->name=request('name');
+        $model->relation=request('relation');
+        $model->living_with_you=request('living_with_you');
+        $model->save();
+        return redirect()->back()->with('success',$msg);
     }
 
     /**
