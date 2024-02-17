@@ -31,12 +31,11 @@ class User extends UserBase
 
     public function seekerDetails()
     {
-        $model = self::where(['id' => Auth::user()->id])->first();
+        $model = self::with('profile')->where(['id' => Auth::user()->id])->first();
         $model->address = '';
         $model->phone = '';
         if ($model->profile) {
             $model->address = $model->profile->address;
-            $model->phone = $model->profile->phone;
             $model->gender = $model->profile->gender;
             $model->dob = $model->profile->dob;
             $model->bio = $model->profile->bio;

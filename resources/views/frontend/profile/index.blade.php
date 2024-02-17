@@ -1,20 +1,21 @@
 @extends('layouts.main')
 
 @section('content')
-    <div style="height: 95px;"></div>
+    <div style="height:95px;"></div>
     <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }})">
         <div class="container text-center">
             <h1 class="mb-0" style="    color: #fff;
       font-size: 2.5rem;">Profile</strong></h1>
-            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('alljobs') }}">Jobs</a>
-                </span> <span><span class="sep m-0"> ></span>{{ formValue($model, 'name') }}</span></p>
+            <p class="mb-0 unit-6">
+                <a href="/">{{ __('message.home') }}</a> <span class="sep"> >
+                    <a href="{{ route('alljobs') }}">{{ __('message.jobs') }}</a>
+                </span> <span><span class="sep m-0"> ></span>{{ formValue($model, 'name') }}</span>
+            </p>
         </div>
     </div>
     <div class="site-section bg-light">
-
         <div class="container">
             <div class="row">
-
                 <div class="col-md-8">
                     <div class="card">
                         <div class="card-header">
@@ -25,25 +26,33 @@
                                 @csrf
 
                                 <div class="form-group">
-
                                     <label for="">{{ __('message.address') }}:<span
                                             class="required">*</span></label>
                                     <input type="text" class="form-control" name="address"
                                         value="{{ formValue($model, 'address') }}">
-
                                     {{ formError($errors, 'address') }}
-
                                 </div>
-                                <div class="form-group mt-3">
 
-                                    <label for="">{{ __('message.phone_number') }}:<span
-                                            class="required">*</span></label>
-                                    <input type="text" class="form-control" name="phone"
-                                        value="{{ formValue($model, 'phone') }}">
 
-                                    {{ formError($errors, 'phone') }}
-
+                                <div class="form-group">
+                                    {!! SPS\Form::label(__('message.name'),'name',true) !!}
+                                    @php
+                                        $value= SPS\Form::value('name',$model);
+                                        echo SPS\Form::input('name',$value,['class'=>'form-control']);
+                                        echo SPS\Form::error($errors, 'name');
+                                    @endphp
                                 </div>
+
+                                <div class="form-group">
+                                    {!! SPS\Form::label(__('message.mobile'),'mobile',true) !!}
+                                    @php
+                                        $value= SPS\Form::value('mobile',$model);
+                                        echo SPS\Form::input('mobile',$value,['class'=>'form-control']);
+                                        echo SPS\Form::error($errors, 'mobile');
+                                    @endphp
+                                </div>
+
+                                
                                 <div class="form-group mt-3">
 
                                     <label for="">{{ __('message.experience') }}:<span

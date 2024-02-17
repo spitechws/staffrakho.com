@@ -2,12 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\Base\ProfileBase;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 
-class Profile extends Model
+class Profile extends ProfileBase
 {
-    use HasFactory;
-
-    protected $guarded = [];
+   
 }

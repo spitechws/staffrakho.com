@@ -30,14 +30,12 @@ class UserController extends Controller
 
         $request->validate([
             'address' => 'required',
-            'phone' => VALIDATE_MOBILE,
             'experience' => 'required',
             'bio' => 'required',
         ]);
 
         Profile::where('user_id', $user_id)->update([
             'address' => request('address'),
-            'phone' => request('phone'),
             'experience' => request('experience'),
             'bio' => request('bio'),
 

@@ -17,8 +17,7 @@ return new class extends Migration
             $table->string('address');
             $table->string('gender');
             $table->string('dob');
-            $table->text('experience');
-            $table->string('phone');
+            $table->text('experience');          
             $table->text('bio');
             $table->string('cover_letter');
             $table->string('resume');
