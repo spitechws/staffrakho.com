@@ -11,19 +11,32 @@ class ProfileBase extends Model
 
     protected $guarded = [];
 
-    protected $table = 'settings';
+    protected $table = 'profiles';
 
 
     protected $fillable = [
-        'name',
-        'value',
+        'address',
+        'user_id',
+        'gender',
+        'dob',
+        'bio',
+        'skills',
+        'cover_letter',
+        'avatar',
+        'resume',
+        'zip',
+        'city_id',
+        'state_id',
+        'disability',
+        'transport_facility',
+        'physically_fit',
     ];
 
     public function rules()
     {
         return [
-            'name' => 'required',
-            'value' => 'required',
+            'address' => 'required',
+            'gender' => 'required',
         ];
     }
     

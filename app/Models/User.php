@@ -31,9 +31,7 @@ class User extends UserBase
 
     public function seekerDetails()
     {
-        $model = self::with('profile')->where(['id' => Auth::user()->id])->first();
-        $model->address = '';
-        $model->phone = '';
+        $model = self::with(['profile'])->where(['id' => Auth::user()->id])->first();
         if ($model->profile) {
             $model->address = $model->profile->address;
             $model->gender = $model->profile->gender;
@@ -42,9 +40,14 @@ class User extends UserBase
             $model->cover_letter = $model->profile->cover_letter;
             $model->resume = $model->profile->resume;
             $model->avatar = $model->profile->avatar;
-            $model->experience = $model->profile->experience;
+            $model->skills = $model->profile->skills;
+            $model->zip = $model->profile->zip;
+            $model->state_id = $model->profile->state_id;
+            $model->city_id = $model->profile->city_id;
+            $model->disability = $model->profile->disability;
+            $model->physically_fit = $model->profile->physically_fit;
+            $model->transport_facility = $model->profile->transport_facility;
         }
-
         return $model;
     }
 }

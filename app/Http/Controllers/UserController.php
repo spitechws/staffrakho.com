@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\City;
 use App\Models\Profile;
+use App\Models\State;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -14,10 +16,16 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(User $user)
+    public function index(User $user,State $state)
     {
         $model  = $user->seekerDetails();
         $data['model'] = $model;
+        $data['aState'] = $state->indianStates();
+        $data['aCity'] = [];
+        if ($model->state_id)
+        {
+            $data['aCity'] = City::where(['state_id' => $model->state_id])->get();
+        }
         return view('frontend.profile.index', $data);
     }
 

@@ -56,6 +56,7 @@
                                 <div class="form-group">
                                     <label for="state_id">{{ __('message.state') }}:<span class="required">*</span></label>
                                     @php
+                                    $aOptions = [];
                                         foreach ($aState as $item) {
                                             $aOptions[$item->id] = $item->state_name;
                                         }
@@ -73,6 +74,7 @@
                                             <label for="city_id">{{ __('message.city') }}:<span
                                                     class="required">*</span></label>
                                             @php
+                                            $aOptions = [];
                                                 foreach ($aCity as $item) {
                                                     $aOptions[$item->id] = $item->city_name;
                                                 }

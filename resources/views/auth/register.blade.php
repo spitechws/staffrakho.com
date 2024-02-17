@@ -126,9 +126,6 @@
                                         {{ __('message.male') }}
                                         <input id="gender" type="radio" name="gender" value="female">
                                         {{ __('message.female') }}
-
-
-
                                         @error('gender')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
