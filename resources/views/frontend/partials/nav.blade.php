@@ -155,7 +155,7 @@
 
                                     <div class="col-md-12">
                                         <input id="email" type="email"
-                                            class="form-control @error('email') is-invalid @enderror" name="email"
+                                            class="form-control" name="email"
                                             value="{{ old('email') }}" required autocomplete="email" autofocus>
 
                                         @error('email')

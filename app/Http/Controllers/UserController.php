@@ -101,94 +101,60 @@ class UserController extends Controller
         return redirect()->back()->with('success', 'Profile Info Successfully Updated.');
     }
 
-    public function coverletter(Request $request)
-    {
-        $user_id = auth()->user()->id;
-
-        $request->validate([
-            'cover_letter' => 'required|mimes:pdf|max:1024',
-        ]);
-
-        try {
-
-            // Retrieve the old Cv filename
-            $oldCv = Profile::where('user_id', $user_id)->value('cover_letter');
-
-            // Delete the old Cv file
-            if ($oldCv) {
-                Storage::delete($oldCv);
-            }
-
-            $cover = $request->file('cover_letter')->store('public/files');
-            Profile::where('user_id', $user_id)->update([
-                'cover_letter' => $cover,
-            ]);
-
-            return redirect()->back()->with('success', 'Cover Letter Successfully Updated.');
-        } catch (\Exception $e) {
-            return redirect()->back()->with('errors', 'Something goes wrong while uploading file!');
-        }
-    }
-
-    public function resume(Request $request)
-    {
-        $user_id = auth()->user()->id;
-
-        $request->validate([
-            'resume' => 'required|mimes:pdf|max:1024',
-        ]);
-
-        try {
-
-            // Retrieve the old resume filename
-            $oldResume = Profile::where('user_id', $user_id)->value('resume');
-
-            // Delete the old resume file
-            if ($oldResume) {
-                Storage::delete($oldResume);
-            }
-
-            $resume = $request->file('resume')->store('public/files');
-            Profile::where('user_id', $user_id)->update([
-                'resume' => $resume,
-            ]);
-
-            return redirect()->back()->with('success', 'Resume Successfully Updated.');
-        } catch (\Exception $e) {
-            return redirect()->back()->with('errors', 'Something goes wrong while uploading file!');
-        }
-    }
-
     public function upload(Request $request)
     {
         $user_id = auth()->user()->id;
-
-        $request->validate([
-            'avatar' => 'required|mimes:jpeg,jpg,png|max:1024',
-        ]);
-
-        if ($request->hasFile('avatar')) {
-            $file = $request->file('avatar');
-            $ext = $file->getClientOriginalExtension();
-            $filename = time() . '.' . $ext;
-
-            // Retrieve the old avatar filename
-            $oldAvatar = Profile::where('user_id', $user_id)->value('avatar');
-
-            // Delete the old avatar file
-            if (is_file(public_path('uploads/avatar/' . $oldAvatar))) {
-                unlink(public_path('uploads/avatar/' . $oldAvatar));
+        $msg=[];
+        try {
+            $model = Profile::where('user_id', $user_id)->first();
+            //cover letter
+            if ($request->hasFile('cover_letter')) {
+                $oldCv = $model->cover_letter;
+                if ($oldCv) {
+                    Storage::delete($oldCv);
+                }
+                $cover_letter = $request->file('cover_letter')->store('public/files');
+                $model->resume = $cover_letter;
+                array_push($msg,'Cover Letter');
             }
 
-            $file->move('uploads/avatar/', $filename);
+            //resume
+            if ($request->hasFile('resume')) {
+                $oldResume = $model->resume;
+                if ($oldResume) {
+                    Storage::delete($oldResume);
+                }
+                $resume = $request->file('resume')->store('public/files');
+                $model->resume = $resume;
+                array_push($msg,'Resume');
+            }
 
-            Profile::where('user_id', $user_id)->update([
-                'avatar' => $filename,
-            ]);
+            //photo
+            if ($request->hasFile('avatar')) {
+                $file = $request->file('avatar');
+                $ext = $file->getClientOriginalExtension();
+                $filename = time() . '.' . $ext;
 
-            return redirect()->back()->with('success', 'Avatar updated...');
+                // Retrieve the old avatar filename
+                $oldAvatar =  $model->avatar;
+                // Delete the old avatar file
+                if (is_file(public_path('uploads/avatar/' . $oldAvatar))) {
+                    unlink(public_path('uploads/avatar/' . $oldAvatar));
+                }
+                $file->move('uploads/avatar/', $filename);
+                $model->avatar = $filename;
+                array_push($msg,'Profile Photo');
+            }
+            $model->save();
+            return redirect()->back()->with('success', implode(',',$msg).' Successfully Updated Successfully.');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('errors', 'Something goes wrong while uploading file!');
         }
     }
+
+
+
+
 
     public function savedJobs()
     {
