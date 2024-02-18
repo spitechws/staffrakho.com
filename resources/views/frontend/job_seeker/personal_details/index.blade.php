@@ -6,7 +6,7 @@
         </span>
     </div>
     <div class="card-body">
-        <table class="table-borderless full-width-table table-responsive-sm">                    
+        <table class="table-borderless full-width-table table-responsive-sm">
             <tr>
                 <th width="30%">{{ __('message.mobile') }}</th>
                 <td width="*">{{ SPS\Form::value('mobile', $model) }}</td>
@@ -14,7 +14,7 @@
             <tr>
                 <th width="30%">{{ __('message.email') }}</th>
                 <td width="*">{{ SPS\Form::value('email', $model) }}</td>
-            </tr>   
+            </tr>
 
             <tr>
                 <th width="30%">{{ __('message.name') }}</th>
@@ -27,33 +27,43 @@
             <tr>
                 <th width="30%">{{ __('message.dob') }}</th>
                 <td width="*">{{ configDate(SPS\Form::value('dob', $model)) }}</td>
-            </tr>        
+            </tr>
             <tr>
                 <th width="30%">{{ __('message.address') }}</th>
-                <td width="*">{{  $model->address }}, Pin-{{  $model->zip }}, {{ SPS\Form::value('city_name',$model->profile->city) }}, {{ SPS\Form::value('state_name', $model->profile->state) }}</td>
+                <td width="*">
+                    @php
+                        $address = [$model->address, 'Pin-' . $model->zip];
+                        if (!empty($model->profile->city->city_name)) {
+                            array_push($address, $model->profile->city->city_name);
+                        }
+                        if (!empty($model->profile->state->state_name)) {
+                            array_push($address, $model->profile->state->state_name);
+                        }
+                        echo implode(',', $address);
+                    @endphp
             </tr>
             <tr>
                 <th width="30%">{{ __('message.about') }}</th>
-                <td width="*">{{  $model->bio }}</td>
+                <td width="*">{{ $model->bio }}</td>
             </tr>
             <tr>
                 <th width="30%">{{ __('message.skills') }}</th>
-                <td width="*">{{  $model->skills }}</td>
+                <td width="*">{{ $model->skills }}</td>
             </tr>
-          
+
             <tr>
                 <th width="30%">{{ __('message.transport_facility') }}</th>
-                <td width="*">{{  TRANSPORT_FACILITY[$model->transport_facility] }}</td>
+                <td width="*">{{ TRANSPORT_FACILITY[$model->transport_facility] }}</td>
             </tr>
             <tr>
                 <th width="30%">{{ __('message.physically_fit') }}</th>
-                <td width="*">{{  PHYSICALLY_FIT[$model->physically_fit] }}</td>
+                <td width="*">{{ PHYSICALLY_FIT[$model->physically_fit] }}</td>
             </tr>
             <tr>
                 <th width="30%">{{ __('message.any_disability') }}</th>
-                <td width="*">{{  $model->disability }}</td>
+                <td width="*">{{ $model->disability }}</td>
             </tr>
-           
+
         </table>
     </div>
 </div>
