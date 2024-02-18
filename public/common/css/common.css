@@ -27,3 +27,6 @@
     object-fit: cover;
     margin: 0px auto
 }
+.full-width-table {
+    width: 100%;
+  }

@@ -11,7 +11,7 @@
        </div>
     </div>
     <div class="card-body">
-        <table class="table table-borderless">
+        <table class="table-borderless full-width-table table-responsive-sm">
             <thead>
                 <tr>
                     <th>{{ __('message.sn') }}</th>

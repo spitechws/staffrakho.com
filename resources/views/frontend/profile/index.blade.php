@@ -18,9 +18,9 @@
                 <div class="col-md-12 text-center mb-3">
                     {{ showImage($model->avatar,['class'=>'profile-photo']) }}
                 </div>
-                <div class="col-md-12">
-                    @include('frontend.profile.uploads')
+                <div class="col-md-12">                   
                     @include('frontend.profile.personal_details.index')
+                    @include('frontend.profile.uploads')
                     @include('frontend.profile.job_experience.index')
                     @include('frontend.profile.family.index')
                     @include('frontend.profile.account.index')

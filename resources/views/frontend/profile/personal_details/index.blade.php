@@ -3,7 +3,7 @@
         {{ __('message.personal_details') }}
     </div>
     <div class="card-body">
-        <table width="100%">
+        <table class="table-borderless full-width-table table-responsive-sm">
             <tr>
                 <th width="30%">{{ __('message.name') }}</th>
                 <td width="*">{{ SPS\Form::value('name', $model) }}</td>
