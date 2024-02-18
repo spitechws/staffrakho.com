@@ -24,7 +24,7 @@
                     <tr>
                         <td>{{ $i++ }}</td>
                         <td>{{ $item->name }}</td>
-                        <td>{{ $item->relation }}</td>
+                        <td>{{ RELATIONS_ARRAY[$item->relation] }}</td>
                         <td>{{ $item->living_with_you }}</td>
                         <td class="action">
                             <span class="icon-pencil link"

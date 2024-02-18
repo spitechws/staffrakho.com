@@ -51,4 +51,12 @@ const USER_ROLE = 'user_role';
 const USER_TYPE_ADMIN = 'admin';
 const USER_TYPE_EMPLOYER = 'employer';
 const USER_TYPE_SEEKER = 'seeker';
-const DATE_FORMAT='d/M/Y';
+const DATE_FORMAT = 'd/M/Y';
+const RELATIONS_ARRAY = [
+    '1' => 'Brother',
+    '2' => 'Sister',
+    '3' => 'Spouse',
+    '4' => 'Father',
+    '5' => 'Mother',
+    '6' => 'Other',
+];
