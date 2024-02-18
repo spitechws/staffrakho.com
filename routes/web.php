@@ -3,10 +3,12 @@
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\EmailController;
+use App\Http\Controllers\EmployerController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\JobSeekerController;
+use App\Http\Middleware\Employer;
 use Illuminate\Support\Facades\Route;
 
 
@@ -21,8 +23,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/jobs/search', 'searchJobs')->name('search');
     });
 
-    // Job Routes
-    Route::controller(JobController::class)->group(function () {
+    //Employer
+    Route::controller(EmployerController::class)->group(function () {
+        Route::get('/employer/dashboard', 'index')->name('employer.dashboard');
         Route::get('/job/manage/{id}', 'manage')->name('job.manage');
         Route::post('/job/save/{id}', 'save')->name('job.save');
         Route::post('/job/{id}/delete', 'deleteJob')->name('job.delete');
@@ -31,13 +34,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/jobs/toggle/{id}', 'jobToggle')->name('job.toggle');
     });
 
-    // user profile
-    Route::middleware(['seeker', 'verified'])->controller(UserController::class)->group(function () {
+    //Job Seeker
+    Route::middleware(['seeker', 'verified'])->controller(JobSeekerController::class)->group(function () {
         Route::get('/user/saved-jobs', 'savedJobs')->name('user.saved_jobs');
+        
         Route::get('/user/profile', 'index')->name('user.profile');
+        
+        #Personal Details
         Route::get('/user/personal_details/edit', 'profileEdit')->name('user.personal_details.edit');
         Route::post('/user/personal_details/update', 'profileUpdate')->name('user.personal_details.update');
       
+        #Uploads
         Route::post('/user/upload','upload')->name('upload');
        
         #Family Background
@@ -56,7 +63,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     // Applicant
-    Route::post('/applications/{id}', [JobController::class, 'apply'])->name('apply');
+    Route::post('/applications/{id}', [HomeController::class, 'apply'])->name('apply');
     // Save job or unsave job
     Route::post('/save/{id}', [FavoriteController::class, 'saveJob']);
     Route::post('/unsave/{id}', [FavoriteController::class, 'unSaveJob']);

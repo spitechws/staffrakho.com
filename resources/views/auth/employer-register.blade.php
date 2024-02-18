@@ -9,12 +9,7 @@
         <div class="container">
             <div class="row justify-content-center">
 
-                @if (Session::has('message'))
-                    <div class="alert alert-success mb-3 alert-dismissible fade show" role="alert">
-                        <strong>{{ __('message.success') }} !</strong> {{ Session::get('message') }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                @endif
+                {{ formMessage('message') }}
 
                 <div class="col-md-8">
                     <div class="card">
@@ -28,69 +23,51 @@
 
                                 <input type="hidden" id="user_type" name="user_type" value="employer">
 
-                                <div class="row mb-3">
-                                    <label for="cname" class="col-md-4 col-form-label text-md-end">
-                                        {{ __('message.company_name') }}
-                                    </label>
+                                <div class="form-group">
+                                    {!! SPS\Form::label(__('message.cname'), 'cname', true) !!}
+                                    @php
+                                        $value = SPS\Form::value('cname');
+                                        echo SPS\Form::input('cname', $value, ['validate' => 'Requried']);
+                                        echo SPS\Form::error($errors, 'cname');
+                                    @endphp
+                                </div> 
 
-                                    <div class="col-md-6">
-
-                                        <input id="cname" type="text"
-                                            class="form-control @error('cname') is-invalid @enderror" name="cname"
-                                            value="{{ old('cname') }}" autocomplete="cname" autofocus>
-
-                                        @error('cname')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
+                                <div class="form-group">
+                                    {!! SPS\Form::label(__('message.mobile'), 'mobile', true) !!}
+                                    @php
+                                        $value = SPS\Form::value('mobile');
+                                        echo SPS\Form::input('mobile', $value, ['validate' => 'Requried']);
+                                        echo SPS\Form::error($errors, 'mobile');
+                                    @endphp
                                 </div>
 
-                                <div class="row mb-3">
-                                    <label for="email" class="col-md-4 col-form-label text-md-end">
-                                        {{ __('message.email_or_mobile') }}
-                                    </label>
-
-                                    <div class="col-md-6">
-                                        <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email"
-                                            value="{{ old('email') }}" autocomplete="email">
-
-                                        @error('email')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
+                                <div class="form-group">
+                                    {!! SPS\Form::label(__('message.email'), 'email', true) !!}
+                                    @php
+                                        $value = SPS\Form::value('email');
+                                        echo SPS\Form::input('email', $value, ['validate' => 'Requried','type'=>'email']);
+                                        echo SPS\Form::error($errors, 'email');
+                                    @endphp
                                 </div>
 
-
-                                <div class="row mb-3">
-                                    <label for="password"
-                                        class="col-md-4 col-form-label text-md-end">{{ __('message.password') }}</label>
-
-                                    <div class="col-md-6">
-                                        <input id="password" type="password"
-                                            class="form-control @error('password') is-invalid @enderror" name="password"
-                                            autocomplete="new-password">
-
-                                        @error('password')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
+                                <div class="form-group">
+                                    {!! SPS\Form::label(__('message.password'), 'password', true) !!}
+                                    @php
+                                        $value = SPS\Form::value('password');
+                                        echo SPS\Form::input('password', $value, ['validate' => 'Requried','type'=>'password']);
+                                        echo SPS\Form::error($errors, 'password');
+                                    @endphp
                                 </div>
 
-                                <div class="row mb-3">
-                                    <label for="password-confirm"
-                                        class="col-md-4 col-form-label text-md-end">{{ __('message.confirm_password') }}</label>
-
-                                    <div class="col-md-6">
-                                        <input id="password-confirm" type="password" class="form-control"
-                                            name="password_confirmation" autocomplete="new-password">
-                                    </div>
+                                <div class="form-group">
+                                    {!! SPS\Form::label(__('message.password_confirmation'), 'password_confirmation', true) !!}
+                                    @php
+                                        $value = SPS\Form::value('password_confirmation');
+                                        echo SPS\Form::input('password_confirmation', $value, ['validate' => 'Requried','type'=>'password']);
+                                        echo SPS\Form::error($errors, 'password_confirmation');
+                                    @endphp
                                 </div>
+                              
 
                                 <div class="row mb-0">
                                     <div class="col-md-6 offset-md-4">
@@ -105,7 +82,7 @@
                                         <a href="{{ route('google_login') }}" class="g-login-btn">
                                             <img src="{{ asset('external/images/g-1.png') }}"
                                                 alt="{{ config('app.name') }}">
-                                            {{ __('message.google_login') }}
+                                            {{ __('message.google_signup') }}
                                         </a>
                                     </div>
                                 </div>

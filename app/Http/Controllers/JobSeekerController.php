@@ -11,17 +11,16 @@ use App\Models\State;
 use App\Models\SubCategory;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Auth;
 
-class UserController extends Controller
+class JobSeekerController extends Controller
 {
 
     /**
      * Display a listing of the resource.
      */
     public function index(User $user)
-    {       
+    {
         $data['model'] =$user->seekerDetails(Auth::user()->id);
         return view('frontend.profile.index', $data);
     }

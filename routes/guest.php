@@ -15,7 +15,7 @@ Route::controller(WebController::class)->group(function () {
     Route::get('/', 'index');
     Route::get('/switch-lang/{lang}', 'switchLang');
     Route::get('/switch-role/{role}', 'switchRole');
-    Route::get('/employer/register', 'employerRegister')->name('employer.register');
+    Route::get('/employer/register', 'employerRegister')->name('employer.register.get');
     Route::post('/employer/register', 'employerRegister')->name('employer.register');
     Route::get('/auth/google', 'redirectToGoogle')->name('google_login');
     Route::get('/callback/google', 'handleGoogleLoginCallback');

@@ -3,6 +3,11 @@
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 
+
+function setRoleCookie($role){
+    setcookie(COOKIE_USER_ROLE, $role, time() + 24 * 3600, '/');
+}
+
 function formValue($model, $field_name)
 {
     $value = '';

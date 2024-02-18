@@ -10,9 +10,13 @@ use App\Models\SubCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
-class JobController extends Controller
+class EmployerController extends Controller
 {
 
+    public function index(){
+        $data['title'] = 'Dashboard';
+        return view('frontend.employer.index', $data);
+    }
     /**
      * Show the form for creating a new resource.
      */

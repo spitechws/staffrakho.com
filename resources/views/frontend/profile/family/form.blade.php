@@ -7,7 +7,7 @@
             echo SPS\Form::input('name', $value, ['class' => 'form-control']);
             echo SPS\Form::error($errors, 'name');
         @endphp
-    </div>   
+    </div>
 
     <div class="form-group">
         {!! SPS\Form::label(__('message.relation'), 'relation', true) !!}

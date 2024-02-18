@@ -60,6 +60,7 @@ class RegisterController extends FrontendController
     public function showRegistrationForm()
     {
         $data = $this->commonData();
+        setRoleCookie(USER_TYPE_SEEKER);
         return view('auth.register', $data);
     }
 

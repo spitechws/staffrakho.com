@@ -43,7 +43,7 @@ const VALIDATE_EMAIL = 'required|string|email|max:255';
 const VALIDATE_PASSWORD = 'required|min:8|regex:/[A-Z]/|regex:/[a-z]/|regex:/[0-9]/|regex:/[@$!%*#?&]/';
 
 #Other
-const DEFAULT_LANG = 'hi';
+const DEFAULT_LANG = 'en';
 const AUTH_TYPE_APP = 'staffrakho';
 const AUTH_TYPE_GOOGLE = 'google';
 const USER_ROLE = 'user_role';

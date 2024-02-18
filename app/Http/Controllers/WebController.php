@@ -37,7 +37,7 @@ class WebController extends FrontendController
                 $action = 'register';
             }
         }
-        setcookie(COOKIE_USER_ROLE, $role, time() + 24 * 3600, '/'); // 24 hrs
+        setRoleCookie($role);
         return redirect($action); // 24 hrs
     }
 
@@ -65,7 +65,8 @@ class WebController extends FrontendController
         $data = $this->commonData();
         if ($request->method() == "POST") {
             $request->validate([
-                'email' => ['required', 'string', 'email'],
+                'email' => VALIDATE_EMAIL . '|unique:users',
+                'mobile' => VALIDATE_MOBILE . '|unique:users',
                 'cname' => 'required|unique:companies,cname|max:50',
                 'password' => ['required', 'string', 'min:8', 'confirmed'],
             ], [
@@ -74,30 +75,27 @@ class WebController extends FrontendController
                 'cname.max' => 'The Company name must not be greater than :max characters.',
             ]);
 
-            $user = User::where(['email' => request('email')])->first();
-            if (empty($user)) {
-                $user = User::create([
-                    'email' => request('email'),
-                    'password' => Hash::make(request('password')),
-                    'user_type' => USER_TYPE_EMPLOYER,
-                    'status' => '1',
+            $user = User::create([
+                'email' => request('email'),
+                'mobile' => request('mobile'),
+                'password' => Hash::make(request('password')),
+                'user_type' => USER_TYPE_EMPLOYER,
+                'status' => '1',
+            ]);
+            if (!empty($user->id)) {
+                Company::create([
+                    'user_id' => $user->id,
+                    'cname' => request('cname'),
+                    'slug' => Str::slug(request('cname')),
                 ]);
-                if (!empty($user->id)) {
-                    Company::create([
-                        'user_id' => $user->id,
-                        'cname' => request('cname'),
-                        'slug' => Str::slug(request('cname')),
-                    ]);
-                    $user->sendEmailVerificationNotification();
-                }
-                return redirect()->back()->with(
-                    'message',
-                    'A verification link is sent to your email. Please follow the link to verify it.'
-                );
-            } else {
-                return redirect()->back()->withInput()->withErrors(['error' => 'This email id is already registered']);
+                $user->sendEmailVerificationNotification();
             }
+            return redirect()->back()->with(
+                'message',
+                'A verification link is sent to your email. Please follow the link to verify it.'
+            );
         }
+        setRoleCookie(USER_TYPE_EMPLOYER);
         return view('auth.employer-register', $data);
     }
 
@@ -109,14 +107,11 @@ class WebController extends FrontendController
     public function handleGoogleLoginCallback()
     {
         try {
+            $user_type = !empty($_COOKIE[COOKIE_USER_ROLE]) ? $_COOKIE[COOKIE_USER_ROLE] : USER_TYPE_SEEKER;
             $user = Socialite::driver('google')->user();
-            $finduser = User::where('social_id', $user->id)->orWhere('email', $user->email)->first();
-            if ($finduser) {
-                Auth::login($finduser, true);
-                return redirect(RouteServiceProvider::HOME);
-            } else {
-                $user_type = !empty($_COOKIE[COOKIE_USER_ROLE]) ? $_COOKIE[COOKIE_USER_ROLE] : USER_TYPE_SEEKER;
-                $newUser = User::create([
+            $siteUser = User::where('social_id', $user->id)->orWhere('email', $user->email)->first();
+            if (empty($siteUser->id)) {
+                $siteUser = User::create([
                     'user_type' => $user_type,
                     'name' => $user->name,
                     'email' => $user->email,
@@ -124,8 +119,12 @@ class WebController extends FrontendController
                     'social_type' => AUTH_TYPE_GOOGLE,
                     'password' => encrypt('my-google')
                 ]);
-                Auth::login($newUser, true);
-                return redirect(RouteServiceProvider::HOME);
+            }
+            Auth::login($siteUser, true);
+            if($user_type==USER_TYPE_EMPLOYER){
+                return redirect(RouteServiceProvider::EMPLOYER_HOME);
+            }else{
+                return redirect(RouteServiceProvider::JOB_SEEKER_HOME);
             }
         } catch (Exception $e) {
             dd($e->getMessage());
