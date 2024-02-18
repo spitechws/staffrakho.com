@@ -30,7 +30,7 @@
             </tr>        
             <tr>
                 <th width="30%">{{ __('message.address') }}</th>
-                <td width="*">{{  $model->address }}, Pin-{{  $model->zip }}, {{ $model->profile->city->city_name }}, {{  $model->profile->state->state_name }}</td>
+                <td width="*">{{  $model->address }}, Pin-{{  $model->zip }}, {{ SPS::value('city_name',$model->profile->city) }}, {{ SPS::value('state_name', $model->profile->state) }}</td>
             </tr>
             <tr>
                 <th width="30%">{{ __('message.about') }}</th>

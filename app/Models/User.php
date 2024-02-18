@@ -30,7 +30,7 @@ class User extends UserBase
     }
 
     public function seekerDetails($userId)
-    {       
+    {
         $model = self::with(['profile'])->where(['id' => $userId])->first();
         if ($model->profile) {
             $model->address = $model->profile->address;
