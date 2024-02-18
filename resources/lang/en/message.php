@@ -268,4 +268,5 @@ return [
     'reason_for_change'=>'Reason For change',
     'duration'=>'Duration',
     'account'=>'Account',
+    'profile'=>'Profile',
 ];

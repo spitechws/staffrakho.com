@@ -31,4 +31,4 @@ storage/framework/cache/*
 .env.local
 
 #upload folder
-public/uploads/*
+public/uploads

@@ -107,53 +107,33 @@ class UserController extends Controller
         $msg=[];
         try {
             $model = Profile::where('user_id', $user_id)->first();
+            
             //cover letter
             if ($request->hasFile('cover_letter')) {
-                $oldCv = $model->cover_letter;
-                if ($oldCv) {
-                    Storage::delete($oldCv);
-                }
-                $cover_letter = $request->file('cover_letter')->store('public/files');
-                $model->resume = $cover_letter;
+                $file = $request->file('cover_letter');
+                $model->cover_letter = uploadMedia($file, 'cover_letter', $model->cover_letter);
                 array_push($msg,'Cover Letter');
             }
 
             //resume
             if ($request->hasFile('resume')) {
-                $oldResume = $model->resume;
-                if ($oldResume) {
-                    Storage::delete($oldResume);
-                }
-                $resume = $request->file('resume')->store('public/files');
-                $model->resume = $resume;
+                $file = $request->file('resume');
+                $model->resume = uploadMedia($file, 'resume', $model->resume);
                 array_push($msg,'Resume');
             }
 
             //photo
             if ($request->hasFile('avatar')) {
                 $file = $request->file('avatar');
-                $ext = $file->getClientOriginalExtension();
-                $filename = time() . '.' . $ext;
-
-                // Retrieve the old avatar filename
-                $oldAvatar =  $model->avatar;
-                // Delete the old avatar file
-                if (is_file(public_path('uploads/avatar/' . $oldAvatar))) {
-                    unlink(public_path('uploads/avatar/' . $oldAvatar));
-                }
-                $file->move('uploads/avatar/', $filename);
-                $model->avatar = $filename;
+                $model->avatar = uploadMedia($file, 'profile-photo', $model->avatar);
                 array_push($msg,'Profile Photo');
             }
             $model->save();
-            return redirect()->back()->with('success', implode(',',$msg).' Successfully Updated Successfully.');
+            return redirect()->back()->with('success', implode(',',$msg).' Updated Successfully.');
         } catch (\Exception $e) {
             return redirect()->back()->with('errors', 'Something goes wrong while uploading file!');
         }
     }
-
-
-
 
 
     public function savedJobs()

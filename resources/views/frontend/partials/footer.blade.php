@@ -102,6 +102,10 @@
 <script src="{{ asset('common/js/common.js') }}"></script>
 
 <script type="text/javascript">
+    function submitForm(formId) {
+        document.getElementById(formId).submit();
+    }
+
     function loadCommonModal(ajaxUrl, modalTitle) {
         var modelId = '#commonModal';
         $.ajax({

@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 // Auth routes
 Auth::routes(['verify' => true]);
+Route::get('/download', [WebController::class,'download'])->name('download.file');
 
 //Web Routes
 Route::controller(WebController::class)->group(function () {

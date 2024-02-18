@@ -146,6 +146,11 @@ function showImage(string $img_name = null, array $attributes = [], bool $is_res
     echo $html;
 }
 
+
+function download($filePath){
+    echo url('/download/?file='.$filePath);
+}
+
 function uploadedFileUrl($uploads_file_url)
 {
     $url = '';
