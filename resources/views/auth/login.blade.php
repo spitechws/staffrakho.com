@@ -26,7 +26,7 @@
                                         {{ __('message.email_or_mobile') }}
                                     </label>
                                     <input id="email" type="text"
-                                        class="form-control @error('email') is-invalid @enderror" name="email"
+                                        class="form-control" name="email"
                                         value="{{ old('email') }}" required>
 
                                     @error('email')

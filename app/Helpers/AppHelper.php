@@ -1,7 +1,20 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
+
+function isEmployer(){
+    return Auth::check() && Auth::user()->user_type === USER_TYPE_EMPLOYER; 
+}
+
+function isJobSeeker(){
+    return Auth::check() && Auth::user()->user_type === USER_TYPE_SEEKER; 
+}
+
+function isAdmin(){
+    return Auth::check() && Auth::user()->user_type === USER_TYPE_ADMIN;
+}
 
 
 function setRoleCookie($role){

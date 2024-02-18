@@ -14,6 +14,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Home Routes
     Route::controller(HomeController::class)->group(function () {
         Route::get('/home', 'index')->name('home');
+        Route::get('/login_redirect', 'loginRedirect')->name('login_redirect');        
         Route::get('/job/{<int>:id}/{job}', 'show')->name('job.show');
         Route::get('/company/{id}/{company}', 'companyProfile')->name('companyProfile');
         Route::get('/companies', 'company')->name('company');

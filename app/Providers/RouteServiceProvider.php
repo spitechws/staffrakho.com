@@ -18,8 +18,10 @@ class RouteServiceProvider extends ServiceProvider
      * @var string
      */
     public const HOME = '/home';
+    public const LOCGIN_REDIRECT='/login_redirect';
     public const EMPLOYER_HOME='/employer/dashboard';
     public const JOB_SEEKER_HOME='/job-seeker/dashboard';
+    public const ADMIN_HOME='/dashboard';
 
     /**
      * Define your route model bindings, pattern filters, and other route configuration.

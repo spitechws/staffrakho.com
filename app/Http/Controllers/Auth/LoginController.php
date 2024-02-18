@@ -28,7 +28,7 @@ class LoginController extends FrontendController
      *
      * @var string
      */
-    protected $redirectTo = RouteServiceProvider::HOME;
+    protected $redirectTo = RouteServiceProvider::LOCGIN_REDIRECT;
 
     /**
      * Create a new controller instance.

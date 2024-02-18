@@ -37,9 +37,13 @@
                                                     href="{{ route('employer.register') }}">{{ __('message.for_employers') }}</a>
                                             </li>
                                         @else
-                                            @if (Auth::user()->user_type === 'employer' || Auth::user()->user_type === 'seeker')
+                                            @if (isEmployer() || isJobSeeker())
                                                 <li class="has-children">
-                                                    <a href="/home">{{ __('message.dashboard') }}</a>
+                                                    @if (isEmployer())
+                                                        <a href="/employer/dashboard">{{ __('message.dashboard') }}</a>
+                                                    @else
+                                                        <a href="/job-seeker/dashboard">{{ __('message.dashboard') }}</a>
+                                                    @endif
 
                                                     <ul class="dropdown arrow-top">
 
@@ -77,16 +81,8 @@
 
                                                     </ul>
                                                 </li>
-                                            @else
-                                                <li><a href="/home"> {{ __('message.dashboard') }}</a></li>
-
                                             @endif
-
-
-
                                         @endif
-
-
                                         @if (!Auth::check())
                                             <li>
                                                 <a href="{{ config('app.url') }}login"><span
@@ -110,11 +106,17 @@
                                         @endif
 
                                         <li class="has-children lang px-4">
-                                        <img width="38" height="38" src="{{ asset('external/images/lang.png') }}" alt="language switch">
-                                        <ul class="dropdown arrow-top">
-                                        <li><a href="{{ url('/switch-lang/hi') }}"> <img width="25" height="25" src="{{ asset('external/images/india.png') }}" alt="india"/> &nbsp; हिंदी</a></li>
-                                        <li><a href="{{ url('/switch-lang/en') }}"> <img width="25" height="25" src="{{ asset('external/images/usa.png') }}" alt="english"> &nbsp;English</a></li>
-                                        </ul>
+                                            <img width="38" height="38"
+                                                src="{{ asset('external/images/lang.png') }}" alt="language switch">
+                                            <ul class="dropdown arrow-top">
+                                                <li><a href="{{ url('/switch-lang/hi') }}"> <img width="25"
+                                                            height="25"
+                                                            src="{{ asset('external/images/india.png') }}"
+                                                            alt="india" /> &nbsp; हिंदी</a></li>
+                                                <li><a href="{{ url('/switch-lang/en') }}"> <img width="25"
+                                                            height="25" src="{{ asset('external/images/usa.png') }}"
+                                                            alt="english"> &nbsp;English</a></li>
+                                            </ul>
                                         </li>
 
 
@@ -154,8 +156,7 @@
                                         class="col-md-12 col-form-label text-md-start">{{ __('message.email_or_mobile') }}</label>
 
                                     <div class="col-md-12">
-                                        <input id="email" type="email"
-                                            class="form-control" name="email"
+                                        <input id="email" type="email" class="form-control" name="email"
                                             value="{{ old('email') }}" required autocomplete="email" autofocus>
 
                                         @error('email')
@@ -172,8 +173,8 @@
 
                                     <div class="col-md-12">
                                         <input id="password" type="password"
-                                            class="form-control @error('password') is-invalid @enderror" name="password"
-                                            required autocomplete="current-password">
+                                            class="form-control @error('password') is-invalid @enderror"
+                                            name="password" required autocomplete="current-password">
 
                                         @error('password')
                                             <span class="invalid-feedback" role="alert">

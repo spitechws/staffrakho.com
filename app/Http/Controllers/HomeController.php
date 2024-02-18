@@ -9,18 +9,29 @@ use App\Models\Company;
 use App\Models\Job;
 use App\Models\Post;
 use App\Models\Testimonial;
+use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
 
 class HomeController extends FrontendController
 {
 
+    public function loginRedirect()
+    {
+        if (isAdmin()) {
+            return redirect()->to(RouteServiceProvider::ADMIN_HOME);
+        } elseif (isEmployer()) {
+            return redirect()->to(RouteServiceProvider::EMPLOYER_HOME);
+        } elseif (isJobSeeker()) {
+            return redirect()->to(RouteServiceProvider::JOB_SEEKER_HOME);
+        }
+    }
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
-        if (Auth::user()->user_type == USER_TYPE_ADMIN) {
-            return redirect()->to('/dashboard')->with('success', 'Admin Logged in Successfully.');
+        if (isAdmin()) {
+            return redirect()->to(RouteServiceProvider::ADMIN_HOME);
         } else {
             $data = $this->commonData();
             $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
