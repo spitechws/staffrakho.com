@@ -145,7 +145,7 @@
                                         <a href="{{ route('google_login') }}" class="g-login-btn">
                                             <img src="{{ asset('external/images/g-1.png') }}"
                                                 alt="{{ config('app.name') }}">
-                                            {{ __('message.google_login') }}
+                                            {{ __('message.google_signup') }}
                                         </a>
                                     </div>
                                 </div>
