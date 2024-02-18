@@ -20,7 +20,7 @@ class RouteServiceProvider extends ServiceProvider
     public const HOME = '/home';
     public const LOCGIN_REDIRECT='/login_redirect';
     public const EMPLOYER_HOME='/employer/dashboard';
-    public const JOB_SEEKER_HOME='/job-seeker/dashboard';
+    public const JOB_SEEKER_HOME='/seeker/dashboard';
     public const ADMIN_HOME='/dashboard';
 
     /**

@@ -14,7 +14,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Home Routes
     Route::controller(HomeController::class)->group(function () {
         Route::get('/home', 'index')->name('home');
-        Route::get('/login_redirect', 'loginRedirect')->name('login_redirect');        
+        Route::get('/login_redirect', 'loginRedirect')->name('login_redirect');
         Route::get('/job/{<int>:id}/{job}', 'show')->name('job.show');
         Route::get('/company/{id}/{company}', 'companyProfile')->name('companyProfile');
         Route::get('/companies', 'company')->name('company');
@@ -44,9 +44,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     //Job Seeker
     Route::middleware(['seeker'])->controller(JobSeekerController::class)->group(function () {
+        Route::get('/seeker/dashboard', 'index')->name('seeker.dashboard');
         Route::get('/user/saved-jobs', 'savedJobs')->name('user.saved_jobs');
         
-        Route::get('/user/profile', 'index')->name('user.profile');
+        Route::get('/user/profile', 'profile')->name('user.profile');
         
         #Personal Details
         Route::get('/user/personal_details/edit', 'profileEdit')->name('user.personal_details.edit');

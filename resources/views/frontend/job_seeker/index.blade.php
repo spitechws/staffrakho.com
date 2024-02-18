@@ -19,10 +19,10 @@
                     {{ showImage($model->avatar,['class'=>'profile-photo']) }}
                 </div>
                 <div class="col-md-12">                   
-                    @include('frontend.profile.personal_details.index')
-                    @include('frontend.profile.uploads')
-                    @include('frontend.profile.job_experience.index')
-                    @include('frontend.profile.family.index')
+                    @include('frontend.job_seeker.personal_details.index')
+                    @include('frontend.job_seeker.uploads')
+                    @include('frontend.job_seeker.job_experience.index')
+                    @include('frontend.job_seeker.family.index')
                 </div>
             </div>
         </div>

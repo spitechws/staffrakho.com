@@ -40,9 +40,9 @@
                                             @if (isEmployer() || isJobSeeker())
                                                 <li class="has-children">
                                                     @if (isEmployer())
-                                                        <a href="/employer/dashboard">{{ __('message.dashboard') }}</a>
+                                                        <a href="{{route('employer.dashboard')}}">{{ __('message.dashboard') }}</a>
                                                     @else
-                                                        <a href="/job-seeker/dashboard">{{ __('message.dashboard') }}</a>
+                                                        <a href="{{route('seeker.dashboard')}}">{{ __('message.dashboard') }}</a>
                                                     @endif
 
                                                     <ul class="dropdown arrow-top">

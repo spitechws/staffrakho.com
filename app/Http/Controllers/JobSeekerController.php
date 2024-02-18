@@ -22,7 +22,13 @@ class JobSeekerController extends Controller
     public function index(User $user)
     {
         $data['model'] =$user->seekerDetails(Auth::user()->id);
-        return view('frontend.profile.index', $data);
+        return view('frontend.job_seeker.dashboard', $data);
+    }
+
+    public function profile(User $user)
+    {
+        $data['model'] =$user->seekerDetails(Auth::user()->id);
+        return view('frontend.job_seeker.index', $data);
     }
 
     public function profileEdit(User $user, State $state)
@@ -34,7 +40,7 @@ class JobSeekerController extends Controller
         if ($model->state_id) {
             $data['aCity'] = City::where(['state_id' => $model->state_id])->get();
         }
-        return view('frontend.profile.personal_details.form', $data);
+        return view('frontend.job_seeker.personal_details.form', $data);
     }
      /**
      * Store a newly created resource in storage.
@@ -70,7 +76,7 @@ class JobSeekerController extends Controller
         if (!empty($model->category_id)) {
             $data['aSubCategory'] = SubCategory::where(['category_id' => $model->category_id])->get();
         }
-        return view('frontend.profile.job_experience.form', $data);
+        return view('frontend.job_seeker.job_experience.form', $data);
     }
 
     public function jobExperienceStore(Request $request,$id = 0)
@@ -101,7 +107,7 @@ class JobSeekerController extends Controller
     {
         $data['model'] = Family::find($id);
         $data['id'] = $id;
-        return view('frontend.profile.family.form', $data);
+        return view('frontend.job_seeker.family.form', $data);
     }
 
     public function familiyStore(Request $request, $id = 0)
