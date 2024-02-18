@@ -269,5 +269,7 @@ return [
     'duration'=>'Duration',
     'account'=>'Account',
     'profile'=>'Profile',
-    'uploads'=>'Uploads'
+    'uploads'=>'Uploads',
+    'from_date'=>'From Date',
+    'to_date'=>'To Date',
 ];

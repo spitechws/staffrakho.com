@@ -99,6 +99,7 @@
 <script>
     var BASE_URL = "{{ config('app.url') }}";
 </script>
+<script src="{{ asset('common/js/validations.js') }}"></script>
 <script src="{{ asset('common/js/common.js') }}"></script>
 
 <script type="text/javascript">

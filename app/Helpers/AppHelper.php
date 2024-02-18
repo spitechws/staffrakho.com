@@ -167,7 +167,7 @@ function debug($arg)
     echo '<pre>';
     print_r($arg);
     echo '</pre>';
-    exit(0);
+    exit;
 }
 
 
@@ -216,4 +216,8 @@ function titleMetaTags($title = '', $keywords = '')
 
     $html .= '<title>' . $title . '</title>';
     echo $html;
+}
+
+function configDate($date){
+    return date(DATE_FORMAT,strtotime($date)); 
 }

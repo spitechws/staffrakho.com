@@ -51,3 +51,4 @@ const USER_ROLE = 'user_role';
 const USER_TYPE_ADMIN = 'admin';
 const USER_TYPE_EMPLOYER = 'employer';
 const USER_TYPE_SEEKER = 'seeker';
+const DATE_FORMAT='d/M/Y';

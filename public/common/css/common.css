@@ -27,6 +27,18 @@
     object-fit: cover;
     margin: 0px auto
 }
+
 .full-width-table {
     width: 100%;
-  }
+}
+
+.has-error {
+    border: 1px solid red !important;
+}
+span.link{
+    cursor: pointer !important;
+    padding:2px;
+}
+.action{
+    text-align: center !important;
+}

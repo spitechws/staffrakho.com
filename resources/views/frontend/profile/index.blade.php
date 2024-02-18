@@ -23,7 +23,6 @@
                     @include('frontend.profile.uploads')
                     @include('frontend.profile.job_experience.index')
                     @include('frontend.profile.family.index')
-                    @include('frontend.profile.account.index')
                 </div>
             </div>
         </div>

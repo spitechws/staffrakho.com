@@ -2,14 +2,12 @@
 
 namespace App\Models\Base;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Category;
+use App\Models\SubCategory;
 use Illuminate\Database\Eloquent\Model;
 
 class JobExperienceBase extends Model
-{
-    use HasFactory;
-
-    protected $guarded = [];
+{  
 
     protected $table = 'job_experience';
 
@@ -31,10 +29,18 @@ class JobExperienceBase extends Model
             'category_id' => 'required',
             'sub_category_id' => 'required',
             'user_id' => 'required',
-            'from_date' => 'required',           
+            'from_date' => 'required',
             'shop_name' => 'required',
             'role' => 'required',
         ];
+    }
+
+    public function category(){
+        return $this->belongsTo(Category::class,'category_id','id');
+    }
+
+    public function subCategory(){
+        return $this->belongsTo(SubCategory::class,'sub_category_id','id');
     }
     
 }
