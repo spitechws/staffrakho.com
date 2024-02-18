@@ -24,39 +24,164 @@
 
                         </div>
                         <div class="card-body">
-                            <form action="{{ route('company.store') }}" method="POST">
+                            <form name="form1" id="form1" action="{{ route('company.store') }}" method="POST">
                                 @csrf
-                                <div class="form-group">
-                                    <label for="">{{ __('message.address') }}<span class="required">*</span></label>
-                                    <input type="text" class="form-control" name="address"
-                                        value="{{ formValue($model, 'address') }}">
-                                    {{ formError($errors, 'address') }}
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6 col-12">
+                                        {!! SPS\Form::label(__('message.cname'), 'cname', true) !!}
+                                        @php
+                                            $value = SPS\Form::value('cname', $model);
+                                            echo SPS\Form::input('cname', $value, ['validate' => 'Required']);
+                                            echo SPS\Form::error($errors, 'cname');
+                                        @endphp
+                                    </div>
+
+                                    <div class="col-md-6 col-12">
+                                        {!! SPS\Form::label(__('message.contact_no'), 'contact_no', true) !!}
+                                        @php
+                                            $value = SPS\Form::value('contact_no', $model);
+                                            echo SPS\Form::input('contact_no', $value, ['validate' => 'Required']);
+                                            echo SPS\Form::error($errors, 'contact_no');
+                                        @endphp
+                                    </div>
+                                </div>
+
+
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6 col-12">
+                                        {!! SPS\Form::label(__('message.type_of_business'), 'business_type', true) !!}
+                                        @php
+                                            $value = SPS\Form::value('business_type', $model);
+                                            $aOption = BUSINESS_TYPES;
+                                            $extra = [
+                                                'class' => 'form-control form-select',
+                                                'validate' => 'Required',
+                                            ];
+                                            echo SPS\Form::select('business_type', $aOption, $value, $extra);
+                                            echo SPS\Form::error($errors, 'business_type');
+                                        @endphp
+                                    </div>
+
+                                    <div class="col-md-6 col-12">
+                                        {!! SPS\Form::label(__('message.company_look'), 'company_look', true) !!}
+                                        @php
+                                            $value = SPS\Form::value('company_look', $model);
+                                            $aOption = COMPANY_LOOK;
+                                            $extra = [
+                                                'class' => 'form-control form-select',
+                                                'validate' => 'Required',
+                                            ];
+                                            echo SPS\Form::select('company_look', $aOption, $value, $extra);
+                                            echo SPS\Form::error($errors, 'company_look');
+                                        @endphp
+                                    </div>
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="business_type">{{ __('message.type_of_business') }}:<span
-                                            class="required">*</span></label>
+                                    {!! SPS\Form::label(__('message.floor'), 'floor', true) !!}
                                     @php
-                                        $htmlOptions = [
+                                        $value = SPS\Form::value('floor', $model);
+                                        $aOption = FLOOR;
+                                        $extra = [
                                             'class' => 'form-control form-select',
+                                            'validate' => 'Required',
                                         ];
-                                        echo formDropdown('business_type', BUSINESS_TYPES, formValue($model, 'business_type'), $htmlOptions);
+                                        echo SPS\Form::select('floor', $aOption, $value, $extra);
+                                        echo SPS\Form::error($errors, 'floor');
                                     @endphp
                                 </div>
 
-                                <div class="form-group mt-3">
-                                    <label for="">{{ __('message.phone') }}<span class="required">*</span></label>
-                                    <input type="text" class="form-control" name="phone"
-                                        value="{{ formValue($model, 'phone') }}">
+                                <div class="form-group">
+                                    {!! SPS\Form::label(__('message.working_days'), 'working_days') !!}
+                                    @php
+                                        $selectedValues = SPS\Form::value('working_days', $model);
+                                    @endphp
+                                    <div>
+                                        @foreach (WORKING_DAYS as $key => $value)
+                                            <label for="ckb_{{ $key }}" class="mr-3"><input
+                                                    id="ckb_{{ $key }}" type="checkbox"
+                                                    value="{{ $key }}">{{ $value }}</label>
+                                        @endforeach
+                                    </div>
+                                </div>
 
-                                    {{ formError($errors, 'phone') }}
+                                <div class="row mb-3">
+                                    {!! SPS\Form::label(__('message.opening_hours'), 'opening_hours') !!}
+                                    <div class="row">
+                                        <div class="col-md-6 col-12">
+                                            {!! SPS\Form::label(__('message.from_time'), 'from_time') !!}
+                                            @php
+                                                $value = SPS\Form::value('from_time', $model);
+                                                echo SPS\Form::input('from_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                                            @endphp
+                                        </div>
+                                        <div class="col-md-6 col-12">
+                                            {!! SPS\Form::label(__('message.to_time'), 'to_time') !!}
+                                            @php
+                                                $value = SPS\Form::value('to_time', $model);
+                                                echo SPS\Form::input('to_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                                            @endphp
+                                        </div>
+                                    </div>
+                                </div>
 
+
+
+                                <div class="row mb-3">
+                                    {!! SPS\Form::label(__('message.working_hours_boys'), 'working_hours_boys') !!}
+                                    <div class="row">
+                                        <div class="col-md-6 col-12">
+                                            {!! SPS\Form::label(__('message.boys_from_time'), 'boys_from_time') !!}
+                                            @php
+                                                $value = SPS\Form::value('boys_from_time', $model);
+                                                echo SPS\Form::input('boys_from_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                                            @endphp
+                                        </div>
+                                        <div class="col-md-6 col-12">
+                                            {!! SPS\Form::label(__('message.boys_to_time'), 'boys_to_time') !!}
+                                            @php
+                                                $value = SPS\Form::value('boys_to_time', $model);
+                                                echo SPS\Form::input('boys_to_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                                            @endphp
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    {!! SPS\Form::label(__('message.working_hours_girls'), 'working_hours_girls') !!}
+                                    <div class="row">
+                                        <div class="col-md-6 col-12">
+                                            {!! SPS\Form::label(__('message.girls_from_time'), 'girls_from_time') !!}
+                                            @php
+                                                $value = SPS\Form::value('girls_from_time', $model);
+                                                echo SPS\Form::input('girls_from_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                                            @endphp
+                                        </div>
+                                        <div class="col-md-6 col-12">
+                                            {!! SPS\Form::label(__('message.girls_to_time'), 'girls_to_time') !!}
+                                            @php
+                                                $value = SPS\Form::value('girls_to_time', $model);
+                                                echo SPS\Form::input('girls_to_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                                            @endphp
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    {!! SPS\Form::label(__('message.address'), 'address', true) !!}
+                                    @php
+                                        $value = SPS\Form::value('address', $model);
+                                        echo SPS\Form::input('address', $value, ['validate' => 'Required']);
+                                        echo SPS\Form::error($errors, 'address');
+                                    @endphp
                                 </div>
 
                                 <div class="form-group">
                                     <label for="state_id">{{ __('message.state') }}:<span class="required">*</span></label>
                                     @php
-                                    $aOptions = [];
+                                        $aOptions = [];
                                         foreach ($aState as $item) {
                                             $aOptions[$item->id] = $item->state_name;
                                         }
@@ -74,7 +199,7 @@
                                             <label for="city_id">{{ __('message.city') }}:<span
                                                     class="required">*</span></label>
                                             @php
-                                            $aOptions = [];
+                                                $aOptions = [];
                                                 foreach ($aCity as $item) {
                                                     $aOptions[$item->id] = $item->city_name;
                                                 }
@@ -108,6 +233,7 @@
                                         value="{{ formValue($model, 'slogan') }}">
                                     {{ formError($errors, 'slogan') }}
                                 </div>
+
 
                                 <div class="form-group mt-3">
                                     <label for="">{{ __('message.description') }}<span

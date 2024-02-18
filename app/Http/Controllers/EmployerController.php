@@ -68,7 +68,7 @@ class EmployerController extends Controller
         {
             $data['aCity'] = City::where(['state_id' => $model->state_id])->get();
         }
-        return view('frontend.company.create', $data);
+        return view('frontend.employer.company.create', $data);
     }
 
     /**

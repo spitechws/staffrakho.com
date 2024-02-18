@@ -2,16 +2,11 @@
 
 @section('content')
     <div style="height: 120px;"></div>
-
-
     <div class="site-section bg-light">
-
         <div class="container">
             <div class="row justify-content-center">
-
                 {{ formMessage('message') }}
-
-                <div class="col-md-8">
+                <div class="col-md-6">
                     <div class="card">
                         <div class="card-header text-center">
                             <h3 class="mt-1">{{ __('message.employer_register') }}</h3>
@@ -69,22 +64,18 @@
                                 </div>
                               
 
-                                <div class="row mb-0">
-                                    <div class="col-md-6 offset-md-4">
-                                        <button type="submit" class="btn btn-primary">
-                                            {{ __('message.register_as_employer') }}
-                                        </button>
-                                    </div>
+                                <div class="row mb-0 text-center">
+                                    <button type="submit" class="btn btn-primary">
+                                        {{ __('message.register_as_employer') }}
+                                    </button>
                                 </div>
 
-                                <div class="row mb-0 mt-4">
-                                    <div class="col-md-8 offset-md-4">
-                                        <a href="{{ route('google_login') }}" class="g-login-btn">
-                                            <img src="{{ asset('external/images/g-1.png') }}"
-                                                alt="{{ config('app.name') }}">
-                                            {{ __('message.google_signup') }}
-                                        </a>
-                                    </div>
+                                <div class="row mb-0 mt-4 text-center">
+                                    <a href="{{ route('google_login') }}" class="g-login-btn">
+                                        <img src="{{ asset('external/images/g-1.png') }}"
+                                            alt="{{ config('app.name') }}">
+                                        {{ __('message.google_signup') }}
+                                    </a>
                                 </div>
 
                             </form>

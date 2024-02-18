@@ -65,12 +65,36 @@ const TRANSPORT_FACILITY = [
     '1' => 'Auto',
     '2' => 'Bus',
     '3' => 'Motor Cycle',
-    '4' => 'Cycle',    
+    '4' => 'Cycle',
 ];
 
 const PHYSICALLY_FIT = [
     '1' => 'Ultra-Thin',
     '2' => 'Fit',
     '3' => 'Medium',
-    '4' => 'Fatty',   
+    '4' => 'Fatty',
+];
+
+const FLOOR = [
+    '0' => 'Ground Floor',
+    '1' => 'First Floor',
+    '2' => 'Second Floor',
+    '3' => 'Third Floor',
+    '4' => 'Fourth Floor',
+];
+
+const WORKING_DAYS = [
+    '1' => 'Mon',
+    '2' => 'Tue',
+    '3' => 'Wed',
+    '4' => 'Thu',
+    '5' => 'Fri',
+    '6' => 'Sat',
+    '7' => 'Sun',
+];
+
+const COMPANY_LOOK = [
+    '1' => 'Simple',
+    '2' => 'Average',
+    '3' => 'Premium'
 ];

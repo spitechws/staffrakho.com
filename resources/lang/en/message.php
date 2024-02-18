@@ -276,4 +276,12 @@ return [
     'google_signup'=>'Signup with Google',
     'cname'=>'Company Name',
     'password_confirmation'=>'Confirm Password',
+    'owner_name '=>'Owner Name',
+    'floor'=>'Floor No',
+    'opening_days'=>'Opening Days',
+    'opening_hours'=>'Opening Hours',
+    'from_time'=>'From Time',
+    'to_time'=>'To Time',
+    'working_hours_boys'=>'Working Hours Boys',
+    'working_hours_girls'=>'Working Hours Girls',
 ];

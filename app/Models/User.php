@@ -25,7 +25,6 @@ class User extends UserBase
             $model->state_id = $model->company->state_id;
             $model->zip = $model->company->zip;
         }
-
         return $model;
     }
 

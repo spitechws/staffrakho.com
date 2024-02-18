@@ -4,16 +4,16 @@
     <div style="height: 95px;"></div>
     <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }})">
         <div class="container text-center">
-            <h1 class="mb-0" style="    color: #fff;
+            <h1 class="mb-0" style="color: #fff;
       font-size: 2.5rem;">{{ __('message.all_companies') }}</strong>
             </h1>
-            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a
-                        href="{{ route('company') }}">Company</a> </span> <span><span class="sep m-0"> ></span>list</span>
+            <p class="mb-0 unit-6">
+                <a href="/">{{ __('message.home') }}</a> <span class="sep"> >
+                    <a href="{{ route('company') }}">{{ __('message.company') }}</a>
+                </span> <span><span class="sep m-0"> ></span>{{ __('message.list') }}</span>
             </p>
         </div>
     </div>
-
-
 
     <div class="site-section bg-light">
         <div class="container">
@@ -31,7 +31,7 @@
                             <div class="card company-card">
 
                                 <div class="card-header bg-transparent border-0">
-                                    {{ showImage($company->logo, ['width' => '50', 'height' => '50', 'style' => 'border-radius: 50px']) }}
+                                    {{ showImage($company->logo, ['class' => 'company-logo']) }}
                                 </div>
                                 <div class="card-body">
                                     <h5 class="card-title">{{ $company->cname }}</h5>
@@ -54,21 +54,3 @@
         </div>
     </div>
 @endsection
-<style>
-    .company-card {
-        -webkit-transition: 0.3s all ease;
-        -o-transition: 0.3s all ease;
-        transition: 0.3s all ease;
-    }
-
-    .company-card:hover {
-        background: #fff;
-        -webkit-box-shadow: 4px 0 40px 0 rgba(0, 0, 0, 0.1);
-        box-shadow: 4px 0 40px 0 rgba(0, 0, 0, 0.1);
-        z-index: 2;
-        -webkit-transition: 0.3s all ease;
-        -o-transition: 0.3s all ease;
-        transition: 0.3s all ease;
-        border: 1px solid #218838;
-    }
-</style>
