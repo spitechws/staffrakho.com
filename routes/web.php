@@ -35,7 +35,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware(['seeker', 'verified'])->controller(UserController::class)->group(function () {
         Route::get('/user/saved-jobs', 'savedJobs')->name('user.saved_jobs');
         Route::get('/user/profile', 'index')->name('user.profile');
-        Route::post('/user/profile/create', 'store')->name('profile.create');
+        Route::get('/user/personal_details/edit', 'profileEdit')->name('user.personal_details.edit');
+        Route::post('/user/personal_details/update', 'profileUpdate')->name('user.personal_details.update');
       
         Route::post('/user/upload','upload')->name('upload');
        

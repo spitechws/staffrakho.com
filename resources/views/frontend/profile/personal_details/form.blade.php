@@ -1,23 +1,24 @@
-<form action="{{ route('profile.create') }}" method="POST">
+<form id="personal_details_form" action="{{ route('user.personal_details.update') }}" method="POST">
     @csrf
-    <div class="form-group">
-        {!! SPS\Form::label(__('message.name'), 'name', true) !!}
-        @php
-            $value = SPS\Form::value('name', $model);
-            echo SPS\Form::input('name', $value, ['class' => 'form-control']);
-            echo SPS\Form::error($errors, 'name');
-        @endphp
+    <div class="row mb-3">
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.name'), 'name', true) !!}
+            @php
+                $value = SPS\Form::value('name', $model);
+                echo SPS\Form::input('name', $value, ['validate' => 'Required']);
+                echo SPS\Form::error($errors, 'name');
+            @endphp
+        </div>
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.dob'), 'dob', true) !!}
+            @php
+                $value = SPS\Form::value('dob', $model);
+                echo SPS\Form::input('dob', $value, ['type' => 'date', 'validate' => 'Required']);
+                echo SPS\Form::error($errors, 'dob');
+            @endphp
+        </div>
     </div>
-    
-    <div class="form-group">
-        {!! SPS\Form::label(__('message.mobile'), 'mobile', true) !!}
-        @php
-            $value = SPS\Form::value('mobile', $model);
-            echo SPS\Form::input('mobile', $value, ['class' => 'form-control']);
-            echo SPS\Form::error($errors, 'mobile');
-        @endphp
-    </div>
-    
+
     <div class="form-group">
         {!! SPS\Form::label(__('message.gender'), 'gender', true) !!}
         @php
@@ -25,67 +26,105 @@
             echo SPS\Form::radio('gender', 'male', __('message.male'), $value, ['id' => 'male']);
             echo SPS\Form::radio('gender', 'female', __('message.female'), $value, ['id' => 'female']);
         @endphp
-    
     </div>
-    
-    <div class="form-group">
-        <label for="state_id">{{ __('message.state') }}:<span class="required">*</span></label>
-        @php
-            $aOptions = [];
-            foreach ($aState as $item) {
-                $aOptions[$item->id] = $item->state_name;
-            }
-            $htmlOptions = [
-                'class' => 'form-control form-select',
-                'onchange' => "getCity(this.value,'city_id')",
-            ];
-            echo formDropdown('state_id', $aOptions, formValue($model, 'state_id'), $htmlOptions);
-        @endphp
+
+    <div class="row mb-3">
+        <div class="col-md-6 col-12">
+            <label for="state_id">{{ __('message.state') }}:<span class="required">*</span></label>
+            @php
+                $aOptions = [];
+                foreach ($aState as $item) {
+                    $aOptions[$item->id] = $item->state_name;
+                }
+                $htmlOptions = [
+                    'class' => 'form-control form-select',
+                    'onchange' => "getCity(this.value,'city_id')",
+                    'validate' => 'Required',
+                ];
+                echo formDropdown('state_id', $aOptions, formValue($model, 'state_id'), $htmlOptions);
+            @endphp
+        </div>
+        <div class="col-md-6 col-12">
+            <label for="city_id">{{ __('message.city') }}:<span class="required">*</span></label>
+            @php
+                $aOptions = [];
+                foreach ($aCity as $item) {
+                    $aOptions[$item->id] = $item->city_name;
+                }
+                $htmlOptions = [
+                    'class' => 'form-control form-select',
+                    'validate' => 'Required',
+                ];
+                echo formDropdown('city_id', $aOptions, formValue($model, 'city_id'), $htmlOptions);
+            @endphp
+        </div>
     </div>
-    
-    <div class="form-group mt-3">
-        <label for="city_id">{{ __('message.city') }}:<span class="required">*</span></label>
-        @php
-            $aOptions = [];
-            foreach ($aCity as $item) {
-                $aOptions[$item->id] = $item->city_name;
-            }
-            $htmlOptions = [
-                'class' => 'form-control form-select',
-            ];
-            echo formDropdown('city_id', $aOptions, formValue($model, 'city_id'), $htmlOptions);
-        @endphp
-    
-    </div>
-    
+
     <div class="form-group">
         {!! SPS\Form::label(__('message.address'), 'address', true) !!}
         @php
             $value = SPS\Form::value('address', $model);
-            echo SPS\Form::input('address', $value, ['class' => 'form-control']);
+            echo SPS\Form::input('address', $value, ['validate' => 'Required']);
             echo SPS\Form::error($errors, 'address');
         @endphp
     </div>
-    
+
     <div class="form-group">
-        {!! SPS\Form::label(__('message.zip'), 'address', true) !!}
+        {!! SPS\Form::label(__('message.zip'), 'zip', true) !!}
         @php
             $value = SPS\Form::value('zip', $model);
-            echo SPS\Form::input('zip', $value, ['class' => 'form-control']);
+            echo SPS\Form::input('zip', $value, ['validate' => 'Required', 'type' => 'number']);
             echo SPS\Form::error($errors, 'zip');
         @endphp
     </div>
-    
+
     <div class="form-group">
         {!! SPS\Form::label(__('message.skills'), 'skills') !!}
         @php
             $value = SPS\Form::value('skills', $model);
-            echo SPS\Form::input('skills', $value, ['class' => 'form-control']);
+            echo SPS\Form::input('skills', $value, ['validate' => 'Required']);
             echo SPS\Form::error($errors, 'skills');
         @endphp
+    </div>   
+
+    <div class="row mb-3">
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.transport_facility'), 'transport_facility', true) !!}
+            @php
+                $value = SPS\Form::value('transport_facility', $model);
+                $aOption = TRANSPORT_FACILITY;
+                $extra = [
+                    'class' => 'form-control form-select',
+                    'validate' => 'Required',
+                ];
+                echo SPS\Form::select('transport_facility', $aOption, $value, $extra);
+                echo SPS\Form::error($errors, 'transport_facility');
+            @endphp
+        </div>
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.physically_fit'), 'physically_fit', true) !!}
+            @php
+                $value = SPS\Form::value('physically_fit', $model);
+                $aOption = PHYSICALLY_FIT;
+                $extra = [
+                    'class' => 'form-control form-select',
+                    'validate' => 'Required',
+                ];
+                echo SPS\Form::select('physically_fit', $aOption, $value, $extra);
+                echo SPS\Form::error($errors, 'physically_fit');
+            @endphp
+        </div>
     </div>
-    
-    
+
+    <div class="form-group">
+        {!! SPS\Form::label(__('message.disability'), 'disability') !!}
+        @php
+            $value = SPS\Form::value('disability', $model);
+            echo SPS\Form::input('disability', $value, ['validate' => 'Required']);
+            echo SPS\Form::error($errors, 'disability');
+        @endphp
+    </div>
+
     <div class="form-group">
         {!! SPS\Form::label(__('message.about'), 'bio') !!}
         @php
@@ -94,14 +133,10 @@
             echo SPS\Form::error($errors, 'bio');
         @endphp
     </div>
+
     <div class="form-group mt-3">
-        <button class="btn btn-success">{{ __('message.update') }}</button>
+        <button type="button" onclick="formValidate('personal_details_form')"
+            class="btn btn-success">{{ __('message.update') }}</button>
     </div>
-    @if (Session::has('message'))
-        <div class="alert alert-success mt-3 alert-dismissible fade show" role="alert">
-            <strong>Wow awesome !</strong> {{ Session::get('message') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"
-                aria-label="Close"></button>
-        </div>
-    @endif
+
 </form>

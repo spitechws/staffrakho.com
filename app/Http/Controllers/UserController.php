@@ -20,16 +20,44 @@ class UserController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(User $user, State $state)
+    public function index(User $user)
+    {       
+        $data['model'] =$user->seekerDetails(Auth::user()->id);
+        return view('frontend.profile.index', $data);
+    }
+
+    public function profileEdit(User $user, State $state)
     {
         $model  = $user->seekerDetails(Auth::user()->id);
-        $data['model'] = $model;
+        $data['model'] =  $model;
         $data['aState'] = $state->indianStates();
         $data['aCity'] = [];
         if ($model->state_id) {
             $data['aCity'] = City::where(['state_id' => $model->state_id])->get();
         }
-        return view('frontend.profile.index', $data);
+        return view('frontend.profile.personal_details.form', $data);
+    }
+     /**
+     * Store a newly created resource in storage.
+     */
+    public function profileUpdate(Request $request)
+    {
+
+        Profile::where('user_id', auth()->user()->id)->update([
+            'address' => request('address'),
+            'skills' => request('skills'),
+            'bio' => request('bio'),
+            'dob' => date('Y-m-d',strtotime(request('dob'))),
+            'state_id' => request('state_id'),
+            'city_id' => request('city_id'),
+            'zip' => request('zip'),
+            'disability' => request('disability'),
+            'transport_facility' => request('transport_facility'),
+            'physically_fit' => request('physically_fit'),
+            'gender' => request('gender'),
+        ]);
+
+        return redirect()->back()->with('success', 'Profile Info Updated Successfully.');
     }
 
     //Work Experience
@@ -95,28 +123,7 @@ class UserController extends Controller
         return redirect()->back()->with('success', $msg);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        $user_id = auth()->user()->id;
-
-        $request->validate([
-            'address' => 'required',
-            'experience' => 'required',
-            'bio' => 'required',
-        ]);
-
-        Profile::where('user_id', $user_id)->update([
-            'address' => request('address'),
-            'experience' => request('experience'),
-            'bio' => request('bio'),
-
-        ]);
-
-        return redirect()->back()->with('success', 'Profile Info Successfully Updated.');
-    }
+   
 
     public function upload(Request $request)
     {

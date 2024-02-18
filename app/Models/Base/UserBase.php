@@ -2,10 +2,12 @@
 
 namespace App\Models\Base;
 
+use App\Models\City;
 use App\Models\Company;
 use App\Models\Job;
 use App\Models\Profile;
 use App\Models\Role;
+use App\Models\State;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -60,6 +62,8 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
     {
         return $this->belongsTo(Profile::class,'id','user_id');
     }
+
+   
 
     public function company()
     {

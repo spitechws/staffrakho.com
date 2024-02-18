@@ -272,4 +272,5 @@ return [
     'uploads'=>'Uploads',
     'from_date'=>'From Date',
     'to_date'=>'To Date',
+    'personal_details_edit'=>'Personal Details Edit'
 ];

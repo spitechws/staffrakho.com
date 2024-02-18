@@ -60,3 +60,17 @@ const RELATIONS_ARRAY = [
     '5' => 'Mother',
     '6' => 'Other',
 ];
+
+const TRANSPORT_FACILITY = [
+    '1' => 'Auto',
+    '2' => 'Bus',
+    '3' => 'Motor Cycle',
+    '4' => 'Cycle',    
+];
+
+const PHYSICALLY_FIT = [
+    '1' => 'Ultra-Thin',
+    '2' => 'Fit',
+    '3' => 'Medium',
+    '4' => 'Fatty',   
+];
