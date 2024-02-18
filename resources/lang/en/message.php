@@ -269,4 +269,5 @@ return [
     'duration'=>'Duration',
     'account'=>'Account',
     'profile'=>'Profile',
+    'uploads'=>'Uploads'
 ];
