@@ -53,11 +53,11 @@
 
             <tr>
                 <th width="30%">{{ __('message.transport_facility') }}</th>
-                <td width="*">{{ TRANSPORT_FACILITY[$model->transport_facility] }}</td>
+                <td width="*">{{ $model->transport_facility?TRANSPORT_FACILITY[$model->transport_facility]:'' }}</td>
             </tr>
             <tr>
                 <th width="30%">{{ __('message.physically_fit') }}</th>
-                <td width="*">{{ PHYSICALLY_FIT[$model->physically_fit] }}</td>
+                <td width="*">{{ $model->physically_fit?PHYSICALLY_FIT[$model->physically_fit]:'' }}</td>
             </tr>
             <tr>
                 <th width="30%">{{ __('message.any_disability') }}</th>
