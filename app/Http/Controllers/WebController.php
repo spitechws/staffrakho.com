@@ -104,24 +104,32 @@ class WebController extends FrontendController
         return Socialite::driver('google')->redirect();
     }
 
-    public function handleGoogleLoginCallback()
+    public function handleGoogleLoginCallback(User $user)
     {
         try {
             $user_type = !empty($_COOKIE[COOKIE_USER_ROLE]) ? $_COOKIE[COOKIE_USER_ROLE] : USER_TYPE_SEEKER;
-            $user = Socialite::driver('google')->user();
-            $siteUser = User::where('social_id', $user->id)->orWhere('email', $user->email)->first();
+            $googleUser = Socialite::driver('google')->user();
+            $siteUser = User::where('social_id', $googleUser->id)->orWhere('email', $googleUser->email)->first();
             if (empty($siteUser->id)) {
                 $siteUser = User::create([
                     'user_type' => $user_type,
-                    'name' => $user->name,
-                    'email' => $user->email,
-                    'social_id' => $user->id,
+                    'name' => $googleUser->name,
+                    'email' => $googleUser->email,
+                    'social_id' => $googleUser->id,
                     'social_type' => AUTH_TYPE_GOOGLE,
                     'password' => encrypt('my-google')
                 ]);
             }
             Auth::login($siteUser, true);
             if($user_type==USER_TYPE_EMPLOYER){
+                if (!empty($siteUser->id)) {
+                    Company::create([
+                        'user_id' => $siteUser->id,
+                        'cname' => $googleUser->name,
+                        'slug' => Str::slug($googleUser->name),
+                    ]);
+                    $user->sendEmailVerificationNotification();
+                }
                 return redirect(RouteServiceProvider::EMPLOYER_HOME);
             }else{
                 return redirect(RouteServiceProvider::JOB_SEEKER_HOME);
