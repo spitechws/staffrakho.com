@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Models\Base;
+
+use App\Models\Job;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class CompanyBase extends Model
+{
+    use HasFactory;
+
+    protected $table = 'companies';
+
+    protected $fillable = [
+        'cname', 'user_id', 'slug', 'address', 'phone', 'website',
+        'logo', 'banner', 'slogan', 'description', 'city_id', 'zip', 'business_type', 'state_id',
+        'opening_days',
+        'opening_hours',
+        'floor',
+        'from_time',
+        'to_time',
+        'boys_from_time',
+        'boys_to_time',
+        'girls_from_time',
+        'girls_to_time',
+        'contact_no',
+        'company_look',
+        'photo1',
+        'photo2',
+        'photo3',
+        'photo4',
+        'photo5',
+        'photo6',
+    ];
+
+    public function jobs()
+    {
+        return $this->hasMany(Job::class);
+    }
+
+    public function getRouteKeyName()
+    {
+        return 'slug';
+    }
+}

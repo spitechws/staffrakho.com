@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/social-login', [AuthController::class, 'soscialLogin']);
 
 Route::middleware('auth:sanctum')->group(function ()
 {

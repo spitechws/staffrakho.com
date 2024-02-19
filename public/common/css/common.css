@@ -5,15 +5,57 @@
     object-fit: cover;
 }
 
+.company-card {
+    -webkit-transition: 0.3s all ease;
+    -o-transition: 0.3s all ease;
+    transition: 0.3s all ease;
+}
+
+.company-card:hover {
+    background: #fff;
+    -webkit-box-shadow: 4px 0 40px 0 rgba(0, 0, 0, 0.1);
+    box-shadow: 4px 0 40px 0 rgba(0, 0, 0, 0.1);
+    z-index: 2;
+    -webkit-transition: 0.3s all ease;
+    -o-transition: 0.3s all ease;
+    transition: 0.3s all ease;
+    border: 1px solid #218838;
+}
+
 .jobs-logo {
     border-radius: 50px;
     width: 50px;
     height: 50px;
 }
+
 .hide {
     display: none !important;
 }
+
 .page-title {
     color: #fff;
     font-size: 2.5rem;
+}
+
+.profile-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 100px;
+    object-fit: cover;
+    margin: 0px auto
+}
+
+.full-width-table {
+    width: 100%;
+}
+
+.has-error {
+    border: 1px solid red !important;
+}
+span.link{
+    cursor: pointer !important;
+    padding:2px;
+}
+.action{
+    text-align: center !important;
 }

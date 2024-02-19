@@ -1,7 +1,25 @@
 <?php
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
+
+function isEmployer(){
+    return Auth::check() && Auth::user()->user_type === USER_TYPE_EMPLOYER; 
+}
+
+function isJobSeeker(){
+    return Auth::check() && Auth::user()->user_type === USER_TYPE_SEEKER; 
+}
+
+function isAdmin(){
+    return Auth::check() && Auth::user()->user_type === USER_TYPE_ADMIN;
+}
+
+
+function setRoleCookie($role){
+    setcookie(COOKIE_USER_ROLE, $role, time() + 24 * 3600, '/');
+}
 
 function formValue($model, $field_name)
 {
@@ -146,6 +164,11 @@ function showImage(string $img_name = null, array $attributes = [], bool $is_res
     echo $html;
 }
 
+
+function download($filePath){
+    echo url('/download/?file='.$filePath);
+}
+
 function uploadedFileUrl($uploads_file_url)
 {
     $url = '';
@@ -162,7 +185,7 @@ function debug($arg)
     echo '<pre>';
     print_r($arg);
     echo '</pre>';
-    exit(0);
+    exit;
 }
 
 
@@ -211,4 +234,8 @@ function titleMetaTags($title = '', $keywords = '')
 
     $html .= '<title>' . $title . '</title>';
     echo $html;
+}
+
+function configDate($date){
+    return date(DATE_FORMAT,strtotime($date)); 
 }

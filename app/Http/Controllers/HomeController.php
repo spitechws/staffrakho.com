@@ -9,23 +9,38 @@ use App\Models\Company;
 use App\Models\Job;
 use App\Models\Post;
 use App\Models\Testimonial;
+use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
 
 class HomeController extends FrontendController
 {
 
+    public function loginRedirect()
+    {
+        if (isAdmin()) {
+            return redirect()->to(RouteServiceProvider::ADMIN_HOME);
+        } elseif (isEmployer()) {
+            return redirect()->to(RouteServiceProvider::EMPLOYER_HOME);
+        } elseif (isJobSeeker()) {
+            return redirect()->to(RouteServiceProvider::JOB_SEEKER_HOME);
+        }
+    }
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
-        $data = $this->commonData();
-        $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
-        $data['companies'] = Company::inRandomOrder()->take(12)->get();
-        $data['posts'] = Post::where('status', 1)->get();
-        $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
-        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
-        return view('index', $data);
+        if (isAdmin()) {
+            return redirect()->to(RouteServiceProvider::ADMIN_HOME);
+        } else {
+            $data = $this->commonData();
+            $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
+            $data['companies'] = Company::inRandomOrder()->take(12)->get();
+            $data['posts'] = Post::where('status', 1)->get();
+            $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
+            $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+            return view('index', $data);
+        }
     }
 
 

@@ -10,7 +10,7 @@ class User extends UserBase
     public function employerDetails()
     {
         $model = self::where(['id' => Auth::user()->id])->first();
-        if (! empty($model->company->id)) {
+        if (!empty($model->company->id)) {
             $model->address = $model->company->address;
             $model->phone = $model->company->phone;
             $model->website = $model->company->website;
@@ -23,29 +23,37 @@ class User extends UserBase
             $model->business_type = $model->company->business_type;
             $model->city_id = $model->company->city_id;
             $model->state_id = $model->company->state_id;
-            $model->zip = $model->company->zip;
+            $model->photo1 = $model->company->photo1;
+            $model->photo2 = $model->company->photo2;
+            $model->photo3 = $model->company->photo3;
+            $model->photo4 = $model->company->photo4;
+            $model->photo5 = $model->company->photo5;
+            $model->photo6 = $model->company->photo6;
         }
-
         return $model;
     }
 
-    public function seekerDetails()
+    public function seekerDetails($userId)
     {
-        $model = self::where(['id' => Auth::user()->id])->first();
-        $model->address = '';
-        $model->phone = '';
+        $model = self::with(['profile'])->where(['id' => $userId])->first();
         if ($model->profile) {
             $model->address = $model->profile->address;
-            $model->phone = $model->profile->phone;
             $model->gender = $model->profile->gender;
             $model->dob = $model->profile->dob;
             $model->bio = $model->profile->bio;
             $model->cover_letter = $model->profile->cover_letter;
             $model->resume = $model->profile->resume;
             $model->avatar = $model->profile->avatar;
-            $model->experience = $model->profile->experience;
+            $model->skills = $model->profile->skills;
+            $model->zip = $model->profile->zip;
+            $model->state_id = $model->profile->state_id;
+            $model->city_id = $model->profile->city_id;
+            $model->disability = $model->profile->disability;
+            $model->physically_fit = $model->profile->physically_fit;
+            $model->transport_facility = $model->profile->transport_facility;
         }
-
+        $model->family = Family::where('user_id', $userId)->get();
+        $model->jobExperience = JobExperience::where('user_id', $userId)->get();
         return $model;
     }
 }

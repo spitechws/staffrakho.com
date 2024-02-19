@@ -46,7 +46,7 @@ class Kernel extends HttpKernel
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
         ],
         'verified' => [
-            'throttle:6,1',
+            'throttle:500,1',
             'auth:web',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
         ],
