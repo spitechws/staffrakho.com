@@ -23,7 +23,12 @@ class User extends UserBase
             $model->business_type = $model->company->business_type;
             $model->city_id = $model->company->city_id;
             $model->state_id = $model->company->state_id;
-            $model->zip = $model->company->zip;
+            $model->photo1 = $model->company->photo1;
+            $model->photo2 = $model->company->photo2;
+            $model->photo3 = $model->company->photo3;
+            $model->photo4 = $model->company->photo4;
+            $model->photo5 = $model->company->photo5;
+            $model->photo6 = $model->company->photo6;
         }
         return $model;
     }

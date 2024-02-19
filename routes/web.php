@@ -27,6 +27,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     
     //Employer
     Route::middleware(['employer'])->controller(EmployerController::class)->group(function () {
+        #Uploads
+        Route::post('/photo_upload','upload')->name('company.photo.upload');
+
         Route::get('/employer/dashboard', 'index')->name('employer.dashboard');
         Route::get('/job/manage/{id}', 'manage')->name('job.manage');
         Route::post('/job/save/{id}', 'save')->name('job.save');

@@ -16,45 +16,39 @@ use Illuminate\Support\Str;
 class EmployerController extends Controller
 {
 
-    public function index(){
+    public function index()
+    {
         $data['title'] = 'Dashboard';
         return view('frontend.employer.index', $data);
     }
 
     public function logo(Request $request)
     {
-        $request->validate([
-            'logo' => 'required|mimes:jpeg,jpg,png|max:1024',
-        ]);
+        $user_id = auth()->user()->id;
+        $msg = [];
+        try {
+            $model = Company::where('user_id', $user_id)->first();
+            //logo
+            if ($request->hasFile('logo')) {
+                $file = $request->file('logo');
+                $model->logo = uploadMedia($file, 'company', $model->logo);
+                array_push($msg, 'Logo');
+            }
 
-        if ($request->hasfile('logo'))
-        {
-            $model = Company::where('user_id', auth()->user()->id)->first();
-            $file = $request->file('logo');
-            $model->logo = uploadMedia($file, 'employer', $model->logo);
+            //banner
+            if ($request->hasFile('banner')) {
+                $file = $request->file('banner');
+                $model->banner = uploadMedia($file, 'company', $model->banner);
+                array_push($msg, 'Banner');
+            }
             $model->save();
-
-            return redirect()->back()->with('logo', 'Logo updated...');
+            return redirect()->back();
+        } catch (\Exception $e) {
+            return redirect()->back()->with('errors', 'Something goes wrong while uploading file!');
         }
     }
 
-    public function banner(Request $request)
-    {
-        $request->validate([
-            'banner' => 'required|mimes:jpeg,jpg,png|max:2048',
-        ]);
 
-        if ($request->hasfile('banner'))
-        {
-            $model = Company::where('user_id', auth()->user()->id)->first();
-            $file = $request->file('banner');
-            $model->banner = uploadMedia($file, 'employer', $model->banner);
-            $model->save();
-
-            return redirect()->back()->with('banner', 'Logo updated...');
-        }
-    }
-    
     /**
      * Show the form for creating a new resource.
      */
@@ -64,8 +58,7 @@ class EmployerController extends Controller
         $data['model'] = $model;
         $data['aState'] = $state->indianStates();
         $data['aCity'] = [];
-        if ($model->state_id)
-        {
+        if ($model->state_id) {
             $data['aCity'] = City::where(['state_id' => $model->state_id])->get();
         }
         return view('frontend.employer.company.create', $data);
@@ -233,5 +226,24 @@ class EmployerController extends Controller
         $jobDel = Job::find($id);
         $jobDel->delete();
         return redirect('/jobs/create')->with('success', 'Job Deleted Successfully!');
+    }
+
+    public function upload(Request $request)
+    {
+        $user_id = auth()->user()->id;
+        try {
+            $model = Company::where(['user_id' => $user_id])->first();
+            for ($i = 1; $i <= 6; $i++) {
+                $key = 'photo' . $i;
+                if ($request->hasFile($key)) {
+                    $file = $request->file($key);
+                    $model->$key = uploadMedia($file, 'company', $model->$key);
+                }
+            }
+            $model->save();
+            return redirect()->back()->with('success', 'done');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('errors', 'Something goes wrong while uploading file!');
+        }
     }
 }

@@ -286,5 +286,8 @@ return [
     'working_hours_girls'=>'Working Hours Girls',
     'company_look' => 'Company Look',
     'contact_no'=>'Contact No',
-    'working_days'=>'Working Days'
+    'working_days'=>'Working Days',
+    'company_photos'=>'Photos',
+    'interior_photos'=>'Interior Photos',
+    'exterior_photos'=>'Exterior Photos',
 ];

@@ -24,6 +24,12 @@ return new class extends Migration
             $table->string('girls_to_time')->nullable(true);
             $table->string('contact_no')->nullable(true);
             $table->string('company_look')->nullable(true);
+            $table->string('photo1')->nullable(true);
+            $table->string('photo2')->nullable(true);
+            $table->string('photo3')->nullable(true);
+            $table->string('photo4')->nullable(true);
+            $table->string('photo5')->nullable(true);
+            $table->string('photo6')->nullable(true);
         });
     }
 
@@ -33,17 +39,23 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('companies', function (Blueprint $table) {
-           $table->dropColumn('opening_days');
-           $table->dropColumn('opening_hours');
-           $table->dropColumn('floor');
-           $table->dropColumn('from_time');
-           $table->dropColumn('to_time');
-           $table->dropColumn('boys_from_time');
-           $table->dropColumn('boys_to_time');
-           $table->dropColumn('girls_from_time');
-           $table->dropColumn('girls_to_time');
-           $table->dropColumn('contact_no');
-           $table->dropColumn('company_look');
+            $table->dropColumn('opening_days');
+            $table->dropColumn('opening_hours');
+            $table->dropColumn('floor');
+            $table->dropColumn('from_time');
+            $table->dropColumn('to_time');
+            $table->dropColumn('boys_from_time');
+            $table->dropColumn('boys_to_time');
+            $table->dropColumn('girls_from_time');
+            $table->dropColumn('girls_to_time');
+            $table->dropColumn('contact_no');
+            $table->dropColumn('company_look');
+            $table->dropColumn('photo1');
+            $table->dropColumn('photo2');
+            $table->dropColumn('photo3');
+            $table->dropColumn('photo4');
+            $table->dropColumn('photo5');
+            $table->dropColumn('photo6');
         });
     }
 };

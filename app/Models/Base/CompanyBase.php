@@ -26,6 +26,12 @@ class CompanyBase extends Model
         'girls_to_time',
         'contact_no',
         'company_look',
+        'photo1',
+        'photo2',
+        'photo3',
+        'photo4',
+        'photo5',
+        'photo6',
     ];
 
     public function jobs()
