@@ -128,7 +128,7 @@ class WebController extends FrontendController
                         'cname' => $googleUser->name,
                         'slug' => Str::slug($googleUser->name),
                     ]);
-                    $user->sendEmailVerificationNotification();
+                    $siteUser->sendEmailVerificationNotification();
                 }
                 return redirect(RouteServiceProvider::EMPLOYER_HOME);
             }else{
