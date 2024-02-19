@@ -80,7 +80,6 @@ class EmployerController extends Controller
 
         $request->validate([
             'address' => 'required|min:20|max:450',
-            'phone' => 'required|digits:10',
             'website' => 'required',
             'slogan' => 'required|min:10|max:100',
             'description' => 'required|min:100|max:4000',
@@ -88,7 +87,17 @@ class EmployerController extends Controller
             'zip' => 'required',
             'business_type' => 'required',
             'state_id' => 'required',
-
+            'opening_days' => 'required',
+            'opening_hours' => 'required',
+            'floor' => 'required',
+            'from_time' => 'required',
+            'to_time' => 'required',
+            'boys_from_time' => 'required',
+            'boys_to_time' => 'required',
+            'girls_from_time' => 'required',
+            'girls_to_time' => 'required',
+            'contact_no' => 'required',
+            'company_look' => 'required',
         ]);
 
         Company::where('user_id', $user_id)->update([
@@ -101,6 +110,17 @@ class EmployerController extends Controller
             'zip' => request('zip'),
             'business_type' => request('business_type'),
             'state_id' => request('state_id'),
+            'opening_days' => request('opening_days'),
+            'opening_hours' => request('opening_hours'),
+            'floor' => request('floor'),
+            'from_time' => request('from_time'),
+            'to_time' => request('to_time'),
+            'boys_from_time' => request('boys_from_time'),
+            'boys_to_time' => request('boys_to_time'),
+            'girls_from_time' => request('girls_from_time'),
+            'girls_to_time' => request('girls_to_time'),
+            'contact_no' => request('contact_no'),
+            'company_look' => request('company_look'),
 
         ]);
 
@@ -130,7 +150,7 @@ class EmployerController extends Controller
 
 
     /**
-     * Store a newly created resource in storage.
+     * Store a newly created job
      */
     public function save(Request $request, $id = 0)
     {

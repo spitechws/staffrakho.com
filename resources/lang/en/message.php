@@ -284,4 +284,7 @@ return [
     'to_time'=>'To Time',
     'working_hours_boys'=>'Working Hours Boys',
     'working_hours_girls'=>'Working Hours Girls',
+    'company_look' => 'Company Look',
+    'contact_no'=>'Contact No',
+    'working_days'=>'Working Days'
 ];

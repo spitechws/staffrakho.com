@@ -133,14 +133,14 @@
                                     {!! SPS\Form::label(__('message.working_hours_boys'), 'working_hours_boys') !!}
                                     <div class="row">
                                         <div class="col-md-6 col-12">
-                                            {!! SPS\Form::label(__('message.boys_from_time'), 'boys_from_time') !!}
+                                            {!! SPS\Form::label(__('message.from_time'), 'boys_from_time') !!}
                                             @php
                                                 $value = SPS\Form::value('boys_from_time', $model);
                                                 echo SPS\Form::input('boys_from_time', $value, ['validate' => 'Required', 'type' => 'time']);
                                             @endphp
                                         </div>
                                         <div class="col-md-6 col-12">
-                                            {!! SPS\Form::label(__('message.boys_to_time'), 'boys_to_time') !!}
+                                            {!! SPS\Form::label(__('message.to_time'), 'boys_to_time') !!}
                                             @php
                                                 $value = SPS\Form::value('boys_to_time', $model);
                                                 echo SPS\Form::input('boys_to_time', $value, ['validate' => 'Required', 'type' => 'time']);
@@ -153,14 +153,14 @@
                                     {!! SPS\Form::label(__('message.working_hours_girls'), 'working_hours_girls') !!}
                                     <div class="row">
                                         <div class="col-md-6 col-12">
-                                            {!! SPS\Form::label(__('message.girls_from_time'), 'girls_from_time') !!}
+                                            {!! SPS\Form::label(__('message.from_time'), 'girls_from_time') !!}
                                             @php
                                                 $value = SPS\Form::value('girls_from_time', $model);
                                                 echo SPS\Form::input('girls_from_time', $value, ['validate' => 'Required', 'type' => 'time']);
                                             @endphp
                                         </div>
                                         <div class="col-md-6 col-12">
-                                            {!! SPS\Form::label(__('message.girls_to_time'), 'girls_to_time') !!}
+                                            {!! SPS\Form::label(__('message.to_time'), 'girls_to_time') !!}
                                             @php
                                                 $value = SPS\Form::value('girls_to_time', $model);
                                                 echo SPS\Form::input('girls_to_time', $value, ['validate' => 'Required', 'type' => 'time']);
