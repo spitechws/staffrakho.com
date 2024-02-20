@@ -17,7 +17,13 @@
                 <div class="py-1">
                     <div class="row align-items-center">
                         <div class="col-2">
-                            <h2 class="mb-0 site-logo"><a href="/">StaffRakho</a></h2>
+                            <h2 class="mb-0 site-logo">
+                                @if (Auth::check())
+                                    <a href="{{ route('home') }}">StaffRakho</a>
+                                @else
+                                    <a href="/">StaffRakho</a>
+                                @endif
+                            </h2>
                         </div>
                         <div class="col-10">
                             <nav class="site-navigation text-right" role="navigation">
@@ -27,24 +33,38 @@
                                                 class="icon-menu h3"></span></a></div>
 
                                     <ul class="site-menu js-clone-nav d-none d-lg-block">
+                                        <li class="{{ request()->routeIs('find') ? 'active' : '' }}">
+                                            @if (isEmployer())
+                                                <a href="{{ route('home') }}">
+                                                    {{ __('message.find_perfect_employee') }}
+                                                </a>
+                                            @else
+                                                <a href="{{ route('home') }}">{{ __('message.find_perfect_job') }}</a>
+                                            @endif
+                                        </li>
 
-                                        <li class="{{ request()->routeIs('company') ? 'active' : '' }}"><a
-                                                href="{{ route('company') }}">{{ __('message.company') }}</a></li>
+                                        <li class="{{ request()->routeIs('company') ? 'active' : '' }}">
+                                            <a href="{{ route('company') }}">{{ __('message.company') }}</a>
+                                        </li>
                                         @if (!Auth::check())
                                             <li class="{{ request()->routeIs('/register') ? 'active' : '' }}"><a
                                                     href="/register">{{ __('message.for_jobseeker') }}</a></li>
-                                            <li class="{{ request()->routeIs('employer.register') ? 'active' : '' }}"><a
+                                            <li class="{{ request()->routeIs('employer.register') ? 'active' : '' }}">
+                                                <a
                                                     href="{{ route('employer.register') }}">{{ __('message.for_employers') }}</a>
                                             </li>
                                         @else
                                             @if (isEmployer() || isJobSeeker())
                                                 <li class="has-children">
                                                     @if (isEmployer())
-                                                        <a href="{{route('employer.dashboard')}}">{{ __('message.dashboard') }}</a>
+                                                        <a href="{{ route('employer.dashboard') }}">
+                                                            {{ __('message.dashboard') }}
+                                                        </a>
                                                     @else
-                                                        <a href="{{route('seeker.dashboard')}}">{{ __('message.dashboard') }}</a>
+                                                        <a href="{{ route('seeker.dashboard') }}">
+                                                            {{ __('message.dashboard') }}
+                                                        </a>
                                                     @endif
-
                                                     <ul class="dropdown arrow-top">
 
                                                         @if (Auth::user()->user_type === 'employer')
@@ -85,9 +105,12 @@
                                         @endif
                                         @if (!Auth::check())
                                             <li>
-                                                <a href="{{ config('app.url') }}login"><span
-                                                        class="bg-primary text-white py-3 px-3 rounded"><span
-                                                            class="icon-sign-in mr-3"></span>{{ __('message.login') }}</span></a>
+                                                <a href="{{ config('app.url') }}login">
+                                                    <span class="bg-primary text-white py-3 px-3 rounded">
+                                                        <span class="icon-sign-in mr-3"></span>
+                                                        {{ __('message.login') }}
+                                                    </span>
+                                                </a>
                                             </li>
                                         @else
                                             <li>

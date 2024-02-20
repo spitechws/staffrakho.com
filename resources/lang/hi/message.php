@@ -218,7 +218,7 @@ return [
     'login' => 'लॉग इन करें',
     'employer' => 'नियोक्ता',
     'job_seeker' => 'नौकरी खोजने वाला',
-    'google_login' => 'गूगल लॉगिन',
+    'google_login' => 'गूगल से लॉगिन करें',
     'saved_jobs' => 'सुरक्षित नौकरियाँ',
     'update_your_profile' => 'अपने प्रालेख का अद्यतन करें',
     'phone_number' => 'फ़ोन नंबर',
@@ -275,7 +275,7 @@ return [
     'from_date'=> 'फॉर्म तिथि',
     'to_date'=>'टू डेट ',
     'personal_details_edit'=>'निजी ब्यौरा संपादित करें',
-    'google_signup'=>'गूगल साइन अप',
+    'google_signup'=>'गूगल से रजिस्टर करें',
     'cname'=>'कंपनी नाम ',
     'password_confirmation'=> 'पासवर्ड पुष्टि करे ',
     'owner_name '=>'मालिक का नाम ',
@@ -292,8 +292,6 @@ return [
     'company_photos'=>'तस्वीरें',
     'interior_photos'=>'आंतरिक तस्वीरें',
     'exterior_photos'=>'बाहरी तस्वीरें',
-
-
-
-
+    'find_perfect_employee'=>'Find Perfect Employee',
+    'find_perfect_job'=>'Find Perfect Job',
 ];

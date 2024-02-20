@@ -15,6 +15,31 @@ use Illuminate\Http\Request;
 class HomeController extends FrontendController
 {
 
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
+    {
+        $data = $this->commonData();
+        if (isAdmin()) {
+            return redirect()->to(RouteServiceProvider::ADMIN_HOME);
+        } elseif (isEmployer()) {
+            $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
+            $data['companies'] = Company::inRandomOrder()->take(12)->get();
+            $data['posts'] = Post::where('status', 1)->get();
+            $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
+            $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+            return view('find-employee', $data);
+        } else {
+            $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
+            $data['companies'] = Company::inRandomOrder()->take(12)->get();
+            $data['posts'] = Post::where('status', 1)->get();
+            $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
+            $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+            return view('find-jobs', $data);
+        }
+    }
+
     public function loginRedirect()
     {
         if (isAdmin()) {
@@ -25,25 +50,6 @@ class HomeController extends FrontendController
             return redirect()->to(RouteServiceProvider::JOB_SEEKER_HOME);
         }
     }
-    /**
-     * Display a listing of the resource.
-     */
-    public function index(Request $request)
-    {
-        if (isAdmin()) {
-            return redirect()->to(RouteServiceProvider::ADMIN_HOME);
-        } else {
-            $data = $this->commonData();
-            $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
-            $data['companies'] = Company::inRandomOrder()->take(12)->get();
-            $data['posts'] = Post::where('status', 1)->get();
-            $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
-            $data['categories'] = Category::has('jobs')->where('status', 1)->get();
-            return view('index', $data);
-        }
-    }
-
-
 
     /**
      * Display a listing of the resource.

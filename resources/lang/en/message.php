@@ -216,8 +216,7 @@ return [
     'login' => 'LOGIN',
     'employer' => 'EMPLOYER',
     'job_seeker' => 'JOB SEEKER',
-    'google_login' => 'Google Login',
-    'google_login' => 'Login With Google',
+    'google_login' => 'Sign in With Google',
     'update_your_profile' => 'Update your profile',
     'phone_number' => 'Phone Number',
     'experience' => 'Experience',
@@ -290,4 +289,6 @@ return [
     'company_photos'=>'Photos',
     'interior_photos'=>'Interior Photos',
     'exterior_photos'=>'Exterior Photos',
+    'find_perfect_employee'=>'Find Perfect Employee',
+    'find_perfect_job'=>'Find Perfect Job'
 ];

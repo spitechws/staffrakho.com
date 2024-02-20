@@ -13,7 +13,7 @@
                         <div class="col-md-3">
                             @php
                                 $value = SPS\Form::value('category_id');
-                                $aOption = ['' => '--Select--'];
+                                $aOption = ['' => '--Job Category--'];
                                 foreach ($categories as $item) {
                                     $aOption[$item->id] = $item->name;
                                 }
