@@ -292,6 +292,6 @@ return [
     'company_photos'=>'तस्वीरें',
     'interior_photos'=>'आंतरिक तस्वीरें',
     'exterior_photos'=>'बाहरी तस्वीरें',
-    'find_perfect_employee'=>'Find Perfect Employee',
-    'find_perfect_job'=>'Find Perfect Job',
+    'find_perfect_employee'=>'आदर्श कर्मचारी खोजें',
+    'find_perfect_job'=>'उत्तम नौकरी खोजें',
 ];

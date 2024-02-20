@@ -12,34 +12,9 @@
         </div>
     </div>
 
-
     <div class="site-section bg-light">
         <div class="container">
-            <form action="{{ route('alljobs') }}">
-                <div class="row mb-3">
-
-                    <div class="col-md-6">
-                        <search-component></search-component>
-                    </div>
-                    <div class="col-md-3">
-                        @php
-                            $value = SPS\Form::value('category_id');
-                            $aOption = ['' => '--Select--'];
-                            foreach ($categories as $item) {
-                                $aOption[$item->id] = $item->name;
-                            }
-                            $extra = [
-                                'class' => 'form-control form-select',
-                            ];
-                            echo SPS\Form::select('category_id', $aOption, $value, $extra);
-                        @endphp
-                    </div>
-                    <div class="col-md-3">
-                        <input type="submit" class="btn btn-search btn-primary btn-block" value={{ __('message.find') }}>
-                    </div>
-
-                </div>
-            </form>
+            @include('frontend.partials.job_filter')
             <div class="row">
                 <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
                     <h2 class="mb-5 h3">{{ __('message.recent_jobs') }}</h2>
