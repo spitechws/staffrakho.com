@@ -3,7 +3,7 @@
         <input
             type="text"
             v-model="keyword"
-            placeholder="Search job title, address or job position"
+            placeholder="Role/Position"
             v-on:keyup="SearchJobs"
             class="mr-3 form-control border px-4"
         />
