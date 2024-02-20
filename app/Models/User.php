@@ -12,14 +12,12 @@ class User extends UserBase
         $model = self::where(['id' => Auth::user()->id])->first();
         if (!empty($model->company->id)) {
             $model->address = $model->company->address;
-            $model->phone = $model->company->phone;
-            $model->website = $model->company->website;
             $model->cname = $model->company->cname;
             $model->slug = $model->company->slug;
             $model->description = $model->company->description;
-            $model->slogan = $model->company->slogan;
             $model->banner = $model->company->banner;
             $model->logo = $model->company->logo;
+            $model->contact_no = $model->company->contact_no;
             $model->business_type = $model->company->business_type;
             $model->city_id = $model->company->city_id;
             $model->state_id = $model->company->state_id;

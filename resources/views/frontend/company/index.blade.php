@@ -29,12 +29,8 @@
                                 </div>
                                 <p class="mt-3"><strong>{{ __('message.ompany_details') }}:</strong>
                                     &nbsp;{{ $company->description }}</p>
-                                <p><strong>{{ __('message.slogan') }}:</strong>&nbsp;{{ $company->slogan }}</p>
                                 <p><strong>{{ __('message.address') }}:</strong>&nbsp;{{ $company->address }}</p>
-                                <p><strong>{{ __('message.phone') }}:</strong>&nbsp;{{ $company->phone }}</p>
-                                <p><strong>{{ __('message.website') }}: </strong>&nbsp;<a target="_blank"
-                                        href="{{ $company->website }}">{{ $company->website }}</a></p>
-
+                                <p><strong>{{ __('message.contact_no') }}:</strong>&nbsp;{{ $company->contact_no }}</p>
                             </div>
 
                         </div>

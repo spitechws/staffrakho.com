@@ -79,9 +79,8 @@
                 @endphp
                 <div>
                     @foreach (WORKING_DAYS as $key => $value)
-                        <label for="ckb_{{ $key }}" class="mr-3"><input
-                                id="ckb_{{ $key }}" type="checkbox"
-                                value="{{ $key }}">{{ $value }}</label>
+                        <label for="ckb_{{ $key }}" class="mr-3"><input id="ckb_{{ $key }}"
+                                type="checkbox" value="{{ $key }}">{{ $value }}</label>
                     @endforeach
                 </div>
             </div>
@@ -175,8 +174,7 @@
             <div class="form-group mt-3">
                 <div class="row">
                     <div class="col-md-6 col-12">
-                        <label for="city_id">{{ __('message.city') }}:<span
-                                class="required">*</span></label>
+                        <label for="city_id">{{ __('message.city') }}:<span class="required">*</span></label>
                         @php
                             $aOptions = [];
                             foreach ($aCity as $item) {
@@ -189,36 +187,21 @@
                         @endphp
                     </div>
                     <div class="col-md-6 col-12">
-                        <label for="zip">{{ __('message.zip Code') }}<span
-                                class="required">*</span></label>
+                        <label for="zip">{{ __('message.zip Code') }}<span class="required">*</span></label>
                         <input type="text" class="form-control" name="zip"
                             value="{{ formValue($model, 'zip') }}">
                         {{ formError($errors, 'zip') }}
                     </div>
                 </div>
-
             </div>
 
-            <div class="form-group mt-3">
-                <label for="">{{ __('message.website') }}</label>
-                <input type="text" class="form-control" name="website"
-                    value="{{ formValue($model, 'website') }}">
-                {{ formError($errors, 'website') }}
-            </div>
-
-            <div class="form-group mt-3">
-                <label for="">{{ __('message.slogan') }}</label>
-                <input type="text" class="form-control" name="slogan" id="slogan"
-                    value="{{ formValue($model, 'slogan') }}">
-                {{ formError($errors, 'slogan') }}
-            </div>
-
-
-            <div class="form-group mt-3">
-                <label for="">{{ __('message.description') }}<span
-                        class="required">*</span></label>
-                <textarea name="description" class="form-control" rows="10">{{ formValue($model, 'description') }}</textarea>
-                {{ formError($errors, 'description') }}
+            <div class="form-group">
+                {!! SPS\Form::label(__('message.description'), 'description') !!}
+                @php
+                    $value = SPS\Form::value('description', $model);
+                    echo SPS\Form::textarea('description', $value);
+                    echo SPS\Form::error($errors, 'description');
+                @endphp
             </div>
 
             <div class="form-group mt-3">

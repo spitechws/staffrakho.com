@@ -48,8 +48,7 @@ class EmployerController extends AdminController
         $request->validate([
             'address' => 'required',
             'phone' => 'required',
-            'cname' => 'required',
-            'website' => 'required',
+            'cname' => 'required',         
             'description' => 'required|min:100|max:4000',
 
         ]);
@@ -59,8 +58,7 @@ class EmployerController extends AdminController
             [
                 'address' => request('address'),
                 'phone' => request('phone'),
-                'cname' => request('cname'),
-                'website' => request('website'),
+                'cname' => request('cname'),             
                 'description' => request('description'),
 
             ]

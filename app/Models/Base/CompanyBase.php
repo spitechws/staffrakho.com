@@ -13,8 +13,17 @@ class CompanyBase extends Model
     protected $table = 'companies';
 
     protected $fillable = [
-        'cname', 'user_id', 'slug', 'address', 'phone', 'website',
-        'logo', 'banner', 'slogan', 'description', 'city_id', 'zip', 'business_type', 'state_id',
+        'cname',
+        'user_id',
+        'slug',
+        'address',
+        'logo',
+        'banner',
+        'description',
+        'city_id',
+        'zip',
+        'business_type',
+        'state_id',
         'opening_days',
         'opening_hours',
         'floor',

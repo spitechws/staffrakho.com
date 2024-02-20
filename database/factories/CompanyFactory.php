@@ -23,12 +23,8 @@ class CompanyFactory extends Factory
             'cname' => $name = $this->faker->company(),
             'slug' => Str::slug($name),
             'address' => $this->faker->address(),
-            'phone' => $this->faker->phoneNumber(),
-            'website' => $this->faker->domainName(),
             'logo' => 'gridtemplate.png',
             'banner' => 'banner.png',
-            'slogan' => 'Learn-earn-grow',
-            'website' => 'https://nababur.info',
             'description' => $this->faker->paragraph(rand(2, 10)),
 
         ];

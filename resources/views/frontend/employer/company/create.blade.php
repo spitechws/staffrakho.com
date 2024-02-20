@@ -52,9 +52,7 @@
                         <div class="card-header">
                             {{ __('message.company_info') }}
                         </div>
-                        <div class="card-body">
-                            <p><strong class="badge bg-secondary badge-primary">{{ __('message.slogan') }}: </strong>
-                                {{ formValue($model, 'slogan') }}</p>
+                        <div class="card-body">                           
                             <p>{{ __('message.company_name') }}: <strong class="badge bg-secondary badge-primary">
                                     {{ formValue($model, 'cname') }}</p></strong></p>
                             <p>{{ __('message.company_address') }} : <strong class="badge bg-secondary badge-primary">
@@ -62,10 +60,7 @@
                             <p>{{ __('message.company_email') }} : <strong class="badge bg-secondary badge-primary">
                                     {{ formValue($model, 'email') }}</strong></p>
                             <p>{{ __('message.company_phone') }} : <strong class="badge bg-secondary badge-primary">
-                                    {{ formValue($model, 'phone') }}</strong></p>
-                            <p>{{ __('message.company_website') }}: <strong class="badge bg-secondary badge-primary "><a
-                                        target="_blank" class="text-white" href="{{ formValue($model, 'website') }}">
-                                        {{ formValue($model, 'website') }}</a> </strong></p>
+                                    {{ formValue($model, 'contact_no') }}</strong></p>
                             <p>{{ __('message.company_jobs') }}: <strong class="badge bg-secondary badge-primary "><a
                                         target="_blank" class="text-white" href="company/{{ formValue($model, 'slug') }}">
                                         {{ __('message.view_jobs') }}</a> </strong></p>

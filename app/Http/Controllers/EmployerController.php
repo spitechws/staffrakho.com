@@ -73,8 +73,6 @@ class EmployerController extends Controller
 
         $request->validate([
             'address' => 'required|min:20|max:450',
-            'website' => 'required',
-            'slogan' => 'required|min:10|max:100',
             'description' => 'required|min:100|max:4000',
             'city_id' => 'required',
             'zip' => 'required',
@@ -95,9 +93,6 @@ class EmployerController extends Controller
 
         Company::where('user_id', $user_id)->update([
             'address' => request('address'),
-            'phone' => request('phone'),
-            'website' => request('website'),
-            'slogan' => request('slogan'),
             'description' => request('description'),
             'city_id' => request('city_id'),
             'zip' => request('zip'),
