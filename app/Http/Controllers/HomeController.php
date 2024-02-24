@@ -23,12 +23,11 @@ class HomeController extends FrontendController
     {
         $data = $this->commonData();
         $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
-        $data['companies'] = Company::inRandomOrder()->take(12)->get();
+       
         $data['posts'] = Post::where('status', 1)->get();
         $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
-        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
-        $data['citiesWithJobs'] = City::whereHas('jobs')->get();
-        $data['aSkill'] = [];
+
+       
         if (isAdmin()) {
             return redirect()->to(RouteServiceProvider::ADMIN_HOME);
         } elseif (isEmployer()) {
@@ -75,7 +74,7 @@ class HomeController extends FrontendController
     public function show($job_slug)
     {
         $data = $this->commonData();
-        $data['job'] = Job::where(['slug'=>$job_slug])->first();
+        $data['job'] = Job::where(['slug' => $job_slug])->first();
         $data['jobRecommendation'] = $this->jobRecommendation($data['job']);
         return view('frontend.jobs.show', $data);
     }

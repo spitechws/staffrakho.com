@@ -4,7 +4,9 @@ namespace App\Custom;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Models\City;
 use App\Models\Cms;
+use App\Models\Company;
 use Illuminate\Support\Facades\Cookie;
 use stdClass;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -38,6 +40,10 @@ abstract class FrontendController extends Controller
             $data['cms'] = $cms;
         }
         $data['categoryJobs'] = Category::has('jobs')->limit(5)->where('status', 1)->orderBy('name', 'asc')->get();
+        $data['companies'] = Company::inRandomOrder()->take(12)->get();
+        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+        $data['citiesWithJobs'] = City::whereHas('jobs')->get();
+        $data['aSkill'] = [];
         return $data;
     }
 }

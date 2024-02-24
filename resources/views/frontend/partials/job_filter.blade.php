@@ -20,7 +20,7 @@
         <div class="col-md-3 col-12 mb-3">
             @php
                 $value = SPS\Form::value('category_id');
-                $aOption = ['' => 'Skill'];
+                $aOption = ['' => 'Category'];
                 foreach ($categories as $item) {
                     $aOption[$item->id] = $item->name;
                 }
@@ -36,7 +36,7 @@
                 $value = SPS\Form::value('city_id');
                 $aOption = ['' => 'Location'];
                 foreach ($citiesWithJobs as $item) {
-                    $aOption[$item->id] = $item->name;
+                    $aOption[$item->id] = $item->city_name;
                 }
                 $extra = [
                     'class' => 'form-control form-select',
