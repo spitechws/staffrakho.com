@@ -16,7 +16,7 @@ class Seeker
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::check() && Auth::user()->user_type == 'seeker') {
+        if (Auth::check() && isJobSeeker()) {
             return $next($request);
         } else {
             return redirect('/');

@@ -136,7 +136,6 @@ class JobSeekerController extends Controller
         $msg = [];
         try {
             $model = Profile::where('user_id', $user_id)->first();
-
             //cover letter
             if ($request->hasFile('cover_letter')) {
                 $file = $request->file('cover_letter');

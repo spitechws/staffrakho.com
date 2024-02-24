@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Custom\FrontendController;
 use App\Models\Company;
+use App\Models\Profile;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Exception;
@@ -124,6 +125,7 @@ class WebController extends FrontendController
                     'password' => encrypt('my-google')
                 ]);
             }
+            
             Auth::login($siteUser, true);
             if ($user_type == USER_TYPE_EMPLOYER) {
                 //Create company for new employer
@@ -136,6 +138,14 @@ class WebController extends FrontendController
                 }
                 return redirect(RouteServiceProvider::EMPLOYER_HOME);
             } else {
+                $profile = Profile::where(['user_id' => $siteUser->id])->first();
+                if (empty($profile->id)) {
+                    Profile::create([
+                        'user_id' => $siteUser->id,
+                        'gender' => request('gender'),
+                        'dob' => request('dob'),
+                    ]);
+                }
                 return redirect(RouteServiceProvider::JOB_SEEKER_HOME);
             }
         } catch (Exception $e) {

@@ -23,8 +23,13 @@ function isAdmin()
 
 function isCompanyOwner($company_id)
 {
-    $user = User::where(['id' => Auth::user()->id])->first();
-    return $user->company->id = $company_id;
+    if(isEmployer()){
+        $user = User::where(['id' => Auth::user()->id])->first();
+        return $user->company->id == $company_id;
+    }else{
+        return false;
+    }
+   
 }
 
 
