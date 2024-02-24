@@ -70,12 +70,14 @@
                                     <span class="border border-warning text-warning py-2 px-4 rounded">
                                         {{ Str::ucfirst($job->type) }}
                                     </span>
-                                    <span class="border ml-3 bg-primary border-primary text-white py-2 px-4 rounded"
-                                        title="{{ __('message.share_job') }}">
-                                        <a href="#"data-toggle="modal" data-target="#recomend-job-modal">
-                                            <i class="icon-envelope-o" style="font-size: 20px;color:#fff"></i>
-                                        </a>
-                                    </span>
+                                    @if (!empty(Auth::user()->email))
+                                        <span class="border ml-3 bg-primary border-primary text-white py-2 px-4 rounded"
+                                            title="{{ __('message.share_job') }}">
+                                            <a href="#"data-toggle="modal" data-target="#recomend-job-modal">
+                                                <i class="icon-envelope-o" style="font-size: 20px;color:#fff"></i>
+                                            </a>
+                                        </span>
+                                    @endif
                                 </div>
                             </div>
                             <div class="job-post-item-body d-block d-md-flex">
@@ -245,7 +247,7 @@
                     <div class="card">
 
                         <div class="card-body">
-                            <form method="POST" action="{{ route('mail') }}">
+                            <form method="POST" action="{{ route('share_job') }}">
                                 @csrf
 
                                 <input type="hidden" name="job_id" value="{{ $job->id }}">
@@ -254,40 +256,6 @@
                                 <input type="hidden" name="cname" value="{{ $job->company->cname }}">
                                 <input type="hidden" name="position" value="{{ $job->position }}">
 
-                                <div class="row mb-2">
-                                    <label for="your_name"
-                                        class="col-md-12 col-form-label text-md-start">{{ __('Your name *') }}</label>
-
-                                    <div class="col-md-12">
-                                        <input id="your_name" type="text"
-                                            class="form-control @error('your_name') is-invalid @enderror" name="your_name"
-                                            value="{{ old('your_name') }}" autocomplete="your_name" autofocus>
-
-                                        @error('your_name')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
-                                </div>
-
-                                <div class="row mb-2">
-                                    <label for="your_email"
-                                        class="col-md-12 col-form-label text-md-start">{{ __('Your email *') }}</label>
-
-                                    <div class="col-md-12">
-                                        <input id="your_email" type="email"
-                                            class="form-control @error('your_email') is-invalid @enderror"
-                                            name="your_email" value="{{ old('your_email') }}" autocomplete="your_email"
-                                            autofocus>
-
-                                        @error('your_email')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
-                                </div>
                                 <div class="row mb-2">
                                     <label for="friend_name"
                                         class="col-md-12 col-form-label text-md-start">{{ __('Your friend name *') }}</label>

@@ -78,5 +78,5 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/category/{id}/{slug}', [CategoryController::class, 'index'])->name('category.index');
 
     // Email Route
-    Route::post('/job/mail', [EmailController::class, 'send'])->name('mail');
+    Route::post('/job/share-job', [EmailController::class, 'shareJob'])->name('share_job');
 });
