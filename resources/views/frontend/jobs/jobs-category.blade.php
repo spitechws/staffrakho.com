@@ -54,7 +54,7 @@
                                                 <td><i class="far px-2 fa-clock"></i>
                                                     {{ $job->created_at->diffForHumans() }}</td>
 
-                                                <td><a href="{{ route('job.show', [$job->id, $job->slug]) }}"><button
+                                                <td><a href="{{ route('job.show', [$job->slug]) }}"><button
                                                             class="btn btn-success btn-sm">Apply</button></a></td>
                                             </tr>
                                         @endforeach

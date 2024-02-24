@@ -74,7 +74,7 @@
                                             <td width="20%">
 
                                                 &nbsp;<a class="btn btn-success btn-sm"
-                                                    href="{{ route('job.show', [$job->id, $job->slug]) }}">View</a>
+                                                    href="{{ route('job.show', [$job->slug]) }}">View</a>
                                                 &nbsp;<a href="{{ route('job.manage', [$job->id]) }}"
                                                     class="btn btn-secondary btn-sm">Edit</a>
                                                 &nbsp;<button class="btn btn-sm btn-danger" data-toggle="modal"

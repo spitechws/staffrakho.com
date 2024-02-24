@@ -53,7 +53,7 @@
 
 
                                 @foreach ($company->jobs as $job)
-                                    <a href="{{ route('job.show', [$job->id, $job->slug]) }}"
+                                    <a href="{{ route('job.show', [$job->slug]) }}"
                                         class="job-item d-block d-md-flex align-items-center border-bottom {{ $job->type }}">
                                         @if ($job->company->logo)
                                             <div class="company-logo blank-logo text-center text-md-left pl-3">

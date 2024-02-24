@@ -215,7 +215,7 @@
                                     </p>
                                     <p class="mb-0">{{ $recommendJob->roles }}</p>
 
-                                    <a href="{{ route('job.show', [$recommendJob->id, $recommendJob->slug]) }}"><button
+                                    <a href="{{ route('job.show', [$recommendJob->slug]) }}"><button
                                             class="btn btn-success btn-sm mt-4">Apply this Job</button></a>
                                 </div>
                             @endforeach

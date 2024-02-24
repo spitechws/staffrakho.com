@@ -22,7 +22,7 @@
 
 
                         @foreach ($jobs as $job)
-                            <a href="{{ route('job.show', [$job->id, $job->slug]) }}"
+                            <a href="{{ route('job.show', [$job->slug]) }}"
                                 class="job-item d-block d-md-flex align-items-center  border-bottom
 
               @if ($job->type == 'fulltime') fulltime

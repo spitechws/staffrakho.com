@@ -25,7 +25,7 @@
                                 <p>{{__('message.description')}}: {{ $job->description }}</p>
                             </div>
                             <div class="card-footer">
-                                <span><a href="{{ route('job.show', [$job->id, $job->slug]) }}" class="btn-sm btn btn-primary">View job</a></span>
+                                <span><a href="{{ route('job.show', [$job->slug]) }}" class="btn-sm btn btn-primary">View job</a></span>
                                 <span class="float-end">{{__('message.last_date')}} : {{ $job->last_date }}</span>
                             </div>
                         </div>

@@ -11,7 +11,7 @@
                 <h2 class="mb-5 h3">{{ __('message.recent_jobs') }}</h2>
                 <div class="rounded border jobs-wrap">
                     @foreach ($jobs as $job)
-                        <a href="{{ route('job.show', [$job->id, $job->slug]) }}"
+                        <a href="{{ route('job.show', [$job->slug]) }}"
                             class="job-item d-block d-md-flex align-items-center  border-bottom {{ $job->type }}">
                             @if ($job->company->logo ?? '')
                                 <div class="company-logo blank-logo text-center text-md-left pl-3">
