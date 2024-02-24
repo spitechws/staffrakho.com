@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Custom\FrontendController;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Category;
+use App\Models\City;
 use App\Models\Company;
 use App\Models\Job;
 use App\Models\Post;
@@ -21,21 +22,18 @@ class HomeController extends FrontendController
     public function index(Request $request)
     {
         $data = $this->commonData();
+        $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
+        $data['companies'] = Company::inRandomOrder()->take(12)->get();
+        $data['posts'] = Post::where('status', 1)->get();
+        $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
+        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+        $data['citiesWithJobs'] = City::whereHas('jobs')->get();
+        $data['aSkill'] = [];
         if (isAdmin()) {
             return redirect()->to(RouteServiceProvider::ADMIN_HOME);
         } elseif (isEmployer()) {
-            $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
-            $data['companies'] = Company::inRandomOrder()->take(12)->get();
-            $data['posts'] = Post::where('status', 1)->get();
-            $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
-            $data['categories'] = Category::has('jobs')->where('status', 1)->get();
             return view('find-employee', $data);
         } else {
-            $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
-            $data['companies'] = Company::inRandomOrder()->take(12)->get();
-            $data['posts'] = Post::where('status', 1)->get();
-            $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
-            $data['categories'] = Category::has('jobs')->where('status', 1)->get();
             return view('find-jobs', $data);
         }
     }
@@ -74,10 +72,10 @@ class HomeController extends FrontendController
     /**
      * Display the specified resource.
      */
-    public function show($id)
+    public function show($job_slug)
     {
         $data = $this->commonData();
-        $data['job'] = Job::find($id);
+        $data['job'] = Job::where(['slug'=>$job_slug])->first();
         $data['jobRecommendation'] = $this->jobRecommendation($data['job']);
         return view('frontend.jobs.show', $data);
     }

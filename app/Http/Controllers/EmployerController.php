@@ -136,12 +136,17 @@ class EmployerController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function jobManage($id = 0)
+    public function jobManage(State $state, $id = 0)
     {
         $model = Job::find($id);
         $category_id = \SPS\Form::value('category_id', $model);
+        $data['aState'] = $state->indianStates();
+        $data['aCity'] = [];
+        if (!empty($model->state_id)) {
+            $data['aCity'] = City::where(['state_id' => $model->state_id])->get();
+        }
         $data['aCategory'] = Category::all();
-        $data['aContentInfo'] = $model;
+        $data['model'] = $model;
         $data['aSubCategory'] = SubCategory::where('category_id', $category_id)->get();
         if (!empty($model->id)) {
             $data['page_title'] = __('message.update_job');
@@ -175,6 +180,8 @@ class EmployerController extends Controller
             'gender' => 'required',
             'status' => 'required',
             'last_date' => 'required',
+            'state_id' => 'required',
+            'city_id' => 'required',
         ]);
 
 
@@ -200,13 +207,11 @@ class EmployerController extends Controller
         $model->salary = request('salary');
         $model->status = request('status');
         $model->last_date = request('last_date');
+        $model->state_id = request('state_id');
+        $model->city_id = request('city_id');
         $model->save();
-        return redirect(ROUTE_MY_JOBS)->with('success', $msg);
+        return redirect()->route('myjobs')->with('success', $msg);
     }
-
-
-
-
 
 
     // Job applicant method
@@ -222,7 +227,7 @@ class EmployerController extends Controller
         $jobtoggle = Job::find($id);
         $jobtoggle->status = !$jobtoggle->status;
         $jobtoggle->save();
-        return redirect(ROUTE_MY_JOBS)->with('success', STATUS_UPDATED_SUCCESSFULLY);
+        return redirect()->route('myjobs')->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
     // Job Deleted

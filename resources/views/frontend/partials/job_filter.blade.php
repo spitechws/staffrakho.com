@@ -3,21 +3,21 @@
         <div class="col-md-3 col-12">
             <search-component></search-component>
         </div>
-        <div class="col-md-3  col-12">
+        <div class="col-md-3 col-12 mb-3">
             @php
-                $value = SPS\Form::value('category_id');
-                $aOption = ['' => 'Job Category'];
-                foreach ($categories as $item) {
+                $value = SPS\Form::value('skill_id');
+                $aOption = ['' => 'Skill'];
+                foreach ($aSkill as $item) {
                     $aOption[$item->id] = $item->name;
                 }
                 $extra = [
                     'class' => 'form-control form-select',
                     'onchange' => "formSubmit('search_form')",
                 ];
-                echo SPS\Form::select('category_id', $aOption, $value, $extra);
+                echo SPS\Form::select('skill_id', $aOption, $value, $extra);
             @endphp
         </div>
-        <div class="col-md-3 col-12">
+        <div class="col-md-3 col-12 mb-3">
             @php
                 $value = SPS\Form::value('category_id');
                 $aOption = ['' => 'Skill'];
@@ -31,18 +31,18 @@
                 echo SPS\Form::select('category_id', $aOption, $value, $extra);
             @endphp
         </div>
-        <div class="col-md-3 col-12">
+        <div class="col-md-3 col-12 mb-3">
             @php
-                $value = SPS\Form::value('category_id');
+                $value = SPS\Form::value('city_id');
                 $aOption = ['' => 'Location'];
-                foreach ($categories as $item) {
+                foreach ($citiesWithJobs as $item) {
                     $aOption[$item->id] = $item->name;
                 }
                 $extra = [
                     'class' => 'form-control form-select',
-                    'onchange'=>"formSubmit('search_form')"
+                    'onchange' => "formSubmit('search_form')",
                 ];
-                echo SPS\Form::select('category_id', $aOption, $value, $extra);
+                echo SPS\Form::select('city_id', $aOption, $value, $extra);
             @endphp
         </div>
     </div>

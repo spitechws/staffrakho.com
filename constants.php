@@ -30,7 +30,6 @@ const ROUTE_POST = '/dashboard/post';
 const ROUTE_CANDIDATE = '/dashboard/candidate';
 const ROUTE_TESTIMONIALS = '/dashboard/testimonial';
 const ROUTE_EMPLOYER = '/dashboard/employer';
-const ROUTE_MY_JOBS = '/jobs/myjobs';
 
 
 #Message
@@ -60,6 +59,30 @@ const RELATIONS_ARRAY = [
     '5' => 'Mother',
     '6' => 'Other',
 ];
+
+const JOB_STATUS = [
+    '0' => 'InActive',
+    '1' => 'Active'
+];
+
+const SALARY_RANGE=[
+    'negotiable' => 'Negotiable',
+    '2000-5000' => '2000-5000',
+    '5000-10000' => '5000-10000',
+    '10000-20000' => '10000-20000',
+    '50000-500000' => '50000-500000',
+    '600000 plus' => '600000 plus',
+];
+
+const EXPERIENCE_ARRAY = [
+    '0' => '0-1 Year',
+    '1' => '1-2 Years',
+    '2' => '2-5 Years',
+    '3' => '5-10 Years',
+    '4' => '10-15 Years',
+    '5' => '15+ Years',
+];
+
 
 const TRANSPORT_FACILITY = [
     '1' => 'Auto',
