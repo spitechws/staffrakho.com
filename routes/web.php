@@ -26,22 +26,24 @@ Route::middleware(['auth', 'verified'])->group(function () {
     
     //Employer
     Route::middleware(['employer'])->controller(EmployerController::class)->group(function () {
-        #Uploads
-        Route::post('/photo_upload','upload')->name('company.photo.upload');
 
+        Route::get('/employer/profile', 'profile')->name('employer.profile');
         Route::get('/employer/dashboard', 'index')->name('employer.dashboard');
-        Route::get('/job/manage/{id}', 'manage')->name('job.manage');
-        Route::post('/job/save/{id}', 'save')->name('job.save');
-        Route::post('/job/{id}/delete', 'deleteJob')->name('job.delete');
-        Route::get('/jobs/myjobs', 'myjob')->name('myjobs');
-        Route::get('/jobs/applications', 'applicant')->name('applicant');
-        Route::get('/jobs/toggle/{id}', 'jobToggle')->name('job.toggle');
+        Route::get('/employer/subscriptions', 'index')->name('employer.subscriptions');
+        Route::get('/employer/job/manage/{id}', 'jobManage')->name('job.manage');
+        Route::post('/employer/job/save/{id}', 'jobStore')->name('job.save');
+        Route::post('/employer/job/{id}/delete', 'deleteJob')->name('job.delete');
+        Route::get('/employer/jobs', 'jobs')->name('myjobs');
+        Route::get('/employer/jobs/applications', 'applicant')->name('applicant');
+        Route::get('/employer/jobs/toggle/{id}', 'jobToggle')->name('job.toggle');
 
         //company
         Route::get('/company/create', 'companyCreate')->name('company.create');
         Route::post('/company/create', 'companyStore')->name('company.store');
         Route::post('/company/logo', 'logo')->name('logo');
         Route::post('/company/banner','banner')->name('banner');
+        Route::post('/photo_upload','upload')->name('company.photo.upload');
+        
     });
 
     //Job Seeker

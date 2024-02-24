@@ -67,7 +67,7 @@
                                                     @endif
                                                     <ul class="dropdown arrow-top">
 
-                                                        @if (Auth::user()->user_type === 'employer')
+                                                        @if (isEmployer())
                                                             <li><a href="{{ route('job.manage', 0) }}">
                                                                     {{ __('message.create_new_job') }}
                                                                 </a>
@@ -76,17 +76,23 @@
                                                                     {{ __('message.my_jobs') }}
                                                                 </a>
                                                             </li>
-                                                            <li><a href="{{ route('company.create') }}">
-                                                                    {{ __('message.company') }}
+                                                            <li><a href="{{ route('employer.profile') }}">
+                                                                    {{ __('message.profile') }}
                                                                 </a>
                                                             </li>
 
-                                                            <li><a href="{{ route('applicant') }}">
+                                                            <li>
+                                                                <a href="{{ route('applicant') }}">
                                                                     {{ __('message.applicants') }}
-                                                                </a></li>
+                                                                </a>
+                                                            </li>
+                                                            <li><a href="{{ route('employer.subscriptions') }}">
+                                                                    {{ __('message.my_subscriptions') }}
+                                                                </a>
+                                                            </li>
                                                         @endif
 
-                                                        @if (Auth::user()->user_type === 'seeker')
+                                                        @if (isJobSeeker())
                                                             <li><a href="{{ route('user.profile') }}">
                                                                     {{ __('message.profile') }}
                                                                 </a></li>

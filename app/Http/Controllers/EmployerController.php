@@ -11,6 +11,7 @@ use App\Models\State;
 use App\Models\SubCategory;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class EmployerController extends Controller
@@ -20,6 +21,18 @@ class EmployerController extends Controller
     {
         $data['title'] = 'Dashboard';
         return view('frontend.employer.index', $data);
+    }
+
+    public function subscriptions()
+    {
+        $data['title'] = 'My Subscriptions';
+        return view('frontend.employer.subscriptions', $data);
+    }
+
+    public function profile(User $user)
+    {
+        $user = $user->employerDetails();
+        return redirect()->route('companyProfile', [$user->company->id, $user->company->slug]);
     }
 
     public function logo(Request $request)
@@ -117,9 +130,18 @@ class EmployerController extends Controller
 
 
     /**
+     * Single company all jobs
+     */
+    public function jobs()
+    {
+        $jobs = Job::where('user_id', auth()->user()->id)->get();
+        return view('frontend.employer.jobs.index', compact('jobs'));
+    }
+
+    /**
      * Show the form for creating a new resource.
      */
-    public function manage($id = 0)
+    public function jobManage($id = 0)
     {
         $model = Job::find($id);
         $category_id = \SPS\Form::value('category_id', $model);
@@ -133,14 +155,14 @@ class EmployerController extends Controller
             $data['page_title'] = __('message.create_new_job');
             $data['button_action'] = __('message.create');
         }
-        return view('frontend.jobs.form', $data);
+        return view('frontend.employer.jobs.form', $data);
     }
 
 
     /**
      * Store a newly created job
      */
-    public function save(Request $request, $id = 0)
+    public function jobStore(Request $request, $id = 0)
     {
         $user_id = auth()->user()->id;
         $company = Company::where('user_id', $user_id)->first();
@@ -187,14 +209,7 @@ class EmployerController extends Controller
         return redirect(ROUTE_MY_JOBS)->with('success', $msg);
     }
 
-    /**
-     * Single company all jobs
-     */
-    public function myjob()
-    {
-        $jobs = Job::where('user_id', auth()->user()->id)->get();
-        return view('frontend.jobs.myjobs', compact('jobs'));
-    }
+
 
 
 
@@ -203,7 +218,7 @@ class EmployerController extends Controller
     public function applicant()
     {
         $applicants = Job::has('users')->where('user_id', auth()->user()->id)->get();
-        return view('frontend.jobs.applicants', compact('applicants'));
+        return view('frontend.employer.applicants', compact('applicants'));
     }
 
     // Job active/deactive

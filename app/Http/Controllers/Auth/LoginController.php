@@ -90,18 +90,26 @@ class LoginController extends FrontendController
     {
         // Determine if input is email or mobile number
         $field = filter_var($request->email, FILTER_VALIDATE_EMAIL) ? 'email' : 'mobile';
-        $credentials=[
+        $credentials = [
             $field => $request->email,
             'password' => $request->password
         ];
-        return $this->guard()->attempt($credentials,$request->boolean('remember'));
+        return $this->guard()->attempt($credentials, $request->boolean('remember'));
     }
 
-   
+
     public function showLoginForm()
     {
-        $data = $this->commonData();
-        return view('auth.login', $data);
+        if (isEmployer()) {
+            return redirect(RouteServiceProvider::EMPLOYER_HOME);
+        } elseif (isJobSeeker()) {
+            return redirect(RouteServiceProvider::JOB_SEEKER_HOME);
+        } elseif (isAdmin()) {
+            return redirect(RouteServiceProvider::ADMIN_HOME);
+        }else{
+            $data = $this->commonData();
+            return view('auth.login', $data);
+        }        
     }
 
     public function logout(Request $request)

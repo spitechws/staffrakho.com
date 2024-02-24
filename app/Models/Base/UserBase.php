@@ -61,9 +61,7 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
     public function profile()
     {
         return $this->belongsTo(Profile::class,'id','user_id');
-    }
-
-   
+    }   
 
     public function company()
     {

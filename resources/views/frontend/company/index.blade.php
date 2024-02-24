@@ -15,24 +15,26 @@
     <div class="site-section bg-light">
         <div class="container">
             <div class="row">
-                <div class="col-md-12 col-lg-12 mb-5">
+                @if (isCompanyOwner($company->id))
+                    <div class="col-md-12 col-12 text-end">
+                        <a href="" class="btn btn-sm btn-primary">Edit</a>
+                    </div>
+                @endif
+                <div class="col-md-12 col-12 mb-5">
                     <div class="p-4 bg-white">
                         <div class="mb-4 mb-md-4 mr-5">
                             <div class="job-post-item-header">
                                 <div class="d-flex align-items-center">
                                     {{ showImage($company->logo, ['class' => 'company-logo border  mb-3']) }}
 
-                                    <h3 class="mx-4 mb-0">
-                                        {{ __('message.company_name') }}:<strong>&nbsp;{{ $company->cname }}</strong>
-                                    </h3>
+                                    <h3 class="mx-4 mb-0">{{ $company->cname }}</h3>
 
                                 </div>
-                                <p class="mt-3"><strong>{{ __('message.ompany_details') }}:</strong>
+                                <p class="mt-3"><strong>{{ __('message.company_details') }}:</strong>
                                     &nbsp;{{ $company->description }}</p>
                                 <p><strong>{{ __('message.address') }}:</strong>&nbsp;{{ $company->address }}</p>
                                 <p><strong>{{ __('message.contact_no') }}:</strong>&nbsp;{{ $company->contact_no }}</p>
                             </div>
-
                         </div>
 
                     </div>

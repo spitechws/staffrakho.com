@@ -52,10 +52,13 @@
 .has-error {
     border: 1px solid red !important;
 }
-span.link{
+
+span.link {
     cursor: pointer !important;
-    padding:2px;
+    padding: 2px;
 }
-.action{
+
+.action {
     text-align: center !important;
 }
+

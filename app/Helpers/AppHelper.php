@@ -1,35 +1,44 @@
 <?php
 
+use App\Models\Company;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 
-function isEmployer(){
-    return Auth::check() && Auth::user()->user_type === USER_TYPE_EMPLOYER; 
+function isEmployer()
+{
+    return Auth::check() && Auth::user()->user_type === USER_TYPE_EMPLOYER;
 }
 
-function isJobSeeker(){
-    return Auth::check() && Auth::user()->user_type === USER_TYPE_SEEKER; 
+function isJobSeeker()
+{
+    return Auth::check() && Auth::user()->user_type === USER_TYPE_SEEKER;
 }
 
-function isAdmin(){
+function isAdmin()
+{
     return Auth::check() && Auth::user()->user_type === USER_TYPE_ADMIN;
 }
 
+function isCompanyOwner($company_id)
+{
+    $user = User::where(['id' => Auth::user()->id])->first();
+    return $user->company->id = $company_id;
+}
 
-function setRoleCookie($role){
+
+function setRoleCookie($role)
+{
     setcookie(COOKIE_USER_ROLE, $role, time() + 24 * 3600, '/');
 }
 
 function formValue($model, $field_name)
 {
     $value = '';
-    if (!empty(old($field_name)))
-    {
+    if (!empty(old($field_name))) {
         $value = old($field_name);
-    }
-    elseif (!empty($model->$field_name))
-    {
+    } elseif (!empty($model->$field_name)) {
         $value = $model->$field_name;
     }
 
@@ -38,8 +47,7 @@ function formValue($model, $field_name)
 
 function formMessage($key, $type = 'success')
 {
-    if (Session::has($key))
-    {
+    if (Session::has($key)) {
         $html = '<div class="alert alert-' . $type . ' mt-3 alert-dismissible fade show" role="alert">';
         $html .=  Session::get($key);
         $html .= '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>';
@@ -51,8 +59,7 @@ function formMessage($key, $type = 'success')
 
 function formError($errors, $field_name)
 {
-    if ($errors->has($field_name))
-    {
+    if ($errors->has($field_name)) {
         echo '<div style="color:red">
         <p class="mb-0">' . $errors->first($field_name) . '</p>
             </div>';
@@ -65,14 +72,12 @@ function formDropdown($name, array $aOptions, $selected_value, $htmlOptions = []
     $htmlOptions['name'] = $name;
     $htmlOptions['class'] = empty($htmlOptions['class']) ? 'form-select' : $htmlOptions['class'];
     $attribute = '';
-    foreach ($htmlOptions as $property => $value)
-    {
+    foreach ($htmlOptions as $property => $value) {
         $attribute .= $property . '="' . $value . '" ';
     }
 
     $html = '<select ' . $attribute . '>';
-    foreach ($aOptions as $key => $value)
-    {
+    foreach ($aOptions as $key => $value) {
         $selected = ($key == $selected_value) ? 'selected' : '';
         $html .= '<option value="' . $key . '"  ' . $selected . '>' . $value . '</option>';
     }
@@ -87,8 +92,7 @@ function uploadMedia($file, $dir = '', $old_file_storage_path = '')
     $filename = time() . '.' . $extenstion;
     $upload_dir = env('UPLOAD_DIR') . '/' . $dir;
     $upload_path = public_path($upload_dir);
-    if (!empty($old_file_storage_path))
-    {
+    if (!empty($old_file_storage_path)) {
         deleteMedia($old_file_storage_path);
     }
     $file->move($upload_path, $filename);
@@ -99,8 +103,7 @@ function uploadMedia($file, $dir = '', $old_file_storage_path = '')
 function deleteMedia($uploads_file_path)
 {
     $file_path = public_path($uploads_file_path);
-    if (file_exists($file_path) && !is_dir($file_path))
-    {
+    if (file_exists($file_path) && !is_dir($file_path)) {
         File::delete($file_path);
     }
 }
@@ -115,47 +118,34 @@ function showImage(string $img_name = null, array $attributes = [], bool $is_res
 {
     $noImage = 'common/images/no-image.jpg';
     $attr = '';
-    if ($img_name)
-    {
+    if ($img_name) {
         $file_path = public_path($img_name);
-        if ($show_path)
-        {
+        if ($show_path) {
             echo $file_path;
         }
-        if (!file_exists($file_path) || is_dir($file_path))
-        {
+        if (!file_exists($file_path) || is_dir($file_path)) {
             $src = url($noImage);
-        }
-        else
-        {
+        } else {
             $src = uploadedFileUrl($img_name);
         }
-    }
-    else
-    {
+    } else {
         $src = url($noImage);
     }
 
-    if (is_array($attributes))
-    {
-        if (empty($attributes['class']))
-        {
+    if (is_array($attributes)) {
+        if (empty($attributes['class'])) {
             $attributes['class'] = 'thumbnail';
         }
-        if (!$is_responsive)
-        {
-            if (empty($attributes['width']))
-            {
+        if (!$is_responsive) {
+            if (empty($attributes['width'])) {
                 $attributes['width'] = '100';
             }
-            if (empty($attributes['height']))
-            {
+            if (empty($attributes['height'])) {
                 $attributes['height'] = '100';
             }
         }
 
-        foreach ($attributes as $prop => $value)
-        {
+        foreach ($attributes as $prop => $value) {
             $attr .= $prop . '="' . $value . '"';
         }
     }
@@ -165,15 +155,15 @@ function showImage(string $img_name = null, array $attributes = [], bool $is_res
 }
 
 
-function download($filePath){
-    echo url('/download/?file='.$filePath);
+function download($filePath)
+{
+    echo url('/download/?file=' . $filePath);
 }
 
 function uploadedFileUrl($uploads_file_url)
 {
     $url = '';
-    if (!empty($uploads_file_url))
-    {
+    if (!empty($uploads_file_url)) {
         $url = url($uploads_file_url);
     }
 
@@ -236,6 +226,7 @@ function titleMetaTags($title = '', $keywords = '')
     echo $html;
 }
 
-function configDate($date){
-    return date(DATE_FORMAT,strtotime($date)); 
+function configDate($date)
+{
+    return date(DATE_FORMAT, strtotime($date));
 }

@@ -62,6 +62,10 @@ class WebController extends FrontendController
 
     public function employerRegister(Request $request)
     {
+        if(isEmployer()){
+            return redirect(RouteServiceProvider::EMPLOYER_HOME);
+        }
+
         $data = $this->commonData();
         if ($request->method() == "POST") {
             $request->validate([

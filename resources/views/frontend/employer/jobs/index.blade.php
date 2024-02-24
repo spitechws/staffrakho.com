@@ -5,10 +5,10 @@
 
     <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
         <div class="container text-center">
-            <h1 class="mb-0" style="    color: #fff;
-    font-size: 2.5rem;">My all_jobs</h1>
-            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('alljobs') }}">Jobs</a>
-                </span> <span><span class="sep m-0"> ></span> Jobs</span></p>
+            <h1 class="mb-0 page-title">{{ __('message.my_jobs') }}</h1>
+            <p class="mb-0 unit-6"><a href="/">{{ __('message.home') }}</a>
+                <span><span class="sep m-0"> ></span> {{ __('message.my_jobs') }}</span>
+            </p>
         </div>
     </div>
 
@@ -19,7 +19,14 @@
                 <div class="col-md-12">
                     <div class="card">
                         <div class="card-header">
-                            <h2>All recent jobs</h2>
+                            <div class="row">
+                                <div class="col-md-6 col-12">
+                                    <h2>{{ __('message.my_jobs') }}</h2>
+                                </div>
+                                <div class="col-md-6 col-12 text-end">
+                                    <a class="btn btn-sm btn-primary" href="{{ route('company.create') }}">+{{ __('message.post_job') }}</a>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="card-body">
@@ -44,16 +51,17 @@
 
                                             <td width="25%">{{ $job->title }}</td>
 
-                                            <td><span class="badge badge-secondary">{{ Str::ucfirst($job->type) }}</span>
-                                            </td>
-                                            <td><span
-                                                    class="badge badge-info">{{ $job->created_at->diffForHumans() }}</span>
-                                            </td>
-
-
-
                                             <td>
-
+                                                <span class="badge badge-secondary">
+                                                    {{ Str::ucfirst($job->type) }}
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <span class="badge badge-info">
+                                                    {{ $job->created_at->diffForHumans() }}
+                                                </span>
+                                            </td>
+                                            <td>
                                                 @if ($job->status == '0')
                                                     <a class="badge badge-lg badge-danger text-white"
                                                         href="{{ route('job.toggle', [$job->id]) }}">{{ __('Draft') }}</a>
@@ -63,11 +71,6 @@
                                                 @endif
 
                                             </td>
-
-
-
-
-
                                             <td width="20%">
 
                                                 &nbsp;<a class="btn btn-success btn-sm"
@@ -114,10 +117,6 @@
                                                         </div>
                                                     </div>
                                                 </div>
-
-
-
-
                                             </td>
                                         </tr>
                                     @endforeach
