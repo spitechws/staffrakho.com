@@ -47,7 +47,7 @@
                                                 {{ Str::limit($job->position, 20) }}</div>
                                             <div class="mr-3"><span class="icon-room mr-1"></span>
                                                 {{ Str::limit($job->address, 20) }}</div>
-                                            <div><span class="icon-money mr-1"></span> ${{ $job->salary }}</div>
+                                            <div><span class="icon-inr mr-1"></span> {{ $job->salary }}</div>
                                         </div>
                                     </div>
                                 </div>

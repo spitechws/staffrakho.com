@@ -657,7 +657,7 @@
 .icon-google-plus:before {
   content: "\f0d5";
 }
-.icon-money:before {
+.icon-inr:before {
   content: "\f0d6";
 }
 .icon-caret-down:before {
@@ -3873,7 +3873,7 @@
 .icon-monetization_on:before {
   content: "\e263";
 }
-.icon-money_off:before {
+.icon-inr_off:before {
   content: "\e25c";
 }
 .icon-monochrome_photos:before {

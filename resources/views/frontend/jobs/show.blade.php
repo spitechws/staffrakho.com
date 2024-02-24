@@ -121,9 +121,9 @@
 
                         </div>
                         <div class=" mb-8 bg-white">
-                            <h3 class="h5 text-black mb-3"><i class="icon-money" style="color: #28a745;">&nbsp;</i>Salary
+                            <h3 class="h5 text-black mb-3"><i class="icon-inr" style="color: #28a745;">&nbsp;</i>Salary
                             </h3>
-                            <p>${{ $job->salary }}</p>
+                            <p>{{ $job->salary }}</p>
                         </div>
 
 
@@ -210,8 +210,8 @@
                                             {{ Str::limit($recommendJob->position, 30) }}</span>
                                         <span class="d-block"><span class="icon-room"></span>
                                             {{ Str::limit($recommendJob->address, 30) }}</span>
-                                        <span class="d-block"><span class="icon-money mr-1"></span>Salary:
-                                            ${{ $recommendJob->salary }}</span>
+                                        <span class="d-block"><span class="icon-inr mr-1"></span>Salary:
+                                            {{ $recommendJob->salary }}</span>
                                     </p>
                                     <p class="mb-0">{{ $recommendJob->roles }}</p>
 
