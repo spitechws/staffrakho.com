@@ -112,7 +112,7 @@ class EmployerController extends Controller
             } catch (Throwable $e) {
                 return redirect()->back()->with('error', $e->getMessage())->withInput();
             }
-        }       
+        }
         $data['model'] = $model;
         $data['aState'] = $state->indianStates();
         $data['aCity'] = [];

@@ -79,8 +79,8 @@ class CandidateController extends AdminController
      */
     public function destroyCandidate(Request $request, string $id)
     {
-        $CandidateTrash = User::find($id);
-        $CandidateTrash->delete();
+        $candidateTrash = User::find($id);
+        $candidateTrash->delete();
         return redirect('/dashboard/candidates')->with('success', 'Candidate Deleted Successfully!');
     }
 
@@ -99,8 +99,7 @@ class CandidateController extends AdminController
             'post_thumbnail' => 'required|mimes:jpeg,jpg,png|max:1024',
         ]);
 
-        if ($request->hasFile('post_thumbnail'))
-        {
+        if ($request->hasFile('post_thumbnail')) {
             $file = $request->file('post_thumbnail');
             $path = $file->store('uploads', 'public');
             Post::create([
@@ -243,17 +242,14 @@ class CandidateController extends AdminController
             'description' => 'required',
         ]);
 
-        try
-        {
+        try {
 
-            if ($request->hasFile('post_thumbnail'))
-            {
+            if ($request->hasFile('post_thumbnail')) {
                 // Retrieve the old Cv filename
                 $oldThumb = Post::where('id', $id)->value('post_thumbnail');
 
                 // Delete the old Cv file
-                if ($oldThumb)
-                {
+                if ($oldThumb) {
                     Storage::delete($oldThumb);
                 }
 
@@ -265,9 +261,7 @@ class CandidateController extends AdminController
                     'post_thumbnail' => $post_thumbnail,
                     'status' => $request->get('status'),
                 ]);
-            }
-            else
-            {
+            } else {
                 Post::where('id', $id)->update([
                     'title' => $request->get('title'),
                     'description' => $request->get('description'),
@@ -277,9 +271,7 @@ class CandidateController extends AdminController
             }
 
             return redirect(ROUTE_POST)->with('success', 'Post updated Successfully!');
-        }
-        catch (\Exception $e)
-        {
+        } catch (\Exception $e) {
             return redirect(ROUTE_POST)->with('errors', 'Something goes wrong while uploading file!');
         }
     }
@@ -324,14 +316,11 @@ class CandidateController extends AdminController
     {
 
         $id = $request->get('id');
-        //$post = Post::find($id);
-
         // Retrieve the old Cv filename
         $oldThumb = Post::onlyTrashed()->where('id', $id)->value('post_thumbnail');
 
         // Delete the old Cv file
-        if ($oldThumb)
-        {
+        if ($oldThumb) {
             Storage::delete($oldThumb);
         }
 
@@ -383,7 +372,7 @@ class CandidateController extends AdminController
             'status' => $request->get('status'),
         ]);
 
-        return redirect('/dashboard/testimonials')->with('success', 'Testimonial created Successfully!');
+        return redirect(ROUTE_TESTIMONIALS)->with('success', 'Testimonial created Successfully!');
     }
 
     // Testimonial toggle method
@@ -393,7 +382,7 @@ class CandidateController extends AdminController
         $testimoni->status = !$testimoni->status;
         $testimoni->save();
 
-        return redirect('/dashboard/testimonials')->with('success', STATUS_UPDATED_SUCCESSFULLY);
+        return redirect(ROUTE_TESTIMONIALS)->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
     public function editTestimoni($id)
@@ -422,7 +411,7 @@ class CandidateController extends AdminController
 
         ]);
 
-        return redirect('/dashboard/testimonials')->with('success', 'Testimonial updated Successfully!');
+        return redirect(ROUTE_TESTIMONIALS)->with('success', 'Testimonial updated Successfully!');
     }
 
     public function destroyTestimoni(Request $request, string $id)
@@ -430,7 +419,7 @@ class CandidateController extends AdminController
         $testimoni = Testimonial::find($id);
         $testimoni->delete();
 
-        return redirect('/dashboard/testimonials')->with('success', 'Testimonial Deleted Successfully!');
+        return redirect(ROUTE_TESTIMONIALS)->with('success', 'Testimonial Deleted Successfully!');
     }
 
     // Setting method
