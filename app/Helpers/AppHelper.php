@@ -57,12 +57,20 @@ function formMessage($key, $type = 'success')
     }
 }
 
-function formError($errors, $field_name)
+function formError($errors, $field_name = null)
 {
-    if ($errors->has($field_name)) {
-        echo '<div style="color:red">
-        <p class="mb-0">' . $errors->first($field_name) . '</p>
-            </div>';
+    $html = '';
+    if (!empty($field_name) && $errors->has($field_name)) {
+        $html .= '<p class="mb-0">' . $errors->first($field_name) . '</p>';
+    } else {
+        if ($errors->any()) {
+            foreach ($errors->all() as $error) {
+                $html .= '<p>' . $error . '</p>';
+            }
+        }
+    }
+    if (!empty($html)) {
+        echo '<div style="color:red">' . $html . '</div>';
     }
 }
 

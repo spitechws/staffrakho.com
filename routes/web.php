@@ -39,7 +39,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //company
         Route::get('/company/create', 'companyCreate')->name('company.create');
-        Route::post('/company/create', 'companyStore')->name('company.store');
+        Route::post('/company/create', 'companyCreate')->name('company.store');
         Route::post('/company/logo', 'logo')->name('logo');
         Route::post('/company/banner','banner')->name('banner');
         Route::post('/photo_upload','upload')->name('company.photo.upload');

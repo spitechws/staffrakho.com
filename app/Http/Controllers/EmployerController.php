@@ -12,13 +12,14 @@ use App\Models\SubCategory;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Throwable;
 
 class EmployerController extends Controller
 {
 
     public function index(User $user)
     {
-        $data['count']=$user->counts();
+        $data['count'] = $user->counts();
         $data['title'] = 'Dashboard';
         return view('frontend.employer.index', $data);
     }
@@ -65,9 +66,53 @@ class EmployerController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function companyCreate(User $user, State $state)
+    public function companyCreate(Request $request, User $user, State $state)
     {
+
         $model  = $user->employerDetails();
+        if ($request->method() == 'POST') {
+            try {
+                $request->validate([
+                    'cname' => 'required',
+                    'address' => 'required',
+                    'description' => 'required',
+                    'city_id' => 'required',
+                    'zip' => 'required',
+                    'business_type' => 'required',
+                    'state_id' => 'required',
+                    'floor' => 'required',
+                    'from_time' => 'required',
+                    'to_time' => 'required',
+                    'boys_from_time' => 'required',
+                    'boys_to_time' => 'required',
+                    'girls_from_time' => 'required',
+                    'girls_to_time' => 'required',
+                    'contact_no' => 'required',
+                    'company_look' => 'required',
+                ]);
+                $company = Company::find($model->company->id);
+                $company->address = $request->input('address');
+                $company->description = $request->input('description');
+                $company->city_id = $request->input('city_id');
+                $company->zip = $request->input('zip');
+                $company->business_type = $request->input('business_type');
+                $company->state_id = $request->input('state_id');
+                $company->opening_days = $request->input('opening_days');
+                $company->floor = $request->input('floor');
+                $company->from_time = $request->input('from_time');
+                $company->to_time = $request->input('to_time');
+                $company->boys_from_time = $request->input('boys_from_time');
+                $company->boys_to_time = $request->input('boys_to_time');
+                $company->girls_from_time = $request->input('girls_from_time');
+                $company->girls_to_time = $request->input('girls_to_time');
+                $company->contact_no = $request->input('contact_no');
+                $company->company_look = $request->input('company_look');
+                $company->save();
+                return redirect()->back()->with('success', 'Company Info Successfully Updated.');
+            } catch (Throwable $e) {
+                return redirect()->back()->with('error', $e->getMessage())->withInput();
+            }
+        }       
         $data['model'] = $model;
         $data['aState'] = $state->indianStates();
         $data['aCity'] = [];
@@ -77,56 +122,6 @@ class EmployerController extends Controller
         return view('frontend.employer.company.create', $data);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function companyStore(Request $request)
-    {
-        $user_id = auth()->user()->id;
-
-        $request->validate([
-            'address' => 'required|min:20|max:450',
-            'description' => 'required|min:100|max:4000',
-            'city_id' => 'required',
-            'zip' => 'required',
-            'business_type' => 'required',
-            'state_id' => 'required',
-            'opening_days' => 'required',
-            'opening_hours' => 'required',
-            'floor' => 'required',
-            'from_time' => 'required',
-            'to_time' => 'required',
-            'boys_from_time' => 'required',
-            'boys_to_time' => 'required',
-            'girls_from_time' => 'required',
-            'girls_to_time' => 'required',
-            'contact_no' => 'required',
-            'company_look' => 'required',
-        ]);
-
-        Company::where('user_id', $user_id)->update([
-            'address' => request('address'),
-            'description' => request('description'),
-            'city_id' => request('city_id'),
-            'zip' => request('zip'),
-            'business_type' => request('business_type'),
-            'state_id' => request('state_id'),
-            'opening_days' => request('opening_days'),
-            'opening_hours' => request('opening_hours'),
-            'floor' => request('floor'),
-            'from_time' => request('from_time'),
-            'to_time' => request('to_time'),
-            'boys_from_time' => request('boys_from_time'),
-            'boys_to_time' => request('boys_to_time'),
-            'girls_from_time' => request('girls_from_time'),
-            'girls_to_time' => request('girls_to_time'),
-            'contact_no' => request('contact_no'),
-            'company_look' => request('company_look'),
-
-        ]);
-
-        return redirect()->back()->with('success', 'Company Info Successfully Updated.');
-    }
 
 
     /**
