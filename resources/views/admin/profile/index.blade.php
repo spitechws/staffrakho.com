@@ -103,19 +103,7 @@
                                                         <div class="modal-body text-center">
                                                             <h4> {{ __('message.do_you_want_to_move_ candidate_trash') }}?
                                                             </h4>
-                                                        </div>
-                                                        <form action="{{ route('adminCanDelete', [$candidate->id]) }}"
-                                                            method="POST">
-                                                            @csrf
-                                                            <div class="modal-footer">
-                                                                <input type="hidden" name="id"
-                                                                    value="{{ $candidate->id }}">
-                                                                <button type="button" class="btn btn-secondary"
-                                                                    data-dismiss="modal">{{ __('message.cancel') }}</button>
-                                                                <button type="submit"
-                                                                    class="btn btn-danger">{{ __('message.delete') }}</button>
-                                                            </div>
-                                                        </form>
+                                                        </div>                                                       
 
 
                                                     </div>

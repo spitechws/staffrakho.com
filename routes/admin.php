@@ -61,7 +61,6 @@ Route::middleware('admin')->prefix('dashboard')->group(function ()
         Route::get('/toggle/{id}', [DashboardController::class, 'candidateToggle'])->name('adminCanToggle');
         Route::get('/edit/{id}', [DashboardController::class, 'editCandidate'])->name('adminEditCan');
         Route::post('/edit/{id}', [DashboardController::class, 'updateCandidate'])->name('adminCanUpdate');
-        Route::post('/delete/{id}', [DashboardController::class, 'destroyCandidate'])->name('adminCanDelete');
     });
 
     Route::prefix('post')->group(function ()
