@@ -11,14 +11,14 @@ use App\Models\State;
 use App\Models\SubCategory;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class EmployerController extends Controller
 {
 
-    public function index()
+    public function index(User $user)
     {
+        $data['count']=$user->counts();
         $data['title'] = 'Dashboard';
         return view('frontend.employer.index', $data);
     }

@@ -4,9 +4,21 @@ namespace App\Models;
 
 use App\Models\Base\UserBase;
 use Illuminate\Support\Facades\Auth;
+use stdClass;
 
 class User extends UserBase
 {
+    public function counts()
+    {
+        $count = new stdClass;
+        $user = self::where(['id' => Auth::user()->id])->first();
+        if (isEmployer()) {
+            $count->myJobs = Job::where('user_id', $user->id)->count();
+            $count->applications = Job::jobApplicationsCount();
+        }
+        return $count;
+    }
+
     public function employerDetails()
     {
         $model = self::where(['id' => Auth::user()->id])->first();

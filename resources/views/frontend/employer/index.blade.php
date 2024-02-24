@@ -18,7 +18,7 @@
                         <div class="card-header">{{ __('message.jobs') }}</div>
                         <div class="card-body">
                             <a href="{{route('myjobs')}}">
-                                <h2>0</h2>
+                                <h2>{{$count->myJobs}}</h2>
                             </a>
                         </div>
                     </div>
@@ -29,7 +29,7 @@
                         <div class="card-header">{{ __('message.applications') }}</div>
                         <div class="card-body">
                             <a href="{{route('applicant')}}">
-                                <h2>0</h2>
+                                <h2>{{$count->applications}}</h2>
                             </a>
                         </div>
                     </div>

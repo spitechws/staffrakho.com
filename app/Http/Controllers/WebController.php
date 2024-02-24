@@ -62,7 +62,7 @@ class WebController extends FrontendController
 
     public function employerRegister(Request $request)
     {
-        if(isEmployer()){
+        if (isEmployer()) {
             return redirect(RouteServiceProvider::EMPLOYER_HOME);
         }
 
@@ -125,17 +125,17 @@ class WebController extends FrontendController
                 ]);
             }
             Auth::login($siteUser, true);
-            if($user_type==USER_TYPE_EMPLOYER){
-                if (!empty($siteUser->id)) {
+            if ($user_type == USER_TYPE_EMPLOYER) {
+                //Create company for new employer
+                if (empty($siteUser->company)) {
                     Company::create([
                         'user_id' => $siteUser->id,
                         'cname' => $googleUser->name,
                         'slug' => Str::slug($googleUser->name),
                     ]);
-                    $siteUser->sendEmailVerificationNotification();
                 }
                 return redirect(RouteServiceProvider::EMPLOYER_HOME);
-            }else{
+            } else {
                 return redirect(RouteServiceProvider::JOB_SEEKER_HOME);
             }
         } catch (Exception $e) {
