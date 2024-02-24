@@ -42,10 +42,11 @@
                                                 <a href="{{ route('home') }}">{{ __('message.find_perfect_job') }}</a>
                                             @endif
                                         </li>
-
-                                        <li class="{{ request()->routeIs('company') ? 'active' : '' }}">
-                                            <a href="{{ route('company') }}">{{ __('message.company') }}</a>
-                                        </li>
+                                        @if (isJobSeeker())
+                                            <li class="{{ request()->routeIs('company') ? 'active' : '' }}">
+                                                <a href="{{ route('company') }}">{{ __('message.company') }}</a>
+                                            </li>
+                                        @endif
                                         @if (!Auth::check())
                                             <li class="{{ request()->routeIs('/register') ? 'active' : '' }}"><a
                                                     href="/register">{{ __('message.for_jobseeker') }}</a></li>

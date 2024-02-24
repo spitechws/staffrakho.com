@@ -5,9 +5,8 @@
     <div style="height: 95px;"></div>
     <div class="unit-5 overlay" style="background-image: url({{ asset('uploads/banner') }}/{{ $company->banner }});">
         <div class="container text-center">
-            <h1 class="mb-0" style="font-size: 2.5rem;">
-                {{ __('message.company_name') }}:<strong>&nbsp;{{ $company->cname }}</strong></h1>
-            <p class="mb-0 unit-6"><a href="/">Home</a><span><span class="sep m-0"> ></span>
+            <h1 class="mb-0" style="font-size: 2.5rem;">{{ $company->cname }}</h1>
+            <p class="mb-0 unit-6"><a href="/">{{__('message.home')}}</a><span><span class="sep m-0"> ></span>
                     {{ __('message.company_details') }}</span></p>
         </div>
     </div>
@@ -17,7 +16,7 @@
             <div class="row">
                 @if (isCompanyOwner($company->id))
                     <div class="col-md-12 col-12 text-end">
-                        <a href="" class="btn btn-sm btn-primary">Edit</a>
+                        <a href="{{route('company.create')}}" class="btn btn-sm btn-primary">{{__('message.edit')}}</a>
                     </div>
                 @endif
                 <div class="col-md-12 col-12 mb-5">
