@@ -38,7 +38,7 @@
                                                 <a href="{{ route('home') }}">
                                                     {{ __('message.find_perfect_employee') }}
                                                 </a>
-                                            @else
+                                            @elseif (isJobSeeker())
                                                 <a href="{{ route('home') }}">{{ __('message.find_perfect_job') }}</a>
                                             @endif
                                         </li>
