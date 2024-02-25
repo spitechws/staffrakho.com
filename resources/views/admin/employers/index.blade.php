@@ -30,28 +30,19 @@
                             <thead>
                                 <tr>
                                     <th>SL</th>
-
                                     <th>{{ __('message.company_name') }}</th>
                                     <th>{{ __('message.email_verified') }}</th>
                                     <th>{{ __('message.status') }}</th>
-
-                                    <th>{{ __('message.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
-
-
                                 <?php $i = 0; ?>
                                 @foreach ($employers as $employer)
                                     <?php $i++; ?>
-
-
                                     <tr>
                                         <td>{{ $i }}</td>
-
                                         <td>{{ $employer->company->cname }}</td>
                                         <td>
-
                                             @if ($employer->email_verified_at)
                                                 <i class="material-icons  alert-success">check_circle</i>
                                             @else
@@ -67,71 +58,14 @@
                                                 <a class="badge badge-lg badge-success text-white"
                                                     href="{{ route('employerToggle', [$employer->id]) }}">{{ __('Active') }}</a>
                                             @endif
-
-                                        </td>
-
-                                        <td style="width: 18%">
-                                            <a class="btn btn-sm btn-info"
-                                                href="{{ route('adminEditEmp', [$employer->id]) }}"><i
-                                                    class="material-icons">edit</i></a>
-
-
-                                            <button class="btn btn-sm btn-danger" data-toggle="modal"
-                                                data-target="#employerDelete-{{ $employer->id }}" type="button"><i
-                                                    class="material-icons">delete</i></button>
-
-                                            <!-- Delete modal -->
-                                            <div class="modal fade" id="employerDelete-{{ $employer->id }}"
-                                                data-backdrop="static" data-keyboard="false" tabindex="-1"
-                                                aria-labelledby="staticBackdropLabel-{{ $employer->id }}"
-                                                aria-hidden="true">
-                                                <div class="modal-dialog modal-dialog-centered">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h5 class="modal-title text-center"
-                                                                id="staticBackdropLabel-{{ $employer->id }}">Company Name:
-                                                                {{ $employer->company->cname }}</h5>
-                                                            <button type="button" class="close" data-dismiss="modal"
-                                                                aria-label="Close">
-                                                                <span aria-hidden="true">&times;</span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="modal-body text-center">
-                                                            <h4> Want to Trash Company?</h4>
-                                                        </div>
-                                                        <form action="{{ route('adminEmpDelete') }}" method="POST">
-                                                            @csrf
-                                                            <div class="modal-footer">
-                                                                <input type="hidden" name="id"
-                                                                    value="{{ $employer->id }}">
-                                                                <button type="button" class="btn btn-secondary"
-                                                                    data-dismiss="modal">Cancel</button>
-                                                                <button type="submit"
-                                                                    class="btn btn-danger">Delete</button>
-                                                            </div>
-                                                        </form>
-
-
-                                                    </div>
-                                                </div>
-                                            </div>
-
-
-
                                         </td>
                                     </tr>
                                 @endforeach
-
-
-
-
                         </table>
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
-
     <!-- Users DataTable-->
 @endsection

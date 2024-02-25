@@ -31,7 +31,6 @@
                                     <th>{{ __('message.candidate_name') }}</th>
                                     <th>{{ __('message.email_verified') }}</th>
                                     <th>{{ __('message.status') }}</th>
-                                    <th>{{ __('message.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -60,43 +59,7 @@
                                             @endif
 
                                         </td>
-
-                                        <td style="width: 18%">
-                                            <a class="btn btn-sm btn-info"
-                                                href="{{ route('adminEditCan', [$candidate->id]) }}">
-                                                <i class="material-icons">{{ __('message.edit') }}</i></a>
-
-                                            <button class="btn btn-sm btn-danger" data-toggle="modal"
-                                                data-target="#candidateDelete-{{ $candidate->id }}" type="button">
-                                                <i class="material-icons">delete</i></button>
-
-                                            <!-- Delete modal -->
-                                            <div class="modal fade" id="candidateDelete-{{ $candidate->id }}"
-                                                data-backdrop="static" data-keyboard="false" tabindex="-1"
-                                                aria-labelledby="staticBackdropLabel-{{ $candidate->id }}"
-                                                aria-hidden="true">
-                                                <div class="modal-dialog modal-dialog-centered">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h5 class="modal-title text-center"
-                                                                id="staticBackdropLabel-{{ $candidate->id }}">Name:
-                                                                {{ $candidate->name }}</h5>
-                                                            <button type="button" class="close" data-dismiss="modal"
-                                                                aria-label="Close">
-                                                                <span aria-hidden="true">&{{ __('message.times') }};</span>
-                                                            </button>
-                                                        </div>
-                                                        <div class="modal-body text-center">
-                                                            <h4>{{ __('message.do_you_want_to_move_ candidate_trash') }}?
-                                                            </h4>
-                                                        </div>
-                                                        
-
-
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
+                                       
                                     </tr>
                                 @endforeach
                         </table>

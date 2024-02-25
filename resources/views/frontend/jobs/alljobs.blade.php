@@ -1,8 +1,7 @@
 @extends('layouts.main')
 
 @section('content')
-    <div style="height: 94px;"></div>
-
+    <div style="height:94px;"></div>
     <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
         <div class="container text-center">
             <h1 class="mb-0" style="    color: #fff;

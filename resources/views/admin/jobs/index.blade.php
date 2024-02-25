@@ -34,13 +34,9 @@
                                 </tr>
                             </thead>
                             <tbody>
-
-
                                 <?php $i = 0; ?>
                                 @foreach ($jobs as $job)
                                     <?php $i++; ?>
-
-
                                     <tr>
                                         <td>{{ $i }}</td>
                                         <td>{{ $job->title }}</td>
