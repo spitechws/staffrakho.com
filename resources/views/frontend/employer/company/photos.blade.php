@@ -1,5 +1,24 @@
 <form id="photos_form" action="{{ route('company.photo.upload') }}" method="POST" enctype="multipart/form-data">
     @csrf
+
+    <div class="card mb-3">
+        <div class="card-header">{{ __('message.logo_banner') }}</div>
+        <div class="card-body p-0 text-center">
+
+            <div class="row p-3">
+                <div class="col-md-4 text-left">
+                    {{ showImage($model->logo) }}
+                    <input type="file" name="logo" accept="image/*" onchange="submitForm('photos_form')">
+                </div>
+
+                <div class="col-md-4 text-left">
+                    {{ showImage($model->banner) }}
+                    <input type="file" name="banner" accept="image/*" onchange="submitForm('photos_form')">
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="card mb-3">
         <div class="card-header">{{ __('message.interior_photos') }}</div>
         <div class="card-body p-0 text-center">

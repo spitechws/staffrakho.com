@@ -60,19 +60,6 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                {!! SPS\Form::label(__('message.floor'), 'floor', true) !!}
-                @php
-                    $value = SPS\Form::value('floor', $model);
-                    $aOption = FLOOR;
-                    $extra = [
-                        'class' => 'form-control form-select',
-                        'validate' => 'Required',
-                    ];
-                    echo SPS\Form::select('floor', $aOption, $value, $extra);
-                    echo SPS\Form::error($errors, 'floor');
-                @endphp
-            </div>
 
             <div class="form-group">
                 {!! SPS\Form::label(__('message.working_days'), 'working_days') !!}
@@ -132,7 +119,7 @@
             <div class="row mb-3">
                 {!! SPS\Form::label(__('message.working_hours_girls'), 'working_hours_girls') !!}
                 <div class="row">
-                    <div class="col-md-6 col-12">
+                    <div class="col-md-6 col-12 mb-3">
                         {!! SPS\Form::label(__('message.from_time'), 'girls_from_time') !!}
                         @php
                             $value = SPS\Form::value('girls_from_time', $model->company);
@@ -140,7 +127,7 @@
                             echo SPS\Form::error($errors, 'girls_from_time');
                         @endphp
                     </div>
-                    <div class="col-md-6 col-12">
+                    <div class="col-md-6 col-12 mb-3">
                         {!! SPS\Form::label(__('message.to_time'), 'girls_to_time') !!}
                         @php
                             $value = SPS\Form::value('girls_to_time', $model->company);
@@ -151,13 +138,29 @@
                 </div>
             </div>
 
-            <div class="form-group">
-                {!! SPS\Form::label(__('message.address'), 'address', true) !!}
-                @php
-                    $value = SPS\Form::value('address', $model->company);
-                    echo SPS\Form::input('address', $value, ['validate' => 'Required']);
-                    echo SPS\Form::error($errors, 'address');
-                @endphp
+            <div class="row">
+                <div class="col-md-6 col-12 mb-3">
+                    {!! SPS\Form::label(__('message.floor'), 'floor', true) !!}
+                    @php
+                        $value = SPS\Form::value('floor', $model);
+                        $aOption = FLOOR;
+                        $extra = [
+                            'class' => 'form-control form-select',
+                            'validate' => 'Required',
+                        ];
+                        echo SPS\Form::select('floor', $aOption, $value, $extra);
+                        echo SPS\Form::error($errors, 'floor');
+                    @endphp
+                </div>
+
+                <div class="col-md-6 col-12 mb-3">
+                    {!! SPS\Form::label(__('message.address'), 'address', true) !!}
+                    @php
+                        $value = SPS\Form::value('address', $model->company);
+                        echo SPS\Form::input('address', $value, ['validate' => 'Required']);
+                        echo SPS\Form::error($errors, 'address');
+                    @endphp
+                </div>
             </div>
 
             <div class="form-group">
@@ -207,7 +210,7 @@
                 {!! SPS\Form::label(__('message.description'), 'description') !!}
                 @php
                     $value = SPS\Form::value('description', $model->company);
-                    echo SPS\Form::textarea('description', $value);
+                    echo SPS\Form::textarea('description', $value, ['rows' => 10]);
                     echo SPS\Form::error($errors, 'description');
                 @endphp
             </div>
