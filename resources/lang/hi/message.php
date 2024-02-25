@@ -292,4 +292,12 @@ return [
     'exterior_photos'=>'बाहरी तस्वीरें',
     'find_perfect_employee'=>'आदर्श कर्मचारी खोजें',
     'find_perfect_job'=>'उत्तम नौकरी खोजें',
+    'welcome' => 'Welcome to StaffRakho',
+    'applications' => 'Applications',
+    'my_subscriptions' => 'My Subscriptions',
+    'post_job' => 'Post Job',
+    'gender_preference' => 'Gender Preference',
+    'login_here' => 'Login Here',
+    'dont_have_acount'=>"If you don't have account? Create account as",
+    'already_have_account'=>"Already have account?",
 ];
