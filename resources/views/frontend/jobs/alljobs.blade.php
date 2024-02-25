@@ -7,8 +7,10 @@
         <div class="container text-center">
             <h1 class="mb-0" style="    color: #fff;
     font-size: 2.5rem;">{{ __('message.all_jobs') }}</h1>
-            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('alljobs') }}">Jobs</a>
-                </span> <span><span class="sep m-0"> ></span> Jobs</span></p>
+            <p class="mb-0 unit-6"><a href="/">{{ __('message.home') }}</a>
+                <span class="sep"> > <a href="{{ route('alljobs') }}">{{ __('message.jobs') }}</a>
+                </span> <span><span class="sep m-0"> ></span> {{ __('message.jobs') }}</span>
+            </p>
         </div>
     </div>
 
@@ -18,12 +20,12 @@
             <div class="row">
                 <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
                     <h2 class="mb-5 h3">{{ __('message.recent_jobs') }}</h2>
-                    <div class="rounded border jobs-wrap">
+                    <div class="jobs-wrap">
 
 
                         @foreach ($jobs as $job)
                             <a href="{{ route('job.show', [$job->slug]) }}"
-                                class="job-item d-block d-md-flex align-items-center  border-bottom
+                                class="mb-3 job-item d-block d-md-flex align-items-center  border-bottom
 
               @if ($job->type == 'fulltime') fulltime
               @elseif($job->type == 'freelance')
@@ -34,11 +36,9 @@
               remote @endif
 
               ">
-                                @if ($job->company->logo)
-                                    <div class="company-logo blank-logo text-center text-md-left pl-3">
-                                        {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}
-                                    </div>
-                                @endif
+                                <div class="company-logo blank-logo text-center text-md-left pl-3">
+                                    {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}
+                                </div>
                                 <div class="job-details h-100">
                                     <div class="p-3 align-self-center">
                                         <h3>{{ $job->title }}</h3>
@@ -70,15 +70,14 @@
                                 </div>
                             </a>
                         @endforeach
-
-
-
-
                     </div>
 
-                    <div class="col-md-12 text-center mt-5">
-                        {{ $jobs->links() }}
-                    </div>
+                    @if ($jobs->links())
+                        <div class="col-md-12 text-center mt-5">
+                            {{ $jobs->links() }}
+                        </div>
+                    @endif
+
                 </div>
 
             </div>

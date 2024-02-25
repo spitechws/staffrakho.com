@@ -5,7 +5,7 @@ return [
     'as_employers' => 'Employers',
     'as_jobseeker' => 'Job Seeker',
     'dashboard' => 'Dashboard',
-    'create_new_job' => 'Create new Job',
+    'create_new_job' => 'Create New Job',
     'my_jobs' => 'My Jobs',
     'applicants' => 'Applicants',
     'profile' => 'Profile',

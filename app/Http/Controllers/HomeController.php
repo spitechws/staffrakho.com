@@ -23,11 +23,11 @@ class HomeController extends FrontendController
     {
         $data = $this->commonData();
         $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
-       
+
         $data['posts'] = Post::where('status', 1)->get();
         $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
 
-       
+
         if (isAdmin()) {
             return redirect()->to(RouteServiceProvider::ADMIN_HOME);
         } elseif (isEmployer()) {
@@ -120,21 +120,27 @@ class HomeController extends FrontendController
     {
         $data = $this->commonData();
         $keyword = $request->get('keyword');
-        $type = $request->get('type');
+        $skill = $request->get('skill');
         $category_id = $request->get('category_id');
         $city_id = $request->get('city_id');
 
-        if ($keyword || $type || $category_id) {
-            $data['jobs'] = Job::where('title', 'LIKE', '%' . $keyword . '%')
-                ->orWhere('position', 'like', '%' . $keyword . '%')
-                ->orWhere('address', 'like', '%' . $keyword . '%')
-                ->orWhere('type', $type)
-                ->orWhere('category_id', $category_id)
-                ->orWhere('city_id', $city_id)
-                ->paginate(25);
-        } else {
-            $data['jobs'] = Job::latest()->paginate(25);
+        $aWhere = [
+            'status' => 1
+        ];
+        if (!empty($city_id)) {
+            $aWhere['city_id'] = $city_id;
         }
+        if (!empty($category_id)) {
+            $aWhere['category_id'] = $category_id;
+        }
+        if (!empty($skill)) {
+            $aWhere['skill'] = $skill;
+        }
+        if (!empty($keyword)) {
+            $aWhere[] = ['title', 'LIKE', '%' . $keyword . '%'];
+            $aWhere[] = ['position', 'LIKE', '%' . $keyword . '%'];
+        }
+        $data['jobs'] = Job::where($aWhere)->paginate(25);
         $data['categories'] = Category::has('jobs')->where('status', 1)->get();
         return view('frontend.jobs.alljobs', $data);
     }
@@ -153,9 +159,8 @@ class HomeController extends FrontendController
     public function searchJobs(Request $request)
     {
         $keyword = $request->get('keyword');
-        $jobs = Job::where('title', 'like', '%' . $keyword . '%')
-            ->orWhere('position', 'like', '%' . $keyword . '%')
-            ->orWhere('address', 'like', '%' . $keyword . '%')
+        $jobs = Job::where('status', 1)
+            ->orWhere([['position', 'like', '%' . $keyword . '%'], ['title', 'like', '%' . $keyword . '%']])
             ->get();
         return response()->json($jobs);
     }

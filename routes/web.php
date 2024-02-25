@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::middleware(['auth', 'verified'])->group(function () {
-   
+
     // Home Routes
     Route::controller(HomeController::class)->group(function () {
         Route::get('/home', 'index')->name('home');
@@ -19,11 +19,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/company/{id}/{company}', 'companyProfile')->name('companyProfile');
         Route::get('/companies', 'company')->name('company');
         Route::get('/jobs/alljobs', 'allJobs')->name('alljobs');
-        Route::post('/applications/{id}','apply')->name('apply');
+        Route::post('/applications/{id}', 'apply')->name('apply');
+        Route::get('/jobs/search', 'searchJobs');
     });
 
-         
-    
+
+
     //Employer
     Route::middleware(['employer'])->controller(EmployerController::class)->group(function () {
 
@@ -41,35 +42,34 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/company/create', 'companyCreate')->name('company.create');
         Route::post('/company/create', 'companyCreate')->name('company.store');
         Route::post('/company/logo', 'logo')->name('logo');
-        Route::post('/company/banner','banner')->name('banner');
-        Route::post('/photo_upload','upload')->name('company.photo.upload');
-        
+        Route::post('/company/banner', 'banner')->name('banner');
+        Route::post('/photo_upload', 'upload')->name('company.photo.upload');
     });
 
     //Job Seeker
     Route::middleware(['seeker'])->controller(JobSeekerController::class)->group(function () {
         Route::get('/seeker/dashboard', 'index')->name('seeker.dashboard');
         Route::get('/user/saved-jobs', 'savedJobs')->name('user.saved_jobs');
-        
+
         Route::get('/user/profile', 'profile')->name('user.profile');
-        
+
         #Personal Details
         Route::get('/user/personal_details/edit', 'profileEdit')->name('user.personal_details.edit');
         Route::post('/user/personal_details/update', 'profileUpdate')->name('user.personal_details.update');
-      
+
         #Uploads
-        Route::post('/user/upload','upload')->name('upload');
-       
+        Route::post('/user/upload', 'upload')->name('upload');
+
         #Family Background
-        Route::get('/user/familiy/add/{id}','familiyAdd')->name('user.family.add');
+        Route::get('/user/familiy/add/{id}', 'familiyAdd')->name('user.family.add');
         Route::post('/user/familiy/add/{id}', 'familiyStore')->name('user.family.store');
         #Work Experience
-        Route::get('/user/job_experience/add/{id}','jobExperienceAdd')->name('user.job_experience.add');
+        Route::get('/user/job_experience/add/{id}', 'jobExperienceAdd')->name('user.job_experience.add');
         Route::post('/user/job_experience/add/{id}', 'jobExperienceStore')->name('user.job_experience.store');
     });
 
- 
-  
+
+
     // Save job or unsave job
     Route::post('/save/{id}', [FavoriteController::class, 'saveJob']);
     Route::post('/unsave/{id}', [FavoriteController::class, 'unSaveJob']);
