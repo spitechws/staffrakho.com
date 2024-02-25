@@ -6,7 +6,7 @@
         <div class="container">
             <div class="row justify-content-center">
                 {{ formMessage('message') }}
-                <div class="col-md-8 col-12">
+                <div class="col-md-6 col-12">
                     <div class="card">
                         <div class="card-header text-center">
                             <h3 class="mt-1">{{ __('message.employer_register') }}</h3>
