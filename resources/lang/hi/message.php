@@ -2,7 +2,7 @@
 // resources/lang/en/messages.php
 return [
     'company' => 'कंपनी',
-    'for_jobseeker' => 'नौकरी खोजने वालों के लिए',
+    'as_jobseeker' => 'नौकरी खोजने वाला',
     'dashboard' => 'डैशबोर्ड',
     'create_new_job' => 'नई नौकरी बनाएँ',
     'my jobs' => 'मेरे काम',
@@ -37,7 +37,7 @@ return [
     'job_apply_last_date' => 'नौकरी आवेदन की अंतिम तिथि',
     'fulltime' => 'पूरे  समय के लिए ',
     'remote' => 'दूरस्थ नौकरी',
-    'for_employers' => 'नियोक्ता के लिए',
+    'as_employers' => 'कर्मचारी खोजने वाला',
     'all_companies' => 'सभी कंपनियाँ',
     'featured_companies' => 'विशेष रुप से प्रदर्शित कंपनियाँ',
     'visit_company' => 'कंपनी पर जाएँ',
@@ -53,7 +53,7 @@ return [
     'reset_password' => 'पासवर्ड रीसेट',
     'job_seeker_register' => 'अकाउंट बनाए ',
     'dob' => 'जन्म तिथि',
-    'register_as_seeker' => 'साधक के रूप में पंजीकरण करें',
+    'register' => 'पंजीकरण करें',
     'verify_your_email_address' => 'अपने ईमेल पते की पुष्टि करें',
     'verification_link_sent' => 'आपके ईमेल पते पर एक नया सत्यापन लिंक भेजा गया है।',
     'check_verification_link' => 'आगे बढ़ने से पहले, कृपया सत्यापन लिंक के लिए अपना ईमेल जांचें।',

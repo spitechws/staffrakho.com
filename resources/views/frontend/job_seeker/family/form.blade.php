@@ -30,7 +30,6 @@
             echo SPS\Form::radio('living_with_you', 'Yes', __('message.yes'), $value, ['id' => 'yes']);
             echo SPS\Form::radio('living_with_you', 'No', __('message.no'), $value, ['id' => 'no']);
         @endphp
-
     </div>
 
     <div class="form-group mt-3">

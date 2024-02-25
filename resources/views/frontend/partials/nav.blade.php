@@ -47,84 +47,64 @@
                                                 <a href="{{ route('company') }}">{{ __('message.company') }}</a>
                                             </li>
                                         @endif
-                                        @if (!Auth::check())
-                                            <li class="{{ request()->routeIs('/register') ? 'active' : '' }}"><a
-                                                    href="/register">{{ __('message.for_jobseeker') }}</a></li>
-                                            <li class="{{ request()->routeIs('employer.register') ? 'active' : '' }}">
-                                                <a
-                                                    href="{{ route('employer.register') }}">{{ __('message.for_employers') }}</a>
-                                            </li>
-                                        @else
-                                            @if (isEmployer() || isJobSeeker())
-                                                <li class="has-children">
+
+                                        @if (isEmployer() || isJobSeeker())
+                                            <li class="has-children">
+                                                @if (isEmployer())
+                                                    <a href="{{ route('employer.dashboard') }}">
+                                                        {{ __('message.dashboard') }}
+                                                    </a>
+                                                @else
+                                                    <a href="{{ route('seeker.dashboard') }}">
+                                                        {{ __('message.dashboard') }}
+                                                    </a>
+                                                @endif
+                                                <ul class="dropdown arrow-top">
+
                                                     @if (isEmployer())
-                                                        <a href="{{ route('employer.dashboard') }}">
-                                                            {{ __('message.dashboard') }}
-                                                        </a>
-                                                    @else
-                                                        <a href="{{ route('seeker.dashboard') }}">
-                                                            {{ __('message.dashboard') }}
-                                                        </a>
+                                                        <li><a href="{{ route('job.manage', 0) }}">
+                                                                {{ __('message.create_new_job') }}
+                                                            </a>
+                                                        </li>
+                                                        <li><a href="{{ route('myjobs') }}">
+                                                                {{ __('message.my_jobs') }}
+                                                            </a>
+                                                        </li>
+                                                        <li><a href="{{ route('employer.profile') }}">
+                                                                {{ __('message.profile') }}
+                                                            </a>
+                                                        </li>
+
+                                                        <li>
+                                                            <a href="{{ route('applicant') }}">
+                                                                {{ __('message.applicants') }}
+                                                            </a>
+                                                        </li>
+                                                        <li><a href="{{ route('employer.subscriptions') }}">
+                                                                {{ __('message.my_subscriptions') }}
+                                                            </a>
+                                                        </li>
                                                     @endif
-                                                    <ul class="dropdown arrow-top">
 
-                                                        @if (isEmployer())
-                                                            <li><a href="{{ route('job.manage', 0) }}">
-                                                                    {{ __('message.create_new_job') }}
-                                                                </a>
-                                                            </li>
-                                                            <li><a href="{{ route('myjobs') }}">
-                                                                    {{ __('message.my_jobs') }}
-                                                                </a>
-                                                            </li>
-                                                            <li><a href="{{ route('employer.profile') }}">
-                                                                    {{ __('message.profile') }}
-                                                                </a>
-                                                            </li>
+                                                    @if (isJobSeeker())
+                                                        <li><a href="{{ route('user.profile') }}">
+                                                                {{ __('message.profile') }}
+                                                            </a></li>
+                                                        <li><a href="{{ route('user.saved_jobs') }}">
+                                                                {{ __('message.saved_jobs') }}
+                                                            </a></li>
+                                                    @endif
 
-                                                            <li>
-                                                                <a href="{{ route('applicant') }}">
-                                                                    {{ __('message.applicants') }}
-                                                                </a>
-                                                            </li>
-                                                            <li><a href="{{ route('employer.subscriptions') }}">
-                                                                    {{ __('message.my_subscriptions') }}
-                                                                </a>
-                                                            </li>
-                                                        @endif
-
-                                                        @if (isJobSeeker())
-                                                            <li><a href="{{ route('user.profile') }}">
-                                                                    {{ __('message.profile') }}
-                                                                </a></li>
-                                                            <li><a href="{{ route('user.saved_jobs') }}">
-                                                                    {{ __('message.saved_jobs') }}
-                                                                </a></li>
-                                                        @endif
-
-
-
-
-
-                                                    </ul>
-                                                </li>
-                                            @endif
-                                        @endif
-                                        @if (!Auth::check())
-                                            <li>
-                                                <a href="{{ config('app.url') }}login">
-                                                    <span class="bg-primary text-white py-3 px-3 rounded">
-                                                        <span class="icon-sign-in mr-3"></span>
-                                                        {{ __('message.login') }}
-                                                    </span>
-                                                </a>
+                                                </ul>
                                             </li>
-                                        @else
+                                        @endif
+
+                                        @if (Auth::check())
                                             <li>
                                                 <a class="bg-primary text-white py-3 px-3 rounded"
                                                     href="{{ route('logout') }}"
                                                     onclick="event.preventDefault();
-                                        document.getElementById('logout-form').submit();">
+                                    document.getElementById('logout-form').submit();">
                                                     <span class="icon-sign-out mr-3"></span>{{ __('message.logout') }}
                                                 </a>
                                             </li>
@@ -161,6 +141,3 @@
     </div>
 
     {{-- <div style="height: 100px;"></div> --}}
-
-
-  

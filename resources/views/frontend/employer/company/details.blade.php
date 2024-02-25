@@ -137,6 +137,7 @@
                         @php
                             $value = SPS\Form::value('girls_from_time', $model->company);
                             echo SPS\Form::input('girls_from_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                            echo SPS\Form::error($errors, 'girls_from_time');
                         @endphp
                     </div>
                     <div class="col-md-6 col-12">
@@ -144,6 +145,7 @@
                         @php
                             $value = SPS\Form::value('girls_to_time', $model->company);
                             echo SPS\Form::input('girls_to_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                            echo SPS\Form::error($errors, 'girls_to_time');
                         @endphp
                     </div>
                 </div>

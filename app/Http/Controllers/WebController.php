@@ -70,6 +70,7 @@ class WebController extends FrontendController
         $data = $this->commonData();
         if ($request->method() == "POST") {
             $request->validate([
+                'name' => 'required',
                 'email' => VALIDATE_EMAIL . '|unique:users',
                 'mobile' => VALIDATE_MOBILE . '|unique:users',
                 'cname' => 'required|unique:companies,cname|max:50',
@@ -81,6 +82,7 @@ class WebController extends FrontendController
             ]);
 
             $user = User::create([
+                'name' => request('name'),
                 'email' => request('email'),
                 'mobile' => request('mobile'),
                 'password' => Hash::make(request('password')),
@@ -125,7 +127,7 @@ class WebController extends FrontendController
                     'password' => encrypt('my-google')
                 ]);
             }
-            
+
             Auth::login($siteUser, true);
             if ($user_type == USER_TYPE_EMPLOYER) {
                 //Create company for new employer

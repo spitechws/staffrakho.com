@@ -2,8 +2,8 @@
 // resources/lang/en/messages.php
 return [
     'company' => 'Company',
-    'for_employers' => 'For Employers',
-    'for_jobseeker' => 'For Jobseeker',
+    'as_employers' => 'Employers',
+    'as_jobseeker' => 'Job Seeker',
     'dashboard' => 'Dashboard',
     'create_new_job' => 'Create new Job',
     'my_jobs' => 'My Jobs',
@@ -54,7 +54,7 @@ return [
     'reset_password' => 'Reset Password',
     'job_seeker_register' => 'Job Seeker Register',
     'dob' => 'Date of Birth',
-    'register_as_seeker' => 'REGISTER AS JOB SEEKER',
+    'register' => 'Register',
     'verify_your_email_address' => 'Verify Your Email Address',
     'verification_link_sent' => 'A fresh verification link has been sent to your email address.',
     'check_verification_link' => 'Before proceeding, please check your email for a verification link.',
@@ -293,5 +293,8 @@ return [
     'applications' => 'Applications',
     'my_subscriptions' => 'My Subscriptions',
     'post_job' => 'Post Job',
-    'gender_preference'=>'Gender Preference',
+    'gender_preference' => 'Gender Preference',
+    'login_here' => 'Login Here',
+    'dont_have_acount'=>"If you don't have account? Create account as",
+    'already_have_account'=>"Already have account?",
 ];
