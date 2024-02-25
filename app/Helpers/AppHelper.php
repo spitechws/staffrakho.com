@@ -23,13 +23,29 @@ function isAdmin()
 
 function isCompanyOwner($company_id)
 {
-    if(isEmployer()){
+    if (isEmployer()) {
         $user = User::where(['id' => Auth::user()->id])->first();
         return $user->company->id == $company_id;
-    }else{
+    } else {
         return false;
     }
-   
+}
+
+function getTime($time)
+{
+    return date("h:i A", strtotime($time));
+}
+
+function address($model, $fullAddress = false)
+{
+    $addr = [];
+    if ($fullAddress) {
+        array_push($addr, $model->address);
+        array_push($addr, 'Pin-' . $model->zip);
+    }
+    array_push($addr, $model->city->city_name);
+    array_push($addr, $model->city->state->state_name);
+    echo implode(', ', $addr);
 }
 
 

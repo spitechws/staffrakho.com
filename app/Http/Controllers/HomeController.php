@@ -10,6 +10,7 @@ use App\Models\Company;
 use App\Models\Job;
 use App\Models\Post;
 use App\Models\Testimonial;
+use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
 
@@ -51,11 +52,11 @@ class HomeController extends FrontendController
     /**
      * Display a listing of the resource.
      */
-    public function companyProfile($id)
+    public function companyProfile(User $user,$id)
     {
         $data = $this->commonData();
-        $data['company'] = Company::where('id', $id)->first();
-        return view('frontend.company.index', $data);
+        $data['model'] = $user->employerDetails();
+        return view('frontend.company.profile', $data);
     }
 
     /**

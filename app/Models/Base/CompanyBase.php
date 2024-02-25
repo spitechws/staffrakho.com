@@ -2,6 +2,7 @@
 
 namespace App\Models\Base;
 
+use App\Models\City;
 use App\Models\Job;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -42,6 +43,11 @@ class CompanyBase extends Model
         'photo5',
         'photo6',
     ];
+
+    public function city()
+    {
+        return $this->belongsTo(City::class, 'city_id', 'id')->withDefault(['city_name' => '']);
+    }
 
     public function jobs()
     {

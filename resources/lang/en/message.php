@@ -297,4 +297,5 @@ return [
     'login_here' => 'Login Here',
     'dont_have_acount'=>"If you don't have account? Create account as",
     'already_have_account'=>"Already have account?",
+    'list'=>'List',
 ];

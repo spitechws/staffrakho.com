@@ -3,6 +3,7 @@
 namespace App\Models\Base;
 
 use App\Models\Job;
+use App\Models\State;
 use Illuminate\Database\Eloquent\Model;
 
 abstract class CityBase extends Model
@@ -25,5 +26,10 @@ abstract class CityBase extends Model
     public function jobs()
     {
         return $this->hasMany(Job::class);
+    }
+
+    public function state()
+    {
+        return $this->belongsTo(State::class, 'state_id', 'id')->withDefault(['state_name' => '']);
     }
 }

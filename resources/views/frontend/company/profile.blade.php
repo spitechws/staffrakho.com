@@ -3,10 +3,10 @@
 @section('content')
 
     <div style="height: 95px;"></div>
-    <div class="unit-5 overlay" style="background-image: url({{ asset('uploads/banner') }}/{{ $company->banner }});">
+    <div class="unit-5 overlay" style="background-image: url({{ uploadedFileUrl($model->banner) }});">
         <div class="container text-center">
-            <h1 class="mb-0" style="font-size: 2.5rem;">{{ $company->cname }}</h1>
-            <p class="mb-0 unit-6"><a href="/">{{__('message.home')}}</a><span><span class="sep m-0"> ></span>
+            <h1 class="mb-0 page-title">{{ $model->cname }}</h1>
+            <p class="mb-0 unit-6"><a href="/">{{ __('message.home') }}</a><span><span class="sep m-0"> ></span>
                     {{ __('message.company_details') }}</span></p>
         </div>
     </div>
@@ -14,52 +14,44 @@
     <div class="site-section bg-light">
         <div class="container">
             <div class="row">
-                @if (isCompanyOwner($company->id))
+                @if (isCompanyOwner($model->id))
                     <div class="col-md-12 col-12 text-end">
-                        <a href="{{route('company.create')}}" class="btn btn-sm btn-primary">{{__('message.edit')}}</a>
+                        <a href="{{ route('company.create') }}" class="btn btn-sm btn-primary">
+                            {{ __('message.edit') }}
+                        </a>
                     </div>
                 @endif
                 <div class="col-md-12 col-12 mb-5">
                     <div class="p-4 bg-white">
-                        <div class="mb-4 mb-md-4 mr-5">
-                            <div class="job-post-item-header">
-                                <div class="d-flex align-items-center">
-                                    {{ showImage($company->logo, ['class' => 'company-logo border  mb-3']) }}
-
-                                    <h3 class="mx-4 mb-0">{{ $company->cname }}</h3>
-
-                                </div>
-                                <p class="mt-3"><strong>{{ __('message.company_details') }}:</strong>
-                                    &nbsp;{{ $company->description }}</p>
-                                <p><strong>{{ __('message.address') }}:</strong>&nbsp;{{ $company->address }}</p>
-                                <p><strong>{{ __('message.contact_no') }}:</strong>&nbsp;{{ $company->contact_no }}</p>
-                            </div>
+                        <div class="d-flex align-items-center">
+                            {{ showImage($model->logo, ['class' => 'company-logo border  mb-3']) }}
+                            <h3 class="mx-4 mb-0">{{ $model->cname }}</h3>
                         </div>
-
+                        <p class="mt-3">{{ $model->description }}</p>
+                        <p><strong>{{ __('message.address') }}</strong>&nbsp;:&nbsp;{{ address($model->company,true) }}</p>
+                        <p><strong>{{__('message.type_of_business')}}</strong>&nbsp;:&nbsp;{{BUSINESS_TYPES[$model->business_type]}}</p>
+                        <p><strong>{{__('message.opening_hours')}}</strong>&nbsp;:&nbsp;{{getTime($model->company->from_time)}} to {{getTime($model->company->to_time)}}</p>
+                        @if ($model->contact_no)
+                            <p><strong>{{ __('message.contact_no') }}</strong>&nbsp;:&nbsp;{{ $model->contact_no }}
+                            </p>
+                        @endif
                     </div>
                 </div>
-
-
             </div>
 
-            @if (count($company->jobs) > 0)
+            @if (count($model->company->jobs) > 0)
                 <div class="row">
 
                     <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
                         <div class="p-4 bg-white">
-                            <h3 class="mb-5 h3">{{ $company->cname }} <i style="color: #28a745;"
-                                    class="icon-hand-o-right"></i> {{ __('message.other_jobs') }}</h3>
+                            <h3 class="mb-5 h3">{{ __('message.jobs') }}</h3>
                             <div class="rounded border jobs-wrap">
-
-
-                                @foreach ($company->jobs as $job)
+                                @foreach ($model->company->jobs as $job)
                                     <a href="{{ route('job.show', [$job->slug]) }}"
                                         class="job-item d-block d-md-flex align-items-center border-bottom {{ $job->type }}">
-                                        @if ($job->company->logo)
-                                            <div class="company-logo blank-logo text-center text-md-left pl-3">
-                                                {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}
-                                            </div>
-                                        @endif
+                                        <div class="company-logo blank-logo text-center text-md-left pl-3">
+                                            {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}
+                                        </div>
                                         <div class="job-details h-100">
                                             <div class="p-3 align-self-center">
                                                 <h3>{{ $job->title }}</h3>

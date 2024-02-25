@@ -35,7 +35,7 @@
                                 </div>
                                 <div class="card-body">
                                     <h5 class="card-title">{{ $company->cname }}</h5>
-                                    <p class="card-text mb-2">{{ Str::limit($company->description, 50) }}</p>
+                                    <p class="card-text mb-2">{{ address($company) }}</p>
                                     <a href="{{ route('companyProfile', [$company->id, $company->slug]) }}"
                                         class="btn btn-primary">{{ __('message.visit_company') }}</a>
                                 </div>
