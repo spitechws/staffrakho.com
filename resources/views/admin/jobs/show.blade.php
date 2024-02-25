@@ -14,7 +14,7 @@
             </ol>
         </nav>
         <div class="create-item">
-            <a href="/dashboard/jobs" class="theme-primary-btn btn btn-primary"><i
+            <a href="/dashboard/job" class="theme-primary-btn btn btn-primary"><i
                     class="material-icons">arrow_back</i>&nbsp;Back to jobs</a>
 
 
@@ -169,7 +169,7 @@
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
-                    <a href="/dashboard/jobs"
+                    <a href="/dashboard/job"
                         class="theme-primary-btn btn btn-success">{{ __('message.back_to_jobs') }}</a>
 
                 </div>

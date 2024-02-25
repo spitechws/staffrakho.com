@@ -12,7 +12,7 @@
             </ol>
         </nav>
         <div class="create-item">
-            <a href="/dashboard/jobs" class="theme-primary-btn btn btn-primary"><i
+            <a href="/dashboard/job" class="theme-primary-btn btn btn-primary"><i
                     class="material-icons">arrow_back</i>&nbsp;{{ __('message.back_to_jobs') }}</a>
 
 

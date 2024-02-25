@@ -2,13 +2,11 @@
 <section id="left-sidebar-area">
     <!--   Left Sidebar  -->
     <div id="left-sidebar-section">
-
-
         <aside>
             <div class="left-sidebar" id="wrapper-sidebar">
                 <ul>
                     <li>
-                        <a class="{{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ url('/dashboard') }}">
+                        <a href="{{ url('/dashboard') }}">
                             <i class="material-icons">home</i>{{ __('message.dashboard') }}</a>
                     </li>
                     <li>
@@ -29,7 +27,7 @@
                             href="{{ url(ROUTE_POST) }}"><i class="material-icons">collections</i>Posts</a>
                     </li>
                     <li>
-                        <a class="{{ request()->routeIs('adminShow') || request()->routeIs('adminEdit') || request()->routeIs('adminJobTrash') || request()->routeIs('adminJobs') || request()->routeIs('adminEdit') || request()->routeIs('adminShow') || request()->routeIs('adminCreate') ? 'active' : '' }}"
+                        <a class="{{ request()->routeIs('adminShow') ||  request()->routeIs('adminJobs') || request()->routeIs('adminShow')  ? 'active' : '' }}"
                             href="{{ url('/dashboard/job') }}"><i
                                 class="material-icons">business_center</i>{{ __('message.jobs') }}</a>
                     </li>

@@ -76,8 +76,7 @@
                                             <a class="btn btn-sm btn-secondary"
                                                 href="{{ route('adminShow', [$job->id]) }}"><i
                                                     class="material-icons">remove_red_eye</i> </a>
-                                            <a class="btn btn-sm btn-info" href="{{ route('adminEdit', [$job->id]) }}"><i
-                                                    class="material-icons">edit</i></a>
+                                           
                                         </td>
                                     </tr>
                                 @endforeach
