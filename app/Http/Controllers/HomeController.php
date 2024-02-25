@@ -122,6 +122,7 @@ class HomeController extends FrontendController
         $keyword = $request->get('keyword');
         $type = $request->get('type');
         $category_id = $request->get('category_id');
+        $city_id = $request->get('city_id');
 
         if ($keyword || $type || $category_id) {
             $data['jobs'] = Job::where('title', 'LIKE', '%' . $keyword . '%')
@@ -129,6 +130,7 @@ class HomeController extends FrontendController
                 ->orWhere('address', 'like', '%' . $keyword . '%')
                 ->orWhere('type', $type)
                 ->orWhere('category_id', $category_id)
+                ->orWhere('city_id', $city_id)
                 ->paginate(25);
         } else {
             $data['jobs'] = Job::latest()->paginate(25);
