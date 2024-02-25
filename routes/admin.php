@@ -9,16 +9,13 @@ use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\TestimonialController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('admin')->prefix('dashboard')->group(function ()
-{
+Route::middleware('admin')->prefix('dashboard')->group(function () {
     Route::post('/settings', [DashboardController::class, 'settings']);
     Route::get('/settings', [DashboardController::class, 'settings'])->name('dashboard.settings');
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/admins', [DashboardController::class, 'adminlist'])->name('dashboard.admin');
 
-    Route::prefix('category')->group(function ()
-    {
-        // All Categroy
+    Route::prefix('category')->group(function () {
         Route::get('/', [CategoryController::class, 'index'])->name('adminCategory');
         Route::get('/create', [CategoryController::class, 'categoryCreate'])->name('adminCatCreate');
         Route::post('/create', [CategoryController::class, 'categoryStore'])->name('adminCatStore');
@@ -28,43 +25,27 @@ Route::middleware('admin')->prefix('dashboard')->group(function ()
         Route::post('/delete/{id}', [CategoryController::class, 'destroyCategory'])->name('adminCatDelete');
     });
 
-    Route::prefix('job')->group(function ()
-    {
+    Route::prefix('job')->group(function () {
         Route::get('/show/{id}', [JobController::class, 'show'])->name('adminShow');
         Route::get('/', [JobController::class, 'index'])->name('adminJobs');
-        Route::get('/create', [JobController::class, 'create'])->name('adminCreate');
-        Route::post('/create', [JobController::class, 'jobStore'])->name('adminJobStore');
-        Route::get('/edit/{id}', [JobController::class, 'edit'])->name('adminEdit');
-        Route::post('/edit/{id}', [JobController::class, 'update'])->name('adminUpdate');
         Route::get('/featured/{id}', [JobController::class, 'jobFetureToggle'])->name('adminJobFeatureToggle');
         Route::get('/toggle/{id}', [JobController::class, 'jobToggle'])->name('adminJobToggle');
-
         Route::get('/trash', [JobController::class, 'jobTrash'])->name('adminJobTrash');
         Route::get('/trash/{id}', [JobController::class, 'jobRestore'])->name('adminJobRestore');
-        Route::post('/delete', [JobController::class, 'destroy'])->name('adminDelete');
-
         Route::post('/trash/permanant', [JobController::class, 'jobDeletePermanantly'])->name('adminJobDelPermanent');
     });
 
-    Route::prefix('employer')->group(function ()
-    {
+    Route::prefix('employer')->group(function () {
         Route::get('/', [EmployerController::class, 'index'])->name('adminEmployers');
         Route::get('/toggle/{id}', [EmployerController::class, 'employerToggle'])->name('employerToggle');
-        Route::get('/edit/{id}', [EmployerController::class, 'editEmployer'])->name('adminEditEmp');
-        Route::post('/edit/{id}', [EmployerController::class, 'updateEmployer'])->name('adminEmpUpdate');
-        Route::post('/delete', [EmployerController::class, 'destroyEmployer'])->name('adminEmpDelete');
     });
 
-    Route::prefix('candidate')->group(function ()
-    {
+    Route::prefix('candidate')->group(function () {
         Route::get('/', [CandidateController::class, 'index'])->name('adminCandidates');
         Route::get('/toggle/{id}', [DashboardController::class, 'candidateToggle'])->name('adminCanToggle');
-        Route::get('/edit/{id}', [DashboardController::class, 'editCandidate'])->name('adminEditCan');
-        Route::post('/edit/{id}', [DashboardController::class, 'updateCandidate'])->name('adminCanUpdate');
     });
 
-    Route::prefix('post')->group(function ()
-    {
+    Route::prefix('post')->group(function () {
         Route::get('/', [PostController::class, 'index'])->name('adminPosts');
         Route::get('/create', [PostController::class, 'postCreate'])->name('adminPostCreate');
         Route::post('/create', [PostController::class, 'postStore'])->name('adminPostStore');
@@ -79,8 +60,7 @@ Route::middleware('admin')->prefix('dashboard')->group(function ()
         Route::get('/{id}/{slug}', [PostController::class, 'readPost'])->name('adminPostRead');
     });
 
-    Route::prefix('testimonial')->group(function ()
-    {
+    Route::prefix('testimonial')->group(function () {
         Route::get('/', [TestimonialController::class, 'index'])->name('adminTestimonials');
         Route::get('/create', [TestimonialController::class, 'testimonialCreate'])->name('adminTestimonial');
         Route::post('/create', [TestimonialController::class, 'testimoniStore'])->name('adminTestimoniStore');

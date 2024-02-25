@@ -16,7 +16,7 @@
                     <th>{{ __('message.reason_for_change') }}</th>
                     <th>{{ __('message.role') }}</th>
                     <th>{{ __('message.duration') }}</th>
-                    <th width="10%">{{ __('message.action') }}</th>
+                    <th width="5%">{{ __('message.action') }}</th>
                 </tr>
             </thead>
             <tbody>

@@ -13,7 +13,7 @@
                     <th>{{ __('message.name') }}</th>
                     <th>{{ __('message.relation') }}</th>
                     <th>{{ __('message.living_with_you') }}</th>
-                    <th width="10%">{{ __('message.action') }}</th>
+                    <th width="5%">{{ __('message.action') }}</th>
                 </tr>
             </thead>
             <tbody>
