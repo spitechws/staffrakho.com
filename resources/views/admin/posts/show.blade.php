@@ -13,7 +13,7 @@
             </ol>
         </nav>
         <div class="create-item">
-            <a href="/dashboard/posts" class="theme-primary-btn btn btn-primary"><i
+            <a href="/dashboard/post" class="theme-primary-btn btn btn-primary"><i
                     class="material-icons">arrow_back</i>&nbsp;Back to posts</a>
 
 
@@ -96,7 +96,7 @@
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
-                    <a href="/dashboard/posts" class="theme-primary-btn btn btn-success">{{ 'message.back_to_posts' }}</a>
+                    <a href="/dashboard/post" class="theme-primary-btn btn btn-success">{{ 'message.back_to_posts' }}</a>
 
                 </div>
             </div>
