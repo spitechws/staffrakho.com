@@ -50,17 +50,24 @@
 
                                         @if (isEmployer() || isJobSeeker())
                                             <li class="has-children">
-                                                @if (isEmployer())
-                                                    <a href="{{ route('employer.dashboard') }}">
-                                                        {{ __('message.dashboard') }}
-                                                    </a>
-                                                @else
-                                                    <a href="{{ route('seeker.dashboard') }}">
-                                                        {{ __('message.dashboard') }}
-                                                    </a>
-                                                @endif
+
+                                                <a href="#">
+                                                    {{ Auth::user()->name }}
+                                                </a>
+
                                                 <ul class="dropdown arrow-top">
 
+                                                    <li>
+                                                        @if (isEmployer())
+                                                            <a href="{{ route('employer.dashboard') }}">
+                                                                {{ __('message.dashboard') }}
+                                                            </a>
+                                                        @else
+                                                            <a href="{{ route('seeker.dashboard') }}">
+                                                                {{ __('message.dashboard') }}
+                                                            </a>
+                                                        @endif
+                                                    </li>
                                                     @if (isEmployer())
                                                         <li><a href="{{ route('job.manage', 0) }}">
                                                                 {{ __('message.create_new_job') }}
@@ -94,26 +101,23 @@
                                                                 {{ __('message.saved_jobs') }}
                                                             </a></li>
                                                     @endif
+                                                    <li>
+                                                        <a class="text-danger" href="{{ route('logout') }}"
+                                                            onclick="event.preventDefault();
+                                                            document.getElementById('logout-form').submit();">
+                                                            {{ __('message.logout') }}
+                                                        </a>
+                                                        <form id="logout-form" action="{{ route('logout') }}"
+                                                            method="POST" class="d-none">
+                                                            @csrf
+                                                        </form>
+                                                    </li>
 
                                                 </ul>
                                             </li>
                                         @endif
 
-                                        @if (Auth::check())
-                                            <li>
-                                                <a class="bg-primary text-white py-3 px-3 rounded"
-                                                    href="{{ route('logout') }}"
-                                                    onclick="event.preventDefault();
-                                    document.getElementById('logout-form').submit();">
-                                                    <span class="icon-sign-out mr-3"></span>{{ __('message.logout') }}
-                                                </a>
-                                            </li>
 
-                                            <form id="logout-form" action="{{ route('logout') }}" method="POST"
-                                                class="d-none">
-                                                @csrf
-                                            </form>
-                                        @endif
 
                                         <li class="has-children lang px-4">
                                             <img width="38" height="38"

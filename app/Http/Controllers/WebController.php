@@ -111,14 +111,14 @@ class WebController extends FrontendController
         return Socialite::driver('google')->redirect();
     }
 
-    public function handleGoogleLoginCallback(User $user)
+    public function handleGoogleLoginCallback()
     {
         try {
             $user_type = !empty($_COOKIE[COOKIE_USER_ROLE]) ? $_COOKIE[COOKIE_USER_ROLE] : USER_TYPE_SEEKER;
             $googleUser = Socialite::driver('google')->user();
-            $siteUser = User::where('social_id', $googleUser->id)->orWhere('email', $googleUser->email)->first();
-            if (empty($siteUser->id)) {
-                $siteUser = User::create([
+            $user = User::where('social_id', $googleUser->id)->orWhere('email', $googleUser->email)->first();
+            if (empty($user->id)) {
+                $user = User::create([
                     'user_type' => $user_type,
                     'name' => $googleUser->name,
                     'email' => $googleUser->email,
@@ -126,30 +126,28 @@ class WebController extends FrontendController
                     'social_type' => AUTH_TYPE_GOOGLE,
                     'password' => encrypt('my-google')
                 ]);
-            }
-
-            Auth::login($siteUser, true);
-            if ($user_type == USER_TYPE_EMPLOYER) {
-                //Create company for new employer
-                if (empty($siteUser->company)) {
-                    Company::create([
-                        'user_id' => $siteUser->id,
-                        'cname' => $googleUser->name,
-                        'slug' => Str::slug($googleUser->name),
-                    ]);
+                if ($user_type == USER_TYPE_EMPLOYER) {
+                    //Create company for new employer
+                    if (empty($user->company)) {
+                        Company::create([
+                            'user_id' => $user->id,
+                            'cname' => $googleUser->name,
+                            'slug' => Str::slug($googleUser->name),
+                        ]);
+                    }
+                } else {
+                    $profile = Profile::where(['user_id' => $user->id])->first();
+                    if (empty($profile->id)) {
+                        Profile::create([
+                            'user_id' => $user->id,
+                            'gender' => request('gender'),
+                            'dob' => request('dob'),
+                        ]);
+                    }
                 }
-                return redirect(RouteServiceProvider::EMPLOYER_HOME);
-            } else {
-                $profile = Profile::where(['user_id' => $siteUser->id])->first();
-                if (empty($profile->id)) {
-                    Profile::create([
-                        'user_id' => $siteUser->id,
-                        'gender' => request('gender'),
-                        'dob' => request('dob'),
-                    ]);
-                }
-                return redirect(RouteServiceProvider::JOB_SEEKER_HOME);
             }
+            Auth::login($user, true);
+            return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
         } catch (Exception $e) {
             dd($e->getMessage());
         }
