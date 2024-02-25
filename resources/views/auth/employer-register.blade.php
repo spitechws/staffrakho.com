@@ -13,7 +13,7 @@
                         </div>
 
                         <div class="card-body">
-                            <form method="POST" action="{{ route('employer.register') }}">
+                            <form id="form1" method="POST" action="{{ route('employer.register') }}">
                                 @csrf
 
                                 <input type="hidden" id="user_type" name="user_type" value="employer">
@@ -73,19 +73,10 @@
                                 </div>
 
 
-                                <div class="row">
-                                    <div class="col-md-6 col-12 mb-10">
-                                        <button type="button" class="btn btn-primary" onclick="formValidate('form1')">
-                                            {{ __('message.register') }}
-                                        </button>
-                                    </div>
-                                    <div class="col-md-6 col-12 mb-10 text-end">
-                                        <a href="{{ route('google_login') }}" class="g-login-btn">
-                                            <img src="{{ asset('external/images/g-1.png') }}"
-                                                alt="{{ config('app.name') }}">
-                                            {{ __('message.google_signup') }}
-                                        </a>
-                                    </div>
+                                <div class="form-group text-center mt-3">
+                                    <button type="button" class="btn btn-primary" onclick="formValidate('form1')">
+                                        {{ __('message.register') }}
+                                    </button>
                                 </div>
                                 <div class="col-md-12 text-center mt-3">
                                     {{ __('message.already_have_account') }}
