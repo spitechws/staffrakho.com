@@ -9,14 +9,13 @@
                 <li class="breadcrumb-item active" aria-current="page">Employers</li>
             </ol>
         </nav>
-        <div class="create-item">
+        {{-- <div class="create-item">
             <a href="#" class="theme-primary-btn btn btn-primary"><i class="material-icons">add</i>&nbsp;Create new
                 employers</a>
             <a href="#" class="theme-secondary-btn btn btn-secondary"><i
-                    class="material-icons">import_export</i>&nbsp;Export employers</a>
-            {{-- <a href="{{ route('adminEmpTrash') }}" class="theme-danger-btn btn btn-danger"><i class="material-icons">delete</i>&nbsp;Restore employers</a> --}}
+                    class="material-icons">import_export</i>&nbsp;Export employers</a>          
 
-        </div>
+        </div> --}}
     </div>
     <!--  Header BreadCrumb -->
 
@@ -39,27 +38,29 @@
                                 <?php $i = 0; ?>
                                 @foreach ($employers as $employer)
                                     <?php $i++; ?>
-                                    <tr>
-                                        <td>{{ $i }}</td>
-                                        <td>{{ $employer->company->cname }}</td>
-                                        <td>
-                                            @if ($employer->email_verified_at)
-                                                <i class="material-icons  alert-success">check_circle</i>
-                                            @else
-                                                <i class="material-icons  alert-danger">close</i>
-                                            @endif
+                                    @if (!empty($employer->company))
+                                        <tr>
+                                            <td>{{ $i }}</td>
+                                            <td>{{ $employer->company->cname }}</td>
+                                            <td>
+                                                @if ($employer->email_verified_at)
+                                                    <i class="material-icons  alert-success">check_circle</i>
+                                                @else
+                                                    <i class="material-icons  alert-danger">close</i>
+                                                @endif
 
-                                        </td>
-                                        <td>
-                                            @if ($employer->status == '0')
-                                                <a class="badge badge-lg badge-danger text-white"
-                                                    href="{{ route('employerToggle', [$employer->id]) }}">{{ __('Deactive') }}</a>
-                                            @else
-                                                <a class="badge badge-lg badge-success text-white"
-                                                    href="{{ route('employerToggle', [$employer->id]) }}">{{ __('Active') }}</a>
-                                            @endif
-                                        </td>
-                                    </tr>
+                                            </td>
+                                            <td>
+                                                @if ($employer->status == '0')
+                                                    <a class="badge badge-lg badge-danger text-white"
+                                                        href="{{ route('employerToggle', [$employer->id]) }}">{{ __('Deactive') }}</a>
+                                                @else
+                                                    <a class="badge badge-lg badge-success text-white"
+                                                        href="{{ route('employerToggle', [$employer->id]) }}">{{ __('Active') }}</a>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @endif
                                 @endforeach
                         </table>
                     </div>

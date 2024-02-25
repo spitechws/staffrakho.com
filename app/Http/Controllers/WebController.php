@@ -124,7 +124,8 @@ class WebController extends FrontendController
                     'email' => $googleUser->email,
                     'social_id' => $googleUser->id,
                     'social_type' => AUTH_TYPE_GOOGLE,
-                    'password' => encrypt('my-google')
+                    'password' => encrypt('my-google'),
+                    'email_verified_at' => NOW(),
                 ]);
                 if ($user_type == USER_TYPE_EMPLOYER) {
                     //Create company for new employer

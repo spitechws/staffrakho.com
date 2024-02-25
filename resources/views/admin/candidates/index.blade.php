@@ -11,10 +11,10 @@
                 <li class="breadcrumb-item active" aria-current="page">{{ __('message.candidates') }}</li>
             </ol>
         </nav>
-        <div class="create-item">
+        {{-- <div class="create-item">
             <a href="#" class="theme-secondary-btn btn btn-secondary">
                 <i class="material-icons">import_export</i>&nbsp;{{ __('message.export_candidate') }}</a>
-        </div>
+        </div> --}}
     </div>
     <!--  Header BreadCrumb -->
 

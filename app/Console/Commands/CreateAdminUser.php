@@ -43,7 +43,7 @@ class CreateAdminUser extends Command
                 'name' => $name,
                 'email' => $email,
                 'mobile' => $mobile,
-                'user_type' => User::USER_TYPE_ADMIN,
+                'user_type' => USER_TYPE_ADMIN,
                 'status' => '1',
                 'password' => bcrypt($password),
                 'email_verified_at' => NOW(),
