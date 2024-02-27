@@ -233,7 +233,7 @@ return [
     'state' => 'State',
     'city' => 'City',
     'transport_facility' => 'Transport Facility',
-    'any_disability' => 'Any Disability',
+    'disability' => 'Any Disability',
     'physically_fit' => 'Physically Fit',
     'skills' => 'Skills',
     'your_info' => 'Your info',

@@ -7,15 +7,18 @@
     </div>
     <div class="card-body">
         <table class="table-borderless full-width-table table-responsive-sm">
-            <tr>
-                <th width="30%">{{ __('message.mobile') }}</th>
-                <td width="*">{{ SPS\Form::value('mobile', $model) }}</td>
-            </tr>
+            @if (!empty($model->mobile))
+                <tr>
+                    <th width="30%">{{ __('message.mobile') }}</th>
+                    <td width="*">{{ SPS\Form::value('mobile', $model) }}</td>
+                </tr>
+            @endif
+            @if (!empty($model->email))
             <tr>
                 <th width="30%">{{ __('message.email') }}</th>
                 <td width="*">{{ SPS\Form::value('email', $model) }}</td>
             </tr>
-
+            @endif
             <tr>
                 <th width="30%">{{ __('message.name') }}</th>
                 <td width="*">{{ SPS\Form::value('name', $model) }}</td>
@@ -53,14 +56,16 @@
 
             <tr>
                 <th width="30%">{{ __('message.transport_facility') }}</th>
-                <td width="*">{{ $model->transport_facility?TRANSPORT_FACILITY[$model->transport_facility]:'' }}</td>
+                <td width="*">
+                    {{ $model->transport_facility ? TRANSPORT_FACILITY[$model->transport_facility] : '' }}
+                </td>
             </tr>
             <tr>
                 <th width="30%">{{ __('message.physically_fit') }}</th>
-                <td width="*">{{ $model->physically_fit?PHYSICALLY_FIT[$model->physically_fit]:'' }}</td>
+                <td width="*">{{ $model->physically_fit ? PHYSICALLY_FIT[$model->physically_fit] : '' }}</td>
             </tr>
             <tr>
-                <th width="30%">{{ __('message.any_disability') }}</th>
+                <th width="30%">{{ __('message.disability') }}</th>
                 <td width="*">{{ $model->disability }}</td>
             </tr>
 

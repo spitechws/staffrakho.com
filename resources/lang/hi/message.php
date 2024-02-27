@@ -236,7 +236,7 @@ return [
     'state' => 'राज्य',
     'city' => 'शहर',
     'transport_facility' => 'यातायात सुविधा',
-    'any_disability' => 'कोई विकलांगता',
+    'disability' => 'कोई विकलांगता',
     'physically_fit' => 'शारीरिक रूप से स्वस्थ',
     'skills' => 'कौशल',
     'your_info'=> 'आपकी जानकारी',
