@@ -7,7 +7,7 @@
         <div class="container text-center">
             <h1 class="mb-0" style="    color: #fff;
     font-size: 1.5rem;">Edit the Job: {{ $job->title }}</h1>
-            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('alljobs') }}">Jobs</a>
+            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('search') }}">Jobs</a>
                 </span> <span><span class="sep m-0"> ></span> Single job</span></p>
         </div>
     </div>

@@ -7,12 +7,28 @@ use App\Models\Category;
 use App\Models\City;
 use App\Models\Cms;
 use App\Models\Company;
+use App\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Cookie;
 use stdClass;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 abstract class FrontendController extends Controller
 {
+    protected function loginRedirect()
+    {
+        if (isAdmin()) {
+            return redirect()->to(RouteServiceProvider::ADMIN_HOME);
+        } elseif (isEmployer()) {
+            return redirect()->to(RouteServiceProvider::EMPLOYER_HOME);
+        } elseif (isJobSeeker()) {
+            return redirect()->to(RouteServiceProvider::JOB_SEEKER_HOME);
+        }else{
+            setcookie(COOKIE_USER_ROLE, null, -1); // 24 hrs
+            return view('frontend.welcome');
+        }
+    }
+
+    
     protected function switchLang($lang = 'en')
     {
         setcookie(COOKIE_ACTIVE_LANG, $lang, time() + 24 * 3600, '/');

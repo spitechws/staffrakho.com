@@ -2,6 +2,7 @@
 
 use App\Models\Company;
 use App\Models\User;
+use App\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
@@ -136,6 +137,8 @@ function deleteMedia($uploads_file_path)
         File::delete($file_path);
     }
 }
+
+
 
 /**
  * Method showImage

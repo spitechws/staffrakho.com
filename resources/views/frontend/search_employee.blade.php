@@ -7,7 +7,7 @@
             <h1 class="mb-0" style="    color: #fff;
     font-size: 2.5rem;">{{ __('message.all_jobs') }}</h1>
             <p class="mb-0 unit-6"><a href="/">{{ __('message.home') }}</a>
-                <span class="sep"> > <a href="{{ route('alljobs') }}">{{ __('message.jobs') }}</a>
+                <span class="sep"> > <a href="{{ route('search') }}">{{ __('message.jobs') }}</a>
                 </span> <span><span class="sep m-0"> ></span> {{ __('message.jobs') }}</span>
             </p>
         </div>

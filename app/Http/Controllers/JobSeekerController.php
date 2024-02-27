@@ -167,6 +167,6 @@ class JobSeekerController extends Controller
     public function savedJobs()
     {
         $jobs = Auth::user()->favorites;
-        return view('home', compact('jobs'));
+        return view('frontend.home', compact('jobs'));
     }
 }

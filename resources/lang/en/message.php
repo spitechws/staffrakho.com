@@ -299,4 +299,6 @@ return [
     'already_have_account'=>"Already have account?",
     'list'=>'List',
     'logo_banner'=>'Logo/Banner',
+    'find_employee'=>'Find Employee',
+    'recent_profiles'=>'Recent Profiles',
 ];

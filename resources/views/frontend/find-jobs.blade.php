@@ -13,11 +13,9 @@
                     @foreach ($jobs as $job)
                         <a href="{{ route('job.show', [$job->slug]) }}"
                             class="job-item d-block d-md-flex align-items-center  border-bottom {{ $job->type }}">
-                            @if ($job->company->logo ?? '')
-                                <div class="company-logo blank-logo text-center text-md-left pl-3">
-                                    {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}
-                                </div>
-                            @endif
+                            <div class="company-logo blank-logo text-center text-md-left pl-3">
+                                {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}
+                            </div>
                             <div class="job-details h-100">
                                 <div class="p-3 align-self-center">
                                     <h3>{{ $job->title }}</h3>
@@ -53,7 +51,7 @@
                 </div>
 
                 <div class="col-md-12 text-center mt-5">
-                    <a href="{{ route('alljobs') }}" class="btn btn-primary rounded py-3 px-5"><span
+                    <a href="{{ route('search') }}" class="btn btn-primary rounded py-3 px-5"><span
                             class="icon-plus-circle"></span>{{ __('message.show_more_jobs') }}</a>
                 </div>
             </div>

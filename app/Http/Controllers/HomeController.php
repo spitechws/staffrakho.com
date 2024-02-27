@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Custom\FrontendController;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Category;
-use App\Models\City;
 use App\Models\Company;
 use App\Models\Job;
 use App\Models\Post;
@@ -28,31 +27,56 @@ class HomeController extends FrontendController
         $data['posts'] = Post::where('status', 1)->get();
         $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
 
-
         if (isAdmin()) {
             return redirect()->to(RouteServiceProvider::ADMIN_HOME);
         } elseif (isEmployer()) {
-            return view('find-employee', $data);
+            return view('frontend.find-employee', $data);
         } else {
-            return view('find-jobs', $data);
-        }
-    }
-
-    public function loginRedirect()
-    {
-        if (isAdmin()) {
-            return redirect()->to(RouteServiceProvider::ADMIN_HOME);
-        } elseif (isEmployer()) {
-            return redirect()->to(RouteServiceProvider::EMPLOYER_HOME);
-        } elseif (isJobSeeker()) {
-            return redirect()->to(RouteServiceProvider::JOB_SEEKER_HOME);
+            return view('frontend.find-jobs', $data);
         }
     }
 
     /**
+     * Display Search Result.
+     */
+    public function search(Request $request)
+    {
+        $data = $this->commonData();
+        $keyword = $request->get('keyword');
+        $skill = $request->get('skill');
+        $category_id = $request->get('category_id');
+        $city_id = $request->get('city_id');
+
+        $aWhere = [
+            'status' => 1
+        ];
+        if (!empty($city_id)) {
+            $aWhere['city_id'] = $city_id;
+        }
+        if (!empty($category_id)) {
+            $aWhere['category_id'] = $category_id;
+        }
+        if (!empty($skill)) {
+            $aWhere['skill'] = $skill;
+        }
+        if (!empty($keyword)) {
+            $aWhere[] = ['title', 'LIKE', '%' . $keyword . '%'];
+            $aWhere[] = ['position', 'LIKE', '%' . $keyword . '%'];
+        }
+        $data['jobs'] = Job::where($aWhere)->paginate(25);
+        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+        if (isEmployer()) {
+            return view('frontend.search_employee', $data);
+        } else {
+            return view('frontend.search_jobs', $data);
+        }
+    }
+
+
+    /**
      * Display a listing of the resource.
      */
-    public function companyProfile(User $user,$id)
+    public function companyProfile(User $user, $id)
     {
         $data = $this->commonData();
         $data['model'] = $user->employerDetails();
@@ -114,37 +138,7 @@ class HomeController extends FrontendController
         return $unique->values()->first();
     }
 
-    /**
-     * Display All jobs.
-     */
-    public function allJobs(Request $request)
-    {
-        $data = $this->commonData();
-        $keyword = $request->get('keyword');
-        $skill = $request->get('skill');
-        $category_id = $request->get('category_id');
-        $city_id = $request->get('city_id');
 
-        $aWhere = [
-            'status' => 1
-        ];
-        if (!empty($city_id)) {
-            $aWhere['city_id'] = $city_id;
-        }
-        if (!empty($category_id)) {
-            $aWhere['category_id'] = $category_id;
-        }
-        if (!empty($skill)) {
-            $aWhere['skill'] = $skill;
-        }
-        if (!empty($keyword)) {
-            $aWhere[] = ['title', 'LIKE', '%' . $keyword . '%'];
-            $aWhere[] = ['position', 'LIKE', '%' . $keyword . '%'];
-        }
-        $data['jobs'] = Job::where($aWhere)->paginate(25);
-        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
-        return view('frontend.jobs.alljobs', $data);
-    }
 
     /**
      * Job apply method.

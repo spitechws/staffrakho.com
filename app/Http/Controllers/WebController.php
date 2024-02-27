@@ -19,8 +19,7 @@ class WebController extends FrontendController
 
     public function index(Request $request)
     {
-        setcookie(COOKIE_USER_ROLE, null, -1); // 24 hrs
-        return view('welcome');
+        return $this->loginRedirect();       
     }
 
     public function switchRole(Request $request, $role)
@@ -45,19 +44,19 @@ class WebController extends FrontendController
     public function aboutUs()
     {
         $data = $this->commonData('about-us');
-        return view('cms', $data);
+        return view('frontend.cms', $data);
     }
 
     public function privacyPolicy()
     {
         $data = $this->commonData('privacy-policy');
-        return view('cms', $data);
+        return view('frontend.cms', $data);
     }
 
     public function serviceTermsConditions()
     {
         $data = $this->commonData('service-terms-and-conditions');
-        return view('cms', $data);
+        return view('frontend.cms', $data);
     }
 
 

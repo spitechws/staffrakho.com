@@ -1,4 +1,4 @@
-<form id="search_form" action="{{ route('alljobs') }}">
+<form id="search_form" action="{{ route('search') }}">
     <div class="row mb-3">
         <div class="col-md-3 col-12">
             <search-component></search-component>
