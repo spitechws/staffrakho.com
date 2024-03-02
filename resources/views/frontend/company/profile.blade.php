@@ -28,9 +28,16 @@
                             <h3 class="mx-4 mb-0">{{ $model->cname }}</h3>
                         </div>
                         <p class="mt-3">{{ $model->description }}</p>
-                        <p><strong>{{ __('message.address') }}</strong>&nbsp;:&nbsp;{{ address($model->company,true) }}</p>
-                        <p><strong>{{__('message.type_of_business')}}</strong>&nbsp;:&nbsp;{{BUSINESS_TYPES[$model->business_type]}}</p>
-                        <p><strong>{{__('message.opening_hours')}}</strong>&nbsp;:&nbsp;{{getTime($model->company->from_time)}} to {{getTime($model->company->to_time)}}</p>
+                        <p><strong>{{ __('message.address') }}</strong>&nbsp;:&nbsp;{{ address($model->company, true) }}
+                        </p>
+                        @if (isset(BUSINESS_TYPES[$model->business_type]))
+                            <p>
+                                <strong>{{ __('message.type_of_business') }}</strong>
+                                &nbsp;:&nbsp;{{ BUSINESS_TYPES[$model->business_type] }}
+                            </p>
+                        @endif
+                        <p><strong>{{ __('message.opening_hours') }}</strong>&nbsp;:&nbsp;{{ getTime($model->company->from_time) }}
+                            to {{ getTime($model->company->to_time) }}</p>
                         @if ($model->contact_no)
                             <p><strong>{{ __('message.contact_no') }}</strong>&nbsp;:&nbsp;{{ $model->contact_no }}
                             </p>
