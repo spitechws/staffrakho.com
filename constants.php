@@ -65,7 +65,7 @@ const JOB_STATUS = [
     '1' => 'Active'
 ];
 
-const SALARY_RANGE=[
+const SALARY_RANGE = [
     'negotiable' => 'Negotiable',
     '2000-5000' => '2000-5000',
     '5000-10000' => '5000-10000',
@@ -120,4 +120,10 @@ const COMPANY_LOOK = [
     '1' => 'Simple',
     '2' => 'Average',
     '3' => 'Premium'
+];
+
+const JOB_TYPE = [
+    'fulltime' => 'FULL Time',
+    'partime' => 'Part Time',
+    'remote' => 'Work From Home',
 ];

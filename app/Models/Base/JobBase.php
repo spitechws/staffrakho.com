@@ -23,6 +23,7 @@ abstract class JobBase extends Model
         'category_id',
         'sub_category_id',
         'position',
+        'roles',
         'address',
         'type',
         'number_of_vacancy',
@@ -37,7 +38,6 @@ abstract class JobBase extends Model
     {
         return [
             'title' => 'required',
-            'description' => 'required',
             'category_id' => 'required',
             'sub_category_id' => 'required',
             'position' => 'required',

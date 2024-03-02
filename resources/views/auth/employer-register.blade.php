@@ -18,14 +18,7 @@
 
                                 <input type="hidden" id="user_type" name="user_type" value="employer">
 
-                                <div class="form-group">
-                                    {!! SPS\Form::label(__('message.cname'), 'cname', true) !!}
-                                    @php
-                                        $value = SPS\Form::value('cname');
-                                        echo SPS\Form::input('cname', $value, ['validate' => 'Requried']);
-                                        echo SPS\Form::error($errors, 'cname');
-                                    @endphp
-                                </div>
+                               
 
                                 <div class="form-group">
                                     {!! SPS\Form::label(__('message.name'), 'name', true) !!}
@@ -33,6 +26,15 @@
                                         $value = SPS\Form::value('name');
                                         echo SPS\Form::input('name', $value, ['validate' => 'Requried']);
                                         echo SPS\Form::error($errors, 'name');
+                                    @endphp
+                                </div>
+
+                                <div class="form-group">
+                                    {!! SPS\Form::label(__('message.cname'), 'cname',true) !!}
+                                    @php
+                                        $value = SPS\Form::value('cname');
+                                        echo SPS\Form::input('cname', $value, ['validate' => 'Requried']);
+                                        echo SPS\Form::error($errors, 'cname');
                                     @endphp
                                 </div>
 

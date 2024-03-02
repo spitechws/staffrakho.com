@@ -38,7 +38,7 @@
                                 {!! SPS\Form::label(__('message.title'), 'title', true) !!}
                                 @php
                                     $value = SPS\Form::value('title', $model);
-                                    echo SPS\Form::input('title', $value, ['class' => 'form-control']);
+                                    echo SPS\Form::input('title', $value);
                                 @endphp
                                 {!! SPS\Form::error($errors, 'title') !!}
                             </div>
@@ -48,7 +48,7 @@
                                         {!! SPS\Form::label(__('message.position'), 'position', true) !!}
                                         @php
                                             $value = SPS\Form::value('position', $model);
-                                            echo SPS\Form::input('position', $value, ['class' => 'form-control']);
+                                            echo SPS\Form::input('position', $value);
                                         @endphp
                                         {!! SPS\Form::error($errors, 'position') !!}
                                     </div>
@@ -61,10 +61,7 @@
                                         {!! SPS\Form::error($errors, 'experience') !!}
                                     </div>
                                 </div>
-                            </div>
-
-
-                           
+                            </div>                          
 
 
                             <div class="row">
@@ -157,11 +154,7 @@
                                     {!! SPS\Form::label(__('message.job_type'), 'type', true) !!}
                                     @php
                                         $value = SPS\Form::value('type', $model);
-                                        $aOption = [
-                                            'fulltime' => __('message.fulltime'),
-                                            'partime' => __('message.part_time'),
-                                            'remote' => __('message.remote'),
-                                        ];
+                                        $aOption = JOB_TYPE;
                                         $extra = ['class' => 'form-control form-select'];
                                         echo SPS\Form::select('type', $aOption, $value, $extra);
                                     @endphp
@@ -215,24 +208,24 @@
                                 {!! SPS\Form::label(__('message.address'), 'address', true) !!}
                                 @php
                                     $value = SPS\Form::value('address', $model);
-                                    echo SPS\Form::input('address', $value, ['class' => 'form-control']);
+                                    echo SPS\Form::input('address', $value);
                                 @endphp
                                 {!! SPS\Form::error($errors, 'address') !!}
                             </div>
                             <div class="form-group mt-3">
-                                {!! SPS\Form::label(__('message.role'), 'roles', true) !!}
+                                {!! SPS\Form::label(__('message.role'), 'roles') !!}
                                 @php
                                     $value = SPS\Form::value('roles', $model);
-                                    echo SPS\Form::textarea('roles', $value, ['class' => 'form-control']);
+                                    echo SPS\Form::textarea('roles', $value);
                                 @endphp
                                 {!! SPS\Form::error($errors, 'roles') !!}
                             </div>
 
                             <div class="form-group mt-3">
-                                {!! SPS\Form::label(__('message.description'), 'description', true) !!}
+                                {!! SPS\Form::label(__('message.description'), 'description') !!}
                                 @php
                                     $value = SPS\Form::value('description', $model);
-                                    echo SPS\Form::textarea('description', $value, ['class' => 'form-control']);
+                                    echo SPS\Form::textarea('description', $value);
                                 @endphp
                                 {!! SPS\Form::error($errors, 'description') !!}
                             </div>

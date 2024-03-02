@@ -143,7 +143,9 @@
                             </div>
                         </div>
                         <div class="card-body">
-                            <h4 class="card-title">{{ __('message.i_need_staff_for_my_business') }}</h4>
+                            <h4 class="card-title text-center">I Need Staff For My Business
+                                <br />मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है
+                            </h4>
                         </div>
                     </div>
                 </div>
@@ -167,7 +169,11 @@
                             </div>
 
                             <div class="card-body">
-                                <h4 class="card-title">{{ __('message.i_m_looking_for_a_job') }}</h4>
+                                <h4 class="card-title text-center">
+                                    I'm Looking For A Job.
+                                    <br>
+                                    मैं अपने लिए नौकरी ढूंढ रहा हूँ
+                                </h4>
                             </div>
                         </div>
                     </div>

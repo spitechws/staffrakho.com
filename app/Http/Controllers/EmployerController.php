@@ -170,7 +170,6 @@ class EmployerController extends Controller
 
         $request->validate([
             'title' => 'required',
-            'description' => 'required',
             'category_id' => 'required',
             'sub_category_id' => 'required',
             'position' => 'required',
@@ -195,6 +194,7 @@ class EmployerController extends Controller
         }
         $model->title = request('title');
         $model->description = request('description');
+        $model->roles = request('roles');
         $model->slug = Str::slug(request('title'));
         $model->category_id = request('category_id');
         $model->sub_category_id = request('sub_category_id');

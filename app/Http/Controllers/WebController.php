@@ -19,7 +19,7 @@ class WebController extends FrontendController
 
     public function index(Request $request)
     {
-        return $this->loginRedirect();       
+        return $this->loginRedirect();
     }
 
     public function switchRole(Request $request, $role)

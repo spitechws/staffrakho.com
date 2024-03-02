@@ -56,17 +56,7 @@
             <div class="form-group row">
                 <div class="col-md-2">Job Type</div>
                 <div class="col-md-4">
-                    <select readonly class="form-control">
-                        <option value="Fulltime"{{ $job->type == 'Fulltime' ? 'selected' : '' }}>
-                            {{ __('message.fulltime') }}
-                        </option>
-                        <option value="Partime"{{ $job->type == 'Partime' ? 'selected' : '' }}>{{ __('message.partime') }}
-                        </option>
-                        <option value="Remote"{{ $job->type == 'Remote' ? 'selected' : '' }}>{{ __('message.remote') }}
-                        </option>
-
-                    </select>
-
+                    {{ JOB_TYPE[$job->type] }}
                 </div>
             </div>
             <div class="form-group row">
@@ -169,8 +159,7 @@
             <div class="form-group pt-2 row">
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
-                    <a href="/dashboard/job"
-                        class="theme-primary-btn btn btn-success">{{ __('message.back_to_jobs') }}</a>
+                    <a href="/dashboard/job" class="theme-primary-btn btn btn-success">{{ __('message.back_to_jobs') }}</a>
 
                 </div>
             </div>

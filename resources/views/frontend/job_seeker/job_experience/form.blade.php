@@ -54,10 +54,10 @@
     </div>
 
     <div class="form-group">
-        {!! SPS\Form::label(__('message.role'), 'role', true) !!}
+        {!! SPS\Form::label(__('message.role'), 'role') !!}
         @php
             $value = SPS\Form::value('role', $model);
-            echo SPS\Form::input('role', $value, ['validate' => 'Required']);
+            echo SPS\Form::input('role', $value);
             echo SPS\Form::error($errors, 'role');
         @endphp
     </div>
