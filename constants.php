@@ -30,6 +30,9 @@ const ROUTE_POST = '/dashboard/post';
 const ROUTE_CANDIDATE = '/dashboard/candidate';
 const ROUTE_TESTIMONIALS = '/dashboard/testimonial';
 const ROUTE_EMPLOYER = '/dashboard/employer';
+const ROUTE_DELETE = '/delete/{id}';
+const ROUTE_EDIT= '/edit/{id}';
+const ROUTE_TOGGLE='/toggle/{id}';
 
 
 #Message

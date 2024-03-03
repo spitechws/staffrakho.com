@@ -3,40 +3,37 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Custom\AdminController;
-use App\Models\Category;
-use App\Models\SubCategory;
+use App\Models\Message;
+use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class MessageController extends AdminController
 {
-    // Get all Category
+    
     public function index()
     {
-        $data['aCategory'] = Category::get();
-        $data['aGrid'] = SubCategory::latest()->get();
+        $data['aGrid'] = Message::latest()->get();
         return view('admin.message.index', $data);
     }
-
-    // Category create
+   
     public function manage(Request $request, $id = 0)
     {
-        $model = SubCategory::with(['category'])->where(['id' => $id])->first();
+        $model = Message::find($id);
         $data['model'] = $model;
         if ($request->method() == 'POST') {
-            $msg = 'Sub Category updated Successfully!';
+            $msg = 'Message resent successfully!';
             if (empty($model->id)) {
-                $model = new SubCategory();
-                $msg = 'Sub Category created Successfully!';
+                $model = new Message();
+                $msg = 'Message sent successfully!';
             }
-            $model->name = $request->name;
-            $model->slug = Str::slug($request->name);
-            $model->category_id = $request->category_id;
+            $to = User::where(['user_type' => $request->group])->pluck('id')->toArray();
+            $model->message = $request->message;
+            $model->group = $request->group;
+            $model->to = serialize($to);
             $model->save();
-            return redirect()->route('adminSubCategory')->with('success', $msg);
+            return redirect()->route('adminMessage')->with('success', $msg);
         }
-        $data['aCategory'] = Category::get();
-        $data['title'] = 'Sub Category';
+        $data['title'] = 'Message';
         return view('admin.message.manage', $data);
     }
 }
