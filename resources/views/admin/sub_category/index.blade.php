@@ -11,7 +11,7 @@
             </ol>
         </nav>
         <div class="create-item">
-            <a href={{ route('adminCatCreate') }} class="theme-primary-btn btn btn-primary">
+            <a href={{ route('adminSubCategoryCreate',[0]) }} class="theme-primary-btn btn btn-primary">
                 <i class="material-icons">add</i>&nbsp;{{ __('message.create_new_sub_category') }}</a>
         </div>
     </div>
@@ -26,36 +26,28 @@
                         <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>{{ __('message.sl') }}</th>
-                                    <th>{{ __('message.category_name') }}</th>
-                                    <th>{{ __('message.created_date') }}</th>
-                                    <th>{{ __('message.status') }}</th>
-                                    <th>{{ __('message.action') }}</th>
+                                    <th width="2%">{{ __('message.sl') }}</th>
+                                    <th width="15%">{{ __('message.category') }}</th>
+                                    <th width="*">{{ __('message.sub_category_name') }}</th>
+                                    <th width="15%">{{ __('message.created_date') }}</th>                               
+                                    <th width="10%">{{ __('message.action') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php $i = 0; ?>
+                                <?php $i = 1; ?>
                                 @foreach ($aGrid as $item)
                                     <tr>
                                         <td>{{ $i++ }}</td>
+                                        <td>{{ $item->category->name }}</td>
                                         <td>{{ $item->name }}</td>
                                         <td>
                                             <span class="badge badge-secondary">
                                                 {{ $item->created_at->diffForHumans() }}
                                             </span>
-                                        </td>
+                                        </td>                                       
                                         <td>
-                                            @if ($item->status == '0')
-                                                <a class="badge badge-lg badge-danger text-white"
-                                                    href="{{ route('adminCatToggle', [$item->id]) }}">{{ __('Deactive') }}</a>
-                                            @else
-                                                <a class="badge badge-lg badge-success text-white"
-                                                    href="{{ route('adminCatToggle', [$item->id]) }}">{{ __('Active') }}</a>
-                                            @endif
-                                        </td>
-                                        <td style="width: 18%">
                                             <a class="btn btn-sm btn-info"
-                                                href="{{ route('adminEditCat', [$item->id]) }}">
+                                                href="{{ route('adminSubCategoryCreate', [$item->id]) }}">
                                                 <i class="material-icons">edit</i>
                                             </a>
                                             <button class="btn btn-sm btn-danger" data-toggle="modal"
@@ -80,9 +72,9 @@
                                                             </button>
                                                         </div>
                                                         <div class="modal-body text-center">
-                                                            <h4> Do you want delete Category?</h4>
+                                                            <h4> Do you want delete Sub Category?</h4>
                                                         </div>
-                                                        <form action="{{ route('adminCatDelete', [$item->id]) }}"
+                                                        <form action="{{ route('adminSubCategoryDelete', [$item->id]) }}"
                                                             method="POST">
                                                             @csrf
                                                             <div class="modal-footer">

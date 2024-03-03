@@ -26,6 +26,7 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
         Route::get('/sub-category', 'subCategory')->name('adminSubCategory');
         Route::get('/sub-category/manage/{id}', 'subCategoryManage')->name('adminSubCategoryCreate');
         Route::post('/sub-category/manage/{id}', 'subCategoryManage')->name('adminSubCategoryStore');
+        Route::post('/sub-category/delete/{id}', 'destroySubCategory')->name('adminSubCategoryDelete');
     });
 
     Route::prefix('job')->group(function () {

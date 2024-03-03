@@ -301,5 +301,7 @@ return [
     'logo_banner'=>'Logo/Banner',
     'find_employee'=>'Find Employee',
     'recent_profiles'=>'Recent Profiles',
-    'create_new_sub_category'=>'Create New Sub Category'
+    'create_new_sub_category'=>'Create New Sub Category',
+    'sub_category_name'=>'Sub Category Name',
+    'back'=>'Back'
 ];

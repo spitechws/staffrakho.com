@@ -87,6 +87,7 @@ class CategoryController extends AdminController
     // Get all Category
     public function subCategory()
     {
+        $data['aCategory'] = Category::get();
         $data['aGrid'] = SubCategory::latest()->get();
         return view('admin.sub_category.index', $data);
     }
@@ -106,9 +107,16 @@ class CategoryController extends AdminController
             $model->slug = Str::slug($request->name);
             $model->category_id = $request->category_id;
             $model->save();
-            return redirect(ROUTE_CATEGORY)->with('success', $msg);
+            return redirect()->route('adminSubCategory')->with('success', $msg);
         }
+        $data['aCategory'] = Category::get();
         $data['title'] = 'Sub Category';
-        return view('admin.sub_category.create', $data);
+        return view('admin.sub_category.manage', $data);
+    }
+
+    public function destroySubCategory(string $id)
+    {
+        SubCategory::find($id)->delete();
+        return redirect()->route('adminSubCategory')->with('success', 'Sub Category Deleted Successfully!');
     }
 }
