@@ -55,17 +55,6 @@ function setRoleCookie($role)
     setcookie(COOKIE_USER_ROLE, $role, time() + 24 * 3600, '/');
 }
 
-function formValue($model, $field_name)
-{
-    $value = '';
-    if (!empty(old($field_name))) {
-        $value = old($field_name);
-    } elseif (!empty($model->$field_name)) {
-        $value = $model->$field_name;
-    }
-
-    return $value;
-}
 
 function formMessage($key, $type = 'success')
 {
@@ -79,42 +68,6 @@ function formMessage($key, $type = 'success')
     }
 }
 
-function formError($errors, $field_name = null)
-{
-    $html = '';
-    if (!empty($field_name) && $errors->has($field_name)) {
-        $html .= '<p class="mb-0">' . $errors->first($field_name) . '</p>';
-    } else {
-        if ($errors->any()) {
-            foreach ($errors->all() as $error) {
-                $html .= '<p>' . $error . '</p>';
-            }
-        }
-    }
-    if (!empty($html)) {
-        echo '<div style="color:red">' . $html . '</div>';
-    }
-}
-
-function formDropdown($name, array $aOptions, $selected_value, $htmlOptions = [])
-{
-    $htmlOptions['id'] = $name;
-    $htmlOptions['name'] = $name;
-    $htmlOptions['class'] = empty($htmlOptions['class']) ? 'form-select' : $htmlOptions['class'];
-    $attribute = '';
-    foreach ($htmlOptions as $property => $value) {
-        $attribute .= $property . '="' . $value . '" ';
-    }
-
-    $html = '<select ' . $attribute . '>';
-    foreach ($aOptions as $key => $value) {
-        $selected = ($key == $selected_value) ? 'selected' : '';
-        $html .= '<option value="' . $key . '"  ' . $selected . '>' . $value . '</option>';
-    }
-    $html .= '</select>';
-
-    return $html;
-}
 
 function uploadMedia($file, $dir = '', $old_file_storage_path = '')
 {
@@ -137,6 +90,8 @@ function deleteMedia($uploads_file_path)
         File::delete($file_path);
     }
 }
+
+
 
 
 

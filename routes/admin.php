@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EmployerController;
 use App\Http\Controllers\Admin\JobController;
+use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\TestimonialController;
 use Illuminate\Support\Facades\Route;
@@ -18,7 +19,7 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
     Route::prefix('category')->controller(CategoryController::class)->group(function () {
         Route::get('/', 'index')->name('adminCategory');
         Route::get('/create', 'categoryCreate')->name('adminCatCreate');
-        Route::post('/create','categoryStore')->name('adminCatStore');
+        Route::post('/create', 'categoryStore')->name('adminCatStore');
         Route::get('/toggle/{id}', 'categoryToggle')->name('adminCatToggle');
         Route::get('/edit/{id}', 'editCategory')->name('adminEditCat');
         Route::post('/edit/{id}', 'updateCategory')->name('adminCatUpdate');
@@ -27,6 +28,13 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
         Route::get('/sub-category/manage/{id}', 'subCategoryManage')->name('adminSubCategoryCreate');
         Route::post('/sub-category/manage/{id}', 'subCategoryManage')->name('adminSubCategoryStore');
         Route::post('/sub-category/delete/{id}', 'destroySubCategory')->name('adminSubCategoryDelete');
+    });
+
+
+    Route::prefix('message')->controller(MessageController::class)->group(function () {
+        Route::get('/', 'index')->name('adminMessage');
+        Route::get('/manage/{id}', 'manage')->name('adminMessageCreate');
+        Route::post('/manage/{id}', 'manage')->name('adminMessageStore');
     });
 
     Route::prefix('job')->group(function () {
@@ -39,14 +47,16 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
         Route::post('/trash/permanant', [JobController::class, 'jobDeletePermanantly'])->name('adminJobDelPermanent');
     });
 
-    Route::prefix('employer')->group(function () {
-        Route::get('/', [EmployerController::class, 'index'])->name('adminEmployers');
-        Route::get('/toggle/{id}', [EmployerController::class, 'employerToggle'])->name('employerToggle');
+    Route::prefix('employer')->controller(EmployerController::class)->group(function () {
+        Route::get('/', 'index')->name('adminEmployers');
+        Route::get('/toggle/{id}', 'employerToggle')->name('employerToggle');
+        Route::post('/delete/{id}', 'employerDelete')->name('adminEmployerDelete');
     });
 
-    Route::prefix('candidate')->group(function () {
-        Route::get('/', [CandidateController::class, 'index'])->name('adminCandidates');
-        Route::get('/toggle/{id}', [DashboardController::class, 'candidateToggle'])->name('adminCanToggle');
+    Route::prefix('candidate')->controller(CandidateController::class)->group(function () {
+        Route::get('/', 'index')->name('adminCandidates');
+        Route::get('/toggle/{id}', 'candidateToggle')->name('adminCanToggle');
+        Route::post('/delete/{id}', 'candidateDelete')->name('adminCandidateDelete');
     });
 
     Route::prefix('post')->group(function () {

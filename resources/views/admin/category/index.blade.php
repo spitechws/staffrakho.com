@@ -53,7 +53,7 @@
                                                     href="{{ route('adminCatToggle', [$category->id]) }}">{{ __('Active') }}</a>
                                             @endif
                                         </td>
-                                        <td style="width: 18%">
+                                        <td>
                                             <a class="btn btn-sm btn-info"
                                                 href="{{ route('adminEditCat', [$category->id]) }}">
                                                 <i class="material-icons">edit</i>

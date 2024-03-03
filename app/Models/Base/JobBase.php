@@ -18,6 +18,7 @@ abstract class JobBase extends Model
     protected $guarded = [];
 
     protected $fillable = [
+        'user_id',
         'title',
         'description',
         'category_id',
@@ -37,6 +38,7 @@ abstract class JobBase extends Model
     public function rules()
     {
         return [
+            'user_id' => 'required',
             'title' => 'required',
             'category_id' => 'required',
             'sub_category_id' => 'required',

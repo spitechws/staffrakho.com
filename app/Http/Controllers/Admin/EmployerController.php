@@ -3,7 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Custom\AdminController;
+use App\Models\Applications;
 use App\Models\Company;
+use App\Models\Favorite;
+use App\Models\Job;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -13,7 +16,7 @@ class EmployerController extends AdminController
     // Get All Employers
     public function index()
     {
-        $employers = User::latest()->where('user_type', 'employer')->get();
+        $employers = User::latest()->where('user_type', USER_TYPE_EMPLOYER)->get();
 
         return view('admin.employers.index', compact('employers'));
     }
@@ -30,71 +33,42 @@ class EmployerController extends AdminController
         return redirect(ROUTE_EMPLOYER)->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
-    public function editEmployer($id)
-    {
-        $employer = User::findOrFail($id);
-        $company = Company::where('user_id', $id)->get();
-
-        return view('admin.employers.edit', compact('employer', 'company'));
-    }
-
-    /**
-     * Update the single company
-     */
-    public function updateEmployer(Request $request, string $id)
-    {
-        $employer = User::findOrFail($id);
-
-        $request->validate([
-            'address' => 'required',
-            'phone' => 'required',
-            'cname' => 'required',         
-            'description' => 'required|min:100|max:4000',
-
-        ]);
-
-        Company::updateOrCreate(
-            ['user_id' => $id],
-            [
-                'address' => request('address'),
-                'phone' => request('phone'),
-                'cname' => request('cname'),             
-                'description' => request('description'),
-
-            ]
-        );
-
-        $employer->update($request->all());
-
-        return redirect()->back()->with('success', 'Info updated Successfully.');
-    }
-
     // Employer delete method
-    public function destroyEmployer(Request $request)
+    public function employerDelete(Request $request)
     {
         $id = $request->get('id');
-        $employer = User::find($id);
+        $user = User::find($id);
+        if (isset($user->id) && isset($user->company)) {
+            $company = $user->company;
+            //delete media
+            deleteMedia($company->banner);
+            deleteMedia($company->logo);
+            deleteMedia($company->photo1);
+            deleteMedia($company->photo2);
+            deleteMedia($company->photo3);
+            deleteMedia($company->photo4);
+            deleteMedia($company->photo5);
+            deleteMedia($company->photo6);
 
-        // Retrieve the old banner filename
-        $oldBanner = Company::where('user_id', $id)->value('banner');
+            $jobs = Job::where(['company_id' => $company->id])->get();
+            foreach ($jobs as $job) {
+                //delete job applications
+                Applications::where(['job_id' => $job->job_id])->delete();
 
-        // Delete the old banner file
-        if (is_file(public_path('uploads/banner/' . $oldBanner)))
-        {
-            unlink(public_path('uploads/banner/' . $oldBanner));
+                //delete Favorite jobs
+                Favorite::where(['job_id' => $job->job_id])->delete();
+
+                //delete job
+                $job->delete();
+            }
+
+            //delete company
+            Company::where(['user_id' => $user->id])->delete();
+
+            //delete user
+            deleteMedia($user->photo);
+            $user->delete();
         }
-
-        // Retrieve the old logo filename
-        $oldLogo = Company::where('user_id', $id)->value('logo');
-
-        // Delete the old logo file
-        if (is_file(public_path('uploads/logo/' . $oldLogo)))
-        {
-            unlink(public_path('uploads/logo/' . $oldLogo));
-        }
-
-        $employer->delete();
-
-        return redirect(ROUTE_EMPLOYER)->with('success', 'Employee Deleted Successfully!');
+        return redirect(ROUTE_EMPLOYER)->with('success', 'Employer Deleted Successfully!');
     }
 }

@@ -27,22 +27,23 @@
                         <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>{{ __('message.sl') }}</th>
+                                    <th width="5%">{{ __('message.sl') }}</th>
                                     <th>{{ __('message.candidate_name') }}</th>
                                     <th>{{ __('message.email_verified') }}</th>
-                                    <th>{{ __('message.status') }}</th>
+                                    <th width="10%">Status</th>
+                                    <th width="5%">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
 
                                 <?php $i = 0; ?>
-                                @foreach ($candidates as $candidate)
+                                @foreach ($candidates as $item)
                                     <?php $i++; ?>
                                     <tr>
                                         <td>{{ $i }}</td>
-                                        <td>{{ $candidate->name }}</td>
+                                        <td>{{ $item->name }}</td>
                                         <td>
-                                            @if ($candidate->email_verified_at)
+                                            @if ($item->email_verified_at)
                                                 <i class="material-icons  alert-success">check_circle</i>
                                             @else
                                                 <i class="material-icons  alert-danger">close</i>
@@ -50,16 +51,58 @@
 
                                         </td>
                                         <td>
-                                            @if ($candidate->status == '0')
+                                            @if ($item->status == '0')
                                                 <a class="badge badge-lg badge-danger text-white"
-                                                    href="{{ route('adminCanToggle', [$candidate->id]) }}">{{ __('Deactive') }}</a>
+                                                    href="{{ route('adminCanToggle', [$item->id]) }}">{{ __('Deactive') }}</a>
                                             @else
                                                 <a class="badge badge-lg badge-success text-white"
-                                                    href="{{ route('adminCanToggle', [$candidate->id]) }}">{{ __('Active') }}</a>
+                                                    href="{{ route('adminCanToggle', [$item->id]) }}">{{ __('Active') }}</a>
                                             @endif
 
                                         </td>
-                                       
+
+                                        <td>
+                                            <button class="btn btn-sm btn-danger" data-toggle="modal"
+                                                data-target="#categoryDelete-{{ $item->id }}" type="button">
+                                                <i class="material-icons">delete</i></button>
+
+                                            <!-- Delete modal -->
+                                            <div class="modal fade" id="categoryDelete-{{ $item->id }}"
+                                                data-backdrop="static" data-keyboard="false" tabindex="-1"
+                                                aria-labelledby="staticBackdropLabel-{{ $item->id }}"
+                                                aria-hidden="true">
+                                                <div class="modal-dialog modal-dialog-centered">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title text-center"
+                                                                id="staticBackdropLabel-{{ $item->id }}">Name:
+                                                                {{ $item->name }}
+                                                            </h5>
+                                                            <button type="button" class="close" data-dismiss="modal"
+                                                                aria-label="Close">
+                                                                <span aria-hidden="true">&times;</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body text-center">
+                                                            <h4> Do you want to delete this candidate?</h4>
+                                                        </div>
+                                                        <form action="{{ route('adminCandidateDelete', [$item->id]) }}"
+                                                            method="POST">
+                                                            @csrf
+                                                            <div class="modal-footer">
+                                                                <input type="hidden" name="id"
+                                                                    value="{{ $item->id }}">
+                                                                <button type="button" class="btn btn-secondary"
+                                                                    data-dismiss="modal">{{ __('message.cancel') }}</button>
+                                                                <button type="submit"
+                                                                    class="btn btn-danger">{{ __('message.delete') }}</button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+
                                     </tr>
                                 @endforeach
                         </table>
