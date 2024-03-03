@@ -12,8 +12,8 @@
             </ol>
         </nav>
         <div class="create-item">
-            <a href="/dashboard/category" class="theme-primary-btn btn btn-primary"><i
-                    class="material-icons">arrow_back</i>&nbsp;{{ __('message.back') }}</a>
+            <a href="{{ route('adminMessage') }}" class="theme-primary-btn btn btn-primary"><i
+                    class="material-icons">arrow_back</i>&nbsp;Back</a>
 
         </div>
     </div>
@@ -23,40 +23,39 @@
     <div class="card bg-white">
         <div class="card-body mt-1 mb-5">
 
-            <form action="{{ route('adminSubCategoryStore', [isset($model->id)?$model->id:0]) }}" method="post">
+            <form action="{{ route('adminMessageStore', [isset($model->id) ? $model->id : 0]) }}" method="post">
                 @csrf
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.category_name') }}<span class="required">*</span></div>
-                    <div class="col-md-4">
+                    <div class="col-md-2">To<span class="required">*</span></div>
+                    <div class="col-md-6">
                         @php
-                            $value = SPS\Form::value('category_id', $model);
-                            $aOption=[];
-                            foreach ($aCategory as $item) {
-                                $aOption[$item->id]=$item->name;
-                            }
-                            echo SPS\Form::select('category_id', $aOption, $value);
-                            echo SPS\Form::error($errors, 'category_id');
+                            $value = SPS\Form::value('group', $model);
+                            $aOption = [
+                                USER_TYPE_EMPLOYER => 'Employer',
+                                USER_TYPE_SEEKER => 'Job Seeker',
+                            ];
+                            echo SPS\Form::select('group', $aOption, $value);
+                            echo SPS\Form::error($errors, 'group');
                         @endphp
                     </div>
                 </div>
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.sub_category_name') }}<span class="required">*</span></div>
-                    <div class="col-md-4">
+                    <div class="col-md-2">Message<span class="required">*</span></div>
+                    <div class="col-md-6">
                         @php
-                            $value = SPS\Form::value('name', $model);
-                            echo SPS\Form::input('name',$value);
-                            echo SPS\Form::error($errors, 'name',['validate'=>'Required']);
+                            $value = SPS\Form::value('message', $model);
+                            echo SPS\Form::textarea('message', $value);
+                            echo SPS\Form::error($errors, 'message', ['validate' => 'Required','rows'=>'10']);
                         @endphp
                     </div>
                 </div>
 
                 <div class="form-group pt-2 row">
                     <div class="col-md-2"></div>
-                    <div class="col-md-4">
-                        <button class="theme-primary-btn btn btn-success"
-                            type="submit">{{ __('message.save') }}</button>
+                    <div class="col-md-6">
+                        <button class="theme-primary-btn btn btn-success" type="submit">Send Message</button>
 
                     </div>
                 </div>

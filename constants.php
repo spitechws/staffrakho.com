@@ -54,6 +54,7 @@ const USER_TYPE_ADMIN = 'admin';
 const USER_TYPE_EMPLOYER = 'employer';
 const USER_TYPE_SEEKER = 'seeker';
 const DATE_FORMAT = 'd/M/Y';
+const DATETIME_FORMAT='d/M/Y h:i:s a';
 const RELATIONS_ARRAY = [
     '1' => 'Brother',
     '2' => 'Sister',

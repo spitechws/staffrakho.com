@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\Company;
+
 use App\Models\User;
-use App\Providers\RouteServiceProvider;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
@@ -25,7 +25,7 @@ function isAdmin()
 function isCompanyOwner($company_id)
 {
     if (isEmployer()) {
-        $user = User::with(['company'])->where(['id' => Auth::user()->id])->first();       
+        $user = User::with(['company'])->where(['id' => Auth::user()->id])->first();
         return $user->company->id == $company_id;
     } else {
         return false;
@@ -215,5 +215,10 @@ function titleMetaTags($title = '', $keywords = '')
 
 function configDate($date)
 {
-    return date(DATE_FORMAT, strtotime($date));
+    return Carbon::parse($date)->timezone(config('app.timezone'))->format(DATE_FORMAT);
+}
+
+function configDatetime($date)
+{
+    return Carbon::parse($date)->timezone(config('app.timezone'))->format(DATETIME_FORMAT);
 }

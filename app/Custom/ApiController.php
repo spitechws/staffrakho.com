@@ -3,11 +3,13 @@
 namespace App\Custom;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 
 abstract class ApiController extends Controller
 {
+    protected $user;
     protected function successResponse(
         array|object|null $data,
         $message = null,

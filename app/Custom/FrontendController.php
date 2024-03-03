@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 
 abstract class FrontendController extends Controller
 {
+
     protected function loginRedirect()
     {
         if (isAdmin()) {

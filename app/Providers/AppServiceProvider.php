@@ -21,7 +21,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        date_default_timezone_set(config('app.timezone'));
+        Schema::defaultStringLength(191);
         Paginator::useBootstrapFive();
+
         $locale = !empty($_COOKIE[COOKIE_ACTIVE_LANG]) ? $_COOKIE[COOKIE_ACTIVE_LANG] : DEFAULT_LANG;
         app()->setLocale($locale);
         if (Schema::hasTable('settings')) {

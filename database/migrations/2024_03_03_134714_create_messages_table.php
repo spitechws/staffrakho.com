@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->text('message');
             $table->string('group');
-            $table->string('to')->comment('list of all user id in serialized format');
+            $table->text('to')->comment('list of all user id in serialized format');
             $table->timestamps();
         });
     }

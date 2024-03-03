@@ -27,8 +27,8 @@
                             <thead>
                                 <tr>
                                     <th width="2%">SN</th>
-                                    <th width="*">Message</th>
                                     <th width="30%">To</th>
+                                    <th width="*">Message</th>
                                     <th width="15%">Sent Date</th>
                                     <th width="5%">Action</th>
                                 </tr>
@@ -38,8 +38,8 @@
                                 @foreach ($aGrid as $item)
                                     <tr>
                                         <td>{{ $i++ }}</td>
-                                        <td>{{ $item->category->name }}</td>
-                                        <td>{{ $item->name }}</td>
+                                        <td>{{ $item->group }}</td>
+                                        <td>{{ $item->message }}</td>
                                         <td>
                                             <span class="badge badge-secondary">
                                                 {{ $item->created_at->diffForHumans() }}

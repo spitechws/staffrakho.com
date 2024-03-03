@@ -3,14 +3,22 @@
 namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
+use App\Models\Message;
 use Illuminate\Http\Request;
 
 class UserController extends ApiController
-{
+{ 
+
     public function user(Request $request)
     {
-        $user = $request->user();
+        $this->user = $request->user();
+        return $this->successResponse($this->user, 'User details');
+    }
 
-        return $this->successResponse($user, 'User details');
+    public function notifications(Request $request, Message $message)
+    {
+        $this->user = $request->user();
+        $data = $message->getUsersMessage($this->user->id);
+        return $this->successResponse($data, 'Notifications');
     }
 }
