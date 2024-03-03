@@ -15,14 +15,17 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/admins', [DashboardController::class, 'adminlist'])->name('dashboard.admin');
 
-    Route::prefix('category')->group(function () {
-        Route::get('/', [CategoryController::class, 'index'])->name('adminCategory');
-        Route::get('/create', [CategoryController::class, 'categoryCreate'])->name('adminCatCreate');
-        Route::post('/create', [CategoryController::class, 'categoryStore'])->name('adminCatStore');
-        Route::get('/toggle/{id}', [CategoryController::class, 'categoryToggle'])->name('adminCatToggle');
-        Route::get('/edit/{id}', [CategoryController::class, 'editCategory'])->name('adminEditCat');
-        Route::post('/edit/{id}', [CategoryController::class, 'updateCategory'])->name('adminCatUpdate');
-        Route::post('/delete/{id}', [CategoryController::class, 'destroyCategory'])->name('adminCatDelete');
+    Route::prefix('category')->controller(CategoryController::class)->group(function () {
+        Route::get('/', 'index')->name('adminCategory');
+        Route::get('/create', 'categoryCreate')->name('adminCatCreate');
+        Route::post('/create','categoryStore')->name('adminCatStore');
+        Route::get('/toggle/{id}', 'categoryToggle')->name('adminCatToggle');
+        Route::get('/edit/{id}', 'editCategory')->name('adminEditCat');
+        Route::post('/edit/{id}', 'updateCategory')->name('adminCatUpdate');
+        Route::post('/delete/{id}', 'destroyCategory')->name('adminCatDelete');
+        Route::get('/sub-category', 'subCategory')->name('adminSubCategory');
+        Route::get('/sub-category/manage/{id}', 'subCategoryManage')->name('adminSubCategoryCreate');
+        Route::post('/sub-category/manage/{id}', 'subCategoryManage')->name('adminSubCategoryStore');
     });
 
     Route::prefix('job')->group(function () {

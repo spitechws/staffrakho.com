@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Custom\AdminController;
 use App\Models\Category;
+use App\Models\SubCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -81,5 +82,33 @@ class CategoryController extends AdminController
         ]);
 
         return redirect(ROUTE_CATEGORY)->with('success', 'Category created Successfully!');
+    }
+
+    // Get all Category
+    public function subCategory()
+    {
+        $data['aGrid'] = SubCategory::latest()->get();
+        return view('admin.sub_category.index', $data);
+    }
+
+    // Category create
+    public function subCategoryManage(Request $request, $id = 0)
+    {
+        $model = SubCategory::with(['category'])->where(['id' => $id])->first();
+        $data['model'] = $model;
+        if ($request->method() == 'POST') {
+            $msg = 'Sub Category updated Successfully!';
+            if (empty($model->id)) {
+                $model = new SubCategory();
+                $msg = 'Sub Category created Successfully!';
+            }
+            $model->name = $request->name;
+            $model->slug = Str::slug($request->name);
+            $model->category_id = $request->category_id;
+            $model->save();
+            return redirect(ROUTE_CATEGORY)->with('success', $msg);
+        }
+        $data['title'] = 'Sub Category';
+        return view('admin.sub_category.create', $data);
     }
 }
