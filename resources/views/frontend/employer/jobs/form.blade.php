@@ -183,7 +183,7 @@
                                                 'class' => 'form-control form-select',
                                                 'onchange' => "getCity(this.value,'city_id')",
                                             ];
-                                            echo formDropdown('state_id', $aOptions, $value, $htmlOptions);
+                                            echo SPS\Form::select('state_id', $aOptions, $value, $htmlOptions);
                                         @endphp
                                     </div>
                                     <div class="col-md-6 col-12 mt-3">
@@ -198,7 +198,7 @@
                                             $htmlOptions = [
                                                 'class' => 'form-control form-select',
                                             ];
-                                            echo formDropdown('city_id', $aOptions, $value, $htmlOptions);
+                                            echo SPS\Form::select('city_id', $aOptions, $value, $htmlOptions);
                                         @endphp
                                     </div>
                                 </div>

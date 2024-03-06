@@ -60,6 +60,7 @@ class JobSeekerController extends Controller
             'transport_facility' => request('transport_facility'),
             'physically_fit' => request('physically_fit'),
             'gender' => request('gender'),
+            'profile_type' => request('profile_type'),
         ]);
 
         return redirect()->back()->with('success', 'Profile Info Updated Successfully.');

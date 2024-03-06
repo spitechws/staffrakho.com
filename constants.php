@@ -131,3 +131,9 @@ const JOB_TYPE = [
     'partime' => 'Part Time',
     'remote' => 'Work From Home',
 ];
+
+const PROFILE_TYPE=[
+    'skilled'=>'Skilled',
+    'un_skilled'=>'Unskilled',
+    'any'=>'Any',
+];

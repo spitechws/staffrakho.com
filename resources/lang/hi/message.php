@@ -302,5 +302,6 @@ return [
     'already_have_account'=>"Already have account?",
     'create_new_sub_category'=>'Create New Sub Category',
     'sub_category_name'=>'Sub Category Name',
-    'back'=>'Back'
+    'back'=>'Back',
+    'profile_type'=>'Profile Type',
 ];

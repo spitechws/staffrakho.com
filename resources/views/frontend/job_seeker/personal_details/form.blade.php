@@ -41,7 +41,8 @@
                     'onchange' => "getCity(this.value,'city_id')",
                     'validate' => 'Required',
                 ];
-                echo formDropdown('state_id', $aOptions, formValue($model, 'state_id'), $htmlOptions);
+                $value = SPS\Form::value('state_id', $model);
+                echo SPS\Form::select('state_id', $aOptions, $value, $htmlOptions);
             @endphp
         </div>
         <div class="col-md-6 col-12">
@@ -55,7 +56,8 @@
                     'class' => 'form-control form-select',
                     'validate' => 'Required',
                 ];
-                echo formDropdown('city_id', $aOptions, formValue($model, 'city_id'), $htmlOptions);
+                $value = SPS\Form::value('city_id', $model);
+                echo SPS\Form::select('city_id', $aOptions, $value, $htmlOptions);
             @endphp
         </div>
     </div>
@@ -85,7 +87,7 @@
             echo SPS\Form::input('skills', $value, ['validate' => 'Required']);
             echo SPS\Form::error($errors, 'skills');
         @endphp
-    </div>   
+    </div>
 
     <div class="row mb-3">
         <div class="col-md-6 col-12">
@@ -116,13 +118,28 @@
         </div>
     </div>
 
-    <div class="form-group">
-        {!! SPS\Form::label(__('message.disability'), 'disability') !!}
-        @php
-            $value = SPS\Form::value('disability', $model);
-            echo SPS\Form::input('disability', $value, ['validate' => 'Required']);
-            echo SPS\Form::error($errors, 'disability');
-        @endphp
+    <div class="row mb-3">
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.disability'), 'disability') !!}
+            @php
+                $value = SPS\Form::value('disability', $model);
+                echo SPS\Form::input('disability', $value, ['validate' => 'Required']);
+                echo SPS\Form::error($errors, 'disability');
+            @endphp
+        </div>
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.profile_type'), 'profile_type', true) !!}
+            @php
+                $value = SPS\Form::value('profile_type', $model);
+                $aOption = PROFILE_TYPE;
+                $extra = [
+                    'class' => 'form-control form-select',
+                    'validate' => 'Required',
+                ];
+                echo SPS\Form::select('profile_type', $aOption, $value, $extra);
+                echo SPS\Form::error($errors, 'profile_type');
+            @endphp
+        </div>
     </div>
 
     <div class="form-group">

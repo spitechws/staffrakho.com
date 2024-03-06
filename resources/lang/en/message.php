@@ -303,5 +303,6 @@ return [
     'recent_profiles'=>'Recent Profiles',
     'create_new_sub_category'=>'Create New Sub Category',
     'sub_category_name'=>'Sub Category Name',
-    'back'=>'Back'
+    'back'=>'Back',
+    'profile_type'=>'Profile Type',
 ];

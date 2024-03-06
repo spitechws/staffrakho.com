@@ -65,6 +65,10 @@
                 <td width="*">{{ $model->physically_fit ? PHYSICALLY_FIT[$model->physically_fit] : '' }}</td>
             </tr>
             <tr>
+                <th width="30%">{{ __('message.profile_type') }}</th>
+                <td width="*">{{ PROFILE_TYPE[$model->profile->profile_type] }}</td>
+            </tr>
+            <tr>
                 <th width="30%">{{ __('message.disability') }}</th>
                 <td width="*">{{ $model->disability }}</td>
             </tr>
