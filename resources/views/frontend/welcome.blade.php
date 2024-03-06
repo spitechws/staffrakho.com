@@ -10,7 +10,7 @@
 
     <style>
         body {
-            background-color: #659DBD;
+            background-color: whitesmoke;
         }
 
         .but1 {
@@ -42,6 +42,11 @@
             letter-spacing: 0.7px;
             border-radius: 15px 0px;
         }
+
+        .card{
+         box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+        }
+
 
         .card-title span {
             color: #28A745;
@@ -124,7 +129,7 @@
                 <div class="col-md-6">
                     <div class="card">
                         <div class="position-relative">
-                            <img src="{{ asset('external/images/employer2.png') }}" style="width: 100%; height: 270px;"
+                            <img src="{{ asset('external/images/employer2.jpg') }}" style="width: 100%; height: 280px;"
                                 class="card-img-top" alt="Image" />
                             <div class="btn-group-vertical position-absolute" style="top: 0; left: 0; padding: 10px">
                                 <a href="{{ url('/switch-role/employer?action=register') }}">
@@ -143,8 +148,8 @@
                             </div>
                         </div>
                         <div class="card-body">
-                            <h4 class="card-title text-center">I Need Staff For My Business
-                                <br />मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है
+                            <h4 class="card-title text-center">I Need Staff For My Business.
+                                <br /> <h5 class="text-center">मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है|</h5>
                             </h4>
                         </div>
                     </div>
@@ -152,8 +157,8 @@
                 <div class="col-md-6">
                     <div class="card">
                         <div class="position-relative">
-                            <img src="{{ asset('external/images/job_seeker2.png') }}" class="card-img-top"
-                                style="width: 100%; height: 270px;" alt="Image" />
+                            <img src="{{ asset('external/images/job2.jpg') }}" class="card-img-top"
+                                style="width: 100%; height: 280px;" alt="Image" />
                             <div class="btn-group-vertical position-absolute" style="top: 0; left: 0; padding: 10px">
                                 <a href="{{ url('/switch-role/seeker?action=register') }}">
                                     <button type="button" class="btn  but1"> {{ __('message.job_seeker') }}</button>
@@ -172,7 +177,7 @@
                                 <h4 class="card-title text-center">
                                     I'm Looking For A Job.
                                     <br>
-                                    मैं अपने लिए नौकरी ढूंढ रहा हूँ
+                                    <h5 class="text-center">मैं अपने लिए नौकरी ढूंढ रहा हूँ|</h5>
                                 </h4>
                             </div>
                         </div>
