@@ -7,7 +7,7 @@
         <div class="row align-items-center">
             <div class="col-12" data-aos="fade">
                 <h1>{{ __('message.find_employee') }}</h1>
-                @include('frontend.partials.job_filter')
+                @include('frontend.partials.employee_filter')
             </div>
         </div>
     </div>

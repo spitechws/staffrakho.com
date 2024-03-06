@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Company;
 use App\Models\Job;
 use App\Models\Post;
+use App\Models\Profile;
 use App\Models\Testimonial;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
@@ -65,11 +66,29 @@ class HomeController extends FrontendController
         }
         $data['jobs'] = Job::where($aWhere)->paginate(25);
         $data['categories'] = Category::has('jobs')->where('status', 1)->get();
-        if (isEmployer()) {
-            return view('frontend.search_employee', $data);
-        } else {
-            return view('frontend.search_jobs', $data);
+        return view('frontend.search_jobs', $data);
+    }
+
+    public function employeeSearch(Request $request)
+    {
+        $data = $this->commonData();
+        $profile_type = $request->get('profile_type');
+        $category_id = $request->get('category_id');
+        $city_id = $request->get('city_id');
+
+        $aWhere = [];
+        if (!empty($city_id)) {
+            $aWhere['city_id'] = $city_id;
         }
+        if (!empty($category_id)) {
+            $aWhere['category_id'] = $category_id;
+        }
+        if (!empty($profile_type)) {
+            $aWhere['profile_type'] = $profile_type;
+        }
+        $data['aProfile'] = Profile::where($aWhere)->paginate(25);
+        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+        return view('frontend.search_employee', $data);
     }
 
 
