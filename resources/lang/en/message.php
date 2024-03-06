@@ -305,4 +305,5 @@ return [
     'sub_category_name'=>'Sub Category Name',
     'back'=>'Back',
     'profile_type'=>'Profile Type',
+    'matching_profiles'=>'Matching Profiles',
 ];

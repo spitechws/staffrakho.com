@@ -19,6 +19,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/company/{id}/{company}', 'companyProfile')->name('companyProfile');
         Route::get('/companies', 'company')->name('company');
         Route::get('/search', 'search')->name('search');
+        Route::get('/employee-search', 'employeeSearch')->name('employee.search');
         Route::post('/applications/{id}', 'apply')->name('apply');
         Route::get('/jobs/search', 'searchJobs');
     });
