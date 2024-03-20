@@ -23,7 +23,11 @@
                 <h3 class="footer-heading mb-4 text-white">{{ __('message.categories') }}</h3>
                 <ul class="list-unstyled">
                     @php
-                        $categoryJobs = App\Models\Category::has('jobs')->limit(5)->where('status', 1)->orderBy('name', 'asc')->get();
+                        $categoryJobs = App\Models\Category::has('jobs')
+                            ->limit(5)
+                            ->where('status', 1)
+                            ->orderBy('name', 'asc')
+                            ->get();
                     @endphp
                     @foreach ($categoryJobs as $cat)
                         <li><a href="{{ route('category.index', [$cat->id, $cat->slug]) }}">
@@ -65,23 +69,7 @@
 </div>
 
 <!-- Common Modal always load its data using ajax call -->
-<div class="modal fade" id="commonModal" tabindex="-1" aria-labelledby="commonModalLabel" aria-hidden="true">
-
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="commonModalLabel">Modal Title</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-
-            </div>
-        </div>
-    </div>
-    </form>
-</div>
+@include('frontend.partials.modals')
 
 <script src="{{ asset('external/js/jquery-3.3.1.min.js') }}"></script>
 <script src="{{ asset('external/js/jquery-migrate-3.0.1.min.js') }}"></script>
@@ -103,6 +91,10 @@
 <script src="{{ asset('common/js/common.js') }}"></script>
 
 <script type="text/javascript">
+    function closeModal(modelId) {
+        $('#' + modelId).modal('hide');
+    }
+
     function submitForm(formId) {
         document.getElementById(formId).submit();
     }
@@ -135,6 +127,11 @@
 
 
     document.addEventListener('DOMContentLoaded', function() {
+        $('#adsModal').modal('show');
+        //playVideos();
+    });
+
+    function playVideos() {
         var mediaElements = document.querySelectorAll('video, audio'),
             total = mediaElements.length;
 
@@ -151,7 +148,7 @@
                 }
             });
         }
-    });
+    }
 </script>
 </body>
 
