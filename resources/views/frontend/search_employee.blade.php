@@ -19,28 +19,8 @@
                     <h2 class="mb-5 h3">{{ __('message.matching_profiles') }}</h2>
                     @if (!empty($aProfile))
                         <div class="jobs-wrap">
-                            @foreach ($aProfile as $job)
-                                <div class="company-logo blank-logo text-center text-md-left pl-3">
-                                    {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}
-                                </div>
-                                <div class="job-details h-100">
-                                    <div class="p-3 align-self-center">
-                                        <h3>{{ $job->title }}</h3>
-                                        <div class="d-block d-lg-flex">
-                                            <div class="mr-3"><span class="icon-suitcase mr-1"></span>
-                                                {{ Str::limit($job->position, 20) }}</div>
-                                            <div class="mr-3"><span class="icon-room mr-1"></span>
-                                                {{ Str::limit($job->address, 20) }}</div>
-                                            <div><span class="icon-inr mr-1"></span> {{ $job->salary }}</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="job-category align-self-center">
-                                    <div class="p-3">
-
-                                    </div>
-                                </div>
-                                </a>
+                            @foreach ($aProfile as $row)
+                                
                             @endforeach
                         </div>
                         @if ($aProfile->links())

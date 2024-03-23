@@ -2,12 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Base\TestimonialBase;
 
-class Testimonial extends Model
+class Testimonial extends TestimonialBase
 {
-    use HasFactory;
 
-    protected $guarded = [];
 }

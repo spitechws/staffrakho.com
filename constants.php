@@ -19,7 +19,7 @@ const SETTINGS = [
 ];
 
 
-
+const SHOW_ADS=false;
 const COOKIE_USER_ROLE = 'staffrakho_role';
 const COOKIE_ACTIVE_LANG = 'active_lang';
 

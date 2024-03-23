@@ -66,4 +66,13 @@ class User extends UserBase
         $model->jobExperience = JobExperience::where('user_id', $userId)->get();
         return $model;
     }
+
+    public function recentProfiles()
+    {
+        $aWhere = [
+            'user_type'=>'seeker',
+            'status'=>1,
+        ];
+        return self::with(['profile'])->latest()->limit(15)->where($aWhere)->get();
+    }
 }

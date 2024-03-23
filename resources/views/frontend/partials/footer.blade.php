@@ -92,10 +92,12 @@
 <script src="{{ asset('external/js/frontend.js') }}"></script>
 
 <script type="text/javascript">
-    document.addEventListener('DOMContentLoaded', function() {
-        $('#adsModal').modal('show');
-        //playVideos();
-    });
+    @if (SHOW_ADS)
+        document.addEventListener('DOMContentLoaded', function() {
+            $('#adsModal').modal('show');
+        });
+    @endif
 </script>
 </body>
+
 </html>
