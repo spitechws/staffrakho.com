@@ -71,8 +71,8 @@ class User extends UserBase
     public function recentProfiles()
     {
         $aWhere = [
-            'user_type'=>'seeker',
-            'status'=>1,
+            'user_type' => 'seeker',
+            'status' => 1,
         ];
         return self::with(['profile'])->latest()->limit(15)->where($aWhere)->get();
     }
@@ -81,10 +81,10 @@ class User extends UserBase
     {
         $profile_type = $request->get('profile_type');
         $category_id = $request->get('category_id');
-        $city_id = $request->get('city_id');        
+        $city_id = $request->get('city_id');
         $aWhere = [
-            'user_type'=>'seeker',
-            'status'=>1,
+            'user_type' => 'seeker',
+            'status' => 1,
         ];
         if (!empty($city_id)) {
             $aWhere['city_id'] = $city_id;
