@@ -4,7 +4,7 @@
     <div style="height:94px;"></div>
     <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
         <div class="container text-center">
-            <h1 class="mb-0" style="page-title">{{ __('message.employee_profile') }}</h1>
+            <h1 class="mb-0 page-title text-white">{{ __('message.employee_profile') }}</h1>
             <p class="mb-0 unit-6"><a href="/">{{ __('message.home') }}</a>
                 <span><span class="sep m-0"> ></span> {{ __('message.employee_profile') }}</span>
             </p>
@@ -28,17 +28,21 @@
                 <div class="card-body">
                     <table class="table table-bordered text-left">
                         <tr>
-                            <th width="20%">Name</th>
+                            <th width="20%">{{__('message.name')}}</th>
                             <td width="80%">{{ $model->name }}</td>
                         </tr>
-                        <tr>
-                            <th width="20%">Mobile</th>
-                            <td width="80%">{{ $model->mobile }}</td>
-                        </tr>
-                        <tr>
-                            <th width="20%">Email</th>
-                            <td width="80%">{{ $model->email }}</td>
-                        </tr>
+                        @if ($model->name)
+                            <tr>
+                                <th width="20%">{{__('message.mobile')}}</th>
+                                <td width="80%">{{ $model->mobile }}</td>
+                            </tr>
+                        @endif
+                        @if ($model->email)
+                            <tr>
+                                <th width="20%">{{__('message.email')}}</th>
+                                <td width="80%">{{ $model->email }}</td>
+                            </tr>
+                        @endif
                     </table>
                 </div>
             </div>
