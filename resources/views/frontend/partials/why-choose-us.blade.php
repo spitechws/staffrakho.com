@@ -13,7 +13,7 @@
                     vitae dolorum.</p>
                 <p><a href="#">{{ __('message.read_more') }} <span class="icon-arrow-right small"></span></a></p>
             </div>
-            <div class="text-center p-4 item" data-aos="fade">
+            <div class="text-center p-4 item">
                 <span class="flaticon-wrench display-3 mb-3 d-block text-primary"></span>
                 <h2 class="h4">{{ __('message.creative_jobs') }}</h2>
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati reprehenderit explicabo quos fugit
@@ -22,14 +22,14 @@
             </div>
         </div>
         <div class="d-block d-md-flex">
-            <div class="text-center p-4 item border-right" data-aos="fade">
+            <div class="text-center p-4 item border-right">
                 <span class="flaticon-stethoscope display-3 mb-3 d-block text-primary"></span>
                 <h2 class="h4">{{ __('message.healthcare') }}</h2>
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati reprehenderit explicabo quos fugit
                     vitae dolorum.</p>
                 <p><a href="#">{{ __('message.read_more') }}<span class="icon-arrow-right small"></span></a></p>
             </div>
-            <div class="text-center p-4 item" data-aos="fade">
+            <div class="text-center p-4 item">
                 <span class="flaticon-calculator display-3 mb-3 d-block text-primary"></span>
                 <h2 class="h4">{{ __('message.finance') }} &amp; {{ __('message.accounting') }}</h2>
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Obcaecati reprehenderit explicabo quos fugit
