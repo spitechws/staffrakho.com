@@ -1,13 +1,13 @@
 @foreach ($aProfile as $row)
     <div class="row rounded border">
         <div class="col-md-1">
-            {{ showImage($row->photo) }}
+            {{ showImage($row->user->photo) }}
         </div>
         <div class="col-md-8 pl-5">
-            <span class="bold">{{ $row->name }}</span>
+            <span class="bold">{{ $row->user->name }}</span>
         </div>
         <div class="col-md-1">
-            <a href="{{ route('employeeProfile', [$row->id]) }}"
+            <a href="{{ route('employeeProfile', [$row->user_id]) }}"
                 class="btn btn-primary">{{ __('message.view_profile') }}</a>
         </div>
     </div>
