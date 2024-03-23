@@ -19,7 +19,7 @@
                     <h2 class="mb-5 h3">{{ __('message.matching_profiles') }}</h2>
                     @if (!empty($aProfile))
                         <div class="jobs-wrap">
-                            @include('frontend.partials.employee-list', $aProfile)
+                            @include('frontend.partials.employee-list')
                         </div>
                         @if ($aProfile->links())
                             <div class="col-md-12 text-center mt-5">

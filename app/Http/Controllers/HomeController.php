@@ -31,10 +31,10 @@ class HomeController extends FrontendController
             return redirect()->to(RouteServiceProvider::ADMIN_HOME);
         } elseif (isEmployer()) {
             $data['aProfile'] = $user->employeeSearch($request, true);
-            return view('frontend.find-employee', $data);
+            return view('frontend.find_employee', $data);
         } else {
             $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
-            return view('frontend.find-jobs', $data);
+            return view('frontend.find_jobs', $data);
         }
     }
 
