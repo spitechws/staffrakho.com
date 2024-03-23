@@ -20,8 +20,16 @@
                 <h2 class="mb-5 h3">{{ __('message.recent_profiles') }}</h2>
                 <div class="rounded border jobs-wrap">
                     @foreach ($recentProfiles as $row)
-                        <div>
-                            {{ $row->name }}
+                        <div class="row">
+                            <div class="col-md-1">
+                                {{ showImage($row->photo) }}
+                            </div>
+                            <div class="col-md-8 pl-5">
+                                <span class="bold">{{ $row->name }}</span>
+                            </div>
+                            <div class="col-md-1">
+                                <a href="{{ route('employeeProfile', [$row->id]) }}" class="btn btn-primary">{{__('message.view_profile')}}</a>
+                            </div>
                         </div>
                     @endforeach
 

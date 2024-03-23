@@ -179,4 +179,11 @@ class HomeController extends FrontendController
             ->get();
         return response()->json($jobs);
     }
+
+    public function employeeProfile(User $user, $user_id)
+    {
+        $data = $this->commonData();
+        $data['model'] = $user->seekerDetails($user_id);
+        return view('frontend.employee_profile', $data);
+    }
 }

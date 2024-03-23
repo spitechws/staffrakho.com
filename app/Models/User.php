@@ -73,6 +73,7 @@ class User extends UserBase
             'user_type'=>'seeker',
             'status'=>1,
         ];
-        return self::with(['profile'])->latest()->limit(15)->where($aWhere)->get();
+        $model = self::with(['profile'])->latest()->limit(15)->where($aWhere)->get();
+        return $model;
     }
 }
