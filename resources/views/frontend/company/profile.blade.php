@@ -49,7 +49,7 @@
             @if (count($model->company->jobs) > 0)
                 <div class="row">
 
-                    <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
+                    <div class="col-md-12 mb-5 mb-md-0">
                         <div class="p-4 bg-white">
                             <h3 class="mb-5 h3">{{ __('message.jobs') }}</h3>
                             <div class="rounded border jobs-wrap">

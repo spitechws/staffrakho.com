@@ -98,7 +98,7 @@ class LoginController extends FrontendController
     }
 
 
-    public function showLoginForm()
+    public function showLoginForm(Request $request)
     {
         if (isEmployer()) {
             return redirect(RouteServiceProvider::EMPLOYER_HOME);
@@ -106,10 +106,10 @@ class LoginController extends FrontendController
             return redirect(RouteServiceProvider::JOB_SEEKER_HOME);
         } elseif (isAdmin()) {
             return redirect(RouteServiceProvider::ADMIN_HOME);
-        }else{
-            $data = $this->commonData();
+        } else {
+            $data = $this->commonData($request);
             return view('auth.login', $data);
-        }        
+        }
     }
 
     public function logout(Request $request)

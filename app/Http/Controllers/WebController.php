@@ -66,7 +66,7 @@ class WebController extends FrontendController
             return redirect(RouteServiceProvider::EMPLOYER_HOME);
         }
 
-        $data = $this->commonData();
+        $data = $this->commonData($request);
         if ($request->method() == "POST") {
             $request->validate([
                 'name' => 'required',
