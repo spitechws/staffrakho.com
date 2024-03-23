@@ -1,5 +1,5 @@
 @foreach ($aProfile as $row)
-    <div class="row rounded border">
+    <div class="row rounded border mb-3">
         <div class="col-md-1">
             {{ showImage($row->user->photo) }}
         </div>

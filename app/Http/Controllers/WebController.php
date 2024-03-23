@@ -149,7 +149,7 @@ class WebController extends FrontendController
             Auth::login($user, true);
             return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
         } catch (Exception $e) {
-            dd($e->getMessage());
+           dd($e->getMessage());
         }
     }
 }

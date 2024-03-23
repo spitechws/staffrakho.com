@@ -1,7 +1,7 @@
 <form id="search_form" action="{{ route('employee.search') }}">
-    <div class="row mb-3">
-
+    <div class="row mb-3 rounded border">
         <div class="col-md-3 col-12 mb-3">
+            {!! SPS\Form::label(__('message.profile_type'), 'profile_type') !!}
             @php
                 $value = SPS\Form::value('profile_type');
                 $aOption = PROFILE_TYPE;
@@ -13,6 +13,7 @@
             @endphp
         </div>
         <div class="col-md-3 col-12 mb-3">
+            {!! SPS\Form::label(__('message.job_category'), 'category_id') !!}
             @php
                 $value = SPS\Form::value('category_id');
                 $aOption = ['' => 'All Category'];
@@ -27,9 +28,10 @@
             @endphp
         </div>
         <div class="col-md-3 col-12 mb-3">
+            {!! SPS\Form::label(__('message.city'), 'city_id') !!}
             @php
                 $value = SPS\Form::value('city_id');
-                $aOption = ['' => 'All Location'];
+                $aOption = ['' => 'All City'];
                 foreach ($citiesWithJobs as $item) {
                     $aOption[$item->id] = $item->city_name;
                 }

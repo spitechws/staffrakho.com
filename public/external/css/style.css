@@ -1295,7 +1295,7 @@ a:hover {
 
 .site-blocks-cover,
 .site-blocks-cover > .container > .row {
-    min-height: 600px;
+    min-height: 400px;
     height: calc(80vh);
 }
 .site-navbar-wrap {
