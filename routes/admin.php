@@ -74,13 +74,11 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
         Route::get('/{id}/{slug}', [PostController::class, 'readPost'])->name('adminPostRead');
     });
 
-    Route::prefix('testimonial')->group(function () {
-        Route::get('/', [TestimonialController::class, 'index'])->name('adminTestimonials');
-        Route::get('/create', [TestimonialController::class, 'testimonialCreate'])->name('adminTestimonial');
-        Route::post('/create', [TestimonialController::class, 'testimoniStore'])->name('adminTestimoniStore');
-        Route::get(ROUTE_TOGGLE, [TestimonialController::class, 'testimoniToggle'])->name('adminTestiToggle');
-        Route::get(ROUTE_EDIT, [TestimonialController::class, 'editTestimoni'])->name('adminTestiEdit');
-        Route::post(ROUTE_EDIT, [TestimonialController::class, 'updateTestimoni'])->name('adminTestiUpdate');
+    Route::prefix('testimonial')->controller(TestimonialController::class)->group(function () {
+        Route::get('/', 'index')->name('adminTestimonials');
+        Route::get('/manage/{id}', 'manage')->name('testimonial.manage');
+        Route::post('/manage/{id}','manage')->name('testimonial.store');
+        Route::get(ROUTE_TOGGLE, 'testimoniToggle')->name('adminTestiToggle');
         Route::post(ROUTE_DELETE, [TestimonialController::class, 'destroyTestimoni'])->name('adminTestiDelete');
     });
 });

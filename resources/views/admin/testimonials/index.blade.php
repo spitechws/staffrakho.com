@@ -14,7 +14,7 @@
             </ol>
         </nav>
         <div class="create-item">
-            <a href={{ route('adminTestimonial') }} class="theme-primary-btn btn btn-primary"><i
+            <a href={{ route('testimonial.manage', [0]) }} class="theme-primary-btn btn btn-primary"><i
                     class="material-icons">add</i>&nbsp;{{ __('message.create_new_testimonial') }}</a>
 
 
@@ -32,30 +32,23 @@
                         <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>{{ __('message.sl') }}</th>
-
-                                    <th>{{ __('message.author_name') }}</th>
-                                    <th>{{ __('message.author_profession') }}</th>
-                                    <th>{{ __('message.author_Info') }}</th>
-                                    <th>{{ __('message.created_date') }}</th>
-                                    <th>{{ __('message.status') }}</th>
-
-                                    <th>{{ __('message.action') }}</th>
+                                    <th>SN</th>
+                                    <th>User Details</th>
+                                    <th>User Type</th>
+                                    <th>Created At</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-
-
                                 <?php $i = 0; ?>
                                 @foreach ($testimonials as $testimonial)
                                     <?php $i++; ?>
-
-
                                     <tr>
                                         <td>{{ $i }}</td>
 
-                                        <td>{{ $testimonial->name }}</td>
-                                        <td>{{ $testimonial->profession }}</td>
+                                        <td>{{ $testimonial->user->name }}-{{ $testimonial->user->email }}</td>
+                                        <td>{{ $testimonial->user->user_type }}</td>
                                         <td>{{ Str::limit($testimonial->content, 50) }}</td>
                                         <td>
 
@@ -76,7 +69,7 @@
 
                                         <td style="width: 18%">
                                             <a class="btn btn-sm btn-info"
-                                                href="{{ route('adminTestiUpdate', [$testimonial->id]) }}"><i
+                                                href="{{ route('testimonial.manage', [$testimonial->id]) }}"><i
                                                     class="material-icons">{{ __('message.edit') }}</i></a>
 
 

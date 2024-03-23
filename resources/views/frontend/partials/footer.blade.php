@@ -23,7 +23,11 @@
                 <h3 class="footer-heading mb-4 text-white">{{ __('message.categories') }}</h3>
                 <ul class="list-unstyled">
                     @php
-                        $categoryJobs = App\Models\Category::has('jobs')->limit(5)->where('status', 1)->orderBy('name', 'asc')->get();
+                        $categoryJobs = App\Models\Category::has('jobs')
+                            ->limit(5)
+                            ->where('status', 1)
+                            ->orderBy('name', 'asc')
+                            ->get();
                     @endphp
                     @foreach ($categoryJobs as $cat)
                         <li><a href="{{ route('category.index', [$cat->id, $cat->slug]) }}">
@@ -65,23 +69,7 @@
 </div>
 
 <!-- Common Modal always load its data using ajax call -->
-<div class="modal fade" id="commonModal" tabindex="-1" aria-labelledby="commonModalLabel" aria-hidden="true">
-
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="commonModalLabel">Modal Title</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-
-            </div>
-        </div>
-    </div>
-    </form>
-</div>
+@include('frontend.partials.modals')
 
 <script src="{{ asset('external/js/jquery-3.3.1.min.js') }}"></script>
 <script src="{{ asset('external/js/jquery-migrate-3.0.1.min.js') }}"></script>
@@ -101,57 +89,14 @@
 </script>
 <script src="{{ asset('common/js/validations.js') }}"></script>
 <script src="{{ asset('common/js/common.js') }}"></script>
+<script src="{{ asset('external/js/frontend.js') }}"></script>
 
 <script type="text/javascript">
-    function submitForm(formId) {
-        document.getElementById(formId).submit();
-    }
-
-    function loadCommonModal(ajaxUrl, modalTitle) {
-        var modelId = '#commonModal';
-        $.ajax({
-            url: ajaxUrl,
-            type: 'GET',
-            success: function(response) {
-                $(modelId + ' .modal-title').html(modalTitle);
-                $(modelId + ' .modal-body').html(response);
-
-                // Remove previous modal instance if exists
-                $(modelId).data('bs.modal', null);
-
-                // Create new modal instance
-                // Create new modal instance with options
-                var myModal = new bootstrap.Modal($(modelId)[0], {
-                    keyboard: true,
-                    focus: true,
-                    backdrop: 'static'
-                });
-
-                // Show the modal
-                myModal.show();
-            }
+    @if (SHOW_ADS)
+        document.addEventListener('DOMContentLoaded', function() {
+            $('#adsModal').modal('show');
         });
-    }
-
-
-    document.addEventListener('DOMContentLoaded', function() {
-        var mediaElements = document.querySelectorAll('video, audio'),
-            total = mediaElements.length;
-
-        for (var i = 0; i < total; i++) {
-            new MediaElementPlayer(mediaElements[i], {
-                pluginPath: 'https://cdn.jsdelivr.net/npm/mediaelement@4.2.7/build/',
-                shimScriptAccess: 'always',
-                success: function() {
-                    var target = document.body.querySelectorAll('.player'),
-                        targetTotal = target.length;
-                    for (var j = 0; j < targetTotal; j++) {
-                        target[j].style.visibility = 'visible';
-                    }
-                }
-            });
-        }
-    });
+    @endif
 </script>
 </body>
 
