@@ -17,30 +17,32 @@
                 <div class="card-header">
                     <div class="row">
                         <div class="col-md-6 col-12">
-                            {{ showImage($model->avatar, ['class' => 'profile-photo']) }}
+                            {{ showImage($model->user->photo, ['class' => 'profile-photo']) }}
                         </div>
                         <div class="col-md-6 col-12 text-end">
-                            <a href="{{ download($model->profile->resume) }}" class="btn btn-primary">
-                                <span class="fa fa-download"></span>{{ __('message.resume_download') }}</a>
+                            @if ($model->profile && $model->resume)
+                                <a href="{{ download($model->resume) }}" class="btn btn-primary">
+                                    <span class="fa fa-download"></span>{{ __('message.resume_download') }}</a>
+                            @endif
                         </div>
                     </div>
                 </div>
                 <div class="card-body">
                     <table class="table table-bordered text-left">
                         <tr>
-                            <th width="20%">{{__('message.name')}}</th>
-                            <td width="80%">{{ $model->name }}</td>
+                            <th width="20%">{{ __('message.name') }}</th>
+                            <td width="80%">{{ $model->user->name }}</td>
                         </tr>
                         @if ($model->name)
                             <tr>
-                                <th width="20%">{{__('message.mobile')}}</th>
-                                <td width="80%">{{ $model->mobile }}</td>
+                                <th width="20%">{{ __('message.mobile') }}</th>
+                                <td width="80%">{{ $model->user->mobile }}</td>
                             </tr>
                         @endif
                         @if ($model->email)
                             <tr>
-                                <th width="20%">{{__('message.email')}}</th>
-                                <td width="80%">{{ $model->email }}</td>
+                                <th width="20%">{{ __('message.email') }}</th>
+                                <td width="80%">{{ $model->user->email }}</td>
                             </tr>
                         @endif
                     </table>

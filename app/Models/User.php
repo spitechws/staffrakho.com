@@ -67,34 +67,27 @@ class User extends UserBase
         $model->jobExperience = JobExperience::where('user_id', $userId)->get();
         return $model;
     }
+   
 
-    public function recentProfiles()
+    public function employeeSearch(Request $request, $isRecent = false)
     {
-        $aWhere = [
-            'user_type' => 'seeker',
-            'status' => 1,
-        ];
-        return self::with(['profile'])->latest()->limit(15)->where($aWhere)->get();
-    }
-
-    public function employeeSearch(Request $request)
-    {
-        $profile_type = $request->get('profile_type');
-        $category_id = $request->get('category_id');
-        $city_id = $request->get('city_id');
-        $aWhere = [
-            'user_type' => 'seeker',
-            'status' => 1,
-        ];
-        if (!empty($city_id)) {
-            $aWhere['city_id'] = $city_id;
+        if ($isRecent) {
+            return Profile::latest()->limit(15);
+        } else {
+            $profile_type = $request->get('profile_type');
+            $category_id = $request->get('category_id');
+            $city_id = $request->get('city_id');
+            $aWhere = [];
+            if (!empty($city_id)) {
+                $aWhere['city_id'] = $city_id;
+            }
+            if (!empty($category_id)) {
+                $aWhere['category_id'] = $category_id;
+            }
+            if (!empty($profile_type)) {
+                $aWhere['profile_type'] = $profile_type;
+            }
+            return Profile::where($aWhere)->paginate(15);
         }
-        if (!empty($category_id)) {
-            $aWhere['category_id'] = $category_id;
-        }
-        if (!empty($profile_type)) {
-            $aWhere['profile_type'] = $profile_type;
-        }
-        return self::with(['profile'])->where($aWhere)->paginate(15);
     }
 }

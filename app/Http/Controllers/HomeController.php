@@ -30,7 +30,7 @@ class HomeController extends FrontendController
         if (isAdmin()) {
             return redirect()->to(RouteServiceProvider::ADMIN_HOME);
         } elseif (isEmployer()) {
-            $data['aProfile'] = $user->recentProfiles();
+            $data['aProfile'] = $user->employeeSearch($request, true);
             return view('frontend.find-employee', $data);
         } else {
             $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
@@ -166,10 +166,14 @@ class HomeController extends FrontendController
         return response()->json($jobs);
     }
 
-    public function employeeProfile(User $user, $user_id)
+    public function employeeProfile(Request $request, $user_id)
     {
+        $model = Profile::where(['user_id' => $user_id])->first();
+        if (empty($model->id)) {
+            return redirect()->route('employee.search')->with('error', 'Profile not exist');
+        }
         $data = $this->commonData();
-        $data['model'] = $user->seekerDetails($user_id);
+        $data['model'] = $model;
         return view('frontend.employee_profile', $data);
     }
 }

@@ -14,10 +14,10 @@
                 </tr>
             @endif
             @if (!empty($model->email))
-            <tr>
-                <th width="30%">{{ __('message.email') }}</th>
-                <td width="*">{{ SPS\Form::value('email', $model) }}</td>
-            </tr>
+                <tr>
+                    <th width="30%">{{ __('message.email') }}</th>
+                    <td width="*">{{ SPS\Form::value('email', $model) }}</td>
+                </tr>
             @endif
             <tr>
                 <th width="30%">{{ __('message.name') }}</th>
@@ -64,10 +64,13 @@
                 <th width="30%">{{ __('message.physically_fit') }}</th>
                 <td width="*">{{ $model->physically_fit ? PHYSICALLY_FIT[$model->physically_fit] : '' }}</td>
             </tr>
-            <tr>
-                <th width="30%">{{ __('message.profile_type') }}</th>
-                <td width="*">{{ PROFILE_TYPE[$model->profile->profile_type] }}</td>
-            </tr>
+            @if (isset($model->profile->profile_type))
+                <tr>
+                    <th width="30%">{{ __('message.profile_type') }}</th>
+                    <td width="*">{{ PROFILE_TYPE[$model->profile->profile_type] }}</td>
+                </tr>
+            @endif
+
             <tr>
                 <th width="30%">{{ __('message.disability') }}</th>
                 <td width="*">{{ $model->disability }}</td>
