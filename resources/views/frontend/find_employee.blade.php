@@ -1,11 +1,10 @@
 @include('frontend/partials.head')
 @include('frontend/partials.nav')
 
-<div id="app" class="site-blocks-cover overlay" style="background-image: url('external/images/hero_1.jpg');"
-   data-stellar-background-ratio="0.5">
+<div class="site-blocks-cover overlay" style="background-image: url('{{asset('external/images/hero_1.jpg')}}');">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-12">
+            <div class="col-12 home-filter">
                 <h1>{{ __('message.find_employee') }}</h1>
                 @include('frontend.partials.employee_filter')
             </div>

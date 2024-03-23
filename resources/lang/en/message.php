@@ -310,5 +310,7 @@ return [
     'view_profile' => 'View Profile',
     'employee_profile' => 'Employee Profile',
     'resume_download' => 'Resume Download',
-    'no_candidate_found' => 'No Candidate Found'
+    'no_candidate_found' => 'No Candidate Found',
+    'jobs_by' => 'Jobs By',
+    'recommended_jobs'=>'Recommended Jobs',
 ];
