@@ -95,6 +95,6 @@ class User extends UserBase
         if (!empty($profile_type)) {
             $aWhere['profile_type'] = $profile_type;
         }
-        return self::with(['profile'])->latest()->limit(15)->where($aWhere)->get();
+        return self::with(['profile'])->where($aWhere)->paginate(15);
     }
 }

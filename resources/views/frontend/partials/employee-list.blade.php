@@ -1,4 +1,4 @@
-@foreach ($aProfiles as $row)
+@foreach ($aProfile as $row)
     <div class="row rounded border">
         <div class="col-md-1">
             {{ showImage($row->photo) }}
