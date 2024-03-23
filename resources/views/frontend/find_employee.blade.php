@@ -2,10 +2,10 @@
 @include('frontend/partials.nav')
 
 <div id="app" class="site-blocks-cover overlay" style="background-image: url('external/images/hero_1.jpg');"
-    data-aos="fade" data-stellar-background-ratio="0.5">
+   data-stellar-background-ratio="0.5">
     <div class="container">
         <div class="row align-items-center">
-            <div class="col-12" data-aos="fade">
+            <div class="col-12">
                 <h1>{{ __('message.find_employee') }}</h1>
                 @include('frontend.partials.employee_filter')
             </div>
@@ -16,12 +16,13 @@
 <div class="site-section">
     <div class="container">
         <div class="row">
-            <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-12 mb-md-0">
                 <h2 class="mb-5 h3">{{ __('message.recent_profiles') }}</h2>
                 @include('frontend.partials.employee-list')
                 <div class="col-md-12 text-center mt-5">
-                    <a href="{{ route('employee.search') }}" class="btn btn-primary rounded py-3 px-5"><span
-                            class="icon-plus-circle"></span>{{ __('message.show_more_profiles') }}</a>
+                    <a href="{{ route('employee.search') }}" class="btn btn-primary rounded py-3 px-5">
+                        <span class="icon-plus-circle"></span>{{ __('message.show_more_profiles') }}
+                    </a>
                 </div>
             </div>
         </div>

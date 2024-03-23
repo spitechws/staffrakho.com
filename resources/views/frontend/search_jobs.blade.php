@@ -16,10 +16,9 @@
         <div class="container">
             @include('frontend.partials.job_filter')
             <div class="row">
-                <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-md-12 mb-5 mb-md-0">
                     <h2 class="mb-5 h3">{{ __('message.recent_jobs') }}</h2>
                     <div class="jobs-wrap">
-
 
                         @foreach ($jobs as $job)
                             <a href="{{ route('job.show', [$job->slug]) }}"

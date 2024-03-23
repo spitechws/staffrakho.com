@@ -53,16 +53,11 @@
                                 <img src="external/images/img_1.jpg" alt="" class="img-fluid img-thumbnail">
                             @endif
                         </div>
-
-
-
                         <p>{{ $post->description }}</p>
-
-
                     </div>
                 </div>
 
-                <div class="col-md-4 block-16" data-aos="fade-left" data-aos-delay="200">
+                <div class="col-md-4 block-16">
                     <div class="d-flex mb-0">
                         <h2 class="mb-5 h3 mb-0">{{ __('message.featured_jobs') }}</h2>
                         <div class="ml-auto mt-1"><a href="#" class="owl-custom-prev">{{ __('message.prev') }}</a> /
@@ -71,8 +66,6 @@
                     </div>
 
                     <div class="nonloop-block-16 owl-carousel">
-
-
                         @foreach ($featured as $feature)
                             <div class="border rounded p-4 bg-white">
                                 <h2 class="h5"><a

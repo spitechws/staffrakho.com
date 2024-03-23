@@ -7,7 +7,7 @@
 <div class="site-section bg-light">
     <div class="container">
         <div class="row">
-            <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
+            <div class="col-md-12 mb-5 mb-md-0">
                 <h2 class="mb-5 h3">{{ __('message.recent_jobs') }}</h2>
                 <div class="rounded border jobs-wrap">
                     @foreach ($jobs as $job)
@@ -62,7 +62,6 @@
 
 @include('frontend/partials.testimonial')
 
-
 <div class="site-blocks-cover overlay inner-page" style="background-image: url('external/images/hero_1.jpg');"
     data-aos="fade" data-stellar-background-ratio="0.5">
     <div class="container">
@@ -78,6 +77,7 @@
         </div>
     </div>
 </div>
+
 @include('frontend/partials/why-choose-us')
 @include('frontend/partials/blog')
 @include('frontend/partials/footer')

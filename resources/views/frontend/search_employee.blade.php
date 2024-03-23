@@ -15,7 +15,7 @@
         <div class="container">
             @include('frontend.partials.employee_filter')
             <div class="row">
-                <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
+                <div class="col-md-12 mb-5 mb-md-0">
                     <h2 class="mb-5 h3">{{ __('message.matching_profiles') }}</h2>
                     @if (!empty($aProfile))
                         <div class="jobs-wrap">
