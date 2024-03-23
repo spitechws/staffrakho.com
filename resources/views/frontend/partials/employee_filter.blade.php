@@ -16,22 +16,35 @@
             {!! SPS\Form::label(__('message.job_category'), 'category_id') !!}
             @php
                 $value = SPS\Form::value('category_id');
-                $aOption = ['' => 'All Category'];
+                $aOption = ['' => '-All-'];
                 foreach ($categories as $item) {
                     $aOption[$item->id] = $item->name;
                 }
                 $extra = [
-                    'class' => 'form-control form-select',
                     'onchange' => "formSubmit('search_form')",
                 ];
                 echo SPS\Form::select('category_id', $aOption, $value, $extra);
             @endphp
         </div>
         <div class="col-md-3 col-12 mb-3">
+            {!! SPS\Form::label(__('message.job_sub_category'), 'sub_category_id') !!}
+            @php
+                $value = SPS\Form::value('sub_category_id');
+                $aOption = ['' => '-All-'];
+                foreach ($aSubCategory as $item) {
+                    $aOption[$item->id] = $item->name;
+                }
+                $extra = [
+                    'onchange' => "formSubmit('search_form')",
+                ];
+                echo SPS\Form::select('sub_category_id', $aOption, $value, $extra);
+            @endphp
+        </div>
+        <div class="col-md-3 col-12 mb-3">
             {!! SPS\Form::label(__('message.city'), 'city_id') !!}
             @php
                 $value = SPS\Form::value('city_id');
-                $aOption = ['' => 'All City'];
+                $aOption = ['' => '-All-'];
                 foreach ($citiesWithJobs as $item) {
                     $aOption[$item->id] = $item->city_name;
                 }

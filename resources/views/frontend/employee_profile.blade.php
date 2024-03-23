@@ -33,16 +33,25 @@
                             <th width="20%">{{ __('message.name') }}</th>
                             <td width="80%">{{ $model->user->name }}</td>
                         </tr>
-                        @if ($model->name)
+                        @if (isset($model->user->mobile))
                             <tr>
                                 <th width="20%">{{ __('message.mobile') }}</th>
                                 <td width="80%">{{ $model->user->mobile }}</td>
                             </tr>
                         @endif
-                        @if ($model->email)
+                        @if (isset($model->user->email))
                             <tr>
                                 <th width="20%">{{ __('message.email') }}</th>
                                 <td width="80%">{{ $model->user->email }}</td>
+                            </tr>
+                        @endif
+                        @if (isset($model->city_id))
+                            <tr>
+                                <th width="20%">{{ __('message.address') }}</th>
+                                <td width="80%">
+                                    {{ $model->address }},{{ __('message.zip') }}-{{ $model->zip }}<br />
+                                    {{ $model->city->city_name }},{{ $model->city->state->state_name }}
+                                </td>
                             </tr>
                         @endif
                     </table>

@@ -20,9 +20,9 @@ class User extends UserBase
         return $count;
     }
 
-    public function employerDetails()
+    public function employerDetails($aWhere)
     {
-        $model = self::where(['id' => Auth::user()->id])->first();
+        $model = self::where($aWhere)->first();
         if (!empty($model->company->id)) {
             $model->address = $model->company->address;
             $model->cname = $model->company->cname;

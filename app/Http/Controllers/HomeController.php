@@ -22,11 +22,10 @@ class HomeController extends FrontendController
      */
     public function index(Request $request, User $user)
     {
-        $data = $this->commonData();
+        $data = $this->commonData($request);
 
         $data['posts'] = Post::where('status', 1)->get();
         $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
-
         if (isAdmin()) {
             return redirect()->to(RouteServiceProvider::ADMIN_HOME);
         } elseif (isEmployer()) {
@@ -43,7 +42,7 @@ class HomeController extends FrontendController
      */
     public function search(Request $request)
     {
-        $data = $this->commonData();
+        $data = $this->commonData($request);
         $keyword = $request->get('keyword');
         $skill = $request->get('skill');
         $category_id = $request->get('category_id');
@@ -72,7 +71,7 @@ class HomeController extends FrontendController
 
     public function employeeSearch(Request $request, User $user)
     {
-        $data = $this->commonData();
+        $data = $this->commonData($request);
         $data['aProfile'] = $user->employeeSearch($request);
         $data['categories'] = Category::has('jobs')->where('status', 1)->get();
         return view('frontend.search_employee', $data);
@@ -82,19 +81,19 @@ class HomeController extends FrontendController
     /**
      * Display a listing of the resource.
      */
-    public function companyProfile(User $user, $id)
+    public function companyProfile(Request $request, User $user, $id)
     {
-        $data = $this->commonData();
-        $data['model'] = $user->employerDetails();
+        $data = $this->commonData($request);
+        $data['model'] = $user->employerDetails(['id' => $id]);
         return view('frontend.company.profile', $data);
     }
 
     /**
      * Compnay metod
      */
-    public function company()
+    public function company(Request $request)
     {
-        $data = $this->commonData();
+        $data = $this->commonData($request);
         $data['companies'] = Company::latest()->paginate(12);
         return view('frontend.company.company', $data);
     }
@@ -102,9 +101,9 @@ class HomeController extends FrontendController
     /**
      * Display the specified resource.
      */
-    public function show($job_slug)
+    public function show(Request $request,$job_slug)
     {
-        $data = $this->commonData();
+        $data = $this->commonData($request);
         $data['job'] = Job::where(['slug' => $job_slug])->first();
         $data['jobRecommendation'] = $this->jobRecommendation($data['job']);
         return view('frontend.jobs.show', $data);
@@ -172,7 +171,7 @@ class HomeController extends FrontendController
         if (empty($model->id)) {
             return redirect()->route('employee.search')->with('error', 'Profile not exist');
         }
-        $data = $this->commonData();
+        $data = $this->commonData($request);
         $data['model'] = $model;
         return view('frontend.employee_profile', $data);
     }
