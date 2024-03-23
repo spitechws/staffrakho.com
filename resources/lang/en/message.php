@@ -309,4 +309,5 @@ return [
     'show_more_profiles' => 'Show More Profiles',
     'view_profile' => 'View Profile',
     'employee_profile' => 'Employee Profile',
+    'resume_download' => 'Resume Download'
 ];

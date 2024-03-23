@@ -13,11 +13,19 @@
 
     <div class="site-section bg-light">
         <div class="container">
-            <div class="row">
-                <div class="col-md-12 text-center mb-3">
-                    {{ showImage($model->avatar, ['class' => 'profile-photo']) }}
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-md-6 col-12">
+                            {{ showImage($model->avatar, ['class' => 'profile-photo']) }}
+                        </div>
+                        <div class="col-md-6 col-12 text-end">
+                            <a href="{{ download($model->profile->resume) }}" class="btn btn-primary">
+                                <span class="fa fa-download"></span>{{ __('message.resume_download') }}</a>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-md-12 text-center mb-3">
+                <div class="card-body">
                     <table class="table table-bordered text-left">
                         <tr>
                             <th width="20%">Name</th>
