@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Custom\FrontendController;
 use Illuminate\Foundation\Auth\SendsPasswordResetEmails;
+use Illuminate\Http\Request;
 
 class ForgotPasswordController extends FrontendController
 {
@@ -19,9 +20,9 @@ class ForgotPasswordController extends FrontendController
     */
 
     use SendsPasswordResetEmails;
-    public function showLinkRequestForm()
+    public function showLinkRequestForm(Request $request)
     {
-        $data = $this->commonData();
+        $data = $this->commonData($request);
         return view('auth.passwords.email', $data);
     }
 }
