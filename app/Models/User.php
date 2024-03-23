@@ -22,26 +22,7 @@ class User extends UserBase
 
     public function employerDetails($aWhere)
     {
-        $model = self::where($aWhere)->first();
-        if (!empty($model->company->id)) {
-            $model->address = $model->company->address;
-            $model->cname = $model->company->cname;
-            $model->slug = $model->company->slug;
-            $model->description = $model->company->description;
-            $model->banner = $model->company->banner;
-            $model->logo = $model->company->logo;
-            $model->contact_no = $model->company->contact_no;
-            $model->business_type = $model->company->business_type;
-            $model->city_id = $model->company->city_id;
-            $model->state_id = $model->company->state_id;
-            $model->photo1 = $model->company->photo1;
-            $model->photo2 = $model->company->photo2;
-            $model->photo3 = $model->company->photo3;
-            $model->photo4 = $model->company->photo4;
-            $model->photo5 = $model->company->photo5;
-            $model->photo6 = $model->company->photo6;
-        }
-        return $model;
+        return Company::where($aWhere)->first();
     }
 
     public function seekerDetails($userId)

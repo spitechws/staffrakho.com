@@ -313,4 +313,5 @@ return [
     'no_candidate_found' => 'No Candidate Found',
     'jobs_by' => 'Jobs By',
     'recommended_jobs'=>'Recommended Jobs',
+    'matched_jobs'=>'Matched Jobs',
 ];
