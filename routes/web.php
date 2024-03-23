@@ -22,6 +22,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/employee-search', 'employeeSearch')->name('employee.search');
         Route::post('/applications/{id}', 'apply')->name('apply');
         Route::get('/jobs/search', 'searchJobs');
+        Route::get('/employee/profile/{user_d}', 'employeeProfile')->name('employeeProfile');
+        
     });
 
 

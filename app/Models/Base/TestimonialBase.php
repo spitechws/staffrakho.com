@@ -2,8 +2,6 @@
 
 namespace App\Models\Base;
 
-use App\Models\City;
-use App\Models\State;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;

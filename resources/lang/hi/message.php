@@ -305,4 +305,8 @@ return [
     'back'=>'Back',
     'profile_type'=>'Profile Type',
     'matching_profiles'=>'Matching Profiles',
+    'show_more_profiles' => 'Show More Profiles',
+    'view_profile' => 'View Profile',
+    'employee_profile' => 'Employee Profile',
+    'resume_download' => 'Resume Download'
 ];
