@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Base\UserBase;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use stdClass;
 
@@ -73,7 +74,27 @@ class User extends UserBase
             'user_type'=>'seeker',
             'status'=>1,
         ];
-        $model = self::with(['profile'])->latest()->limit(15)->where($aWhere)->get();
-        return $model;
+        return self::with(['profile'])->latest()->limit(15)->where($aWhere)->get();
+    }
+
+    public function employeeSearch(Request $request)
+    {
+        $profile_type = $request->get('profile_type');
+        $category_id = $request->get('category_id');
+        $city_id = $request->get('city_id');        
+        $aWhere = [
+            'user_type'=>'seeker',
+            'status'=>1,
+        ];
+        if (!empty($city_id)) {
+            $aWhere['city_id'] = $city_id;
+        }
+        if (!empty($category_id)) {
+            $aWhere['category_id'] = $category_id;
+        }
+        if (!empty($profile_type)) {
+            $aWhere['profile_type'] = $profile_type;
+        }
+        return self::with(['profile'])->latest()->limit(15)->where($aWhere)->get();
     }
 }

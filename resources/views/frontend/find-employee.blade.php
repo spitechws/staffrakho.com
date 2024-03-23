@@ -18,22 +18,7 @@
         <div class="row">
             <div class="col-md-12 mb-5 mb-md-0" data-aos="fade-up" data-aos-delay="100">
                 <h2 class="mb-5 h3">{{ __('message.recent_profiles') }}</h2>
-                <div class="rounded border jobs-wrap">
-                    @foreach ($recentProfiles as $row)
-                        <div class="row">
-                            <div class="col-md-1">
-                                {{ showImage($row->photo) }}
-                            </div>
-                            <div class="col-md-8 pl-5">
-                                <span class="bold">{{ $row->name }}</span>
-                            </div>
-                            <div class="col-md-1">
-                                <a href="{{ route('employeeProfile', [$row->id]) }}" class="btn btn-primary">{{__('message.view_profile')}}</a>
-                            </div>
-                        </div>
-                    @endforeach
-
-                </div>
+                @include('frontend.partials.employee-list', $aProfile)
                 <div class="col-md-12 text-center mt-5">
                     <a href="{{ route('employee.search') }}" class="btn btn-primary rounded py-3 px-5"><span
                             class="icon-plus-circle"></span>{{ __('message.show_more_profiles') }}</a>

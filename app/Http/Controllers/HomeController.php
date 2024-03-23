@@ -20,17 +20,17 @@ class HomeController extends FrontendController
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request,User $user)
+    public function index(Request $request, User $user)
     {
         $data = $this->commonData();
-       
+
         $data['posts'] = Post::where('status', 1)->get();
         $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
 
         if (isAdmin()) {
             return redirect()->to(RouteServiceProvider::ADMIN_HOME);
         } elseif (isEmployer()) {
-            $data['recentProfiles'] = $user->recentProfiles();
+            $data['aProfiles'] = $user->recentProfiles();
             return view('frontend.find-employee', $data);
         } else {
             $data['jobs'] = Job::latest()->limit(15)->where('status', 1)->get();
@@ -70,24 +70,10 @@ class HomeController extends FrontendController
         return view('frontend.search_jobs', $data);
     }
 
-    public function employeeSearch(Request $request)
+    public function employeeSearch(Request $request, User $user)
     {
         $data = $this->commonData();
-        $profile_type = $request->get('profile_type');
-        $category_id = $request->get('category_id');
-        $city_id = $request->get('city_id');
-
-        $aWhere = [];
-        if (!empty($city_id)) {
-            $aWhere['city_id'] = $city_id;
-        }
-        if (!empty($category_id)) {
-            $aWhere['category_id'] = $category_id;
-        }
-        if (!empty($profile_type)) {
-            $aWhere['profile_type'] = $profile_type;
-        }
-        $data['aProfile'] = Profile::where($aWhere)->paginate(25);
+        $data['aProfiles'] = $user->employeeSearch($request);
         $data['categories'] = Category::has('jobs')->where('status', 1)->get();
         return view('frontend.search_employee', $data);
     }
