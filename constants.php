@@ -18,8 +18,8 @@ const SETTINGS = [
     'site_contact' => '6263588143 , 7000857454'
 ];
 
-const FRONTEND_DEFAULT_PAGE_SIZE=50;
-const SHOW_ADS=false;
+const FRONTEND_DEFAULT_PAGE_SIZE = 50;
+const SHOW_ADS = false;
 const COOKIE_USER_ROLE = 'staffrakho_role';
 const COOKIE_ACTIVE_LANG = 'active_lang';
 
@@ -31,8 +31,8 @@ const ROUTE_CANDIDATE = '/dashboard/candidate';
 const ROUTE_TESTIMONIALS = '/dashboard/testimonial';
 const ROUTE_EMPLOYER = '/dashboard/employer';
 const ROUTE_DELETE = '/delete/{id}';
-const ROUTE_EDIT= '/edit/{id}';
-const ROUTE_TOGGLE='/toggle/{id}';
+const ROUTE_EDIT = '/edit/{id}';
+const ROUTE_TOGGLE = '/toggle/{id}';
 
 
 
@@ -55,7 +55,7 @@ const USER_TYPE_ADMIN = 'admin';
 const USER_TYPE_EMPLOYER = 'employer';
 const USER_TYPE_SEEKER = 'seeker';
 const DATE_FORMAT = 'd/M/Y';
-const DATETIME_FORMAT='d/M/Y h:i:s a';
+const DATETIME_FORMAT = 'd/M/Y h:i:s a';
 const RELATIONS_ARRAY = [
     '1' => 'Brother',
     '2' => 'Sister',
@@ -133,8 +133,8 @@ const JOB_TYPE = [
     'remote' => 'Work From Home',
 ];
 
-const PROFILE_TYPE=[
-    'skilled'=>'Skilled',
-    'un_skilled'=>'Unskilled',
-    'any'=>'Any',
+const PROFILE_TYPE = [    
+    'skilled' => 'Skilled',
+    'un_skilled' => 'Unskilled',
+    'any' => 'Any',
 ];

@@ -4,9 +4,8 @@
             {!! SPS\Form::label(__('message.profile_type'), 'profile_type') !!}
             @php
                 $value = SPS\Form::value('profile_type');
-                $aOption = PROFILE_TYPE;
-                $extra = [
-                    'class' => 'form-control form-select',
+                $aOption = array_merge([''=>'-All-'],PROFILE_TYPE);
+                $extra = [                   
                     'onchange' => "formSubmit('search_form')",
                 ];
                 echo SPS\Form::select('profile_type', $aOption, $value, $extra);
