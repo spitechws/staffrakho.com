@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\City;
 use App\Models\Cms;
 use App\Models\Company;
+use App\Models\SubCategory;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Support\Facades\Cookie;
 use stdClass;
@@ -23,13 +24,13 @@ abstract class FrontendController extends Controller
             return redirect()->to(RouteServiceProvider::EMPLOYER_HOME);
         } elseif (isJobSeeker()) {
             return redirect()->to(RouteServiceProvider::JOB_SEEKER_HOME);
-        }else{
+        } else {
             setcookie(COOKIE_USER_ROLE, null, -1); // 24 hrs
             return view('frontend.welcome');
         }
     }
 
-    
+
     protected function switchLang($lang = 'en')
     {
         setcookie(COOKIE_ACTIVE_LANG, $lang, time() + 24 * 3600, '/');
@@ -45,7 +46,7 @@ abstract class FrontendController extends Controller
         ]);
     }
 
-    protected function commonData($pageSlug = '')
+    protected function commonData($request, $pageSlug = '')
     {
         if ($pageSlug) {
             $cms = Cms::where('slug', $pageSlug)->first();
@@ -59,6 +60,7 @@ abstract class FrontendController extends Controller
         $data['categoryJobs'] = Category::has('jobs')->limit(5)->where('status', 1)->orderBy('name', 'asc')->get();
         $data['companies'] = Company::inRandomOrder()->take(12)->get();
         $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+        $data['aSubCategory'] = SubCategory::where('category_id', $request->get('category_id'))->get();
         $data['citiesWithJobs'] = City::whereHas('jobs')->get();
         $data['aSkill'] = [];
         return $data;

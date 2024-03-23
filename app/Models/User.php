@@ -20,9 +20,9 @@ class User extends UserBase
         return $count;
     }
 
-    public function employerDetails()
+    public function employerDetails($aWhere)
     {
-        $model = self::where(['id' => Auth::user()->id])->first();
+        $model = self::where($aWhere)->first();
         if (!empty($model->company->id)) {
             $model->address = $model->company->address;
             $model->cname = $model->company->cname;
@@ -67,27 +67,31 @@ class User extends UserBase
         $model->jobExperience = JobExperience::where('user_id', $userId)->get();
         return $model;
     }
-   
+
 
     public function employeeSearch(Request $request, $isRecent = false)
     {
+        $profileList = [];
         if ($isRecent) {
-            return Profile::latest()->limit(15);
+            $profileList = Profile::latest()->limit(15);
         } else {
             $profile_type = $request->get('profile_type');
             $category_id = $request->get('category_id');
+            $sub_category_id = $request->get('sub_category_id');
             $city_id = $request->get('city_id');
             $aWhere = [];
-            if (!empty($city_id)) {
-                $aWhere['city_id'] = $city_id;
+            if (!empty($category_id) || !empty($sub_category_id)) {
+                $profileList = Profile::searchByCategory($category_id, $sub_category_id);
+            } else {
+                if (!empty($profile_type)) {
+                    $aWhere['profile_type'] = $profile_type;
+                }
+                if (!empty($city_id)) {
+                    $aWhere['city_id'] = $city_id;
+                }
+                $profileList = Profile::where($aWhere)->paginate(FRONTEND_DEFAULT_PAGE_SIZE);
             }
-            if (!empty($category_id)) {
-                $aWhere['category_id'] = $category_id;
-            }
-            if (!empty($profile_type)) {
-                $aWhere['profile_type'] = $profile_type;
-            }
-            return Profile::where($aWhere)->paginate(15);
         }
+        return $profileList;
     }
 }

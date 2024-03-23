@@ -18,7 +18,7 @@ const SETTINGS = [
     'site_contact' => '6263588143 , 7000857454'
 ];
 
-
+const FRONTEND_DEFAULT_PAGE_SIZE=50;
 const SHOW_ADS=false;
 const COOKIE_USER_ROLE = 'staffrakho_role';
 const COOKIE_ACTIVE_LANG = 'active_lang';
@@ -33,6 +33,7 @@ const ROUTE_EMPLOYER = '/dashboard/employer';
 const ROUTE_DELETE = '/delete/{id}';
 const ROUTE_EDIT= '/edit/{id}';
 const ROUTE_TOGGLE='/toggle/{id}';
+
 
 
 #Message
