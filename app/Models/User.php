@@ -73,7 +73,7 @@ class User extends UserBase
     {
         $profileList = [];
         if ($isRecent) {
-            $profileList = Profile::latest()->limit(15);
+            $profileList = Profile::latest()->limit(15)->get();
         } else {
             $profile_type = $request->get('profile_type');
             $category_id = $request->get('category_id');
