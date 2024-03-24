@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Custom\AdminController;
+use App\Models\Category;
 use App\Models\Job;
 use App\Models\Post;
 use Illuminate\Http\Request;
@@ -15,119 +16,62 @@ class PostController extends AdminController
     // Get all posts
     public function index()
     {
-        $posts = Post::latest()->get();
-
-        return view('admin.posts.index', compact('posts'));
+        $data['posts'] = Post::latest()->get();
+        return view('admin.posts.index', $data);
     }
 
-    // Post Create method
-    public function postCreate()
-    {
-        return view('admin.posts.create');
-    }
 
-    // Post Store
-    public function postStore(Request $request)
+    public function manage(Request $request, $id = 0)
     {
-        $this->validate($request, [
-            'title' => 'required|min:4|unique:posts',
-            'description' => 'required',
-            'post_thumbnail' => 'required|mimes:jpeg,jpg,png|max:1024',
-        ]);
+        $model = Post::find($id);
+        if ($request->method() == 'POST') {
 
-        if ($request->hasFile('post_thumbnail'))
-        {
-            $file = $request->file('post_thumbnail');
-            $path = $file->store('uploads', 'public');
-            Post::create([
-                'title' => $title = $request->get('title'),
-                'slug' => Str::slug($title),
-                'description' => $request->get('description'),
-                'category_id' => $request->get('category_id'),
-                'post_thumbnail' => $path,
-                'status' => $request->get('status'),
+            $msg = 'Post updated Successfully!';
+            if (empty($model->id)) {
+                $model = new Post();
+                $msg = 'Post created Successfully!';
+            }
+
+            $this->validate($request, [
+                'title' => 'required|min:4|unique:posts,id,'.$model->id,
+                'description' => 'required',
+                'post_thumbnail' => 'mimes:jpeg,jpg,png|max:1024',
             ]);
+
+            if ($request->hasFile('post_thumbnail')) {
+                $file = $request->file('post_thumbnail');
+                $model->post_thumbnail = uploadMedia($file, 'post', $model->post_thumbnail ?? '');
+            }
+
+            $model->title = $request->get('title');
+            $model->slug = Str::slug($request->get('title'));
+            $model->description = $request->get('description');
+            $model->category_id = $request->get('category_id');
+            $model->status = $request->get('status');
+            $model->save();
+            return redirect(ROUTE_POST)->with('success', $msg);
         }
-
-        return redirect(ROUTE_POST)->with('success', 'Post created Successfully!');
+        $data['model'] = $model;
+        $data['aCategory'] = Category::get();
+        return view('admin.posts.form', $data);
     }
-
 
 
     // post single show method
     public function readPost($id)
     {
-        $post = Post::find($id);
-        $featured = Job::where('featured', 1)->get();
-
-        return view('admin.posts.read', compact('post', 'featured'));
+        $data['post'] = Post::find($id);
+        $data['featured'] = Job::where('featured', 1)->get();
+        return view('admin.posts.read', $data);
     }
 
     // Show single post
     public function showPost($id)
     {
         $post = Post::findOrFail($id);
-
         return view('admin.posts.show', compact('post'));
     }
 
-    // Edit single post
-    public function editPost($id)
-    {
-        $post = Post::findOrFail($id);
-
-        return view('admin.posts.edit', compact('post'));
-    }
-
-    // Update single post
-    public function updatePost(Request $request, $id)
-    {
-
-        $this->validate($request, [
-            'title' => REQUIRED_MIN4,
-            'description' => 'required',
-        ]);
-
-        try
-        {
-
-            if ($request->hasFile('post_thumbnail'))
-            {
-                // Retrieve the old Cv filename
-                $oldThumb = Post::where('id', $id)->value('post_thumbnail');
-
-                // Delete the old Cv file
-                if ($oldThumb)
-                {
-                    Storage::delete($oldThumb);
-                }
-
-                $post_thumbnail = $request->file('post_thumbnail')->store('uploads');
-                Post::where('id', $id)->update([
-                    'title' => $request->get('title'),
-                    'description' => $request->get('description'),
-                    'category_id' => $request->get('category_id'),
-                    'post_thumbnail' => $post_thumbnail,
-                    'status' => $request->get('status'),
-                ]);
-            }
-            else
-            {
-                Post::where('id', $id)->update([
-                    'title' => $request->get('title'),
-                    'description' => $request->get('description'),
-                    'category_id' => $request->get('category_id'),
-                    'status' => $request->get('status'),
-                ]);
-            }
-
-            return redirect(ROUTE_POST)->with('success', 'Post updated Successfully!');
-        }
-        catch (\Exception $e)
-        {
-            return redirect(ROUTE_POST)->with('errors', 'Something goes wrong while uploading file!');
-        }
-    }
 
     // Delete single post by id
     public function postDestroy(Request $request)
@@ -163,8 +107,7 @@ class PostController extends AdminController
         $oldThumb = Post::onlyTrashed()->where('id', $id)->value('post_thumbnail');
 
         // Delete the old Cv file
-        if ($oldThumb)
-        {
+        if ($oldThumb) {
             Storage::delete($oldThumb);
         }
 
@@ -179,7 +122,6 @@ class PostController extends AdminController
         $post = Post::find($id);
         $post->status = !$post->status;
         $post->save();
-
         return redirect(ROUTE_POST)->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 }

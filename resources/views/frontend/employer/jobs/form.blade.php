@@ -163,7 +163,7 @@
                                     {!! SPS\Form::label(__('message.status'), 'status', true) !!}
                                     @php
                                         $value = SPS\Form::value('status', $model);
-                                        echo SPS\Form::select('status', JOB_STATUS, $value);
+                                        echo SPS\Form::select('status', STATUS, $value);
                                     @endphp
                                 </div>
                             </div>

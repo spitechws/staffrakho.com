@@ -13,7 +13,9 @@
 
     <div class="site-section bg-light">
         <div class="container">
+            
             @include('frontend.partials.employee_filter')
+            
             <div class="row">
                 <div class="col-md-12 mb-5 mb-md-0">
                     <h2 class="mb-5 h3">{{ __('message.matching_profiles') }}</h2>
@@ -29,6 +31,7 @@
                     @endif
                 </div>
             </div>
+
         </div>
     </div>
 @endsection

@@ -312,6 +312,10 @@ return [
     'resume_download' => 'Resume Download',
     'no_candidate_found' => 'No Candidate Found',
     'jobs_by' => 'Jobs By',
-    'recommended_jobs'=>'Recommended Jobs',
-    'matched_jobs'=>'Matched Jobs',
+    'recommended_jobs' => 'Recommended Jobs',
+    'matched_jobs' => 'Matched Jobs',
+    'saved_jobs' => 'Saved Jobs',
+    'view_job' => 'View Job',
+    'date'=>'Date',
+    'post'=>'Post'
 ];

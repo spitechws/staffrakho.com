@@ -26,7 +26,7 @@
                     </li>
                     <li>
                         <a href="{{ route('adminSubCategory') }}">
-                            <i class="material-icons">format_align_center</i>Sub Sub Category
+                            <i class="material-icons">format_align_center</i>Sub Category
                         </a>
                     </li>
                     <li>

@@ -59,13 +59,11 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
         Route::post(ROUTE_DELETE, 'candidateDelete')->name('adminCandidateDelete');
     });
 
-    Route::prefix('post')->group(function () {
-        Route::get('/', [PostController::class, 'index'])->name('adminPosts');
-        Route::get('/create', [PostController::class, 'postCreate'])->name('adminPostCreate');
-        Route::post('/create', [PostController::class, 'postStore'])->name('adminPostStore');
+    Route::prefix('post')->controller(PostController::class)->group(function () {
+        Route::get('/', 'index')->name('adminPosts');
+        Route::get('/manage/{id}', 'manage')->name('adminPostCreate');
+        Route::post('/manage/{id}', 'manage')->name('adminPostStore');
         Route::post('/destroy', [PostController::class, 'postDestroy'])->name('adminPostDestroy');
-        Route::get(ROUTE_EDIT, [PostController::class, 'editPost'])->name('adminPostEdit');
-        Route::post(ROUTE_EDIT, [PostController::class, 'updatePost'])->name('adminPostUpdate');
         Route::get('/show/{id}', [PostController::class, 'showPost'])->name('adminPostShow');
         Route::get('/trash', [PostController::class, 'postTrash'])->name('adminPostTrash');
         Route::get('/trash/{id}', [PostController::class, 'postRestore'])->name('adminPostRestore');
@@ -77,7 +75,7 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
     Route::prefix('testimonial')->controller(TestimonialController::class)->group(function () {
         Route::get('/', 'index')->name('adminTestimonials');
         Route::get('/manage/{id}', 'manage')->name('testimonial.manage');
-        Route::post('/manage/{id}','manage')->name('testimonial.store');
+        Route::post('/manage/{id}', 'manage')->name('testimonial.store');
         Route::get(ROUTE_TOGGLE, 'testimoniToggle')->name('adminTestiToggle');
         Route::post(ROUTE_DELETE, [TestimonialController::class, 'destroyTestimoni'])->name('adminTestiDelete');
     });
