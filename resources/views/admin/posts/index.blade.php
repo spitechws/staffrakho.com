@@ -12,7 +12,7 @@
             </ol>
         </nav>
         <div class="create-item">
-            <a href="{{ route('adminPostCreate') }}" class="theme-primary-btn btn btn-primary"><i
+            <a href="{{ route('adminPostCreate', [0]) }}" class="theme-primary-btn btn btn-primary"><i
                     class="material-icons">add</i>&nbsp;{{ __('message.create_new_post') }}</a>
             <a href="{{ route('adminPostTrash') }}" class="theme-danger-btn btn btn-danger"><i
                     class="material-icons">delete</i>&nbsp;{{ __('message.restore posts') }}</a>
@@ -32,15 +32,12 @@
                         <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>{{ __('message.sl') }}</th>
-                                    <th>{{ __('message.post_thumbnail') }}</th>
-                                    <th>{{ __('message.post_title') }}</th>
-                                    <th>{{ __('message.post_description') }}</th>
-
-                                    <th>{{ __('message.posted_date') }}</th>
-
-                                    <th>{{ __('message.status') }}</th>
-                                    <th>{{ __('message.action') }}</th>
+                                    <th>SN</th>
+                                    <th>Photo</th>
+                                    <th>Title</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -53,35 +50,27 @@
 
                                     <tr>
                                         <td>{{ $i }}</td>
-                                        <td><img class="img-thumbnail"
-                                                src="{{ asset('storage/' . $post->post_thumbnail) }}" alt=""
-                                                width="80"></td>
+                                        <td>{{ showImage($post->post_thumbnail) }}</td>
                                         <td>{{ $post->title }}</td>
-                                        <td>{{ Str::limit($post->description, 50) }}</td>
-
-                                        <td><span
+                                        <td>
+                                            <span
                                                 class="badge badge-lg badge-info text-white">{{ $post->created_at->diffForHumans() }}</span>
                                         </td>
-
-
-
-
                                         <td>
                                             @if ($post->status == '0')
                                                 <a class="badge badge-lg badge-danger text-white"
-                                                    href="{{ route('adminPostToggle', [$post->id]) }}">{{ __('Draft') }}</a>
+                                                    href="{{ route('adminPostToggle', [$post->id]) }}">Inactive</a>
                                             @else
                                                 <a class="badge badge-lg badge-success text-white"
-                                                    href="{{ route('adminPostToggle', [$post->id]) }}">{{ __('Live') }}</a>
+                                                    href="{{ route('adminPostToggle', [$post->id]) }}">Active</a>
                                             @endif
-
                                         </td>
                                         <td style="width: 18%">
                                             <a class="btn btn-sm btn-secondary"
                                                 href="{{ route('adminPostShow', [$post->id]) }}"><i
                                                     class="material-icons">remove_red_eye</i> </a>
                                             <a class="btn btn-sm btn-info"
-                                                href="{{ route('adminPostEdit', [$post->id]) }}"><i
+                                                href="{{ route('adminPostCreate', [$post->id]) }}"><i
                                                     class="material-icons">edit</i></a>
 
 
@@ -124,23 +113,14 @@
                                                     </div>
                                                 </div>
                                             </div>
-
-
-
                                         </td>
                                     </tr>
                                 @endforeach
-
-
-
-
                         </table>
                     </div>
                 </div>
             </div>
         </div>
-
     </div>
-
     <!-- Users DataTable-->
 @endsection

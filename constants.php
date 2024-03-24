@@ -65,7 +65,7 @@ const RELATIONS_ARRAY = [
     '6' => 'Other',
 ];
 
-const JOB_STATUS = [
+const STATUS = [
     '0' => 'InActive',
     '1' => 'Active'
 ];

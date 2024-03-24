@@ -21,13 +21,13 @@ class JobSeekerController extends Controller
      */
     public function index(User $user)
     {
-        $data['model'] =$user->seekerDetails(Auth::user()->id);
+        $data['model'] = $user->seekerDetails(Auth::user()->id);
         return view('frontend.job_seeker.dashboard', $data);
     }
 
     public function profile(User $user)
     {
-        $data['model'] =$user->seekerDetails(Auth::user()->id);
+        $data['model'] = $user->seekerDetails(Auth::user()->id);
         return view('frontend.job_seeker.index', $data);
     }
 
@@ -42,7 +42,7 @@ class JobSeekerController extends Controller
         }
         return view('frontend.job_seeker.personal_details.form', $data);
     }
-     /**
+    /**
      * Store a newly created resource in storage.
      */
     public function profileUpdate(Request $request)
@@ -52,7 +52,7 @@ class JobSeekerController extends Controller
             'address' => request('address'),
             'skills' => request('skills'),
             'bio' => request('bio'),
-            'dob' => date('Y-m-d',strtotime(request('dob'))),
+            'dob' => date('Y-m-d', strtotime(request('dob'))),
             'state_id' => request('state_id'),
             'city_id' => request('city_id'),
             'zip' => request('zip'),
@@ -68,7 +68,7 @@ class JobSeekerController extends Controller
 
     //Work Experience
     public function jobExperienceAdd($id = 0)
-    {       
+    {
         $model = JobExperience::find($id);
         $data['model'] =  $model;
         $data['id'] = $id;
@@ -80,9 +80,9 @@ class JobSeekerController extends Controller
         return view('frontend.job_seeker.job_experience.form', $data);
     }
 
-    public function jobExperienceStore(Request $request,$id = 0)
-    {    
-       
+    public function jobExperienceStore(Request $request, $id = 0)
+    {
+
         $model = JobExperience::find($id);
         if (empty($model->id)) {
             $model = new JobExperience();
@@ -93,13 +93,13 @@ class JobSeekerController extends Controller
         }
         $model->category_id = request('category_id');
         $model->sub_category_id = request('sub_category_id');
-        $model->from_date = date('Y-m-d',strtotime(request('from_date')));
-        $model->to_date = date('Y-m-d',strtotime(request('to_date')));
+        $model->from_date = date('Y-m-d', strtotime(request('from_date')));
+        $model->to_date = date('Y-m-d', strtotime(request('to_date')));
         $model->reason_for_change = request('reason_for_change');
         $model->shop_name = request('shop_name');
         $model->role = request('role');
         $model->save();
-        
+
         return redirect()->back()->with('success', $msg);
     }
 
@@ -129,7 +129,7 @@ class JobSeekerController extends Controller
         return redirect()->back()->with('success', $msg);
     }
 
-   
+
 
     public function upload(Request $request)
     {

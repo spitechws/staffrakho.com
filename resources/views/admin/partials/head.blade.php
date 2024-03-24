@@ -36,7 +36,8 @@
     <link rel="stylesheet" href="{{ asset('backend/assets/css/responsive.css') }}">
 
     <!--====== CkEditors js ======-->
-    <link rel="stylesheet" href="{{ asset('backend/assets/js/ckeditor.js') }}">
+    <script src="{{ asset('common/js/jquery-3.6.0.min.js') }}"></script>
+    <script src="{{ asset('common/ckeditor/ckeditor.js') }}"></script>
     <!-- Scripts -->
     <script>
         window.Laravel = {!! json_encode([

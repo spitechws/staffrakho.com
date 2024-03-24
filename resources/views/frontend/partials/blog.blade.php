@@ -6,35 +6,24 @@
             </div>
         </div>
 
-
         <div class="nonloop-block-15 owl-carousel">
-
-
             @foreach ($posts as $post)
                 <div class="media-with-text">
                     <div class="img-border-sm mb-4">
                         <a href="{{ route('adminPostRead', [$post->id, $post->slug]) }}" class="image-play">
-                            @if ($post->post_thumbnail)
-                                <img src="{{ asset('storage/' . $post->post_thumbnail) }}" alt=""
-                                    class="img-fluid">
-                            @else
-                                <img src="external/images/img_1.jpg" alt="" class="img-fluid">
-                            @endif
+                            {{ showImage($post->post_thumbnail) }}
                         </a>
                     </div>
-                    <h2 class="heading mb-0 h5"><a
-                            href="{{ route('adminPostRead', [$post->id, $post->slug]) }}">{{ $post->title }}</a></h2>
-                    <span class="mb-3 d-block post-date">Date: {{ $post->created_at->diffForHumans() }} &bullet; By <a
-                            href="#">Admin</a></span>
-                    <p>{{ Str::limit($post->description, 120) }}</p>
+                    <h2 class="heading mb-0 h5">
+                        <a href="{{ route('adminPostRead', [$post->id, $post->slug]) }}">{{ $post->title }}</a>
+                    </h2>
+                    <span class="mb-3 d-block post-date">{{ __('message.date') }}:
+                        {{ $post->created_at->diffForHumans() }}</span>
+                    <div>
+                        {!! Str::limit($post->description, 120) !!}
+                    </div>
                 </div>
             @endforeach
-
-
-        </div>
-
-        <div class="row">
-
         </div>
     </div>
 </div>
