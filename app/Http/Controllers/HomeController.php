@@ -101,7 +101,7 @@ class HomeController extends FrontendController
     /**
      * Display the specified resource.
      */
-    public function show(Request $request,$job_slug)
+    public function show(Request $request, $job_slug)
     {
         $data = $this->commonData($request);
         $data['job'] = Job::where(['slug' => $job_slug])->first();
@@ -144,7 +144,6 @@ class HomeController extends FrontendController
     }
 
 
-
     /**
      * Job apply method.
      */
@@ -174,5 +173,16 @@ class HomeController extends FrontendController
         $data = $this->commonData($request);
         $data['model'] = $model;
         return view('frontend.employee_profile', $data);
+    }
+
+    public function post(Request $request, $id)
+    {
+        $data = $this->commonData($request);
+        $model = Post::where(['id' => $id, 'status' => 1])->first();
+        if (empty($model->id)) {
+            return redirect()->route('home')->with('error', 'Post not exist');
+        }
+        $data['model'] = $model;
+        return view('frontend.post-details', $data);
     }
 }

@@ -7,7 +7,7 @@
   <div class="container text-center">
     <h1 class="mb-0" style="    color: #fff;
     font-size: 2.5rem;">{{__('message.job_title')}}</h1>
-    <p class="mb-0 unit-6"><a href="/"> {{ __('message.home') }}</a> <span class="sep"> > <a href="{{ route('search') }}">Jobs</a> </span> <span><span class="sep m-0"> ></span> Saved jobs</span></p>
+    <p class="mb-0 unit-6"><a href="/"> {{ __('message.home') }}</a> <span class="sep"> > <a href="{{ route('search') }}">{{__('message.jobs')}}</a> </span> <span><span class="sep m-0"> ></span>{{__('message.save_jobs')}}</span></p>
   </div>
 </div>
 
@@ -25,7 +25,7 @@
                                 <p>{{__('message.description')}}: {{ $job->description }}</p>
                             </div>
                             <div class="card-footer">
-                                <span><a href="{{ route('job.show', [$job->slug]) }}" class="btn-sm btn btn-primary">View job</a></span>
+                                <span><a href="{{ route('job.show', [$job->slug]) }}" class="btn-sm btn btn-primary">{{__('message.view_job')}}</a></span>
                                 <span class="float-end">{{__('message.last_date')}} : {{ $job->last_date }}</span>
                             </div>
                         </div>
