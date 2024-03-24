@@ -316,5 +316,6 @@ return [
     'matched_jobs' => 'Matched Jobs',
     'saved_jobs' => 'Saved Jobs',
     'view_job' => 'View Job',
-    'date'=>'Date'
+    'date'=>'Date',
+    'post'=>'Post'
 ];

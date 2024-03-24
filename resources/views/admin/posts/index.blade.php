@@ -21,8 +21,6 @@
     </div>
     <!--  Header BreadCrumb -->
 
-
-
     <!-- Users DataTable-->
     <div class="row mt-3">
         <div class="col-md-12">
@@ -32,29 +30,27 @@
                         <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>SN</th>
-                                    <th>Photo</th>
-                                    <th>Title</th>
-                                    <th>Date</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
+                                    <th width="2%">SN</th>
+                                    <th width="5%">Photo</th>
+                                    <th width="*">Title</th>
+                                    <th width="10%">Date</th>
+                                    <th width="5%">Status</th>
+                                    <th width="5%">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
 
-
                                 <?php $i = 0; ?>
                                 @foreach ($posts as $post)
                                     <?php $i++; ?>
-
-
                                     <tr>
                                         <td>{{ $i }}</td>
                                         <td>{{ showImage($post->post_thumbnail) }}</td>
                                         <td>{{ $post->title }}</td>
                                         <td>
-                                            <span
-                                                class="badge badge-lg badge-info text-white">{{ $post->created_at->diffForHumans() }}</span>
+                                            <span class="badge badge-lg badge-info text-white">
+                                                {{ $post->created_at->diffForHumans() }}
+                                            </span>
                                         </td>
                                         <td>
                                             @if ($post->status == '0')
@@ -66,12 +62,9 @@
                                             @endif
                                         </td>
                                         <td style="width: 18%">
-                                            <a class="btn btn-sm btn-secondary"
-                                                href="{{ route('adminPostShow', [$post->id]) }}"><i
-                                                    class="material-icons">remove_red_eye</i> </a>
                                             <a class="btn btn-sm btn-info"
-                                                href="{{ route('adminPostCreate', [$post->id]) }}"><i
-                                                    class="material-icons">edit</i></a>
+                                                href="{{ route('adminPostCreate', [$post->id]) }}">
+                                                <i class="material-icons">edit</i></a>
 
 
                                             <button class="btn btn-sm btn-danger" data-toggle="modal"
@@ -108,8 +101,6 @@
                                                                     class="btn btn-danger">{{ __('message.delete') }}</button>
                                                             </div>
                                                         </form>
-
-
                                                     </div>
                                                 </div>
                                             </div>

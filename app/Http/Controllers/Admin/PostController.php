@@ -47,6 +47,7 @@ class PostController extends AdminController
             $model->slug = Str::slug($request->get('title'));
             $model->description = $request->get('description');
             $model->category_id = $request->get('category_id');
+            $model->status = $request->get('status');
             $model->save();
             return redirect(ROUTE_POST)->with('success', $msg);
         }

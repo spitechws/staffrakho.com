@@ -67,13 +67,18 @@
 
                 <div class="form-group row">
                     <div class="col-md-2"> {!! SPS\Form::label('Thumbnail', 'post_thumbnail', true) !!}</div>
-                    <div class="col-md-7">
+                    <div class="col-md-3">
                         @php
                             $value = SPS\Form::value('post_thumbnail', $model);
                             echo SPS\Form::input('post_thumbnail', $value, ['type' => 'file']);
                             echo SPS\Form::error($errors, 'post_thumbnail');
                         @endphp
                     </div>
+                    @if (!empty($model->post_thumbnail))
+                        <div class="col-md-3">
+                            {{ showImage($model->post_thumbnail) }}
+                        </div>
+                    @endif
                 </div>
 
                 <div class="form-group row">

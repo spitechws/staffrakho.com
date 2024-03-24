@@ -10,18 +10,15 @@
             @foreach ($posts as $post)
                 <div class="media-with-text">
                     <div class="img-border-sm mb-4">
-                        <a href="{{ route('adminPostRead', [$post->id, $post->slug]) }}" class="image-play">
+                        <a href="{{ route('postDetails', [$post->id]) }}" class="image-play">
                             {{ showImage($post->post_thumbnail) }}
                         </a>
                     </div>
                     <h2 class="heading mb-0 h5">
-                        <a href="{{ route('adminPostRead', [$post->id, $post->slug]) }}">{{ $post->title }}</a>
+                        <a href="{{ route('postDetails', [$post->id]) }}">{{ $post->title }}</a>
                     </h2>
                     <span class="mb-3 d-block post-date">{{ __('message.date') }}:
                         {{ $post->created_at->diffForHumans() }}</span>
-                    <div>
-                        {!! Str::limit($post->description, 120) !!}
-                    </div>
                 </div>
             @endforeach
         </div>
