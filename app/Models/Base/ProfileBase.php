@@ -4,6 +4,7 @@ namespace App\Models\Base;
 
 use App\Models\City;
 use App\Models\State;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -51,6 +52,11 @@ class ProfileBase extends Model
     public function state()
     {
         return $this->belongsTo(State::class,'state_id','id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class,'user_id','id');
     }
     
 }

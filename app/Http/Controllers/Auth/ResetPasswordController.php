@@ -31,7 +31,7 @@ class ResetPasswordController extends FrontendController
 
     public function showResetForm(Request $request)
     {
-        $data = $this->commonData();
+        $data = $this->commonData($request);
         $token = $request->route()->parameter('token');
         $data['token'] = $token;
         $data['email'] = $request->email;

@@ -43,7 +43,7 @@ class VerificationController extends FrontendController
 
     public function show(Request $request)
     {
-        $data = $this->commonData();
+        $data = $this->commonData($request);
         return $request->user()->hasVerifiedEmail()
             ? redirect($this->redirectPath())
             : view('auth.verify', $data);

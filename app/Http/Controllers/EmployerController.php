@@ -11,6 +11,7 @@ use App\Models\State;
 use App\Models\SubCategory;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -32,7 +33,7 @@ class EmployerController extends Controller
 
     public function profile(User $user)
     {
-        $user = $user->employerDetails();
+        $user = $user->employerDetails(['id' => Auth::user()->id]);
         return redirect()->route('companyProfile', [$user->company->id, $user->company->slug]);
     }
 
@@ -69,7 +70,7 @@ class EmployerController extends Controller
     public function companyCreate(Request $request, User $user, State $state)
     {
 
-        $model  = $user->employerDetails();
+        $model  = $user->employerDetails(['id' => Auth::user()->id]);
         if ($request->method() == 'POST') {
             try {
                 $request->validate([

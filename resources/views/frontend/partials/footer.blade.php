@@ -22,18 +22,34 @@
             <div class="col-md-3">
                 <h3 class="footer-heading mb-4 text-white">{{ __('message.categories') }}</h3>
                 <ul class="list-unstyled">
-                    @php
-                        $categoryJobs = App\Models\Category::has('jobs')
-                            ->limit(5)
-                            ->where('status', 1)
-                            ->orderBy('name', 'asc')
-                            ->get();
-                    @endphp
-                    @foreach ($categoryJobs as $cat)
-                        <li><a href="{{ route('category.index', [$cat->id, $cat->slug]) }}">
-                                {{ $cat->name }}({{ $cat->jobs->count() }})
-                            </a></li>
-                    @endforeach
+                    @if (isEmployer())
+                        @php
+                            $categoryJobs = App\Models\Category::has('candidate')
+                                ->limit(5)
+                                ->where('status', 1)
+                                ->orderBy('name', 'asc')
+                                ->get();
+                        @endphp
+                        @foreach ($categoryJobs as $cat)
+                            <li><a href="{{ route('employee.search', ['category_id' => $cat->id]) }}">
+                                    {{ $cat->name }}({{ $cat->jobs->count() }})
+                                </a></li>
+                        @endforeach
+                    @else
+                        @php
+                            $categoryJobs = App\Models\Category::has('jobs')
+                                ->limit(5)
+                                ->where('status', 1)
+                                ->orderBy('name', 'asc')
+                                ->get();
+                        @endphp
+                        @foreach ($categoryJobs as $cat)
+                            <li><a href="{{ route('category.index', [$cat->id, $cat->slug]) }}">
+                                    {{ $cat->name }}({{ $cat->jobs->count() }})
+                                </a></li>
+                        @endforeach
+                    @endif
+
                 </ul>
             </div>
             <div class="col-md-3">

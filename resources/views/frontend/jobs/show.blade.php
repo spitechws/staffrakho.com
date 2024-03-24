@@ -181,9 +181,9 @@
             <div class="container">
                 <div class="row">
 
-                    <div class="col-md-12 block-16" data-aos="fade-up" data-aos-delay="200">
+                    <div class="col-md-12 block-16">
                         <div class="d-flex mb-0">
-                            <h2 class="mb-5 h3 mb-0">Recommended Jobs</h2>
+                            <h2 class="mb-5 h3 mb-0">{{__('message.recommended_jobs')}}</h2>
                             <div class="ml-auto mt-1"><a href="#" class="owl-custom-prev">Prev</a> / <a
                                     href="#" class="owl-custom-next">Next</a></div>
                         </div>

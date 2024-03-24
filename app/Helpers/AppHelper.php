@@ -40,12 +40,16 @@ function getTime($time)
 function address($model, $fullAddress = false)
 {
     $addr = [];
-    if ($fullAddress) {
+    if ($fullAddress && isset($model->address)) {
         array_push($addr, $model->address);
         array_push($addr, 'Pin-' . $model->zip);
     }
-    array_push($addr, $model->city->city_name);
-    array_push($addr, $model->city->state->state_name);
+    if (isset($model->city->city_name)) {
+        array_push($addr, $model->city->city_name);
+    }
+    if (isset($model->city->state->state_name)) {
+        array_push($addr, $model->city->state->state_name);
+    }
     echo implode(', ', $addr);
 }
 

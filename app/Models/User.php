@@ -20,28 +20,9 @@ class User extends UserBase
         return $count;
     }
 
-    public function employerDetails()
+    public function employerDetails($aWhere)
     {
-        $model = self::where(['id' => Auth::user()->id])->first();
-        if (!empty($model->company->id)) {
-            $model->address = $model->company->address;
-            $model->cname = $model->company->cname;
-            $model->slug = $model->company->slug;
-            $model->description = $model->company->description;
-            $model->banner = $model->company->banner;
-            $model->logo = $model->company->logo;
-            $model->contact_no = $model->company->contact_no;
-            $model->business_type = $model->company->business_type;
-            $model->city_id = $model->company->city_id;
-            $model->state_id = $model->company->state_id;
-            $model->photo1 = $model->company->photo1;
-            $model->photo2 = $model->company->photo2;
-            $model->photo3 = $model->company->photo3;
-            $model->photo4 = $model->company->photo4;
-            $model->photo5 = $model->company->photo5;
-            $model->photo6 = $model->company->photo6;
-        }
-        return $model;
+        return Company::where($aWhere)->first();
     }
 
     public function seekerDetails($userId)
@@ -68,33 +49,30 @@ class User extends UserBase
         return $model;
     }
 
-    public function recentProfiles()
-    {
-        $aWhere = [
-            'user_type' => 'seeker',
-            'status' => 1,
-        ];
-        return self::with(['profile'])->latest()->limit(15)->where($aWhere)->get();
-    }
 
-    public function employeeSearch(Request $request)
+    public function employeeSearch(Request $request, $isRecent = false)
     {
-        $profile_type = $request->get('profile_type');
-        $category_id = $request->get('category_id');
-        $city_id = $request->get('city_id');
-        $aWhere = [
-            'user_type' => 'seeker',
-            'status' => 1,
-        ];
-        if (!empty($city_id)) {
-            $aWhere['city_id'] = $city_id;
+        $profileList = [];
+        if ($isRecent) {
+            $profileList = Profile::latest()->limit(15)->get();
+        } else {
+            $profile_type = $request->get('profile_type');
+            $category_id = $request->get('category_id');
+            $sub_category_id = $request->get('sub_category_id');
+            $city_id = $request->get('city_id');
+            $aWhere = [];
+            if (!empty($category_id) || !empty($sub_category_id)) {
+                $profileList = Profile::searchByCategory($category_id, $sub_category_id);
+            } else {
+                if (!empty($profile_type)) {
+                    $aWhere['profile_type'] = $profile_type;
+                }
+                if (!empty($city_id)) {
+                    $aWhere['city_id'] = $city_id;
+                }
+                $profileList = Profile::where($aWhere)->paginate(FRONTEND_DEFAULT_PAGE_SIZE);
+            }
         }
-        if (!empty($category_id)) {
-            $aWhere['category_id'] = $category_id;
-        }
-        if (!empty($profile_type)) {
-            $aWhere['profile_type'] = $profile_type;
-        }
-        return self::with(['profile'])->where($aWhere)->paginate(15);
+        return $profileList;
     }
 }

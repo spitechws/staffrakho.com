@@ -66,7 +66,7 @@ class WebController extends FrontendController
             return redirect(RouteServiceProvider::EMPLOYER_HOME);
         }
 
-        $data = $this->commonData();
+        $data = $this->commonData($request);
         if ($request->method() == "POST") {
             $request->validate([
                 'name' => 'required',
@@ -149,7 +149,7 @@ class WebController extends FrontendController
             Auth::login($user, true);
             return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
         } catch (Exception $e) {
-            dd($e->getMessage());
+           dd($e->getMessage());
         }
     }
 }

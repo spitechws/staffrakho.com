@@ -7,6 +7,7 @@ use App\Models\Profile;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\RegistersUsers;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
@@ -57,9 +58,9 @@ class RegisterController extends FrontendController
         ]);
     }
 
-    public function showRegistrationForm()
+    public function showRegistrationForm(Request $request)
     {
-        $data = $this->commonData();
+        $data = $this->commonData($request);
         setRoleCookie(USER_TYPE_SEEKER);
         return view('auth.register', $data);
     }
