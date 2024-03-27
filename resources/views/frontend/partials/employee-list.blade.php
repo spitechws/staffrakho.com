@@ -5,8 +5,8 @@
                 {{ showImage($row->user->photo) }}
             </div>
             <div class="col-md-8 pl-5 d-flex align-items-center">
-                <span class="bold">{{ ucwords($row->user->name) }}</span><br />
-                <span>{{ $row->skills }}</span><br />
+                <div class="d-flex align-items-center justify-content-center flex-column"><span class="bold">{{ ucwords($row->user->name) }}</span>
+                <span>{{ $row->skills }}</span></div>
                 @if (isset($model->city_id))
                     <span>{{ $row->city->city_name }},{{ $row->city->state->state_name }}</span><br />
                 @endif
