@@ -317,5 +317,6 @@ return [
     'view_job' => 'नौकरियां दिखाएँ ',
     'date' => 'तारीख ',
     'post' => 'पोस्ट ',
-    'find_employee' => 'कर्मचारी ढूंढे '
+    'find_employee' => 'कर्मचारी ढूंढे',
+    'recent_profiles' => 'हालिया प्रोफाइलस',
 ];
