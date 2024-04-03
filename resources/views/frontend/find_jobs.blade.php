@@ -6,8 +6,8 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-12 home-filter">
-                <h1>{{ __('message.find_employee') }}</h1>
-                @include('frontend.partials.employee_filter')
+                <h1>{{ __('message.find_job') }}</h1>
+                @include('frontend.partials.job_filter')
             </div>
         </div>
     </div>

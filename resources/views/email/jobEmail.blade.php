@@ -1,24 +1,30 @@
-<x-mail::message>
-
+<div>
     Hey {{ $data['friend_name'] }},<br>
+</div>
 
+<div>
     <p>
         Hope you're doing well! I just wanted to drop a quick note to say that I'm thrilled to recommend you for the
-        "{{ $data['title'] }}" position at {{ $data['cname'] }}. Your "{{ $data['position'] }}" are impressive and would
+        "{{ $data['title'] }}" position at {{ $data['cname'] }}. Your profile "{{ $data['position'] }}" are impressive
+        and would
         be a great fit.
     </p>
-    <p> Feel free to use my name if needed. Rooting for you!</p>
-   
+    <p>
+        <a href="{{ $data['jobUrl'] }}">
+            <h3>View Job</h3>
+        </a>
+    </p>
 
-    Best Regards,<br>
+</div>
+
+
+<div>
+    <b>Best Regards</b>,<br>
     {{ $data['your_name'] }}<br>
     {{ $data['your_email'] }}
+</div>
 
 
-    <x-mail::button :url="$data['jobUrl']">
-        Job link
-    </x-mail::button>
-
-    Thanks,<br>
-    {{ config('app.name') }}
-</x-mail::message>
+<div style="text-align: center">
+    Powered By : {{ config('app.name') }}
+</div>

@@ -4,7 +4,6 @@
     </div>
     <div class="card-body">
         {{ formMessage('message') }}
-        {{ formError($errors) }}
         <form name="form1" id="form1" action="{{ route('company.store') }}" method="POST">
             @csrf
 

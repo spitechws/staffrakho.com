@@ -15,7 +15,7 @@
         <div class="site-section bg-light">
             <div class="container">
                 <div class="row">
-                    @if (isset($model->company->id) && isCompanyOwner($model->id))
+                    @if (isset($model->id) && isCompanyOwner($model->id))
                         <div class="col-md-12 col-12 text-end">
                             <a href="{{ route('company.create') }}" class="btn btn-sm btn-primary">
                                 {{ __('message.edit') }}

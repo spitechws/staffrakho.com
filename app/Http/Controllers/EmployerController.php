@@ -33,8 +33,8 @@ class EmployerController extends Controller
 
     public function profile(User $user)
     {
-        $user = $user->employerDetails(['id' => Auth::user()->id]);
-        return redirect()->route('companyProfile', [$user->company->id, $user->company->slug]);
+        $user = $user->employerDetails(['user_id' => Auth::user()->id]);
+        return redirect()->route('companyProfile', [$user->id, $user->slug]);
     }
 
     public function logo(Request $request)
@@ -70,7 +70,7 @@ class EmployerController extends Controller
     public function companyCreate(Request $request, User $user, State $state)
     {
 
-        $model  = $user->employerDetails(['id' => Auth::user()->id]);
+        $model  = $user->employerDetails(['user_id' => Auth::user()->id]);
         if ($request->method() == 'POST') {
             try {
                 $request->validate([

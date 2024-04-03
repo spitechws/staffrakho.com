@@ -19,10 +19,8 @@ class EmailController extends Controller
         ]);
 
         $homeUrl = url('/');
-
-        $jobId = $request->get('job_id');
         $jobSlug = $request->get('job_slug');
-        $jobUrl = $homeUrl . '/' . 'job/' . $jobId . '/' . $jobSlug;
+        $jobUrl = $homeUrl . '/' . 'job/'.$jobSlug;
 
         $data = [
             'your_name' => Auth::user()->name,
