@@ -1,9 +1,6 @@
 <form id="search_form" action="{{ route('search') }}">
     <div class="row mb-3">
-        <div class="col-md-3 col-12">
-            <search-component></search-component>
-        </div>
-        <div class="col-md-3 col-12 mb-3">
+        <div class="col-md-4 col-12 mb-3">
             @php
                 $value = SPS\Form::value('skill_id');
                 $aOption = ['' => 'All Skill'];
@@ -17,7 +14,7 @@
                 echo SPS\Form::select('skill_id', $aOption, $value, $extra);
             @endphp
         </div>
-        <div class="col-md-3 col-12 mb-3">
+        <div class="col-md-4 col-12 mb-3">
             @php
                 $value = SPS\Form::value('category_id');
                 $aOption = ['' => 'All Category'];
@@ -31,7 +28,7 @@
                 echo SPS\Form::select('category_id', $aOption, $value, $extra);
             @endphp
         </div>
-        <div class="col-md-3 col-12 mb-3">
+        <div class="col-md-4 col-12 mb-3">
             @php
                 $value = SPS\Form::value('city_id');
                 $aOption = ['' => 'All Location'];

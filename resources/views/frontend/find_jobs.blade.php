@@ -63,7 +63,8 @@
                 <h1 class="h3 mb-0">{{ __('message.your_dream_job') }}</h1>
                 <p class="h3 text-white mb-5">{{ __('message.is_waiting_for_you') }}</p>
                 <p>
-                    <a href="/register" class="btn btn-outline-warning py-3 px-4">{{ __('message.job_seeker') }}</a>
+                    <a href="{{ route('search') }}"
+                        class="btn btn-outline-warning py-3 px-4">{{ __('message.find_job') }}</a>
                 </p>
 
             </div>

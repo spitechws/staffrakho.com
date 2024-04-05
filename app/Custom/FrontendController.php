@@ -9,6 +9,7 @@ use App\Models\Cms;
 use App\Models\Company;
 use App\Models\SubCategory;
 use App\Providers\RouteServiceProvider;
+use Illuminate\Http\Request;
 use stdClass;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
@@ -45,7 +46,7 @@ abstract class FrontendController extends Controller
         ]);
     }
 
-    protected function commonData($request, $pageSlug = '')
+    protected function commonData(Request $request, $pageSlug = '')
     {
         if ($pageSlug) {
             $cms = Cms::where('slug', $pageSlug)->first();
