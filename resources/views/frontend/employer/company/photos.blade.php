@@ -1,6 +1,10 @@
 <form id="photos_form" action="{{ route('company.photo.upload') }}" method="POST" enctype="multipart/form-data">
     @csrf
-
+    @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
     <div class="card mb-3">
         <div class="card-header">{{ __('message.logo_banner') }}</div>
         <div class="card-body p-0 text-center">

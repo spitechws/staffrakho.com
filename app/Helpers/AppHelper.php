@@ -75,6 +75,7 @@ function formMessage($key, $type = 'success')
 
 function uploadMedia($file, $dir = '', $old_file_storage_path = '')
 {
+  
     $extenstion = $file->getClientOriginalExtension();
     $filename = time() . '.' . $extenstion;
     $upload_dir = env('UPLOAD_DIR') . '/' . $dir;
