@@ -17,22 +17,25 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-md-12">
-                    @if (count($applicants) > 0)
+                    @if (count($jobs) > 0)
                         <div class="card">
-                            @foreach ($applicants as $applicant)
+                            @foreach ($jobs as $job)
                                 <div class="card-header">{{ __('message.job_title') }}: <a
-                                        href="{{ route('job.show', [$applicant->slug]) }}">{{ $applicant->title }}</a>
+                                        href="{{ route('job.show', [$job->slug]) }}">{{ $job->title }}</a>
                                 </div>
 
-                                <?php $i = 0; ?>
-                                @foreach ($applicant->users as $user)
-                                    <?php $i++; ?>
+                                @php
+                                    $i = 0;
+                                @endphp
+                                @foreach ($job->candidates as $candidate)
+                                   @php
+                                       $i++;
+                                       $user= $candidate->user;
+                                   @endphp
                                     <div class="card-body">
                                         <table class="table text-center">
                                             <thead>
                                                 <tr>
-
-
                                                     <th scope="col"> {{ __('message.si') }}:</th>
                                                     {{-- {{ __('Create new Job') }} --}}
                                                     <th scope="col">{{ __('message.name') }}:</th>

@@ -9,17 +9,17 @@ use Illuminate\Support\Facades\Session;
 
 function isEmployer()
 {
-    return Auth::check() && Auth::user()->user_type === USER_TYPE_EMPLOYER;
+    return Auth::check() && Auth::user()->user_type == USER_TYPE_EMPLOYER;
 }
 
 function isJobSeeker()
 {
-    return Auth::check() && Auth::user()->user_type === USER_TYPE_SEEKER;
+    return Auth::check() && Auth::user()->user_type == USER_TYPE_SEEKER;
 }
 
 function isAdmin()
 {
-    return Auth::check() && Auth::user()->user_type === USER_TYPE_ADMIN;
+    return Auth::check() && Auth::user()->user_type == USER_TYPE_ADMIN;
 }
 
 function isCompanyOwner($company_id)
@@ -75,6 +75,7 @@ function formMessage($key, $type = 'success')
 
 function uploadMedia($file, $dir = '', $old_file_storage_path = '')
 {
+  
     $extenstion = $file->getClientOriginalExtension();
     $filename = time() . '.' . $extenstion;
     $upload_dir = env('UPLOAD_DIR') . '/' . $dir;

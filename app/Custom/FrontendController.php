@@ -9,7 +9,6 @@ use App\Models\Cms;
 use App\Models\Company;
 use App\Models\SubCategory;
 use App\Providers\RouteServiceProvider;
-use Illuminate\Support\Facades\Cookie;
 use stdClass;
 use Symfony\Component\HttpFoundation\JsonResponse;
 

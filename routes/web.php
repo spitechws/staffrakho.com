@@ -43,8 +43,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/employer/jobs/toggle/{id}', 'jobToggle')->name('job.toggle');
 
         //company
-        Route::get('/company/create', 'companyCreate')->name('company.create');
-        Route::post('/company/create', 'companyCreate')->name('company.store');
+        Route::get('/company/save', 'company')->name('company.create');
+        Route::post('/company/save', 'company')->name('company.store');
         Route::post('/company/logo', 'logo')->name('logo');
         Route::post('/company/banner', 'banner')->name('banner');
         Route::post('/photo_upload', 'upload')->name('company.photo.upload');

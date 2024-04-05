@@ -12,6 +12,7 @@ use App\Models\SubCategory;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -33,8 +34,8 @@ class EmployerController extends Controller
 
     public function profile(User $user)
     {
-        $user = $user->employerDetails(['id' => Auth::user()->id]);
-        return redirect()->route('companyProfile', [$user->company->id, $user->company->slug]);
+        $user = $user->employerDetails(['user_id' => Auth::user()->id]);
+        return redirect()->route('companyProfile', [$user->id, $user->slug]);
     }
 
     public function logo(Request $request)
@@ -67,16 +68,18 @@ class EmployerController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function companyCreate(Request $request, User $user, State $state)
+    public function company(Request $request, User $user, State $state)
     {
 
-        $model  = $user->employerDetails(['id' => Auth::user()->id]);
+        $model  = $user->employerDetails(['user_id' => Auth::user()->id]);
+        if (empty($model->id)) {
+            return redirect()->back()->with('error', 'Company not exist.');
+        }
         if ($request->method() == 'POST') {
             try {
                 $request->validate([
                     'cname' => 'required',
                     'address' => 'required',
-                    'description' => 'required',
                     'city_id' => 'required',
                     'zip' => 'required',
                     'business_type' => 'required',
@@ -91,29 +94,30 @@ class EmployerController extends Controller
                     'contact_no' => 'required',
                     'company_look' => 'required',
                 ]);
-                $company = Company::find($model->company->id);
-                $company->address = $request->input('address');
-                $company->description = $request->input('description');
-                $company->city_id = $request->input('city_id');
-                $company->zip = $request->input('zip');
-                $company->business_type = $request->input('business_type');
-                $company->state_id = $request->input('state_id');
-                $company->opening_days = $request->input('opening_days');
-                $company->floor = $request->input('floor');
-                $company->from_time = $request->input('from_time');
-                $company->to_time = $request->input('to_time');
-                $company->boys_from_time = $request->input('boys_from_time');
-                $company->boys_to_time = $request->input('boys_to_time');
-                $company->girls_from_time = $request->input('girls_from_time');
-                $company->girls_to_time = $request->input('girls_to_time');
-                $company->contact_no = $request->input('contact_no');
-                $company->company_look = $request->input('company_look');
-                $company->save();
+
+                $model->address = $request->input('address');
+                $model->description = $request->input('description');
+                $model->city_id = $request->input('city_id');
+                $model->zip = $request->input('zip');
+                $model->business_type = $request->input('business_type');
+                $model->state_id = $request->input('state_id');
+                $model->opening_days = $request->input('opening_days');
+                $model->floor = $request->input('floor');
+                $model->from_time = $request->input('from_time');
+                $model->to_time = $request->input('to_time');
+                $model->boys_from_time = $request->input('boys_from_time');
+                $model->boys_to_time = $request->input('boys_to_time');
+                $model->girls_from_time = $request->input('girls_from_time');
+                $model->girls_to_time = $request->input('girls_to_time');
+                $model->contact_no = $request->input('contact_no');
+                $model->company_look = $request->input('company_look');
+                $model->save();
                 return redirect()->back()->with('success', 'Company Info Successfully Updated.');
             } catch (Throwable $e) {
                 return redirect()->back()->with('error', $e->getMessage())->withInput();
             }
         }
+
         $data['model'] = $model;
         $data['aState'] = $state->indianStates();
         $data['aCity'] = [];
@@ -216,10 +220,10 @@ class EmployerController extends Controller
 
 
     // Job applicant method
-    public function applicant()
+    public function applicant(Job $job)
     {
-        $applicants = Job::has('users')->where('user_id', auth()->user()->id)->get();
-        return view('frontend.employer.applicants', compact('applicants'));
+        $jobs = $job->getMyJobCandidates();
+        return view('frontend.employer.applicants', compact('jobs'));
     }
 
     // Job active/deactive
@@ -241,6 +245,7 @@ class EmployerController extends Controller
 
     public function upload(Request $request)
     {
+
         $user_id = auth()->user()->id;
         try {
             $model = Company::where(['user_id' => $user_id])->first();
@@ -252,9 +257,9 @@ class EmployerController extends Controller
                 }
             }
             $model->save();
-            return redirect()->back()->with('success', 'done');
-        } catch (\Exception $e) {
-            return redirect()->back()->with('errors', 'Something goes wrong while uploading file!');
+            return redirect()->back()->with('success', 'Photo updated successfully');
+        } catch (Throwable $e) {
+            return redirect()->back()->with('errors', $e->getMessage());
         }
     }
 }
