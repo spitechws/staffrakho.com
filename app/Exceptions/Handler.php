@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
+use Illuminate\Http\Exceptions\PostTooLargeException;
 
 class Handler extends ExceptionHandler
 {
@@ -27,16 +28,14 @@ class Handler extends ExceptionHandler
      */
     public function register(): void
     {
-        $this->reportable(function (Throwable $e)
-        {
+        $this->reportable(function (Throwable $e) {
             //
         });
     }
 
     protected function unauthenticated($request, AuthenticationException $exception)
     {
-        if ($request->expectsJson() || Route::is('api.*'))
-        {
+        if ($request->expectsJson() || Route::is('api.*')) {
             return new JsonResponse([
                 'success' => false,
                 'message' => 'Token is expired',
@@ -44,5 +43,17 @@ class Handler extends ExceptionHandler
         }
 
         return redirect()->guest($exception->redirectTo() ?? route('login'));
+    }
+
+    public function render($request, Throwable $exception)
+    {
+        if ($exception instanceof PostTooLargeException) {
+            
+            // Return the error message along with the view
+            return back()->with('error', "File too large");
+        }
+
+        return parent::render($request, $exception);
+        
     }
 }

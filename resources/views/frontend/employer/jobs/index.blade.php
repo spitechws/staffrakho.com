@@ -24,7 +24,7 @@
                                     <h2>{{ __('message.my_jobs') }}</h2>
                                 </div>
                                 <div class="col-md-6 col-12 text-end">
-                                    <a class="btn btn-sm btn-primary" href="{{ route('company.create') }}">+{{ __('message.post_job') }}</a>
+                                    <a class="btn btn-sm btn-primary" href="{{ route('job.manage', [0]) }}">+{{ __('message.post_job') }}</a>
                                 </div>
                             </div>
                         </div>

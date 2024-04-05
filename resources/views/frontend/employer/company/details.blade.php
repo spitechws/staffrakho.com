@@ -74,66 +74,67 @@
             </div>
 
             <div class="row mb-3">
-                {!! SPS\Form::label(__('message.opening_hours'), 'opening_hours') !!}
-                <div class="row">
-                    <div class="col-md-6 col-12">
-                        {!! SPS\Form::label(__('message.from_time'), 'from_time') !!}
-                        @php
-                            $value = SPS\Form::value('from_time', $model->company);
-                            echo SPS\Form::input('from_time', $value, ['validate' => 'Required', 'type' => 'time']);
-                        @endphp
-                    </div>
-                    <div class="col-md-6 col-12">
-                        {!! SPS\Form::label(__('message.to_time'), 'to_time') !!}
-                        @php
-                            $value = SPS\Form::value('to_time', $model->company);
-                            echo SPS\Form::input('to_time', $value, ['validate' => 'Required', 'type' => 'time']);
-                        @endphp
-                    </div>
+                <div class="col-12 text-primary">
+                    {!! SPS\Form::label(__('message.opening_hours'), 'opening_hours') !!}
+                </div>
+                <div class="col-md-6 col-12">
+                    {!! SPS\Form::label(__('message.from_time'), 'from_time') !!}
+                    @php
+                        $value = SPS\Form::value('from_time', $model);
+                        echo SPS\Form::input('from_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                    @endphp
+                </div>
+                <div class="col-md-6 col-12">
+                    {!! SPS\Form::label(__('message.to_time'), 'to_time') !!}
+                    @php
+                        $value = SPS\Form::value('to_time', $model);
+                        echo SPS\Form::input('to_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                    @endphp
                 </div>
             </div>
 
-
-
-            <div class="row mb-3">
-                {!! SPS\Form::label(__('message.working_hours_boys'), 'working_hours_boys') !!}
-                <div class="row">
-                    <div class="col-md-6 col-12">
-                        {!! SPS\Form::label(__('message.from_time'), 'boys_from_time') !!}
-                        @php
-                            $value = SPS\Form::value('boys_from_time', $model->company);
-                            echo SPS\Form::input('boys_from_time', $value, ['validate' => 'Required', 'type' => 'time']);
-                        @endphp
-                    </div>
-                    <div class="col-md-6 col-12">
-                        {!! SPS\Form::label(__('message.to_time'), 'boys_to_time') !!}
-                        @php
-                            $value = SPS\Form::value('boys_to_time', $model->company);
-                            echo SPS\Form::input('boys_to_time', $value, ['validate' => 'Required', 'type' => 'time']);
-                        @endphp
-                    </div>
+            <div class="row">
+                <div class="col-12 text-primary">
+                    {!! SPS\Form::label(__('message.working_hours_boys'), 'working_hours_boys') !!}
+                </div>
+                <div class="col-md-6 col-12 mb-3">
+                    {!! SPS\Form::label(__('message.from_time'), 'boys_from_time') !!}
+                    @php
+                        $value = SPS\Form::value('boys_from_time', $model);
+                        echo SPS\Form::input('boys_from_time', $value, [
+                            'validate' => 'Required',
+                            'type' => 'time',
+                        ]);
+                    @endphp
+                </div>
+                <div class="col-md-6 col-12 mb-3">
+                    {!! SPS\Form::label(__('message.to_time'), 'boys_to_time') !!}
+                    @php
+                        $value = SPS\Form::value('boys_to_time', $model);
+                        echo SPS\Form::input('boys_to_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                    @endphp
                 </div>
             </div>
 
-            <div class="row mb-3">
-                {!! SPS\Form::label(__('message.working_hours_girls'), 'working_hours_girls') !!}
-                <div class="row">
-                    <div class="col-md-6 col-12 mb-3">
-                        {!! SPS\Form::label(__('message.from_time'), 'girls_from_time') !!}
-                        @php
-                            $value = SPS\Form::value('girls_from_time', $model->company);
-                            echo SPS\Form::input('girls_from_time', $value, ['validate' => 'Required', 'type' => 'time']);
-                            echo SPS\Form::error($errors, 'girls_from_time');
-                        @endphp
-                    </div>
-                    <div class="col-md-6 col-12 mb-3">
-                        {!! SPS\Form::label(__('message.to_time'), 'girls_to_time') !!}
-                        @php
-                            $value = SPS\Form::value('girls_to_time', $model->company);
-                            echo SPS\Form::input('girls_to_time', $value, ['validate' => 'Required', 'type' => 'time']);
-                            echo SPS\Form::error($errors, 'girls_to_time');
-                        @endphp
-                    </div>
+            <div class="row">
+                <div class="col-12 text-primary">
+                    {!! SPS\Form::label(__('message.working_hours_girls'), 'working_hours_girls') !!}
+                </div>
+                <div class="col-md-6 col-12 mb-3">
+                    {!! SPS\Form::label(__('message.from_time'), 'girls_from_time') !!}
+                    @php
+                        $value = SPS\Form::value('girls_from_time', $model);
+                        echo SPS\Form::input('girls_from_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                        echo SPS\Form::error($errors, 'girls_from_time');
+                    @endphp
+                </div>
+                <div class="col-md-6 col-12 mb-3">
+                    {!! SPS\Form::label(__('message.to_time'), 'girls_to_time') !!}
+                    @php
+                        $value = SPS\Form::value('girls_to_time', $model);
+                        echo SPS\Form::input('girls_to_time', $value, ['validate' => 'Required', 'type' => 'time']);
+                        echo SPS\Form::error($errors, 'girls_to_time');
+                    @endphp
                 </div>
             </div>
 
@@ -155,7 +156,7 @@
                 <div class="col-md-6 col-12 mb-3">
                     {!! SPS\Form::label(__('message.address'), 'address', true) !!}
                     @php
-                        $value = SPS\Form::value('address', $model->company);
+                        $value = SPS\Form::value('address', $model);
                         echo SPS\Form::input('address', $value, ['validate' => 'Required']);
                         echo SPS\Form::error($errors, 'address');
                     @endphp
@@ -165,7 +166,7 @@
             <div class="form-group">
                 <label for="state_id">{{ __('message.state') }}:<span class="required">*</span></label>
                 @php
-                    $value = SPS\Form::value('state_id', $model->company);
+                    $value = SPS\Form::value('state_id', $model);
                     $aOptions = [];
                     foreach ($aState as $item) {
                         $aOptions[$item->id] = $item->state_name;
@@ -183,7 +184,7 @@
                     <div class="col-md-6 col-12">
                         <label for="city_id">{{ __('message.city') }}:<span class="required">*</span></label>
                         @php
-                            $value = SPS\Form::value('city_id', $model->company);
+                            $value = SPS\Form::value('city_id', $model);
                             $aOptions = [];
                             foreach ($aCity as $item) {
                                 $aOptions[$item->id] = $item->city_name;
@@ -197,7 +198,7 @@
                     <div class="col-md-6 col-12">
                         {!! SPS\Form::label(__('message.zip'), 'zip', true) !!}
                         @php
-                            $value = SPS\Form::value('zip', $model->company);
+                            $value = SPS\Form::value('zip', $model);
                             echo SPS\Form::input('zip', $value, ['validate' => 'Required']);
                             echo SPS\Form::error($errors, 'zip');
                         @endphp
@@ -208,14 +209,15 @@
             <div class="form-group">
                 {!! SPS\Form::label(__('message.description'), 'description') !!}
                 @php
-                    $value = SPS\Form::value('description', $model->company);
-                    echo SPS\Form::textarea('description', $value, ['rows' => 10]);
+                    $value = SPS\Form::value('description', $model);
+                    echo SPS\Form::textarea('description', $value, ['rows' => 5]);
                     echo SPS\Form::error($errors, 'description');
                 @endphp
             </div>
 
             <div class="form-group mt-3">
-                <button class="btn btn-success">{{ __('message.update') }}</button>
+                <button class="btn btn-success" type="button"
+                    onclick="formValidate('form1')">{{ __('message.update') }}</button>
             </div>
         </form>
     </div>

@@ -2,6 +2,7 @@
 
 namespace App\Models\Base;
 
+use App\Models\Applications;
 use App\Models\City;
 use App\Models\Company;
 use App\Models\User;
