@@ -41,21 +41,21 @@ class WebController extends FrontendController
         return redirect($action); // 24 hrs
     }
 
-    public function aboutUs()
+    public function aboutUs(Request $request)
     {
-        $data = $this->commonData('about-us');
+        $data = $this->commonData($request,'about-us');
         return view('frontend.cms', $data);
     }
 
-    public function privacyPolicy()
+    public function privacyPolicy(Request $request)
     {
-        $data = $this->commonData('privacy-policy');
+        $data = $this->commonData($request,'privacy-policy');
         return view('frontend.cms', $data);
     }
 
-    public function serviceTermsConditions()
+    public function serviceTermsConditions(Request $request)
     {
-        $data = $this->commonData('service-terms-and-conditions');
+        $data = $this->commonData($request,'service-terms-and-conditions');
         return view('frontend.cms', $data);
     }
 
