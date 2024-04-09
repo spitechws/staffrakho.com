@@ -16,14 +16,12 @@
                             <form id="form1" method="POST" action="{{ route('employer.register') }}">
                                 @csrf
 
-                                <input type="hidden" id="user_type" name="user_type" value="employer">
-
-                               
+                                <input type="hidden" id="user_type" name="user_type" value="employer">                               
 
                                 <div class="form-group">
                                     {!! SPS\Form::label(__('message.name'), 'name', true) !!}
                                     @php
-                                        $value = SPS\Form::value('name');
+                                        $value = old('name');
                                         echo SPS\Form::input('name', $value, ['validate' => 'Requried']);
                                         echo SPS\Form::error($errors, 'name');
                                     @endphp
@@ -32,7 +30,7 @@
                                 <div class="form-group">
                                     {!! SPS\Form::label(__('message.cname'), 'cname',true) !!}
                                     @php
-                                        $value = SPS\Form::value('cname');
+                                        $value = old('cname');
                                         echo SPS\Form::input('cname', $value, ['validate' => 'Requried']);
                                         echo SPS\Form::error($errors, 'cname');
                                     @endphp
@@ -41,7 +39,7 @@
                                 <div class="form-group">
                                     {!! SPS\Form::label(__('message.mobile'), 'mobile', true) !!}
                                     @php
-                                        $value = SPS\Form::value('mobile');
+                                        $value = old('mobile');
                                         echo SPS\Form::input('mobile', $value, ['validate' => 'Requried']);
                                         echo SPS\Form::error($errors, 'mobile');
                                     @endphp
@@ -50,7 +48,7 @@
                                 <div class="form-group">
                                     {!! SPS\Form::label(__('message.email'), 'email', true) !!}
                                     @php
-                                        $value = SPS\Form::value('email');
+                                        $value = old('email');
                                         echo SPS\Form::input('email', $value, ['validate' => 'Requried', 'type' => 'email']);
                                         echo SPS\Form::error($errors, 'email');
                                     @endphp
@@ -59,7 +57,7 @@
                                 <div class="form-group">
                                     {!! SPS\Form::label(__('message.password'), 'password', true) !!}
                                     @php
-                                        $value = SPS\Form::value('password');
+                                        $value = old('password');
                                         echo SPS\Form::input('password', $value, ['validate' => 'Requried', 'type' => 'password']);
                                         echo SPS\Form::error($errors, 'password');
                                     @endphp
@@ -68,7 +66,7 @@
                                 <div class="form-group">
                                     {!! SPS\Form::label(__('message.password_confirmation'), 'password_confirmation', true) !!}
                                     @php
-                                        $value = SPS\Form::value('password_confirmation');
+                                        $value = old('password_confirmation');
                                         echo SPS\Form::input('password_confirmation', $value, ['validate' => 'Requried', 'type' => 'password']);
                                         echo SPS\Form::error($errors, 'password_confirmation');
                                     @endphp
