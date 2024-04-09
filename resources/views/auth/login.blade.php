@@ -50,11 +50,9 @@
                                 </div>
 
                                 <div class="form-group mb-3">
-                                    @if (Route::has('password.request'))
-                                        <a href="{{ route('password.request') }}">
-                                            {{ __('message.forgot_your_password') }}
-                                        </a>
-                                    @endif
+                                    <a href="{{ route('forgot_password') }}">
+                                        {{ __('message.forgot_your_password') }}
+                                    </a>
                                 </div>
 
                                 <div class="row">

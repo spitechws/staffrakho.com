@@ -23,7 +23,7 @@ class AuthController extends ApiController
                 'email' => VALIDATE_EMAIL,
                 'social_id' => 'required',
                 'social_type' => 'required',
-                'user_type'=> Rule::in([USER_TYPE_SEEKER,USER_TYPE_EMPLOYER])
+                'user_type' => Rule::in([USER_TYPE_SEEKER, USER_TYPE_EMPLOYER])
             ]);
 
             $user = User::where('email', $request->email)->first();
@@ -48,10 +48,10 @@ class AuthController extends ApiController
         try {
             $request->validate([
                 'name' => 'required|string|max:255',
-                'mobile' => VALIDATE_MOBILE.'|unique:users',
-                'email' => VALIDATE_EMAIL.'|unique:users',
+                'mobile' => VALIDATE_MOBILE . '|unique:users',
+                'email' => VALIDATE_EMAIL . '|unique:users',
                 'password' => VALIDATE_PASSWORD,
-                'user_type'=> Rule::in([USER_TYPE_SEEKER,USER_TYPE_EMPLOYER])
+                'user_type' => Rule::in([USER_TYPE_SEEKER, USER_TYPE_EMPLOYER])
             ]);
             $user = User::create([
                 'name' => $request->name,
@@ -74,17 +74,17 @@ class AuthController extends ApiController
             $request->validate([
                 'username' => 'required',
                 'password' => VALIDATE_PASSWORD,
-                'user_type'=> Rule::in([USER_TYPE_SEEKER,USER_TYPE_EMPLOYER])
+                'user_type' => Rule::in([USER_TYPE_SEEKER, USER_TYPE_EMPLOYER])
             ]);
 
             $field = filter_var($request->username, FILTER_VALIDATE_EMAIL) ? 'email' : 'mobile';
-            $credentials=[
+            $credentials = [
                 $field => $request->username,
                 'password' => $request->password,
-                'user_type'=>$request->user_type
+                'user_type' => $request->user_type
             ];
             if (Auth::attempt($credentials)) {
-                $user = User::where(['mobile'=>$request->username])->first();
+                $user = User::find(Auth::user()->id);
                 $user->token = $user->createToken('api-token')->plainTextToken;
                 return $this->successResponse($user, 'User login successfully');
             }

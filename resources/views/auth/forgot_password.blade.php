@@ -2,8 +2,6 @@
 
 @section('content')
     <div style="height: 94px;"></div>
-
-
     <div class="site-section bg-light">
         <div class="container">
             <div class="row justify-content-center">
@@ -18,12 +16,12 @@
                                 </div>
                             @endif
 
-                            <form method="POST" action="{{ route('password.email') }}">
+                            <form method="POST" action="{{ route('forgot_password_send_email') }}">
                                 @csrf
 
                                 <div class="row mb-3">
                                     <label for="email"
-                                        class="col-md-4 col-form-label text-md-end">{{ __('message.email_or_mobile') }}</label>
+                                        class="col-md-4 col-form-label text-md-end">{{ __('message.email') }}</label>
 
                                     <div class="col-md-6">
                                         <input id="email" type="email"

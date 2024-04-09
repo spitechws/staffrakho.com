@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Custom\FrontendController;
+use App\Mail\SendEmail;
 use App\Models\Company;
 use App\Models\Profile;
 use App\Models\User;
@@ -11,6 +12,8 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
@@ -41,21 +44,43 @@ class WebController extends FrontendController
         return redirect($action); // 24 hrs
     }
 
+    public function forgotPassword(Request $request)
+    {
+
+        $data = $this->commonData($request, 'forgot-password');
+        if ($request->method() == 'POST') {
+            $email = $request->email;
+            $user = User::where('email', $email)->first();
+            if (!empty($user->id)) {
+                $request->validate(['email' => 'required|email']);
+                $status = Password::sendResetLink(
+                    $request->only('email')
+                );
+                return $status === Password::RESET_LINK_SENT
+                    ? back()->with(['status' => __($status)])
+                    : back()->withErrors(['email' => __($status)]);
+            } else {
+                return redirect()->back()->with('error', 'This email id not registered with us');
+            }
+        }
+        return view('auth.forgot_password', $data);
+    }
+
     public function aboutUs(Request $request)
     {
-        $data = $this->commonData($request,'about-us');
+        $data = $this->commonData($request, 'about-us');
         return view('frontend.cms', $data);
     }
 
     public function privacyPolicy(Request $request)
     {
-        $data = $this->commonData($request,'privacy-policy');
+        $data = $this->commonData($request, 'privacy-policy');
         return view('frontend.cms', $data);
     }
 
     public function serviceTermsConditions(Request $request)
     {
-        $data = $this->commonData($request,'service-terms-and-conditions');
+        $data = $this->commonData($request, 'service-terms-and-conditions');
         return view('frontend.cms', $data);
     }
 
@@ -149,7 +174,7 @@ class WebController extends FrontendController
             Auth::login($user, true);
             return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
         } catch (Exception $e) {
-           dd($e->getMessage());
+            dd($e->getMessage());
         }
     }
 }

@@ -70,8 +70,15 @@ class RegisterController extends FrontendController
      *
      * @return \App\Models\User
      */
-    protected function create(array $data)
+    protected function create(Request  $request,array $data)
     {
+        $validator = $this->validator($request->all());
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
         $user = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
