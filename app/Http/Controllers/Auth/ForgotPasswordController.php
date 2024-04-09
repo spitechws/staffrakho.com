@@ -23,6 +23,6 @@ class ForgotPasswordController extends FrontendController
     public function showLinkRequestForm(Request $request)
     {
         $data = $this->commonData($request);
-        return view('auth.passwords.email', $data);
+        return view('auth.forgot_password', $data);
     }
 }

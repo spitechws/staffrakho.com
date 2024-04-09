@@ -23,7 +23,7 @@
                                 <div class="form-group mb-3">
                                     {!! SPS\Form::label(__('message.name'), 'name', true) !!}
                                     @php
-                                        $value = SPS\Form::value('name');
+                                        $value =  old('name');
                                         echo SPS\Form::input('name', $value, ['validate' => 'Required']);
                                         echo SPS\Form::error($errors, 'name');
                                     @endphp
@@ -32,7 +32,7 @@
                                 <div class="form-group mb-3">
                                     {!! SPS\Form::label(__('message.email'), 'email', true) !!}
                                     @php
-                                        $value = SPS\Form::value('email');
+                                        $value = old('email');
                                         echo SPS\Form::input('email', $value, ['validate' => 'Required|Email', 'type' => 'email']);
                                         echo SPS\Form::error($errors, 'email');
                                     @endphp
@@ -41,7 +41,7 @@
                                 <div class="form-group mb-3">
                                     {!! SPS\Form::label(__('message.mobile'), 'mobile', true) !!}
                                     @php
-                                        $value = SPS\Form::value('mobile');
+                                        $value = old('mobile');
                                         echo SPS\Form::input('mobile', $value, ['validate' => 'Required|Mobile']);
                                         echo SPS\Form::error($errors, 'mobile');
                                     @endphp
@@ -50,7 +50,7 @@
                                 <div class="form-group mb-3">
                                     {!! SPS\Form::label(__('message.dob'), 'dob', true) !!}
                                     @php
-                                        $value = SPS\Form::value('dob');
+                                        $value = old('dob');
                                         echo SPS\Form::input('dob', $value, ['validate' => 'Required', 'type' => 'date']);
                                         echo SPS\Form::error($errors, 'dob');
                                     @endphp
@@ -59,7 +59,7 @@
                                 <div class="form-group mb-3">
                                     {!! SPS\Form::label(__('message.password'), 'password', true) !!}
                                     @php
-                                        $value = SPS\Form::value('password');
+                                        $value = old('password');
                                         echo SPS\Form::input('password', $value, ['validate' => 'Required', 'type' => 'password']);
                                         echo SPS\Form::error($errors, 'password');
                                     @endphp
@@ -68,7 +68,7 @@
                                 <div class="form-group mb-3">
                                     {!! SPS\Form::label(__('message.confirm_password'), 'password_confirmation', true) !!}
                                     @php
-                                        $value = SPS\Form::value('password_confirmation');
+                                        $value = old('password_confirmation');
                                         echo SPS\Form::input('password_confirmation', $value, ['validate' => 'Required', 'type' => 'password']);
                                         echo SPS\Form::error($errors, 'password_confirmation');
                                     @endphp
@@ -77,7 +77,7 @@
                                 <div class="form-group mb-3">
                                     {!! SPS\Form::label(__('message.gender'), 'gender', true) !!}
                                     @php
-                                        $value = SPS\Form::value('gender');
+                                        $value = old('gender');
                                         echo SPS\Form::radio('gender', 'male', __('message.male'), $value, ['id' => 'male']);
                                         echo SPS\Form::radio('gender', 'female', __('message.female'), $value, ['id' => 'female']);
                                     @endphp
