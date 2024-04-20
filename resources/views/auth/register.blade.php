@@ -15,7 +15,7 @@
                         </div>
 
                         <div class="card-body">
-                            <form id="form1" method="POST" action="{{ route('register') }}">
+                            <form id="form1" method="POST" action="{{ route('jobseeker.register') }}">
                                 @csrf
 
                                 <input type="hidden" id="user_type" name="user_type" value="seeker">
@@ -23,18 +23,9 @@
                                 <div class="form-group mb-3">
                                     {!! SPS\Form::label(__('message.name'), 'name', true) !!}
                                     @php
-                                        $value =  old('name');
+                                        $value = old('name');
                                         echo SPS\Form::input('name', $value, ['validate' => 'Required']);
                                         echo SPS\Form::error($errors, 'name');
-                                    @endphp
-                                </div>
-
-                                <div class="form-group mb-3">
-                                    {!! SPS\Form::label(__('message.email'), 'email', true) !!}
-                                    @php
-                                        $value = old('email');
-                                        echo SPS\Form::input('email', $value, ['validate' => 'Required|Email', 'type' => 'email']);
-                                        echo SPS\Form::error($errors, 'email');
                                     @endphp
                                 </div>
 
@@ -51,7 +42,10 @@
                                     {!! SPS\Form::label(__('message.dob'), 'dob', true) !!}
                                     @php
                                         $value = old('dob');
-                                        echo SPS\Form::input('dob', $value, ['validate' => 'Required', 'type' => 'date']);
+                                        echo SPS\Form::input('dob', $value, [
+                                            'validate' => 'Required',
+                                            'type' => 'date',
+                                        ]);
                                         echo SPS\Form::error($errors, 'dob');
                                     @endphp
                                 </div>
@@ -60,7 +54,10 @@
                                     {!! SPS\Form::label(__('message.password'), 'password', true) !!}
                                     @php
                                         $value = old('password');
-                                        echo SPS\Form::input('password', $value, ['validate' => 'Required', 'type' => 'password']);
+                                        echo SPS\Form::input('password', $value, [
+                                            'validate' => 'Required',
+                                            'type' => 'password',
+                                        ]);
                                         echo SPS\Form::error($errors, 'password');
                                     @endphp
                                 </div>
@@ -69,19 +66,34 @@
                                     {!! SPS\Form::label(__('message.confirm_password'), 'password_confirmation', true) !!}
                                     @php
                                         $value = old('password_confirmation');
-                                        echo SPS\Form::input('password_confirmation', $value, ['validate' => 'Required', 'type' => 'password']);
+                                        echo SPS\Form::input('password_confirmation', $value, [
+                                            'validate' => 'Required',
+                                            'type' => 'password',
+                                        ]);
                                         echo SPS\Form::error($errors, 'password_confirmation');
+                                    @endphp
+                                </div>                               
+
+                                <div class="form-group mb-3">
+                                    {!! SPS\Form::label(__('message.email'), 'email') !!}
+                                    @php
+                                        $value = old('email');
+                                        echo SPS\Form::input('email', $value, [                                         
+                                            'type' => 'email',
+                                        ]);
+                                        echo SPS\Form::error($errors, 'email');
                                     @endphp
                                 </div>
 
                                 <div class="form-group mb-3">
-                                    {!! SPS\Form::label(__('message.gender'), 'gender', true) !!}
+                                    {!! SPS\Form::label(__('message.gender'), 'gender') !!}
                                     @php
                                         $value = old('gender');
-                                        echo SPS\Form::radio('gender', 'male', __('message.male'), $value, ['id' => 'male']);
-                                        echo SPS\Form::radio('gender', 'female', __('message.female'), $value, ['id' => 'female']);
+                                        $aOption = ['male' => 'Male', 'female' => 'Female'];
+                                        echo SPS\Form::select('gender', $aOption, $value);
                                     @endphp
                                 </div>
+
                                 <div class="form-group text-center mt-3">
                                     <button type="button" class="btn btn-primary" onclick="formValidate('form1')">
                                         {{ __('message.register') }}

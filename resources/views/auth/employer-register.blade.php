@@ -46,10 +46,10 @@
                                 </div>
 
                                 <div class="form-group">
-                                    {!! SPS\Form::label(__('message.email'), 'email', true) !!}
+                                    {!! SPS\Form::label(__('message.email'), 'email') !!}
                                     @php
                                         $value = old('email');
-                                        echo SPS\Form::input('email', $value, ['validate' => 'Requried', 'type' => 'email']);
+                                        echo SPS\Form::input('email', $value, ['type' => 'email']);
                                         echo SPS\Form::error($errors, 'email');
                                     @endphp
                                 </div>
