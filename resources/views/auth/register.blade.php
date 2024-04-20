@@ -1,13 +1,11 @@
 @extends('layouts.main')
 
 @section('content')
-    <div style="height: 120px;"></div>
-
-
+    <div style="height:120px;"></div>
     <div class="site-section bg-light">
-
         <div class="container">
             <div class="row justify-content-center">
+                {{ formMessage('message') }}
                 <div class="col-md-6 col-12">
                     <div class="card">
                         <div class="card-header text-center">
