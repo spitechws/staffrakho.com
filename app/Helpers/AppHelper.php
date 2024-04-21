@@ -1,11 +1,40 @@
 <?php
 
-
+use App\Models\Family;
+use App\Models\JobExperience;
+use App\Models\Profile;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
+
+
+function updateProfileCompleteness()
+{
+    $is_profile_completed = 0;
+    $user = User::find(Auth::user()->id);
+    if (isJobSeeker()) {
+
+        $familyDetailsCheck = Family::where('user_id', $user->id)->count();
+        $workExperienceCheck = JobExperience::where('user_id', $user->id)->count();
+        if (
+            $familyDetailsCheck && $workExperienceCheck &&
+            !empty($user->name) && !empty($user->mobile) && $user->status
+        ) {
+            $profile = Profile::where('user_id', $user->id)->first();
+            if (
+                !empty($profile->gender) && !empty($profile->dob) &&
+                !empty($profile->city) && !empty($profile->resume) && !empty($profile->avatar)
+            ) {
+                $is_profile_completed = 1;
+            }
+        }
+    }
+
+    $user->is_profile_completed = $is_profile_completed;
+    $user->save();
+}
 
 function isEmployer()
 {
@@ -75,7 +104,7 @@ function formMessage($key, $type = 'success')
 
 function uploadMedia($file, $dir = '', $old_file_storage_path = '')
 {
-  
+
     $extenstion = $file->getClientOriginalExtension();
     $filename = time() . '.' . $extenstion;
     $upload_dir = env('UPLOAD_DIR') . '/' . $dir;

@@ -1,4 +1,4 @@
-@if (!empty($testimonial->id))
+@if (!empty($testimonial->id) && !empty($testimonial->user))
     <div class="site-section" data-aos="fade">
         <div class="container">
             <div class="row align-items-center">
