@@ -10,28 +10,53 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 
 
+// checks for job seeker and employer account completeness and update the profile completion %
 function updateProfileCompleteness()
 {
     $is_profile_completed = 0;
+    $profile_completion_percent = 0;
     $user = User::find(Auth::user()->id);
     if (isJobSeeker()) {
 
         $familyDetailsCheck = Family::where('user_id', $user->id)->count();
         $workExperienceCheck = JobExperience::where('user_id', $user->id)->count();
-        if (
-            $familyDetailsCheck && $workExperienceCheck &&
-            !empty($user->name) && !empty($user->mobile) && $user->status
-        ) {
-            $profile = Profile::where('user_id', $user->id)->first();
-            if (
-                !empty($profile->gender) && !empty($profile->dob) &&
-                !empty($profile->city) && !empty($profile->resume) && !empty($profile->avatar)
-            ) {
-                $is_profile_completed = 1;
-            }
+        $profile = Profile::where('user_id', $user->id)->first();
+
+        $profile_completion_percent = 20;  // name+mobile = 20%
+        if (!empty($profile->avatar)) {
+            $profile_completion_percent += 5;
         }
+        if ($familyDetailsCheck) {
+            $profile_completion_percent += 10;
+        }
+        if ($workExperienceCheck) {
+            $profile_completion_percent += 15;
+        }
+        if (!empty($profile->resume)) {
+            $profile_completion_percent += 20;
+        }
+        if (!empty($profile->dob)) {
+            $profile_completion_percent += 10;
+        }
+
+        if (!empty($profile->gender)) {
+            $profile_completion_percent += 5;
+        }
+        if (!empty($profile->city)) {
+            $profile_completion_percent += 5;
+        }
+        if (!empty($profile->address)) {
+            $profile_completion_percent += 5;
+        }
+        if (!empty($profile->zip)) {
+            $profile_completion_percent += 5;
+        }       
     }
 
+    if ($profile_completion_percent == 100) {
+        $is_profile_completed = 1;
+    }
+    $user->profile_completion_percent = $profile_completion_percent;
     $user->is_profile_completed = $is_profile_completed;
     $user->save();
 }
