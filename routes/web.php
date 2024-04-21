@@ -29,8 +29,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     //Employer
     Route::middleware(['employer'])->controller(EmployerController::class)->group(function () {
 
+      
         Route::get('/employer/profile', 'profile')->name('employer.profile');
-
         Route::middleware(['profileCompleted'])->group(function () {
             Route::get('/employer/dashboard', 'index')->name('employer.dashboard');
             Route::get('/employer/subscriptions', 'index')->name('employer.subscriptions');
