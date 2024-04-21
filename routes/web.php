@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth', 'verified'])->group(function () {
 
     //Home Routes
-    Route::controller(HomeController::class)->middleware(['profileCompleted'])->group(function () {
+    Route::controller(HomeController::class)->group(function () {
         Route::get('/home', 'index')->name('home');
         Route::get('/login_redirect', 'loginRedirect')->name('login_redirect');
         Route::get('/job/{job_slug}', 'show')->name('job.show');
