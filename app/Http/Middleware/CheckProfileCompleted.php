@@ -20,9 +20,8 @@ class CheckProfileCompleted
             if (auth()->user()->is_profile_completed) {
                 return $next($request);
             } else {
-
                 if (auth()->user()->user_type == USER_TYPE_EMPLOYER) {
-                    $route = 'employer.profile';
+                    $route = 'company.create';
                 } elseif (auth()->user()->user_type == USER_TYPE_SEEKER) {
                     $route = 'seeker.dashboard';
                 }

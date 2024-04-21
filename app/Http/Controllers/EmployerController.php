@@ -70,7 +70,7 @@ class EmployerController extends Controller
      */
     public function company(Request $request, User $user, State $state)
     {
-
+        updateProfileCompleteness();
         $model  = $user->employerDetails(['user_id' => Auth::user()->id]);
         if (empty($model->id)) {
             return redirect()->back()->with('error', 'Company not exist.');
