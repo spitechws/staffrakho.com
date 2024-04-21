@@ -37,7 +37,7 @@ class WebController extends FrontendController
             if ($role == USER_TYPE_EMPLOYER) {
                 $action = 'employer/register';
             } else {
-                $action = 'register';
+                $action = 'jobseeker/register';
             }
         }
         setRoleCookie($role);
