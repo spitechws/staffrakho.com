@@ -173,7 +173,7 @@ return [
     'male' => 'Male',
     'female' => 'Female',
     'negotiable' => 'Negotiable',
-    'company_details' => 'Company details',
+    'company_details' => 'Company Details',
     'sub_category' => 'Sub Category',
     'apply_job' => 'Apply Job',
     'other_jobs' => 'Other Jobs',
@@ -317,5 +317,6 @@ return [
     'saved_jobs' => 'Saved Jobs',
     'view_job' => 'View Job',
     'date'=>'Date',
-    'post'=>'Post'
+    'post'=>'Post',
+    'about_company'=>'About Company'
 ];

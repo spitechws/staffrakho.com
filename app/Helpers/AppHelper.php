@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Company;
 use App\Models\Family;
 use App\Models\JobExperience;
 use App\Models\Profile;
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\Session;
 function updateProfileCompleteness()
 {
     $is_profile_completed = 0;
-    $profile_completion_percent = 0;
+    $profile_completion_percent = 20;  // name+mobile = 20%
     $user = User::find(Auth::user()->id);
     if (isJobSeeker()) {
 
@@ -22,7 +23,6 @@ function updateProfileCompleteness()
         $workExperienceCheck = JobExperience::where('user_id', $user->id)->count();
         $profile = Profile::where('user_id', $user->id)->first();
 
-        $profile_completion_percent = 20;  // name+mobile = 20%
         if (!empty($profile->avatar)) {
             $profile_completion_percent += 5;
         }
@@ -50,7 +50,52 @@ function updateProfileCompleteness()
         }
         if (!empty($profile->zip)) {
             $profile_completion_percent += 5;
-        }       
+        }
+    } elseif (isEmployer()) {
+
+        $company = Company::where('user_id', $user->id)->count();
+        if (!empty($company->cname)) {
+            $profile_completion_percent += 5;
+        }
+        if (!empty($company->logo)) {
+            $profile_completion_percent += 5;
+        }
+        if (!empty($company->logo)) {
+            $profile_completion_percent += 5;
+        }
+        if (!empty($company->address)) {
+            $profile_completion_percent += 5;
+        }
+        if (!empty($company->city_id)) {
+            $profile_completion_percent += 5;
+        }
+        if (!empty($company->zip)) {
+            $profile_completion_percent += 5;
+        }
+        if (!empty($company->photo1)) { // interier first photo
+            $profile_completion_percent += 5;
+        }
+        if (!empty($company->photo4)) { // exterier first photo
+            $profile_completion_percent += 5;
+        }
+        if (!empty($company->business_type)) {
+            $profile_completion_percent += 5;
+        }
+        if (!empty($company->opening_days)) {
+            $profile_completion_percent += 5;
+        }
+
+        if (!empty($company->from_time) && !empty($company->end_time)) {
+            $profile_completion_percent += 10;
+        }
+
+        if (!empty($company->boys_from_time) && !empty($company->boys_end_time)) {
+            $profile_completion_percent += 10;
+        }
+        if (!empty($company->girls_from_time) && !empty($company->girls_end_time)) {
+            $profile_completion_percent += 10;
+        }
+        
     }
 
     if ($profile_completion_percent == 100) {
