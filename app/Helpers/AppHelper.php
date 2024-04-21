@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Session;
 
 
+function isProfileCompleted(): bool
+{
+    return auth()->user()->is_profile_completed == 1;
+}
+
 // checks for job seeker and employer account completeness and update the profile completion %
 function updateProfileCompleteness()
 {
@@ -53,7 +58,7 @@ function updateProfileCompleteness()
         }
     } elseif (isEmployer()) {
 
-        $company = Company::where('user_id', $user->id)->count();
+        $company = Company::where('user_id', $user->id)->first();
         if (!empty($company->cname)) {
             $profile_completion_percent += 5;
         }
@@ -95,7 +100,6 @@ function updateProfileCompleteness()
         if (!empty($company->girls_from_time) && !empty($company->girls_end_time)) {
             $profile_completion_percent += 10;
         }
-        
     }
 
     if ($profile_completion_percent == 100) {

@@ -79,7 +79,7 @@ return [
     'company_info' => 'Company info',
     'company_address' => 'Company Address',
     'view_jobs' => 'View Jobs',
-    'update_company_profile' => 'Update company profile',
+    'company_profile' => 'Company Profile',
     'recent_jobs' => 'Recent Jobs',
     'show_more_jobs' => 'Show More Jobs',
     'is_waiting_for_you' => 'Is Waiting For You',

@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    // Home Routes
+    //Home Routes
     Route::controller(HomeController::class)->middleware(['profileCompleted'])->group(function () {
         Route::get('/home', 'index')->name('home');
         Route::get('/login_redirect', 'loginRedirect')->name('login_redirect');
@@ -29,25 +29,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
     //Employer
     Route::middleware(['employer'])->controller(EmployerController::class)->group(function () {
 
-      
         Route::get('/employer/profile', 'profile')->name('employer.profile');
-        Route::middleware(['profileCompleted'])->group(function () {
-            Route::get('/employer/dashboard', 'index')->name('employer.dashboard');
-            Route::get('/employer/subscriptions', 'index')->name('employer.subscriptions');
-            Route::get('/employer/job/manage/{id}', 'jobManage')->name('job.manage');
-            Route::post('/employer/job/save/{id}', 'jobStore')->name('job.save');
-            Route::post('/employer/job/{id}/delete', 'deleteJob')->name('job.delete');
-            Route::get('/employer/jobs', 'jobs')->name('myjobs');
-            Route::get('/employer/jobs/applications', 'applicant')->name('applicant');
-            Route::get('/employer/jobs/toggle/{id}', 'jobToggle')->name('job.toggle');
-        });
+        Route::get('/employer/dashboard', 'index')->name('employer.dashboard');
+        Route::get('/employer/subscriptions', 'index')->name('employer.subscriptions');
+        Route::get('/employer/job/manage/{id}', 'jobManage')->name('job.manage');
+        Route::post('/employer/job/save/{id}', 'jobStore')->name('job.save');
+        Route::post('/employer/job/{id}/delete', 'deleteJob')->name('job.delete');
+        Route::get('/employer/jobs', 'jobs')->name('myjobs');
+        Route::get('/employer/jobs/applications', 'applicant')->name('applicant');
+        Route::get('/employer/jobs/toggle/{id}', 'jobToggle')->name('job.toggle');
 
         //company
         Route::get('/company/save', 'company')->name('company.create');
         Route::post('/company/save', 'company')->name('company.store');
         Route::post('/company/logo', 'logo')->name('logo');
         Route::post('/company/banner', 'banner')->name('banner');
-        Route::post('/photo_upload', 'upload')->name('company.photo.upload');
+        Route::post('/photo_upload', 'photoUpload')->name('company.photo.upload');
     });
 
     //Job Seeker
@@ -67,13 +64,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/user/job_experience/add/{id}', 'jobExperienceAdd')->name('user.job_experience.add');
         Route::post('/user/job_experience/add/{id}', 'jobExperienceStore')->name('user.job_experience.store');
 
-        Route::middleware(['profileCompleted'])->group(function () {
-            Route::get('/user/saved-jobs', 'savedJobs')->name('user.saved_jobs');
-            Route::get('/user/profile', 'profile')->name('user.profile');
-        });
+        Route::get('/user/saved-jobs', 'savedJobs')->name('user.saved_jobs');
+        Route::get('/user/profile', 'profile')->name('user.profile');
     });
-
-
 
     // Save job or unsave job
     Route::post('/save/{id}', [FavoriteController::class, 'saveJob']);
