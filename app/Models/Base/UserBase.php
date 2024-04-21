@@ -35,7 +35,9 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
         'user_type',
         'status',
         'social_id',
-        'social_type'
+        'social_type',
+        'profile_completion_percent',
+        'is_profile_completed'
     ];
 
     /**
@@ -61,7 +63,7 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
     public function profile()
     {
         return $this->belongsTo(Profile::class,'id','user_id');
-    }   
+    }
 
     public function company()
     {

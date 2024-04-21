@@ -74,5 +74,6 @@ class Kernel extends HttpKernel
         'employer' => \App\Http\Middleware\Employer::class,
         'seeker' => \App\Http\Middleware\Seeker::class,
         'admin' => \App\Http\Middleware\Admin::class,
+        'profileCompleted' => \App\Http\Middleware\CheckProfileCompleted::class,
     ];
 }

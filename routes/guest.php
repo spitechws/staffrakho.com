@@ -17,8 +17,13 @@ Route::controller(WebController::class)->group(function () {
     Route::get('/switch-role/{role}', 'switchRole');
     Route::get('/forgot-password', 'forgotPassword')->name('forgot_password');
     Route::post('/forgot-password', 'forgotPassword')->name('forgot_password_send_email');
+    
     Route::get('/employer/register', 'employerRegister')->name('employer.register.get');
     Route::post('/employer/register', 'employerRegister')->name('employer.register');
+
+    Route::get('/jobseeker/register', 'register')->name('jobseeker.register.get');
+    Route::post('/jobseeker/register', 'register')->name('jobseeker.register');
+    
     Route::get('/auth/google', 'redirectToGoogle')->name('google_login');
     Route::get('/callback/google', 'handleGoogleLoginCallback');
     Route::get('/about-us', 'aboutUs')->name('about_us');

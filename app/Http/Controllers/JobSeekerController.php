@@ -15,12 +15,13 @@ use Illuminate\Support\Facades\Auth;
 
 class JobSeekerController extends Controller
 {
-
+   
     /**
      * Display a listing of the resource.
      */
     public function index(User $user)
     {
+        updateProfileCompleteness();
         $data['model'] = $user->seekerDetails(Auth::user()->id);
         return view('frontend.job_seeker.dashboard', $data);
     }

@@ -81,7 +81,7 @@
     </div>
 
     <div class="form-group">
-        {!! SPS\Form::label(__('message.skills'), 'skills') !!}
+        {!! SPS\Form::label(__('message.skills'), 'skills',true) !!}
         @php
             $value = SPS\Form::value('skills', $model);
             echo SPS\Form::input('skills', $value, ['validate' => 'Required']);
@@ -123,7 +123,7 @@
             {!! SPS\Form::label(__('message.disability'), 'disability') !!}
             @php
                 $value = SPS\Form::value('disability', $model);
-                echo SPS\Form::input('disability', $value, ['validate' => 'Required']);
+                echo SPS\Form::input('disability', $value);
                 echo SPS\Form::error($errors, 'disability');
             @endphp
         </div>
