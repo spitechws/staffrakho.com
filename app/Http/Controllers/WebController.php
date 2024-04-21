@@ -37,7 +37,7 @@ class WebController extends FrontendController
             if ($role == USER_TYPE_EMPLOYER) {
                 $action = 'employer/register';
             } else {
-                $action = 'register';
+                $action = 'jobseeker/register';
             }
         }
         setRoleCookie($role);
@@ -84,6 +84,57 @@ class WebController extends FrontendController
         return view('frontend.cms', $data);
     }
 
+    public function register(Request $request)
+    {
+        if (isJobSeeker()) {
+            return redirect(RouteServiceProvider::JOB_SEEKER_HOME);
+        }
+
+        $data = $this->commonData($request);
+        if ($request->method() == "POST") {
+            $request->validate([
+                'name' => ['required', 'string', 'max:255'],
+                'mobile' => VALIDATE_MOBILE . '|unique:users',
+                'password' => VALIDATE_PASSWORD . '|confirmed',
+            ]);
+
+            //checking non empty unique email id
+            $email = request('email');
+            if (!empty($email)) {
+                $exist = User::where(['email' => $email])->first();
+                if ($exist) {
+                    return redirect()->back()->with(
+                        'error',
+                        'This email id is already registered, try login or register with another email id'
+                    );
+                }
+            }
+
+
+            $user = User::create([
+                'name' => request('name'),
+                'email' => request('email'),
+                'mobile' => request('mobile'),
+                'password' => Hash::make(request('password')),
+                'user_type' => request('user_type'),
+                'status' => '1',
+            ]);
+    
+            Profile::create([
+                'user_id' => $user->id,
+                'gender' => request('gender'),
+                'dob' => request('dob'),
+            ]);
+    
+            return redirect()->back()->with(
+                'message',
+                'Account created successfully'
+            );
+        }
+        setRoleCookie(USER_TYPE_SEEKER);
+        return view('auth.register', $data);
+    }
+
 
     public function employerRegister(Request $request)
     {
@@ -95,7 +146,6 @@ class WebController extends FrontendController
         if ($request->method() == "POST") {
             $request->validate([
                 'name' => 'required',
-                'email' => VALIDATE_EMAIL . '|unique:users',
                 'mobile' => VALIDATE_MOBILE . '|unique:users',
                 'cname' => 'required|unique:companies,cname|max:50',
                 'password' => ['required', 'string', 'min:8', 'confirmed'],
@@ -104,6 +154,19 @@ class WebController extends FrontendController
                 'cname.unique' => 'The Company name has already been taken.',
                 'cname.max' => 'The Company name must not be greater than :max characters.',
             ]);
+
+            //checking non empty unique email id
+            $email = request('email');
+            if (!empty($email)) {
+                $exist = User::where(['email' => $email])->first();
+                if ($exist) {
+                    return redirect()->back()->with(
+                        'error',
+                        'This email id is already registered, try login or register with another email id'
+                    );
+                }
+            }
+
 
             $user = User::create([
                 'name' => request('name'),

@@ -70,7 +70,7 @@
 
                                 <div class="col-md-12 text-center mt-3">
                                     <div>{{__('message.dont_have_acount')}}</div>
-                                    <a href="/register">{{ __('message.as_jobseeker') }}</a>
+                                    <a href="{{route('jobseeker.register')}}">{{ __('message.as_jobseeker') }}</a>
                                     &nbsp;|&nbsp;
                                     <a href="{{ route('employer.register') }}">{{ __('message.as_employers') }}</a>
                                 </div>

@@ -164,7 +164,7 @@
                         @endif
 
                         @if (!Auth::check())
-                            <p><a href="/register" class="btn btn-dark" style="width: 100%;">For apply need to
+                            <p><a href="{{route('jobseeker.register')}}" class="btn btn-dark" style="width: 100%;">For apply need to
                                     Register/Login.</a></p>
                         @endif
                         {{-- <p><a href="#" class="btn btn-primary  py-2 px-4">Apply Job</a></p> --}}

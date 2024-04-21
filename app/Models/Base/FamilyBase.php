@@ -18,7 +18,7 @@ class FamilyBase extends Model
         'name',
         'user_id',
         'relation',
-        'living_with_you'      
+        'living_with_you'
     ];
 
     public function rules()
@@ -30,5 +30,4 @@ class FamilyBase extends Model
             'living_with_you' => 'required',
         ];
     }
-    
 }
