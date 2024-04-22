@@ -13,6 +13,11 @@
             background-color: whitesmoke;
         }
 
+
+        .col-md-6{
+            margin-top: 35px;
+        }
+
         .but1 {
             padding: 8px 35px;
             background-color: black;
@@ -82,29 +87,63 @@
 
         .but1:hover {
             color: black;
-            background-color: white;
+            background-color: whitesmoke;
             transition: 0.5s;
         }
 
         .but2:hover {
             color: rgb(45, 200, 243);
-            background-color: white;
+            background-color: whitesmoke;
             transition: 0.5s;
         }
 
         .but3:hover {
             color: #28A745;
-            background-color: white;
+            background-color: whitesmoke;
             transition: 0.5s;
         }
 
-        @media only screen and (min-width: 397px) {
+        @media only screen and (max-width: 597px) {
             .col-md-6 {
                 margin-top: 35px;
             }
+
+            .second-card{
+                height: 800px;
+            }
+
+            .but1{
+            padding: 4px 15px;
+            background-color: black;
+            color: white;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.7px;
+            border-radius: 15px 0px;
+            }
+
+            .but2 {
+            padding: 4px 15px;
+            background-color: rgb(45, 200, 243);
+            color: white;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.7px;
+            border-radius: 15px 0px;
+            }
+
+           .but3 {
+            padding: 4px 15px;
+            background-color: #28A745;
+            color: white;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.7px;
+            border-radius: 15px 0px;
+            }
         }
 
-        .welcome-logo {
+           .welcome-logo {
             width: 100px;
         }
     </style>
@@ -128,50 +167,38 @@
             <div class="row">
                 <div class="col-md-6">
                     <div class="card">
-                        <div class="position-relative">
+                        <div>
                             <img src="{{ asset('external/images/employer2.jpg') }}" style="width: 100%; height: 280px;"
                                 class="card-img-top" alt="Image" />
-                            <div class="btn-group-vertical position-absolute" style="top: 0; left: 0; padding: 10px">
-                                <a href="{{ url('/switch-role/employer?action=register') }}">
-                                    <button type="button" class="btn  but1">
-                                        {{ __('message.employer') }}
-                                    </button>
-                                </a>
-                                <a href="{{ url('/switch-role/employer?action=register') }}">
-                                    <button type="button" class="btn  but2 mt-2">
-                                        {{ __('message.register') }}
-                                    </button></a>
-                                <a href="{{ url('/switch-role/employer?action=login') }}">
-                                    <button type="button" class="btn  but3 mt-2">
-                                        {{ __('message.login') }}
-                                    </button></a>
-                            </div>
+
                         </div>
                         <div class="card-body">
                             <h4 class="card-title text-center">I Need Staff For My Business.
                                 <br /> <h5 class="text-center">मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है|</h5>
                             </h4>
                         </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="card">
-                        <div class="position-relative">
-                            <img src="{{ asset('external/images/job2.jpg') }}" class="card-img-top"
-                                style="width: 100%; height: 280px;" alt="Image" />
-                            <div class="btn-group-vertical position-absolute" style="top: 0; left: 0; padding: 10px">
-                                <a href="{{ url('/switch-role/seeker?action=register') }}">
-                                    <button type="button" class="btn  but1"> {{ __('message.job_seeker') }}</button>
+                        <div class="d-flex justify-content-around" style=" padding: 10px">
+                                <a href="{{ url('/switch-role/employer?action=register') }}">
+                                    <button type="button" class="btn but1">
+                                        {{ __('message.employer') }}
+                                    </button>
                                 </a>
-                                <a href="{{ url('/switch-role/seeker?action=register') }}">
-                                    <button type="button" class="btn  but2 mt-2">
+                                <a href="{{ url('/switch-role/employer?action=register') }}">
+                                    <button type="button" class="btn but2">
                                         {{ __('message.register') }}
                                     </button></a>
-                                <a href="{{ url('/switch-role/seeker?action=login') }}">
-                                    <button type="button" class="btn  but3 mt-2">
+                                <a href="{{ url('/switch-role/employer?action=login') }}">
+                                    <button type="button" class="btn but3">
                                         {{ __('message.login') }}
                                     </button></a>
                             </div>
+                    </div>
+                </div>
+                <div class="col-md-6 second-card">
+                    <div class="card">
+                        <div class="">
+                            <img src="{{ asset('external/images/job2.jpg') }}" class="card-img-top"
+                                style="width: 100%; height: 280px;" alt="Image" />
 
                             <div class="card-body">
                                 <h4 class="card-title text-center">
@@ -179,6 +206,19 @@
                                     <br>
                                     <h5 class="text-center">मैं अपने लिए नौकरी ढूंढ रहा हूँ|</h5>
                                 </h4>
+                            </div>
+                            <div class="d-flex justify-content-around" style="padding: 10px">
+                                <a href="{{ url('/switch-role/seeker?action=register') }}">
+                                    <button type="button" class="btn but1"> {{ __('message.job_seeker') }}</button>
+                                </a>
+                                <a href="{{ url('/switch-role/seeker?action=register') }}">
+                                    <button type="button" class="btn but2">
+                                        {{ __('message.register') }}
+                                    </button></a>
+                                <a href="{{ url('/switch-role/seeker?action=login') }}">
+                                    <button type="button" class="btn but3">
+                                        {{ __('message.login') }}
+                                    </button></a>
                             </div>
                         </div>
                     </div>
