@@ -79,7 +79,7 @@ return [
     'company_info' => 'Company info',
     'company_address' => 'Company Address',
     'view_jobs' => 'View Jobs',
-    'update_company_profile' => 'Update company profile',
+    'company_profile' => 'Company Profile',
     'recent_jobs' => 'Recent Jobs',
     'show_more_jobs' => 'Show More Jobs',
     'is_waiting_for_you' => 'Is Waiting For You',
@@ -173,7 +173,7 @@ return [
     'male' => 'Male',
     'female' => 'Female',
     'negotiable' => 'Negotiable',
-    'company_details' => 'Company details',
+    'company_details' => 'Company Details',
     'sub_category' => 'Sub Category',
     'apply_job' => 'Apply Job',
     'other_jobs' => 'Other Jobs',
@@ -317,5 +317,7 @@ return [
     'saved_jobs' => 'Saved Jobs',
     'view_job' => 'View Job',
     'date'=>'Date',
-    'post'=>'Post'
+    'post'=>'Post',
+    'about_company'=>'About Company',
+    'save_jobs'=>'Saved Jobs',
 ];

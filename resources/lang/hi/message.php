@@ -78,7 +78,7 @@ return [
     'company_info' => 'कंपनी की जानकारी',
     'company_address' => 'कम्पनी का पता',
     'view_jobs' => 'नौकरियां देखें',
-    'update_company_profile' => 'कंपनी प्रोफ़ाइल अपडेट करें',
+    'company_profile' => 'कंपनी प्रोफ़ाइल अपडेट करें',
     'my_jobs' => 'मेरी जॉब्स ',
     'is_waiting_for_you' => 'आपका  इंतज़ार कर रहा है',
     'your_dream_job' => 'आप जो करना चाहते है वैसी नौकरी',
@@ -319,4 +319,6 @@ return [
     'post' => 'पोस्ट ',
     'find_employee' => 'कर्मचारी ढूंढे',
     'recent_profiles' => 'हालिया प्रोफाइलस',
+    'about_company'=>'कम्पनी के बारे में',
+    'save_jobs'=>'Saved Jobs',
 ];

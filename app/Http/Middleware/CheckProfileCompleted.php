@@ -15,7 +15,6 @@ class CheckProfileCompleted
      */
     public function handle(Request $request, Closure $next): Response
     {
-      
         if (auth()->check()) {
             if (auth()->user()->is_profile_completed) {
                 return $next($request);
@@ -25,7 +24,7 @@ class CheckProfileCompleted
                 } elseif (auth()->user()->user_type == USER_TYPE_SEEKER) {
                     $route = 'seeker.dashboard';
                 }
-                return redirect()->route($route)->with('error', 'Please complete your profile first');
+                return redirect()->route($route)->with('error', MSG_PROFILE_NOT_COMPLETED);
             }
         }
         return $next($request);

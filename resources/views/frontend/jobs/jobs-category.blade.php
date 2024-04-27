@@ -5,7 +5,7 @@
     <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
         <div class="container text-center">
             <h1 class="mb-0" style="color: #fff;font-size: 2.5rem;">{{ __('message.jobs_by') }} :
-                {{ $categoryName->name }}</h1>
+                {{ $category->name }}</h1>
             <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a
                         href="{{ route('search') }}">{{ __('message.jobs') }}</a>
                 </span> <span><span class="sep m-0"> ></span> {{ __('message.category') }}</span></p>
@@ -18,7 +18,7 @@
                 <div class="col-md-12">
                     <div class="card">
                         <div class="card-header">
-                            <h3>All {{ $categoryName->name }}&nbsp;{{ __('message.category_jobs') }}</h3>
+                            <h3>All {{ $category->name }}&nbsp;{{ __('message.category_jobs') }}</h3>
                         </div>
                         <div class="card-body table-responsive">
                             @if (count($jobs) > 0)
@@ -41,7 +41,7 @@
                                             <tr>
                                                 <th scope="row">{{ $i }}</th>
                                                 <td>
-                                                    {{ showImage($job->company->logo, ['class' => 'jobs-logo']) }}
+                                                    {{ showImage($job?->company?->logo??'', ['class' => 'jobs-logo']) }}
                                                 </td>
                                                 <td width="25%">{{ $job->title }}</td>
                                                 <td width="20%">
@@ -54,7 +54,7 @@
                                                 <td><i class="far px-2 fa-clock"></i>
                                                     {{ $job->created_at->diffForHumans() }}</td>
 
-                                                <td><a href="{{ route('job.show', [$job->slug]) }}"><button
+                                                <td><a href="{{ route('job.show', [$job->slug,$job->id]) }}"><button
                                                             class="btn btn-success btn-sm">Apply</button></a></td>
                                             </tr>
                                         @endforeach

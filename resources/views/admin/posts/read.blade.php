@@ -69,7 +69,7 @@
                         @foreach ($featured as $feature)
                             <div class="border rounded p-4 bg-white">
                                 <h2 class="h5"><a
-                                        href="{{ route('job.show', [$feature->slug]) }}">{{ $feature->title }}</a>
+                                        href="{{ route('job.show', [$feature->slug,$feature->id]) }}">{{ $feature->title }}</a>
                                 </h2>
                                 <p>
 

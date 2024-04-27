@@ -101,10 +101,15 @@ class HomeController extends FrontendController
     /**
      * Display the specified resource.
      */
-    public function show(Request $request, $job_slug)
+    public function jobDetails(Request $request, $job_slug, $id)
     {
         $data = $this->commonData($request);
-        $data['job'] = Job::where(['slug' => $job_slug])->first();
+        $data['job_slug'] = $job_slug;
+        $job = Job::with(['company'])->find($id);
+        if (empty($job->company)) {
+            return redirect()->back()->with('error',DATA_MISSING);
+        }
+        $data['job'] = $job;
         $data['jobRecommendation'] = $this->jobRecommendation($data['job']);
         return view('frontend.jobs.show', $data);
     }
@@ -184,5 +189,12 @@ class HomeController extends FrontendController
         }
         $data['model'] = $model;
         return view('frontend.post-details', $data);
+    }
+
+    public function category($id)
+    {
+        $data['jobs'] = Job::where('category_id', $id)->paginate(15);
+        $data['category'] = Category::where('id', $id)->first();
+        return view('frontend.jobs.jobs-category', $data);
     }
 }

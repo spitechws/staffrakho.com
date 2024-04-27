@@ -68,7 +68,11 @@
                                                             </a>
                                                         @endif
                                                     </li>
-                                                    @if (isEmployer())                                                        
+                                                    @if (isEmployer())
+                                                        <li><a href="{{ route('job.manage',[0]) }}">
+                                                                {{ __('message.post_job') }}
+                                                            </a>
+                                                        </li>
                                                         <li><a href="{{ route('myjobs') }}">
                                                                 {{ __('message.my_jobs') }}
                                                             </a>

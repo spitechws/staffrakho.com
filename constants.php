@@ -70,6 +70,11 @@ const STATUS = [
     '1' => 'Active'
 ];
 
+const YES_NO_ARRAY = [
+    'Yes' => 'Yes',
+    'No' => 'No'
+];
+
 const SALARY_RANGE = [
     'negotiable' => 'Negotiable',
     '2000-5000' => '2000-5000',
@@ -133,8 +138,12 @@ const JOB_TYPE = [
     'remote' => 'Work From Home',
 ];
 
-const PROFILE_TYPE = [    
+const PROFILE_TYPE = [
+    'any' => 'Any',
     'skilled' => 'Skilled',
     'un_skilled' => 'Unskilled',
-    'any' => 'Any',
+
 ];
+
+const MSG_PROFILE_NOT_COMPLETED = 'Please complete your profile first';
+const DATA_MISSING = 'Data missing, Try again';

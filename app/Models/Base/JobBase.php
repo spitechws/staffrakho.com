@@ -55,8 +55,6 @@ abstract class JobBase extends Model
         ];
     }
 
-
-
     public function company()
     {
         return $this->belongsTo(Company::class);
