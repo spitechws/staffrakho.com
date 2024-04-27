@@ -177,7 +177,7 @@
                 <label for="state_id">{{ __('message.state') }}:<span class="required">*</span></label>
                 @php
                     $value = SPS\Form::value('state_id', $model);
-                    $aOptions = [];
+                    $aOptions = [''=>'-Select-'];
                     foreach ($aState as $item) {
                         $aOptions[$item->id] = $item->state_name;
                     }
@@ -195,7 +195,7 @@
                         <label for="city_id">{{ __('message.city') }}:<span class="required">*</span></label>
                         @php
                             $value = SPS\Form::value('city_id', $model);
-                            $aOptions = [];
+                            $aOptions = [''=>'-Select-'];
                             foreach ($aCity as $item) {
                                 $aOptions[$item->id] = $item->city_name;
                             }
