@@ -101,7 +101,7 @@ class EmployerController extends Controller
                 $model->zip = $request->input('zip');
                 $model->business_type = $request->input('business_type');
                 $model->state_id = $request->input('state_id');
-                $model->opening_days = $request->input('opening_days');
+                $model->opening_days = serialize($request->input('opening_days'));
                 $model->floor = $request->input('floor');
                 $model->from_time = $request->input('from_time');
                 $model->to_time = $request->input('to_time');
@@ -112,7 +112,7 @@ class EmployerController extends Controller
                 $model->contact_no = $request->input('contact_no');
                 $model->company_look = $request->input('company_look');
                 $model->save();
-                return redirect()->back()->with('success', 'Company Info Successfully Updated.');
+                return redirect()->back()->with('success', 'Company details updated successfully.');
             } catch (Throwable $e) {
                 return redirect()->back()->with('error', $e->getMessage())->withInput();
             }
@@ -127,15 +127,13 @@ class EmployerController extends Controller
         return view('frontend.employer.company.create', $data);
     }
 
-
-
     /**
      * Single company all jobs
      */
     public function jobs()
     {
-        $jobs = Job::where('user_id', auth()->user()->id)->get();
-        return view('frontend.employer.jobs.index', compact('jobs'));
+        $data['jobs'] = Job::where('user_id', auth()->user()->id)->get();
+        return view('frontend.employer.jobs.index', $data);
     }
 
     /**
@@ -240,12 +238,11 @@ class EmployerController extends Controller
     {
         $jobDel = Job::find($id);
         $jobDel->delete();
-        return redirect('/jobs/create')->with('success', 'Job Deleted Successfully!');
+        return redirect('/jobs/create')->with('success', 'Job deleted Successfully!');
     }
 
-    public function upload(Request $request)
+    public function photoUpload(Request $request)
     {
-
         $user_id = auth()->user()->id;
         try {
             $model = Company::where(['user_id' => $user_id])->first();
@@ -255,6 +252,14 @@ class EmployerController extends Controller
                     $file = $request->file($key);
                     $model->$key = uploadMedia($file, 'company', $model->$key);
                 }
+            }
+            if ($request->hasFile('logo')) {
+                $file = $request->file('logo');
+                $model->logo = uploadMedia($file, 'company', $model->logo);
+            }
+            if ($request->hasFile('banner')) {
+                $file = $request->file('banner');
+                $model->banner = uploadMedia($file, 'company', $model->banner);
             }
             $model->save();
             return redirect()->back()->with('success', 'Photo updated successfully');

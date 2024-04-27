@@ -138,3 +138,5 @@ const PROFILE_TYPE = [
     'un_skilled' => 'Unskilled',
     'any' => 'Any',
 ];
+
+const MSG_PROFILE_NOT_COMPLETED = 'Please complete your profile first';

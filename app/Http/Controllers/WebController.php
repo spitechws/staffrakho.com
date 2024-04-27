@@ -94,7 +94,7 @@ class WebController extends FrontendController
         if ($request->method() == "POST") {
             $request->validate([
                 'name' => ['required', 'string', 'max:255'],
-                'mobile' => VALIDATE_MOBILE . '|unique:users',
+                'mobile' => VALIDATE_MOBILE,
                 'password' => VALIDATE_PASSWORD . '|confirmed',
             ]);
 
@@ -106,6 +106,18 @@ class WebController extends FrontendController
                     return redirect()->back()->with(
                         'error',
                         'This email id is already registered, try login or register with another email id'
+                    );
+                }
+            }
+
+            //checking non empty unique mobile number
+            $mobile = request('mobile');
+            if (!empty($email)) {
+                $exist = User::where(['mobile' => $mobile])->first();
+                if ($exist) {
+                    return redirect()->back()->with(
+                        'error',
+                        'This mobile number is already registered, try login or register with another mobile number'
                     );
                 }
             }
@@ -146,7 +158,7 @@ class WebController extends FrontendController
         if ($request->method() == "POST") {
             $request->validate([
                 'name' => 'required',
-                'mobile' => VALIDATE_MOBILE . '|unique:users',
+                'mobile' => VALIDATE_MOBILE,
                 'cname' => 'required|unique:companies,cname|max:50',
                 'password' => ['required', 'string', 'min:8', 'confirmed'],
             ], [
@@ -167,7 +179,18 @@ class WebController extends FrontendController
                 }
             }
 
-
+            //checking non empty unique mobile number
+            $mobile = request('mobile');
+            if (!empty($email)) {
+                $exist = User::where(['mobile' => $mobile])->first();
+                if ($exist) {
+                    return redirect()->back()->with(
+                        'error',
+                        'This mobile number is already registered, try login or register with another mobile number'
+                    );
+                }
+            }
+            
             $user = User::create([
                 'name' => request('name'),
                 'email' => request('email'),
@@ -184,9 +207,9 @@ class WebController extends FrontendController
                 ]);
                 $user->sendEmailVerificationNotification();
             }
-            return redirect()->back()->with(
+            return redirect('/login')->with(
                 'message',
-                'A verification link is sent to your email. Please follow the link to verify it.'
+                'Account registered successfully, Now you can login.'
             );
         }
         setRoleCookie(USER_TYPE_EMPLOYER);
