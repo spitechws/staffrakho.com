@@ -146,3 +146,4 @@ const PROFILE_TYPE = [
 ];
 
 const MSG_PROFILE_NOT_COMPLETED = 'Please complete your profile first';
+const DATA_MISSING = 'Data missing, Try again';

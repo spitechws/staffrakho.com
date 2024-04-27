@@ -138,17 +138,19 @@
 
                     <div class="p-4 mb-3 bg-white">
                         <h3 class="h5 text-black mb-3">Short Job Info</h3>
-                        <p>Company name: {{ $job->company->cname ?? '' }}</p>
-                        <p>Address: {{ $job->address }}</p>
-                        <p>Employment Type: {{ Str::ucfirst($job->type) }}</p>
-                        <p>Position: {{ Str::ucfirst($job->position) }}</p>
-                        <p>Posted: {{ $job->created_at->diffForHumans() }}</p>
-                        <p>Last date to apply: {{ date('F d, Y', strtotime($job->last_date)) }}</p>
+                        @if (!empty($job->company))
+                            <p>Company name: {{ $job->company->cname ?? '' }}</p>
+                            <p>Address: {{ $job->address }}</p>
+                            <p>Employment Type: {{ Str::ucfirst($job->type) }}</p>
+                            <p>Position: {{ Str::ucfirst($job->position) }}</p>
+                            <p>Posted: {{ $job->created_at->diffForHumans() }}</p>
+                            <p>Last date to apply: {{ date('F d, Y', strtotime($job->last_date)) }}</p>
 
-                        <p><a href="{{ route('companyProfile', [$job->company->id, $job->company->slug]) }}"
-                                class="btn btn-warning" style="width: 100%;">Visit Company Page</a></p>
+                            <p><a href="{{ route('companyProfile', [$job->company->id, $job->company->slug]) }}"
+                                    class="btn btn-warning" style="width: 100%;">Visit Company Page</a></p>
+                        @endif
 
-                        @if (Auth::check() && Auth::user()->user_type == 'seeker')
+                        @if (isJobSeeker())
                             @if (!$job->checkApplication())
                                 <p>
                                     <apply-component jobid={{ $job->id }}></apply-component>
@@ -164,7 +166,8 @@
                         @endif
 
                         @if (!Auth::check())
-                            <p><a href="{{route('jobseeker.register')}}" class="btn btn-dark" style="width: 100%;">For apply need to
+                            <p><a href="{{ route('jobseeker.register') }}" class="btn btn-dark" style="width: 100%;">For
+                                    apply need to
                                     Register/Login.</a></p>
                         @endif
                         {{-- <p><a href="#" class="btn btn-primary  py-2 px-4">Apply Job</a></p> --}}
@@ -183,9 +186,9 @@
 
                     <div class="col-md-12 block-16">
                         <div class="d-flex mb-0">
-                            <h2 class="mb-5 h3 mb-0">{{__('message.recommended_jobs')}}</h2>
-                            <div class="ml-auto mt-1"><a href="#" class="owl-custom-prev">Prev</a> / <a
-                                    href="#" class="owl-custom-next">Next</a></div>
+                            <h2 class="mb-5 h3 mb-0">{{ __('message.recommended_jobs') }}</h2>
+                            <div class="ml-auto mt-1"><a href="#" class="owl-custom-prev">Prev</a> / <a href="#"
+                                    class="owl-custom-next">Next</a></div>
                         </div>
 
                         <div class="nonloop-block-16 owl-carousel">
@@ -217,7 +220,7 @@
                                     </p>
                                     <p class="mb-0">{{ $recommendJob->roles }}</p>
 
-                                    <a href="{{ route('job.show', [$recommendJob->slug]) }}"><button
+                                    <a href="{{ route('job.show', [$recommendJob->slug, $recommendJob->id]) }}"><button
                                             class="btn btn-success btn-sm mt-4">Apply this Job</button></a>
                                 </div>
                             @endforeach
