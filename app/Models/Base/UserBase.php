@@ -29,7 +29,6 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
     protected $fillable = [
         'name',
         'mobile',
-        'photo',
         'email',
         'password',
         'user_type',
@@ -62,7 +61,7 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
 
     public function profile()
     {
-        return $this->belongsTo(Profile::class,'id','user_id');
+        return $this->belongsTo(Profile::class, 'id', 'user_id');
     }
 
     public function company()

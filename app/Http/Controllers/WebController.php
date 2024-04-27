@@ -184,9 +184,9 @@ class WebController extends FrontendController
                 ]);
                 $user->sendEmailVerificationNotification();
             }
-            return redirect()->back()->with(
+            return redirect('/login')->with(
                 'message',
-                'A verification link is sent to your email. Please follow the link to verify it.'
+                'Account registered successfully, Now you can login.'
             );
         }
         setRoleCookie(USER_TYPE_EMPLOYER);
