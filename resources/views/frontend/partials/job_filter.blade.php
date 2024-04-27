@@ -3,10 +3,7 @@
         <div class="col-md-4 col-12 mb-3">
             @php
                 $value = SPS\Form::value('skill_id');
-                $aOption = ['' => 'All Skill'];
-                foreach ($aSkill as $item) {
-                    $aOption[$item->id] = $item->name;
-                }
+                $aOption = array_merge(PROFILE_TYPE);
                 $extra = [
                     'class' => 'form-control form-select',
                     'onchange' => "formSubmit('search_form')",

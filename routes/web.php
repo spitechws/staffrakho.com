@@ -73,7 +73,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/unsave/{id}', [FavoriteController::class, 'unSaveJob']);
 
     // Category route
-    Route::get('/category/{id}/{slug}', [CategoryController::class, 'index'])->name('category.index');
+    Route::get('/category/{id}/{slug}', [HomeController::class, 'category'])->name('category.index');
 
     // Email Route
     Route::post('/job/share-job', [EmailController::class, 'shareJob'])->name('share_job');

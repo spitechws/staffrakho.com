@@ -138,10 +138,11 @@ const JOB_TYPE = [
     'remote' => 'Work From Home',
 ];
 
-const PROFILE_TYPE = [    
+const PROFILE_TYPE = [
+    'any' => 'Any',
     'skilled' => 'Skilled',
     'un_skilled' => 'Unskilled',
-    'any' => 'Any',
+
 ];
 
 const MSG_PROFILE_NOT_COMPLETED = 'Please complete your profile first';

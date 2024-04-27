@@ -185,4 +185,11 @@ class HomeController extends FrontendController
         $data['model'] = $model;
         return view('frontend.post-details', $data);
     }
+
+    public function category($id)
+    {
+        $data['jobs'] = Job::where('category_id', $id)->paginate(15);
+        $data['category'] = Category::where('id', $id)->first();
+        return view('frontend.jobs.jobs-category',$data);
+    }
 }

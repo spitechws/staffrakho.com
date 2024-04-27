@@ -318,5 +318,6 @@ return [
     'view_job' => 'View Job',
     'date'=>'Date',
     'post'=>'Post',
-    'about_company'=>'About Company'
+    'about_company'=>'About Company',
+    'save_jobs'=>'Saved Jobs',
 ];

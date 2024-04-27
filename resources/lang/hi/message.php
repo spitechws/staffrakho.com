@@ -319,5 +319,6 @@ return [
     'post' => 'पोस्ट ',
     'find_employee' => 'कर्मचारी ढूंढे',
     'recent_profiles' => 'हालिया प्रोफाइलस',
-    'about_company'=>'कम्पनी के बारे में'
+    'about_company'=>'कम्पनी के बारे में',
+    'save_jobs'=>'Saved Jobs',
 ];
