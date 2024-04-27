@@ -99,7 +99,7 @@
                     @endphp
                     @foreach (WORKING_DAYS as $value)
                         @php
-                            $checked = in_array($value, $opening_days) ? 'checked' : '';
+                            $checked = is_array($opening_days) && in_array($value, $opening_days) ? 'checked' : '';
                         @endphp
                         <label for="ckb_{{ $value }}" class="mr-3">
                             <input id="ckb_{{ $value }}" name="opening_days[]" type="checkbox"
