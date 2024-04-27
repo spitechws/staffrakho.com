@@ -70,6 +70,11 @@ const STATUS = [
     '1' => 'Active'
 ];
 
+const YES_NO_ARRAY = [
+    'Yes' => 'Yes',
+    'No' => 'No'
+];
+
 const SALARY_RANGE = [
     'negotiable' => 'Negotiable',
     '2000-5000' => '2000-5000',

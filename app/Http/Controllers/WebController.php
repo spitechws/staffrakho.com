@@ -103,7 +103,7 @@ class WebController extends FrontendController
             if (!empty($email)) {
                 $exist = User::where(['email' => $email])->first();
                 if ($exist) {
-                    return redirect()->back()->with(
+                    return redirect()->back()->withInput()->with(
                         'error',
                         'This email id is already registered, try login or register with another email id'
                     );
@@ -112,10 +112,10 @@ class WebController extends FrontendController
 
             //checking non empty unique mobile number
             $mobile = request('mobile');
-            if (!empty($email)) {
+            if (!empty($mobile)) {
                 $exist = User::where(['mobile' => $mobile])->first();
                 if ($exist) {
-                    return redirect()->back()->with(
+                    return redirect()->back()->withInput()->with(
                         'error',
                         'This mobile number is already registered, try login or register with another mobile number'
                     );
@@ -172,7 +172,7 @@ class WebController extends FrontendController
             if (!empty($email)) {
                 $exist = User::where(['email' => $email])->first();
                 if ($exist) {
-                    return redirect()->back()->with(
+                    return redirect()->back()->withInput()->with(
                         'error',
                         'This email id is already registered, try login or register with another email id'
                     );
@@ -181,10 +181,10 @@ class WebController extends FrontendController
 
             //checking non empty unique mobile number
             $mobile = request('mobile');
-            if (!empty($email)) {
+            if (!empty($mobile)) {
                 $exist = User::where(['mobile' => $mobile])->first();
                 if ($exist) {
-                    return redirect()->back()->with(
+                    return redirect()->back()->withInput()->with(
                         'error',
                         'This mobile number is already registered, try login or register with another mobile number'
                     );
