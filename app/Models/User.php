@@ -59,6 +59,7 @@ class User extends UserBase
             $profile_type = $request->get('profile_type');
             $category_id = $request->get('category_id');
             $sub_category_id = $request->get('sub_category_id');
+            $state_id = $request->get('state_id');
             $city_id = $request->get('city_id');
             $aWhere = [];
             if (!empty($category_id) || !empty($sub_category_id)) {
@@ -69,6 +70,9 @@ class User extends UserBase
                 }
                 if (!empty($city_id)) {
                     $aWhere['city_id'] = $city_id;
+                }
+                if (!empty($state_id)) {
+                    $aWhere['state_id'] = $state_id;
                 }
                 $profileList = Profile::where($aWhere)->paginate(FRONTEND_DEFAULT_PAGE_SIZE);
             }

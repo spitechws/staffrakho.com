@@ -1,13 +1,15 @@
 function getCity(state_id, city_id) {
+    let city = $("#" + city_id);
     $.ajax({
         url: BASE_URL + "ajax/get-city",
         type: "GET",
         data: { state_id: state_id },
         dataType: "json",
         success: function (response) {
-            $("#" + city_id).empty();
+            city.empty();
+            city.append("<option>-Select-</option>");
             $.each(response.data, function (index, value) {
-                $("#" + city_id).append(
+                city.append(
                     '<option value="' +
                         value.id +
                         '">' +

@@ -13,7 +13,7 @@
         <div class="col-md-3 col-12 mb-3">
             @php
                 $value = SPS\Form::value('category_id');
-                $aOption = ['' => 'All Category'];
+                $aOption = ['' => 'Category'];
                 foreach ($categories as $item) {
                     $aOption[$item->id] = $item->name;
                 }
@@ -24,10 +24,10 @@
                 echo SPS\Form::select('category_id', $aOption, $value, $extra);
             @endphp
         </div>
-        <div class="col-md-3 col-12 mb-3">
+        <div class="col-md-2 col-12 mb-3">
             @php
                 $value = SPS\Form::value('sub_category_id');
-                $aOption = ['' => '-All Sub Category-'];
+                $aOption = ['' => 'Sub Category'];
                 foreach ($aSubCategory as $item) {
                     $aOption[$item->id] = $item->name;
                 }
@@ -37,10 +37,24 @@
                 echo SPS\Form::select('sub_category_id', $aOption, $value, $extra);
             @endphp
         </div>
-        <div class="col-md-3 col-12 mb-3">
+        <div class="col-md-2 col-12 mb-3">
+            @php
+                $value = SPS\Form::value('state_id');
+                $aOption = ['' => 'State'];
+                foreach ($stateWithJobs as $item) {
+                    $aOption[$item->id] = $item->state_name;
+                }
+                $extra = [
+                    'class' => 'form-control form-select',
+                    'onChange'=>"getCity(this.value,'city_id')"
+                ];
+                echo SPS\Form::select('state_id', $aOption, $value, $extra);
+            @endphp
+        </div>
+        <div class="col-md-2 col-12 mb-3">
             @php
                 $value = SPS\Form::value('city_id');
-                $aOption = ['' => 'All Location'];
+                $aOption = ['' => 'City'];
                 foreach ($citiesWithJobs as $item) {
                     $aOption[$item->id] = $item->city_name;
                 }

@@ -46,6 +46,7 @@ class HomeController extends FrontendController
         $keyword = $request->get('keyword');
         $skill = $request->get('skill');
         $category_id = $request->get('category_id');
+        $state_id = $request->get('state_id');
         $city_id = $request->get('city_id');
         $sub_category_id = $request->get('sub_category_id');
 
@@ -54,6 +55,9 @@ class HomeController extends FrontendController
         ];
         if (!empty($city_id)) {
             $aWhere['city_id'] = $city_id;
+        }
+        if (!empty($state_id)) {
+            $aWhere['state_id'] = $state_id;
         }
         if (!empty($category_id)) {
             $aWhere['category_id'] = $category_id;
@@ -111,7 +115,7 @@ class HomeController extends FrontendController
         $data['job_slug'] = $job_slug;
         $job = Job::with(['company'])->find($id);
         if (empty($job->company)) {
-            return redirect()->back()->with('error',DATA_MISSING);
+            return redirect()->back()->with('error', DATA_MISSING);
         }
         $data['job'] = $job;
         $data['jobRecommendation'] = $this->jobRecommendation($data['job']);
