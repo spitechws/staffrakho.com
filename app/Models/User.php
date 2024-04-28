@@ -83,7 +83,7 @@ class User extends UserBase
     public function deleteUser($id)
     {
         $user = User::find($id);
-        if (isset($user->id)) {
+        if (!empty($user->id)) {
             if ($user->user_type == USER_TYPE_SEEKER) {
                 //delete job applications
                 Applications::where(['user_id' => $user->id])->delete();
