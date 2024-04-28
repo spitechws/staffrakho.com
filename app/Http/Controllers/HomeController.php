@@ -49,6 +49,7 @@ class HomeController extends FrontendController
         $state_id = $request->get('state_id');
         $city_id = $request->get('city_id');
         $sub_category_id = $request->get('sub_category_id');
+        $type = $request->get('type');
 
         $aWhere = [
             'status' => 1
@@ -68,13 +69,16 @@ class HomeController extends FrontendController
         if (!empty($skill)) {
             $aWhere['skill'] = $skill;
         }
+        if (!empty($type)) {
+            $aWhere['type'] = $type;
+        }
         if (!empty($keyword)) {
             $aWhere[] = ['title', 'LIKE', '%' . $keyword . '%'];
             $aWhere[] = ['position', 'LIKE', '%' . $keyword . '%'];
         }
         $data['jobs'] = Job::where($aWhere)->paginate(25);
         $data['categories'] = Category::has('jobs')->where('status', 1)->get();
-        return view('frontend.search_jobs', $data);
+        return view('frontend.search.job', $data);
     }
 
     public function employeeSearch(Request $request, User $user)
@@ -82,7 +86,7 @@ class HomeController extends FrontendController
         $data = $this->commonData($request);
         $data['aProfile'] = $user->employeeSearch($request);
         $data['categories'] = Category::has('jobs')->where('status', 1)->get();
-        return view('frontend.search_employee', $data);
+        return view('frontend.search.employee', $data);
     }
 
 

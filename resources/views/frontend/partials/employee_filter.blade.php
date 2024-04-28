@@ -1,7 +1,6 @@
 <form id="search_form" action="{{ route('employee.search') }}">
-    <div class="row mb-3 rounded border">
+    <div class="row mb-3 rounded border pt-3">
         <div class="col-md-2 col-12 mb-3">
-            {!! SPS\Form::label(__('message.profile_type'), 'profile_type') !!}
             @php
                 $value = SPS\Form::value('profile_type');
                 $aOption = array_merge(PROFILE_TYPE);
@@ -12,7 +11,6 @@
             @endphp
         </div>
         <div class="col-md-2 col-12 mb-3">
-            {!! SPS\Form::label(__('message.job_category'), 'category_id') !!}
             @php
                 $value = SPS\Form::value('category_id');
                 $aOption = ['' => 'Category'];
@@ -26,7 +24,6 @@
             @endphp
         </div>
         <div class="col-md-2 col-12 mb-3">
-            {!! SPS\Form::label(__('message.job_sub_category'), 'sub_category_id') !!}
             @php
                 $value = SPS\Form::value('sub_category_id');
                 $aOption = ['' => 'Sub Category'];
@@ -54,7 +51,6 @@
             @endphp
         </div>
         <div class="col-md-2 col-12 mb-3">
-            {!! SPS\Form::label(__('message.city'), 'city_id') !!}
             @php
                 $value = SPS\Form::value('city_id');
                 $aOption = ['' => '-All-'];

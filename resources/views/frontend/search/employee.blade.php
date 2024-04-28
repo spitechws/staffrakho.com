@@ -13,13 +13,13 @@
 
     <div class="site-section bg-light">
         <div class="container">
-            
-            @include('frontend.partials.employee_filter')
-            
-            <div class="row">
-                <div class="col-md-12 mb-5 mb-md-0">
-                    <h2 class="mb-5 h3">{{ __('message.matching_profiles') }}</h2>
-                    @if (!empty($aProfile))
+            <div class="row mb-5">
+                <div class="col-md-3 col-12 mb-md-0">
+                    @include('frontend.search.employee_sidebar')
+                </div>
+                <div class="col-md-9 col-12  mb-md-0">
+                    @if (!empty($aProfile->items()))
+                        <h2 class="h3">{{ __('message.matching_profiles') }}</h2>
                         <div class="jobs-wrap">
                             @include('frontend.partials.employee-list')
                         </div>
@@ -28,6 +28,8 @@
                                 {{ $aProfile->links() }}
                             </div>
                         @endif
+                    @else
+                        <h3 class="text-left">{{ __('message.no_candidate_found') }}</h3>
                     @endif
                 </div>
             </div>
