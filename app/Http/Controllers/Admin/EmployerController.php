@@ -33,42 +33,11 @@ class EmployerController extends AdminController
         return redirect(ROUTE_EMPLOYER)->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
-    // Employer delete method
-    public function employerDelete(Request $request)
+    // Employer delete
+    public function employerDelete(Request $request, User $user)
     {
         $id = $request->get('id');
-        $user = User::find($id);
-        if (isset($user->id) && isset($user->company)) {
-            $company = $user->company;
-            //delete media
-            deleteMedia($company->banner);
-            deleteMedia($company->logo);
-            deleteMedia($company->photo1);
-            deleteMedia($company->photo2);
-            deleteMedia($company->photo3);
-            deleteMedia($company->photo4);
-            deleteMedia($company->photo5);
-            deleteMedia($company->photo6);
-
-            $jobs = Job::where(['company_id' => $company->id])->get();
-            foreach ($jobs as $job) {
-                //delete job applications
-                Applications::where(['job_id' => $job->job_id])->delete();
-
-                //delete Favorite jobs
-                Favorite::where(['job_id' => $job->job_id])->delete();
-
-                //delete job
-                $job->delete();
-            }
-
-            //delete company
-            Company::where(['user_id' => $user->id])->delete();
-
-            //delete user
-            deleteMedia($user->photo);
-            $user->delete();
-        }
-        return redirect(ROUTE_EMPLOYER)->with('success', 'Employer Deleted Successfully!');
+        $user->deleteUser($id);
+        return redirect(ROUTE_EMPLOYER)->with('success', 'Employer deleted successfully!');
     }
 }

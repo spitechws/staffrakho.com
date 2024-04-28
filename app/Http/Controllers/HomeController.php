@@ -205,4 +205,16 @@ class HomeController extends FrontendController
         $data['category'] = Category::where('id', $id)->first();
         return view('frontend.jobs.jobs-category', $data);
     }
+
+    public function accountDelete(Request $request, User $user)
+    {
+        if (isset(auth()->user()->id)) {
+            $user->deleteUser(auth()->user()->id);
+            Auth::logout();
+            $request->session()->invalidate();
+            session()->flush();
+            $request->session()->regenerateToken();
+            return redirect('/login');
+        }
+    }
 }

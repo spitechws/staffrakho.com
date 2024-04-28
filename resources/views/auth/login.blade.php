@@ -6,10 +6,13 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-md-8 col-12">
-                    @if (Session::has('message'))
-                        <div class="alert alert-success mb-3 alert-dismissible fade show" role="alert">
-                            <strong>{{ __('message.success') }} !</strong> {{ Session::get('message') }}
-                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
                         </div>
                     @endif
                     <div class="card">
@@ -69,8 +72,8 @@
                                 </div>
 
                                 <div class="col-md-12 text-center mt-3">
-                                    <div>{{__('message.dont_have_acount')}}</div>
-                                    <a href="{{route('jobseeker.register')}}">{{ __('message.as_jobseeker') }}</a>
+                                    <div>{{ __('message.dont_have_acount') }}</div>
+                                    <a href="{{ route('jobseeker.register') }}">{{ __('message.as_jobseeker') }}</a>
                                     &nbsp;|&nbsp;
                                     <a href="{{ route('employer.register') }}">{{ __('message.as_employers') }}</a>
                                 </div>
