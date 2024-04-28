@@ -74,6 +74,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Category route
     Route::get('/category/{id}/{slug}', [HomeController::class, 'category'])->name('category.index');
+    Route::get('/delete_my_account', [HomeController::class, 'accountDelete'])->name('user.delete_my_account');
+    
 
     // Email Route
     Route::post('/job/share-job', [EmailController::class, 'shareJob'])->name('share_job');
