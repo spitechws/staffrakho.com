@@ -320,5 +320,6 @@ return [
     'post' => 'Post',
     'about_company' => 'About Company',
     'save_jobs' => 'Saved Jobs',
-    'no_matching_jobs_found_try_again' => 'No matching jobs found, Please try again with other search'
+    'no_matching_jobs_found_try_again' => 'No matching jobs found, Please try again with other search',
+    'profile_looking_for'=>'Profile Looking For',
 ];

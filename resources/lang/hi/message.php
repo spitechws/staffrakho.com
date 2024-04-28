@@ -319,6 +319,8 @@ return [
     'post' => 'पोस्ट ',
     'find_employee' => 'कर्मचारी ढूंढे',
     'recent_profiles' => 'हालिया प्रोफाइलस',
-    'about_company'=>'कम्पनी के बारे में',
-    'save_jobs'=>'Saved Jobs',
+    'about_company' => 'कम्पनी के बारे में',
+    'save_jobs' => 'Saved Jobs',
+    'no_matching_jobs_found_try_again' => 'No matching jobs found, Please try again with other search',
+    'profile_looking_for' => 'Profile Looking For',
 ];
