@@ -35,14 +35,27 @@
 
                             <div class="card-body">
 
-                                <div class="form-group">
-                                    {!! SPS\Form::label(__('message.title'), 'title', true) !!}
-                                    @php
-                                        $value = SPS\Form::value('title', $model);
-                                        echo SPS\Form::input('title', $value);
-                                    @endphp
-                                    {!! SPS\Form::error($errors, 'title') !!}
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            {!! SPS\Form::label(__('message.title'), 'title', true) !!}
+                                            @php
+                                                $value = SPS\Form::value('title', $model);
+                                                echo SPS\Form::input('title', $value);
+                                            @endphp
+                                            {!! SPS\Form::error($errors, 'title') !!}
+                                        </div>
+                                        <div class="col-md-6">
+                                            {!! SPS\Form::label(__('message.profile_looking_for'), 'profile_type', true) !!}
+                                            @php
+                                                $value = SPS\Form::value('profile_type', $model);
+                                                echo SPS\Form::select('profile_type', PROFILE_TYPE, $value);
+                                            @endphp
+                                            {!! SPS\Form::error($errors, 'profile_type') !!}
+                                        </div>
+                                    </div>
                                 </div>
+
                                 <div class="form-group mt-3">
                                     <div class="row">
                                         <div class="col-md-6">
@@ -250,7 +263,9 @@
                 </div>
             @else
                 <div class="row">
-                    <span class="text-danger">To post new jobs, company profile must be completed. <a href="{{ route('company.create') }}"> Click here </a> to complete your company profile.</span>
+                    <span class="text-danger">To post new jobs, company profile must be completed. <a
+                            href="{{ route('company.create') }}"> Click here </a> to complete your company
+                        profile.</span>
                 </div>
             @endif
 

@@ -212,6 +212,7 @@ class EmployerController extends Controller
         $model->last_date = request('last_date');
         $model->state_id = request('state_id');
         $model->city_id = request('city_id');
+        $model->profile_type = request('profile_type');
         $model->save();
         return redirect()->route('myjobs')->with('success', $msg);
     }

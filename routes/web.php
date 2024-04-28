@@ -1,9 +1,8 @@
 <?php
 
-use App\Http\Controllers\CategoryController;
+
 use App\Http\Controllers\EmailController;
 use App\Http\Controllers\EmployerController;
-use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobSeekerController;
 use Illuminate\Support\Facades\Route;
@@ -66,11 +65,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::get('/user/saved-jobs', 'savedJobs')->name('user.saved_jobs');
         Route::get('/user/profile', 'profile')->name('user.profile');
+        // Save job or unsave job
+        Route::post('/save/{id}', [JobSeekerController::class, 'saveJob']);
+        Route::post('/unsave/{id}', [JobSeekerController::class, 'unSaveJob']);
     });
 
-    // Save job or unsave job
-    Route::post('/save/{id}', [FavoriteController::class, 'saveJob']);
-    Route::post('/unsave/{id}', [FavoriteController::class, 'unSaveJob']);
+
 
     // Category route
     Route::get('/category/{id}/{slug}', [HomeController::class, 'category'])->name('category.index');

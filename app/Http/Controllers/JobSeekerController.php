@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\City;
 use App\Models\Family;
+use App\Models\Job;
 use App\Models\JobExperience;
 use App\Models\Profile;
 use App\Models\State;
@@ -170,5 +171,27 @@ class JobSeekerController extends Controller
     {
         $jobs = Auth::user()->favorites;
         return view('frontend.home', compact('jobs'));
+    }
+
+    /**
+     * Save Job in favorite table
+     */
+    public function saveJob(Request $request, $id)
+    {
+        $jobId = Job::find($id);
+        $jobId->favorites()->attach(auth()->user()->id);
+
+        return redirect()->back();
+    }
+
+    /**
+     * Un Save Job in favorite table
+     */
+    public function unSaveJob(Request $request, $id)
+    {
+        $jobId = Job::find($id);
+        $jobId->favorites()->detach(auth()->user()->id);
+
+        return redirect()->back();
     }
 }

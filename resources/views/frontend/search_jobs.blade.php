@@ -17,13 +17,18 @@
             @include('frontend.partials.job_filter')
             <div class="row">
                 <div class="col-md-12 mb-5 mb-md-0">
-                    <h2 class="mb-5 h3">{{ __('message.matched_jobs') }}</h2>
-                    @include('frontend.partials.job_list')
-                    @if ($jobs->links())
-                        <div class="col-md-12 text-center mt-5">
-                            {{ $jobs->links() }}
-                        </div>
+                    @if (!empty($jobs->items()))
+                        <h2 class="mb-5 h3">{{ __('message.matched_jobs') }}</h2>
+                        @include('frontend.partials.job_list')
+                        @if ($jobs->links())
+                            <div class="col-md-12 text-center mt-5">
+                                {{ $jobs->links() }}
+                            </div>
+                        @endif
+                    @else
+                        <h3 class="mb-5 h3">{{ __('message.no_matching_jobs_found_try_again') }}</h3>
                     @endif
+
                 </div>
             </div>
         </div>
