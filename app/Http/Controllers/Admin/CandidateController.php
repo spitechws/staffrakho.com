@@ -39,22 +39,11 @@ class CandidateController extends AdminController
     }
 
     /**
-     *  Delete the single Candidate
+     *  Delete Job seeker
      */
-    public function candidateDelete(Request $request, string $id)
+    public function candidateDelete(User $user, string $id)
     {
-        $user = User::find($id);
-        if (isset($user->id)) {
-            //delete job applications
-            Applications::where(['user_id' => $user->id])->delete();
-
-            //delete Favorite jobs
-            Favorite::where(['user_id' => $user->id])->delete();
-
-            //delete user
-            deleteMedia($user->photo);
-            $user->delete();
-        }
-        return redirect()->route('adminCandidates')->with('success', 'Candidate Deleted Successfully!');
+        $user->deleteUser($id);
+        return redirect()->route('adminCandidates')->with('success', 'Job seeker deleted successfully!');
     }
 }

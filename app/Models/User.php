@@ -79,4 +79,50 @@ class User extends UserBase
         }
         return $profileList;
     }
+
+    public function deleteUser($id)
+    {
+        $user = User::find($id);
+        if (isset($user->id)) {
+            if ($user->user_type == USER_TYPE_SEEKER) {
+                //delete job applications
+                Applications::where(['user_id' => $user->id])->delete();
+
+                //delete Favorite jobs
+                Favorite::where(['user_id' => $user->id])->delete();
+
+                $profile = Profile::where(['user_id' => $user->id])->first();
+                if (!empty($profile->id)) {
+                    deleteMedia($profile->avatar);
+                    deleteMedia($profile->cover_letter);
+                    deleteMedia($profile->resume);
+                }
+                $profile->delete();
+            } elseif ($user->user_type == USER_TYPE_EMPLOYER) {
+
+                //delete Jobs and job applications
+                $jobs = Job::where(['user_id' => $user->id])->get();
+                foreach ($jobs as $job) {
+                    Applications::where(['job_id' => $job->id])->delete();
+                    Favorite::where(['job_id' => $job->id])->delete();
+                    $job->delete();
+                }
+
+                //delete Company
+                $company = Company::where(['user_id' => $user->id])->delete();
+                if (!empty($company->id)) {
+                    deleteMedia($company->logo);
+                    deleteMedia($company->banner);
+                    deleteMedia($company->photo1);
+                    deleteMedia($company->photo2);
+                    deleteMedia($company->photo3);
+                    deleteMedia($company->photo4);
+                    deleteMedia($company->photo5);
+                    deleteMedia($company->photo6);
+                }
+                $company->delete();
+            }
+            $user->delete();
+        }
+    }
 }
