@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\City;
 use App\Models\Cms;
 use App\Models\Company;
+use App\Models\State;
 use App\Models\SubCategory;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
@@ -62,6 +63,7 @@ abstract class FrontendController extends Controller
         $data['categories'] = Category::has('jobs')->where('status', 1)->get();
         $data['aSubCategory'] = SubCategory::where('category_id', $request->get('category_id'))->get();
         $data['citiesWithJobs'] = City::whereHas('jobs')->get();
+        $data['stateWithJobs'] = State::whereHas('jobs')->get();
         $data['aSkill'] = [];
         return $data;
     }

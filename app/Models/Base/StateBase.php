@@ -2,6 +2,7 @@
 
 namespace App\Models\Base;
 
+use App\Models\Job;
 use Illuminate\Database\Eloquent\Model;
 
 abstract class StateBase extends Model
@@ -19,5 +20,9 @@ abstract class StateBase extends Model
             'country_id' => 'required',
             'state_name' => 'required|max:50|unique:state,state_name,'.$this->id,
         ];
+    }
+    public function jobs()
+    {
+        return $this->hasMany(Job::class);
     }
 }
