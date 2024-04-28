@@ -19,7 +19,7 @@
                 }
                 $extra = [
                     'class' => 'form-control form-select',
-                    'onChange'=>"getSubCategory('category_id','sub_category_id')"
+                    'onChange'=>"getSubCategory(this.value,'sub_category_id')"
                 ];
                 echo SPS\Form::select('category_id', $aOption, $value, $extra);
             @endphp

@@ -316,8 +316,9 @@ return [
     'matched_jobs' => 'Matched Jobs',
     'saved_jobs' => 'Saved Jobs',
     'view_job' => 'View Job',
-    'date'=>'Date',
-    'post'=>'Post',
-    'about_company'=>'About Company',
-    'save_jobs'=>'Saved Jobs',
+    'date' => 'Date',
+    'post' => 'Post',
+    'about_company' => 'About Company',
+    'save_jobs' => 'Saved Jobs',
+    'no_matching_jobs_found_try_again' => 'No matching jobs found, Please try again with other search'
 ];
