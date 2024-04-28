@@ -54,7 +54,7 @@
                                 <h3 class="mb-5 h3">{{ __('message.jobs') }}</h3>
                                 @foreach ($model->jobs as $job)
                                     <div class="rounded border jobs-wrap mb-2">
-                                        <a href="{{ route('job.show', [$job->slug,$job->id]) }}"
+                                        <a href="{{ route('job.show', [$job->slug,$job->idAjax]) }}"
                                             class="job-item d-block d-md-flex align-items-center  border-bottom {{ $job->type }}">
                                             <div class="company-logo blank-logo text-center text-md-left pl-3">
                                                 {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}

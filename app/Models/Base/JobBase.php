@@ -34,6 +34,7 @@ abstract class JobBase extends Model
         'last_date',
         'state_id',
         'city_id',
+        'profile_type',
     ];
 
     public function rules()

@@ -47,6 +47,7 @@ class HomeController extends FrontendController
         $skill = $request->get('skill');
         $category_id = $request->get('category_id');
         $city_id = $request->get('city_id');
+        $sub_category_id = $request->get('sub_category_id');
 
         $aWhere = [
             'status' => 1
@@ -56,6 +57,9 @@ class HomeController extends FrontendController
         }
         if (!empty($category_id)) {
             $aWhere['category_id'] = $category_id;
+        }
+        if (!empty($sub_category_id)) {
+            $aWhere['sub_category_id'] = $sub_category_id;
         }
         if (!empty($skill)) {
             $aWhere['skill'] = $skill;
