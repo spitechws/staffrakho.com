@@ -2,8 +2,8 @@
     @if (!empty($job->company))
         <div class="rounded border jobs-wrap mb-2">
             <a href="{{ route('job.show', [$job->slug, $job->id]) }}"
-                class="job-item d-block d-md-flex align-items-center  border-bottom {{ $job->type }}">
-                <div class="company-logo blank-logo text-center text-md-left pl-3">
+                class="job-item d-block d-md-flex align-items-center border-bottom {{ $job->type }}">
+                <div class="company-logo blank-logo text-center text-md-left pl-3 d-flex align-items-center justify-content-center">
                     {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}
                 </div>
                 <div class="job-details h-100">
