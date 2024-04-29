@@ -320,8 +320,8 @@ return [
     'find_employee' => 'कर्मचारी ढूंढे',
     'recent_profiles' => 'हालिया प्रोफाइलस',
     'about_company' => 'कम्पनी के बारे में',
-    'save_jobs' => 'Saved Jobs',
-    'no_matching_jobs_found_try_again' => 'No matching jobs found, Please try again with other search',
-    'profile_looking_for' => 'Profile Looking For',
-    'delete_my_account' => 'Delete My Account',
+    'save_jobs' => 'नौकरी जमा करे',
+    'no_matching_jobs_found_try_again' => 'कोई मिलती हुई नौकरी नहीं प्राप्त हुई, कृपया पुनः प्रयास करे',
+    'profile_looking_for' => 'प्रोफाइल ढूंढ रहे हैं',
+    'delete_my_account' => 'मेरा अकाउंट डिलीट कर दे',
 ];
