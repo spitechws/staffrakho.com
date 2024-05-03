@@ -78,5 +78,5 @@ Route::middleware(['auth', 'verified'])->group(function () {
     
 
     // Email Route
-    Route::post('/job/share-job', [EmailController::class, 'shareJob'])->name('share_job');
+    Route::post('/job/share-job', [HomeController::class, 'shareJob'])->name('share_job');
 });

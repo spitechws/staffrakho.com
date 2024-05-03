@@ -11,7 +11,7 @@
         @endphp
     </div>
     <div class="mb-3">
-        {!!SPS\Form::label(__('message.skill'),'skill_id')!!}
+        {!!SPS\Form::label(__('message.skills'),'skill_id')!!}
         @php
             $value = SPS\Form::value('skill_id');
             $aOption = array_merge(['' => 'All'],PROFILE_TYPE);
@@ -21,7 +21,7 @@
             echo SPS\Form::select('skill_id', $aOption, $value, $extra);
         @endphp
     </div>
-    <div class="col-md-3 col-12 mb-3">
+    <div class="mb-3">
         {!!SPS\Form::label(__('message.category'),'category_id')!!}
         @php
             $value = SPS\Form::value('category_id');
