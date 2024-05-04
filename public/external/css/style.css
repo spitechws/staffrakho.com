@@ -514,6 +514,49 @@ a:hover {
     font-size: 13px;
 }
 
+.tooltip-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.custom-tooltip {
+    width: 450px;
+    background-color: #fff;
+    color: #333;
+    padding: 10px;
+    margin-left: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+.custom-tooltip ul {
+    margin: 0;
+}
+
+.custom-tooltip li {
+    text-align: left;
+    margin-bottom: 3px;
+}
+
+.input-group-append button {
+    padding: 3px 9px;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: -38px;
+    margin-left: 430px;
+    border: none;
+}
+
+.login-eye button {
+    padding: 3px 9px;
+    font-weight: 600;
+    font-size: 15px;
+    margin-top: -38px;
+    margin-left: 650px;
+    border: none;
+}
+
 @media (max-width: 767px) {
     .notification-sec {
         margin: 10px;
@@ -532,6 +575,16 @@ a:hover {
     .user-sec img {
         margin: 10px;
         margin-left: 21px;
+    }
+    .input-group-append button {
+        position: relative;
+        margin-top: -38px;
+        font-weight: 600;
+        right: 140px;
+    }
+    .login-eye button {
+        margin-top: -38px;
+        right: 340px;
     }
 }
 
@@ -1510,8 +1563,8 @@ a:hover {
     }
 }
 
-.notification-date{
-    font-size:12px;
-    font-style:italic;
+.notification-date {
+    font-size: 12px;
+    font-style: italic;
     color: blue;
 }
