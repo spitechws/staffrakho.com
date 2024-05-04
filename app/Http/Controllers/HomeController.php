@@ -171,7 +171,7 @@ class HomeController extends FrontendController
      * Job apply method.
      */
     public function apply(Request $request, $id)
-    {
+    {        
         $jobId = Job::find($id);
         $jobId->users()->attach(Auth::user()->id);
         return redirect()->back()->with('message', 'Job applied Successfully.');
@@ -180,6 +180,7 @@ class HomeController extends FrontendController
 
     public function employeeProfile(Request $request, $user_id)
     {
+        $data = $this->commonData($request);
         $model = Profile::where(['user_id' => $user_id])->first();
         if (empty($model->id)) {
             return redirect()->route('employee.search')->with('error', 'Profile not exist');
@@ -200,8 +201,9 @@ class HomeController extends FrontendController
         return view('frontend.post-details', $data);
     }
 
-    public function category($id)
+    public function category(Request $request,$id)
     {
+        $data = $this->commonData($request);
         $data['jobs'] = Job::where('category_id', $id)->paginate(15);
         $data['category'] = Category::where('id', $id)->first();
         return view('frontend.jobs.jobs-category', $data);
@@ -256,8 +258,9 @@ class HomeController extends FrontendController
         }
     }
 
-    public function notifications(Message $message)
+    public function notifications(Request $request,Message $message)
     {
+        $data = $this->commonData($request);
         if (isEmployer()) {
             $data['notifications'] = $message->employerMessages();
         } else {
