@@ -49,7 +49,7 @@
                                 </div>
 
                                 <div class="form-group mb-3">
-                                    {!! SPS\Form::label(__('message.password'), 'password', true) !!} 
+                                    {!! SPS\Form::label(__('message.password'), 'password', true) !!}
                                     @php
                                         $value = old('password');
                                         echo SPS\Form::input('password', $value, [
@@ -87,8 +87,7 @@
                                     {!! SPS\Form::label(__('message.gender'), 'gender') !!}
                                     @php
                                         $value = old('gender');
-                                        $aOption = ['male' => 'Male', 'female' => 'Female'];
-                                        echo SPS\Form::select('gender', $aOption, $value);
+                                        echo SPS\Form::select('gender', GENDER_ARRAY, $value);
                                     @endphp
                                 </div>
 
