@@ -49,7 +49,7 @@
                                 </div>
 
                                 <div class="form-group mb-3">
-                                    {!! SPS\Form::label(__('message.password'), 'password', true) !!}
+                                    {!! SPS\Form::label(__('message.password'), 'password', true) !!} 
                                     @php
                                         $value = old('password');
                                         echo SPS\Form::input('password', $value, [
@@ -70,13 +70,13 @@
                                         ]);
                                         echo SPS\Form::error($errors, 'password_confirmation');
                                     @endphp
-                                </div>                               
+                                </div>
 
                                 <div class="form-group mb-3">
                                     {!! SPS\Form::label(__('message.email'), 'email') !!}
                                     @php
                                         $value = old('email');
-                                        echo SPS\Form::input('email', $value, [                                         
+                                        echo SPS\Form::input('email', $value, [
                                             'type' => 'email',
                                         ]);
                                         echo SPS\Form::error($errors, 'email');
