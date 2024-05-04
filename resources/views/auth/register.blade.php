@@ -49,11 +49,7 @@
                                 </div>
 
                                 <div class="form-group mb-3">
-                                    {!! SPS\Form::label(__('message.password'), 'password', true) !!}
-                                    <button type="button" class="btn btn-secondary" data-toggle="tooltip"
-                                        data-placement="left" title="Tooltip on left">
-                                        
-                                    </button>
+                                    {!! SPS\Form::label(__('message.password'), 'password', true) !!} 
                                     @php
                                         $value = old('password');
                                         echo SPS\Form::input('password', $value, [
