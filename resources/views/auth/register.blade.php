@@ -52,15 +52,7 @@
                                     {!! SPS\Form::label(__('message.password'), 'password', true) !!}
                                     <button type="button" class="btn btn-secondary" data-toggle="tooltip"
                                         data-placement="left" title="Tooltip on left">
-                                        <ul>
-                                            <li>The field must not be empty.</li>
-                                            <li>The password must be at least 8 characters long.</li>
-                                            <li>The password must contain at least one uppercase letter.</li>
-                                            <li>The password must contain at least one lowercase letter.</li>
-                                            <li>The password must contain at least one digit (0-9).</li>
-                                            <li>The password must contain at least one special character from the specified
-                                                list.</li>
-                                        </ul>
+                                        
                                     </button>
                                     @php
                                         $value = old('password');

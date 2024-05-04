@@ -108,6 +108,9 @@
 <script src="{{ asset('external/js/frontend.js') }}"></script>
 
 <script type="text/javascript">
+    $(function() {
+        $('[data-toggle="tooltip"]').tooltip()
+    })
     @if (SHOW_ADS)
         document.addEventListener('DOMContentLoaded', function() {
             $('#adsModal').modal('show');
