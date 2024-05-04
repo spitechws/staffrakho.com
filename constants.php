@@ -1,5 +1,6 @@
 <?php
 
+const STATUS_ACTIVE =1;
 #Database Default
 const BUSINESS_TYPES = [
     '1' => 'Distributer',
