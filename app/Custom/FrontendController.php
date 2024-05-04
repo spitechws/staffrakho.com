@@ -18,9 +18,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 abstract class FrontendController extends Controller
 {
 
-    public function __construct(public Message $message)
-    {
-    }
+
     protected function loginRedirect()
     {
         if (isAdmin()) {
@@ -68,7 +66,8 @@ abstract class FrontendController extends Controller
         $data['aSubCategory'] = SubCategory::where('category_id', $request->get('category_id'))->get();
         $data['citiesWithJobs'] = City::whereHas('jobs')->get();
         $data['stateWithJobs'] = State::whereHas('jobs')->get();
-        $data['notifications'] = $this->message->jobseekerMessages();
+        $message = new Message();
+        $data['notifications'] = $message->jobseekerMessages();
         //debug($data['notifications']);
         $data['aSkill'] = [];
         return $data;
