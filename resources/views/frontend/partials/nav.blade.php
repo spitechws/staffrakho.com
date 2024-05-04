@@ -53,12 +53,6 @@
                                                 @include('frontend.partials.notifications')
                                             </li>
 
-                                            <li class="has-children message-sec px-4">
-                                                <img width="28" height="28"
-                                                    src="{{ asset('external/images/message.png') }}" alt="message">
-                                                <span class="message-counter">2</span>
-                                            </li>
-
                                             <li class="user-sec px-1">
                                                 <img width="28" height="28"
                                                     src="{{ asset('external/images/user.png') }}" alt="user-img">
