@@ -1,6 +1,6 @@
 <?php
 
-const STATUS_ACTIVE =1;
+const STATUS_ACTIVE = 1;
 #Database Default
 const BUSINESS_TYPES = [
     '1' => 'Distributer',
@@ -78,12 +78,12 @@ const YES_NO_ARRAY = [
 ];
 
 const SALARY_RANGE = [
-    'negotiable' => 'Negotiable',
-    '2000-5000' => '2000-5000',
-    '5000-10000' => '5000-10000',
-    '10000-20000' => '10000-20000',
-    '50000-500000' => '50000-500000',
-    '600000 plus' => '600000 plus',
+    0 => 'Negotiable',
+    1 => '2000-5000',
+    2 => '5000-10000',
+    3 => '10000-20000',
+    4 => '50000-500000',
+    5 => '600000 plus'
 ];
 
 const EXPERIENCE_ARRAY = [
@@ -166,4 +166,3 @@ const GENDER_ARRAY = [
     'female' => 'Female',
     'any' => 'Any',
 ];
-

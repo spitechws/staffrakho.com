@@ -1,10 +1,9 @@
-@foreach ($jobs as $job)
-    @if (!empty($job->company))
+@foreach ($jobs as $job)    
         <div class="rounded border jobs-wrap mb-2">
             <a href="{{ route('job.show', [$job->slug, $job->id]) }}"
                 class="job-item d-block d-md-flex align-items-center border-bottom {{ $job->type }}">
                 <div class="company-logo blank-logo text-center text-md-left pl-3 d-flex align-items-center justify-content-center">
-                    {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}
+                    {{ showImage($job->company_logo, ['class' => 'img-fluid mx-auto']) }}
                 </div>
                 <div class="job-details h-100">
                     <div class="p-3 align-self-center">
@@ -14,7 +13,7 @@
                                 {{ Str::limit($job->position, 20) }}</div>
                             <div class="mr-3"><span class="icon-room mr-1"></span>
                                 {{ Str::limit($job->address, 20) }}</div>
-                            <div><span class="icon-inr mr-1"></span> {{ $job->salary }}</div>
+                            <div><span class="icon-inr mr-1"></span> {{ isset(SALARY_RANGE[$job->salary])?SALARY_RANGE[$job->salary]:SALARY_RANGE[0] }}</div>
                         </div>
                     </div>
                 </div>
@@ -37,5 +36,4 @@ text-dark   border-dark @endif
                 </div>
             </a>
         </div>
-    @endif
 @endforeach

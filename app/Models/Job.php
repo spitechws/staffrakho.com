@@ -93,7 +93,7 @@ class Job extends JobBase
         $salary = $request->get('salary');
         $zip = $request->get('zip');
 
-        $sql = "SELECT j.* FROM companies as c ";
+        $sql = "SELECT j.*,c.logo as company_logo FROM companies as c ";
         $sql .= "LEFT JOIN jobs as j on c.id=j.company_id where j.status=1 ";
 
         if (!empty($zip)) {
@@ -124,6 +124,7 @@ class Job extends JobBase
             $sql .= " AND j.sub_category_id=" . $sub_category_id;
         }
 
-        return  DB::select($sql);
+        $data = DB::select($sql);
+        return $data;
     }
 }

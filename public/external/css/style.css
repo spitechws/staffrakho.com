@@ -1568,3 +1568,6 @@ a:hover {
     font-style: italic;
     color: blue;
 }
+.notification-dropdown a {
+    color: blue !important;
+}
