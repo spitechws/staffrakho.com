@@ -1509,3 +1509,9 @@ a:hover {
         padding-top: 10px;
     }
 }
+
+.notification-date{
+    font-size:12px;
+    font-style:italic;
+    color: blue;
+}

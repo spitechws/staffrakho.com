@@ -9,7 +9,8 @@
 <ul class="notification-dropdown dropdown">
     @if ($new_message_count > 0)
         <div class="notification-heading">
-            You have {{ $new_message_count }} new notifications <button>View All</button>
+            You have {{ $new_message_count }} new notifications <button><a href="{{ route('notifications') }}">View
+                    All</a></button>
         </div>
         <hr />
     @endif
@@ -24,5 +25,5 @@
         </div>
         <hr />
     @endforeach
-    <div class="text-center">Show All Notifications</div>
+    <div class="text-center"> <a href="{{ route('notifications') }}">Show All Notifications</a></div>
 </ul>

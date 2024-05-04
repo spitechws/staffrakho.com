@@ -261,4 +261,15 @@ class HomeController extends FrontendController
             return redirect()->back()->with('error_msg', 'Something went wrong. Please try again later.');
         }
     }
+
+    public function notifications(Message $message)
+    {
+        if (isEmployer()) {
+            $data['notifications'] = $message->employerMessages();
+        } else {
+            $data['notifications'] = $message->jobseekerMessages();
+        }
+        $message->markMessageRead();
+        return view('frontend.notifications', $data);
+    }
 }

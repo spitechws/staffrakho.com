@@ -48,4 +48,15 @@ class Message extends MessageBase
             'messages' => $messages
         ];
     }
+
+    public function markMessageRead()
+    {
+        $group = 'job_seeker';
+        if (isEmployer()) {
+            $group = 'employer';
+        }
+        self::whereIn('group', [$group, 'both'])
+            ->where('read', 0)
+            ->update(['read' => 1]);
+    }
 }
