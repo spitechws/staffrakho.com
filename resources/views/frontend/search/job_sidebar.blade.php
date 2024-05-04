@@ -49,7 +49,7 @@
         {!! SPS\Form::label(__('message.state'), 'state_id') !!}
         @php
             $value = SPS\Form::value('state_id');
-            $aOption = ['' => 'State'];
+            $aOption = ['' => 'All'];
             foreach ($stateWithJobs as $item) {
                 $aOption[$item->id] = $item->state_name;
             }
@@ -64,7 +64,7 @@
         {!! SPS\Form::label(__('message.city'), 'city_id') !!}
         @php
             $value = SPS\Form::value('city_id');
-            $aOption = ['' => 'City'];
+            $aOption = ['' => 'All'];
             foreach ($citiesWithJobs as $item) {
                 $aOption[$item->id] = $item->city_name;
             }
@@ -84,7 +84,8 @@
         {!! SPS\Form::label(__('message.gender'), 'gender') !!}
         @php
             $value = SPS\Form::value('gender');
-            echo SPS\Form::select('gender', GENDER_ARRAY, $value);
+            $aOption = array_merge(['' => 'All'], GENDER_ARRAY);
+            echo SPS\Form::select('gender', $aOption, $value);
         @endphp
     </div>
 
@@ -92,7 +93,8 @@
         {!! SPS\Form::label(__('message.company_look'), 'company_look') !!}
         @php
             $value = SPS\Form::value('company_look');
-            echo SPS\Form::select('company_look', COMPANY_LOOK, $value);
+            $aOption = array_merge(['' => 'All'], COMPANY_LOOK);
+            echo SPS\Form::select('company_look', $aOption, $value);
         @endphp
     </div>
 
@@ -100,7 +102,8 @@
         {!! SPS\Form::label(__('message.type_of_business'), 'business_type') !!}
         @php
             $value = SPS\Form::value('business_type');
-            echo SPS\Form::select('business_type', BUSINESS_TYPES, $value);
+            $aOption = array_merge(['' => 'All'], BUSINESS_TYPES);
+            echo SPS\Form::select('business_type', $aOption, $value);
         @endphp
     </div>   
 
@@ -108,7 +111,8 @@
         {!! SPS\Form::label(__('message.year_of_experience'), 'experience') !!}
         @php
             $value = SPS\Form::value('experience');
-            echo SPS\Form::select('experience', EXPERIENCE_ARRAY, $value);
+            $aOption = array_merge(['' => 'All'], EXPERIENCE_ARRAY);
+            echo SPS\Form::select('experience', $aOption, $value);
         @endphp
     </div>
 

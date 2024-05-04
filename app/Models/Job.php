@@ -92,12 +92,20 @@ class Job extends JobBase
         $gender = $request->get('gender');
         $salary = $request->get('salary');
         $zip = $request->get('zip');
+        $business_type= $request->get('business_type');
+        $company_look= $request->get('company_look');
 
         $sql = "SELECT j.*,c.logo as company_logo FROM companies as c ";
         $sql .= "LEFT JOIN jobs as j on c.id=j.company_id where j.status=1 ";
 
         if (!empty($zip)) {
             $sql .= " AND c.zip='" . $zip . "'";
+        }
+        if (!empty($business_type)) {
+            $sql .= " AND c.business_type='" . $business_type . "'";
+        }
+        if (!empty($zip)) {
+            $sql .= " AND c.company_look='" . $company_look . "'";
         }
         if (!empty($type)) {
             $sql .= " AND j.type='" . $type . "'";
@@ -123,7 +131,7 @@ class Job extends JobBase
         if (!empty($category_id)) {
             $sql .= " AND j.sub_category_id=" . $sub_category_id;
         }
-
+        debug($sql);
         $data = DB::select($sql);
         return $data;
     }
