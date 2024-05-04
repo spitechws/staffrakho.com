@@ -20,7 +20,11 @@
                 </div>
                 <div class="col-md-9 col-12 mb-5 mb-md-0">
                     @if (!empty($jobs))
-                        <h2 class="h3">{{ __('message.matched_jobs') }}</h2>
+                        @if (!empty($_GET['search']))
+                            <h2 class="h3">{{ __('message.matched_jobs') }}</h2>
+                        @else
+                            <h2 class="h3">{{ __('message.recent_jobs') }}</h2>
+                        @endif
                         @include('frontend.partials.job_list')
                     @else
                         <h3 class="mb-5 h3">{{ __('message.no_matching_jobs_found_try_again') }}</h3>
