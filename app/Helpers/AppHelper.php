@@ -379,3 +379,16 @@ function fullCkeditor($sInputId, $sWidth, $sHeight, $isOnBlurValue = '', $sLangu
     </script>
 <?php
 }
+
+/**
+ * @param string $data
+ * @param int $length
+ */
+function getStubString(string $data, int $limit)
+{
+    if (strlen(trim($data)) > $limit) {
+        return substr($data, 0, $limit - 3) . '...';
+    } else {
+        return trim($data);
+    }
+}

@@ -1321,3 +1321,7 @@ Custom Checkbox css*/
 .checkbox-primary input[type="checkbox"]:checked + label:before {
     border-color: rgb(40, 167, 69);
 }
+
+.required{
+    color:red !important;
+}

@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\Job;
+use App\Models\Message;
 use App\Models\Post;
 use App\Models\Profile;
 use App\Models\Testimonial;

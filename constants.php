@@ -142,8 +142,19 @@ const PROFILE_TYPE = [
     'any' => 'Any',
     'skilled' => 'Skilled',
     'un_skilled' => 'Unskilled',
-
 ];
+
+
+const MESSAGE_GROUP = [
+    'employer' => 'Employer',
+    'job_seeker' => 'Job Seeker',
+    'both' => 'Both'
+];
+
+const MESSAGE_DISPLAY_PAGE = [
+    'profile' => 'Profile',
+];
+
 
 const MSG_PROFILE_NOT_COMPLETED = 'Please complete your profile first';
 const DATA_MISSING = 'Data missing, Try again';
