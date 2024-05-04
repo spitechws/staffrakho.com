@@ -105,6 +105,22 @@
     </div>
 
     <div class="mb-3">
+        {!! SPS\Form::label(__('message.job_type'), 'job_type') !!}
+        @php
+            $value = SPS\Form::value('job_type');
+            echo SPS\Form::select('job_type', JOB_TYPE, $value);
+        @endphp
+    </div>
+
+    <div class="mb-3">
+        {!! SPS\Form::label(__('message.year_of_experience'), 'experience') !!}
+        @php
+            $value = SPS\Form::value('experience');
+            echo SPS\Form::select('experience', EXPERIENCE_ARRAY, $value);
+        @endphp
+    </div>
+
+    <div class="mb-3">
         <input class="btn btn-primary" type="button" name="search" value="Search" onclick="formSubmit('search_form')">
     </div>
 

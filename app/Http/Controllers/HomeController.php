@@ -15,6 +15,7 @@ use App\Models\Testimonial;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 
 class HomeController extends FrontendController
@@ -41,7 +42,7 @@ class HomeController extends FrontendController
     }
 
     /**
-     * Display Search Result.
+     * Job Search Result.
      */
     public function search(Request $request)
     {
@@ -79,7 +80,9 @@ class HomeController extends FrontendController
             $aWhere[] = ['title', 'LIKE', '%' . $keyword . '%'];
             $aWhere[] = ['position', 'LIKE', '%' . $keyword . '%'];
         }
-        $data['jobs'] = Job::where($aWhere)->paginate(25);
+        $sql = 'SELECT * FROM your_table WHERE your_condition';
+        $jobs = DB::select($sql);
+        $data['jobs'] = $jobs;
         $data['categories'] = Category::has('jobs')->where('status', 1)->get();
         return view('frontend.search.job', $data);
     }
@@ -174,15 +177,6 @@ class HomeController extends FrontendController
         return redirect()->back()->with('message', 'Job applied Successfully.');
     }
 
-    // Search Jobs in
-    public function searchJobs(Request $request)
-    {
-        $keyword = $request->get('keyword');
-        $jobs = Job::where('status', 1)
-            ->orWhere([['position', 'like', '%' . $keyword . '%'], ['title', 'like', '%' . $keyword . '%']])
-            ->get();
-        return response()->json($jobs);
-    }
 
     public function employeeProfile(Request $request, $user_id)
     {
