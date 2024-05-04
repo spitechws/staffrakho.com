@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="{{ asset('external/css/aos.css') }}">
     <link rel="stylesheet" href="{{ asset('external/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('common/css/common.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>

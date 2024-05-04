@@ -26,8 +26,7 @@ class HomeController extends FrontendController
     public function index(Request $request, User $user)
     {
         $data = $this->commonData($request);
-
-        $data['posts'] = Post::where('status', 1)->get();
+        $data['posts'] = Post::where('status', STATUS_ACTIVE)->get();
         $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
         if (isAdmin()) {
             return redirect()->to(RouteServiceProvider::ADMIN_HOME);
@@ -41,45 +40,12 @@ class HomeController extends FrontendController
     }
 
     /**
-     * Display Search Result.
+     * Job Search Result.
      */
-    public function search(Request $request)
+    public function search(Request $request, Job $job)
     {
         $data = $this->commonData($request);
-        $keyword = $request->get('keyword');
-        $skill = $request->get('skill');
-        $category_id = $request->get('category_id');
-        $state_id = $request->get('state_id');
-        $city_id = $request->get('city_id');
-        $sub_category_id = $request->get('sub_category_id');
-        $type = $request->get('type');
-
-        $aWhere = [
-            'status' => 1
-        ];
-        if (!empty($city_id)) {
-            $aWhere['city_id'] = $city_id;
-        }
-        if (!empty($state_id)) {
-            $aWhere['state_id'] = $state_id;
-        }
-        if (!empty($category_id)) {
-            $aWhere['category_id'] = $category_id;
-        }
-        if (!empty($sub_category_id)) {
-            $aWhere['sub_category_id'] = $sub_category_id;
-        }
-        if (!empty($skill)) {
-            $aWhere['skill'] = $skill;
-        }
-        if (!empty($type)) {
-            $aWhere['type'] = $type;
-        }
-        if (!empty($keyword)) {
-            $aWhere[] = ['title', 'LIKE', '%' . $keyword . '%'];
-            $aWhere[] = ['position', 'LIKE', '%' . $keyword . '%'];
-        }
-        $data['jobs'] = Job::where($aWhere)->paginate(25);
+        $data['jobs'] = $job->search($request);
         $data['categories'] = Category::has('jobs')->where('status', 1)->get();
         return view('frontend.search.job', $data);
     }
@@ -116,7 +82,7 @@ class HomeController extends FrontendController
     /**
      * Display the specified resource.
      */
-    public function jobDetails(Request $request, $job_slug, $id)
+    public function jobDetails(Request $request, Job $jobModel, $job_slug, $id)
     {
         $data = $this->commonData($request);
         $data['job_slug'] = $job_slug;
@@ -124,73 +90,32 @@ class HomeController extends FrontendController
         if (empty($job->company)) {
             return redirect()->back()->with('error', DATA_MISSING);
         }
+        $data['jobRecommendation'] = $jobModel->jobRecommendations($job);
         $data['job'] = $job;
-        $data['jobRecommendation'] = $this->jobRecommendation($data['job']);
         return view('frontend.jobs.show', $data);
     }
 
-    private function jobRecommendation($job)
-    {
-        $data = [];
 
-        $jobBasedOnCategory = Job::latest()
-            ->where('category_id', $job->category_id)
-            ->whereDate('last_date', '>', date('y-m-d'))
-            ->where('id', '!=', $job->id)
-            ->where('status', 1)
-            ->limit(5)
-            ->get();
-
-        array_push($data, $jobBasedOnCategory);
-
-        $jobBasedOnCompany = Job::latest()
-            ->where('company_id', $job->company_id)
-            ->whereDate('last_date', '>', date('y-m-d'))
-            ->where('id', '!=', $job->id)
-            ->where('status', 1)
-            ->limit(5)
-            ->get();
-        array_push($data, $jobBasedOnCompany);
-        $jobBasedOnPosition = Job::latest()
-            ->where('position', 'LIKE', '%' . $job->position . '%')
-            ->where('status', 1)
-            ->limit(5);
-
-        array_push($data, $jobBasedOnCompany, $jobBasedOnCategory, $jobBasedOnPosition);
-
-        $collection = collect($data);
-        $unique = $collection->unique('id');
-        return $unique->values()->first();
-    }
 
 
     /**
      * Job apply method.
      */
-    public function apply(Request $request, $id)
+    public function apply($id)
     {
         $jobId = Job::find($id);
         $jobId->users()->attach(Auth::user()->id);
         return redirect()->back()->with('message', 'Job applied Successfully.');
     }
 
-    // Search Jobs in
-    public function searchJobs(Request $request)
-    {
-        $keyword = $request->get('keyword');
-        $jobs = Job::where('status', 1)
-            ->orWhere([['position', 'like', '%' . $keyword . '%'], ['title', 'like', '%' . $keyword . '%']])
-            ->get();
-        return response()->json($jobs);
-    }
 
     public function employeeProfile(Request $request, $user_id)
     {
+        $data = $this->commonData($request);
         $model = Profile::where(['user_id' => $user_id])->first();
         if (empty($model->id)) {
             return redirect()->route('employee.search')->with('error', 'Profile not exist');
         }
-        $data = $this->commonData($request);
         $data['model'] = $model;
         return view('frontend.employee_profile', $data);
     }
@@ -206,8 +131,9 @@ class HomeController extends FrontendController
         return view('frontend.post-details', $data);
     }
 
-    public function category($id)
+    public function category(Request $request, $id)
     {
+        $data = $this->commonData($request);
         $data['jobs'] = Job::where('category_id', $id)->paginate(15);
         $data['category'] = Category::where('id', $id)->first();
         return view('frontend.jobs.jobs-category', $data);
@@ -262,8 +188,9 @@ class HomeController extends FrontendController
         }
     }
 
-    public function notifications(Message $message)
+    public function notifications(Request $request, Message $message)
     {
+        $data = $this->commonData($request);
         if (isEmployer()) {
             $data['notifications'] = $message->employerMessages();
         } else {

@@ -168,9 +168,8 @@
                                         {!! SPS\Form::label(__('message.job_type'), 'type', true) !!}
                                         @php
                                             $value = SPS\Form::value('type', $model);
-                                            $aOption = JOB_TYPE;
                                             $extra = ['class' => 'form-control form-select'];
-                                            echo SPS\Form::select('type', $aOption, $value, $extra);
+                                            echo SPS\Form::select('type', JOB_TYPE, $value, $extra);
                                         @endphp
                                     </div>
                                     <div class="col-md-6 col-12 mt-3">

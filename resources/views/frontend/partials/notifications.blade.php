@@ -1,29 +1,31 @@
 <img width="24" height="24" src="{{ asset('external/images/notification.png') }}" alt="notification">
-@php
-    $new_message_count = $notifications['new_message_count'];
-    $messages = $notifications['messages'];
-@endphp
-@if ($new_message_count > 0)
-    <span class="notification-counter">{{ $new_message_count }}</span>
-@endif
-<ul class="notification-dropdown dropdown">
+@if (isset($notifications['new_message_count']))
+    @php
+        $new_message_count = $notifications['new_message_count'];
+        $messages = $notifications['messages'];
+    @endphp
     @if ($new_message_count > 0)
-        <div class="notification-heading">
-            You have {{ $new_message_count }} new notifications <button><a href="{{ route('notifications') }}">View
-                    All</a></button>
-        </div>
-        <hr />
+        <span class="notification-counter">{{ $new_message_count }}</span>
     @endif
-    @foreach ($messages as $row)
-        <div class="notification-content">
-            <div class="notification-main d-flex">
-                <div class="notification-matter">
-                    <h4>{{ getStubString($row->summary, 20) }}</h4>
-                    <div class="notification-recieved">{{ getStubString($row->message, 100) }}</div>
+    <ul class="notification-dropdown dropdown">
+        @if ($new_message_count > 0)
+            <div class="notification-heading">
+                You have {{ $new_message_count }} new notifications <button><a href="{{ route('notifications') }}">View
+                        All</a></button>
+            </div>
+            <hr />
+        @endif
+        @foreach ($messages as $row)
+            <div class="notification-content">
+                <div class="notification-main d-flex">
+                    <div class="notification-matter">
+                        <h4>{{ getStubString($row->summary, 20) }}</h4>
+                        <div class="notification-recieved">{{ getStubString($row->message, 100) }}</div>
+                    </div>
                 </div>
             </div>
-        </div>
-        <hr />
-    @endforeach
-    <div class="text-center"> <a href="{{ route('notifications') }}">Show All Notifications</a></div>
-</ul>
+            <hr />
+        @endforeach
+        <div class="text-center"> <a href="{{ route('notifications') }}">Show All Notifications</a></div>
+    </ul>
+@endif

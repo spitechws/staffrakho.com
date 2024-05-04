@@ -1,5 +1,6 @@
 <?php
 
+const STATUS_ACTIVE = 1;
 #Database Default
 const BUSINESS_TYPES = [
     '1' => 'Distributer',
@@ -56,6 +57,7 @@ const USER_TYPE_EMPLOYER = 'employer';
 const USER_TYPE_SEEKER = 'seeker';
 const DATE_FORMAT = 'd/M/Y';
 const DATETIME_FORMAT = 'd/M/Y h:i:s a';
+
 const RELATIONS_ARRAY = [
     '1' => 'Brother',
     '2' => 'Sister',
@@ -76,12 +78,12 @@ const YES_NO_ARRAY = [
 ];
 
 const SALARY_RANGE = [
-    'negotiable' => 'Negotiable',
-    '2000-5000' => '2000-5000',
-    '5000-10000' => '5000-10000',
-    '10000-20000' => '10000-20000',
-    '50000-500000' => '50000-500000',
-    '600000 plus' => '600000 plus',
+    0 => 'Negotiable',
+    1 => '2000-5000',
+    2 => '5000-10000',
+    3 => '10000-20000',
+    4 => '50000-500000',
+    5 => '600000 plus'
 ];
 
 const EXPERIENCE_ARRAY = [
@@ -158,3 +160,9 @@ const MESSAGE_DISPLAY_PAGE = [
 
 const MSG_PROFILE_NOT_COMPLETED = 'Please complete your profile first';
 const DATA_MISSING = 'Data missing, Try again';
+
+const GENDER_ARRAY = [
+    'male' => 'Male',
+    'female' => 'Female',
+    'any' => 'Any',
+];

@@ -17,11 +17,11 @@ use Illuminate\Support\Facades\Auth;
 
 class JobSeekerController extends FrontendController
 {
-   
+
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request,User $user)
+    public function index(Request $request, User $user)
     {
         updateProfileCompleteness();
         $data = $this->commonData($request);
@@ -29,14 +29,16 @@ class JobSeekerController extends FrontendController
         return view('frontend.job_seeker.dashboard', $data);
     }
 
-    public function profile(User $user)
+    public function profile(Request $request, User $user)
     {
+        $data = $this->commonData($request);
         $data['model'] = $user->seekerDetails(Auth::user()->id);
         return view('frontend.job_seeker.index', $data);
     }
 
-    public function profileEdit(User $user, State $state)
+    public function profileEdit(Request $request, User $user, State $state)
     {
+        $data = $this->commonData($request);
         $model  = $user->seekerDetails(Auth::user()->id);
         $data['model'] =  $model;
         $data['aState'] = $state->indianStates();
@@ -71,8 +73,9 @@ class JobSeekerController extends FrontendController
     }
 
     //Work Experience
-    public function jobExperienceAdd($id = 0)
+    public function jobExperienceAdd(Request $request, $id = 0)
     {
+        $data = $this->commonData($request);
         $model = JobExperience::find($id);
         $data['model'] =  $model;
         $data['id'] = $id;
@@ -84,7 +87,7 @@ class JobSeekerController extends FrontendController
         return view('frontend.job_seeker.job_experience.form', $data);
     }
 
-    public function jobExperienceStore(Request $request, $id = 0)
+    public function jobExperienceStore($id = 0)
     {
 
         $model = JobExperience::find($id);
@@ -108,14 +111,15 @@ class JobSeekerController extends FrontendController
     }
 
     //Family Background
-    public function familiyAdd($id = 0)
+    public function familiyAdd(Request $request, $id = 0)
     {
+        $data = $this->commonData($request);
         $data['model'] = Family::find($id);
         $data['id'] = $id;
         return view('frontend.job_seeker.family.form', $data);
     }
 
-    public function familiyStore(Request $request, $id = 0)
+    public function familiyStore($id = 0)
     {
         $user_id = auth()->user()->id;
         $model = Family::find($id);
@@ -169,31 +173,30 @@ class JobSeekerController extends FrontendController
     }
 
 
-    public function savedJobs()
+    public function savedJobs(Request $request)
     {
-        $jobs = Auth::user()->favorites;
-        return view('frontend.home', compact('jobs'));
+        $data = $this->commonData($request);
+        $data['jobs'] = Auth::user()->favorites;
+        return view('frontend.home',  $data);
     }
 
     /**
      * Save Job in favorite table
      */
-    public function saveJob(Request $request, $id)
+    public function saveJob($id)
     {
         $jobId = Job::find($id);
         $jobId->favorites()->attach(auth()->user()->id);
-
         return redirect()->back();
     }
 
     /**
      * Un Save Job in favorite table
      */
-    public function unSaveJob(Request $request, $id)
+    public function unSaveJob($id)
     {
         $jobId = Job::find($id);
         $jobId->favorites()->detach(auth()->user()->id);
-
         return redirect()->back();
     }
 }

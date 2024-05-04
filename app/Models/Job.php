@@ -4,7 +4,8 @@ namespace App\Models;
 
 use App\Models\Base\JobBase;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
 
 class Job extends JobBase
 {
@@ -43,5 +44,95 @@ class Job extends JobBase
     public function favorites()
     {
         return $this->belongsToMany(Job::class, 'favorites', 'job_id', 'user_id')->withTimestamps();
+    }
+
+    public function jobRecommendations($job)
+    {
+        $data = [];
+
+        $jobBasedOnCategory = Job::latest()
+            ->where('category_id', $job->category_id)
+            ->whereDate('last_date', '>', date('y-m-d'))
+            ->where('id', '!=', $job->id)
+            ->where('status', 1)
+            ->limit(5)
+            ->get();
+
+        array_push($data, $jobBasedOnCategory);
+
+        $jobBasedOnCompany = Job::latest()
+            ->where('company_id', $job->company_id)
+            ->whereDate('last_date', '>', date('y-m-d'))
+            ->where('id', '!=', $job->id)
+            ->where('status', 1)
+            ->limit(5)
+            ->get();
+        array_push($data, $jobBasedOnCompany);
+        $jobBasedOnPosition = Job::latest()
+            ->where('position', 'LIKE', '%' . $job->position . '%')
+            ->where('status', 1)
+            ->limit(5);
+
+        array_push($data, $jobBasedOnCompany, $jobBasedOnCategory, $jobBasedOnPosition);
+
+        $collection = collect($data);
+        $unique = $collection->unique('id');
+        return $unique->values()->first();
+    }
+
+    public function search(Request $request)
+    {
+
+        $profile_type = $request->get('profile_type');
+        $category_id = $request->get('category_id');
+        $state_id = $request->get('state_id');
+        $city_id = $request->get('city_id');
+        $sub_category_id = $request->get('sub_category_id');
+        $type = $request->get('type');
+        $gender = $request->get('gender');
+        $salary = $request->get('salary');
+        $zip = $request->get('zip');
+        $business_type= $request->get('business_type');
+        $company_look= $request->get('company_look');
+
+        $sql = "SELECT j.*,c.logo as company_logo FROM companies as c ";
+        $sql .= "LEFT JOIN jobs as j on c.id=j.company_id where j.status=1 ";
+
+        if (!empty($zip)) {
+            $sql .= " AND c.zip='" . $zip . "'";
+        }
+        if (!empty($business_type)) {
+            $sql .= " AND c.business_type='" . $business_type . "'";
+        }
+        if (!empty($zip)) {
+            $sql .= " AND c.company_look='" . $company_look . "'";
+        }
+        if (!empty($type)) {
+            $sql .= " AND j.type='" . $type . "'";
+        }
+        if (!empty($gender)) {
+            $sql .= " AND j.gender='" . $gender . "'";
+        }
+        if (!empty($salary)) {
+            $sql .= " AND j.salary=" . $salary;
+        }
+        if (!empty($profile_type)) {
+            $sql .= " AND j.profile_type='" . $profile_type . "'";
+        }
+        if (!empty($city_id)) {
+            $sql .= " AND j.city_id=" . $city_id;
+        }
+        if (!empty($state_id)) {
+            $sql .= " AND j.state_id=" . $state_id;
+        }
+        if (!empty($category_id)) {
+            $sql .= " AND j.category_id=" . $category_id;
+        }
+        if (!empty($category_id)) {
+            $sql .= " AND j.sub_category_id=" . $sub_category_id;
+        }
+        debug($sql);
+        $data = DB::select($sql);
+        return $data;
     }
 }

@@ -119,23 +119,10 @@
             <div class="form-group row">
                 <div class="col-md-2">{{ __('message.salary/year') }}</div>
                 <div class="col-md-4">
-
-                    <select class="form-control" readonly>
-                        <option value="negotiable"{{ $job->salary == 'negotiable' ? 'selected' : '' }}>
-                            {{ __('message.negotiable') }}</option>
-                        <option value="2000-5000"{{ $job->salary == '2000-5000' ? 'selected' : '' }}>2000-5000</option>
-                        <option value="50000-10000"{{ $job->salary == '50000-10000' ? 'selected' : '' }}>5000-10000
-                        </option>
-                        <option value="10000-20000"{{ $job->salary == '10000-20000' ? 'selected' : '' }}>10000-20000
-                        </option>
-                        <option value="30000-500000"{{ $job->salary == '30000-500000' ? 'selected' : '' }}>50000-500000
-                        </option>
-                        <option value="500000-600000"{{ $job->salary == '500000-600000' ? 'selected' : '' }}>500000-600000
-                        </option>
-
-                        <option value="600000 plus"{{ $job->salary == '600000 plus' ? 'selected' : '' }}>600000 plus
-                        </option>
-                    </select>
+                    @php
+                        $value = SPS\Form::value('salary', $job);
+                        echo SPS\Form::select('salary', SALARY_RANGE, $value);
+                    @endphp
                 </div>
             </div>
 
@@ -160,11 +147,8 @@
                 <div class="col-md-2"></div>
                 <div class="col-md-4">
                     <a href="/dashboard/job" class="theme-primary-btn btn btn-success">{{ __('message.back_to_jobs') }}</a>
-
                 </div>
             </div>
-
-
 
         </div>
     </div>
