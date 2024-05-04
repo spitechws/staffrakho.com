@@ -323,4 +323,7 @@ return [
     'no_matching_jobs_found_try_again' => 'No matching jobs found, Please try again with other search',
     'profile_looking_for'=>'Profile Looking For',
     'delete_my_account' => 'Delete My Account',
+    'no_record_found'=>'No Record Found',
+    'notifications'=>'Notifications',
+    'all_notifications'=>'All Notifications',
 ];

@@ -13,7 +13,11 @@ abstract class MessageBase extends Model
     protected $fillable = [
         'message',
         'group',
-        'to',
+        'image',
+        'video',
+        'page_display',
+        'read',
+        'summary',
         'created_at',
         'updated_at'
     ];

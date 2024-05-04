@@ -7,7 +7,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.adminName', 'Dashboard | JobBoard') }}</title>
+    <title>{{ config('app.name', 'Dashboard | JobBoard') }}</title>
 
     <!--====== Favicon Icon ======-->
     <link rel="shortcut icon" href="{{ asset('common/images/logo.jpeg') }}" type="image/png">

@@ -1,7 +1,5 @@
 <?php
 
-
-use App\Http\Controllers\EmailController;
 use App\Http\Controllers\EmployerController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobSeekerController;
@@ -10,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified'])->group(function () {
 
-    //Home Routes
+    //Common
     Route::controller(HomeController::class)->group(function () {
         Route::get('/home', 'index')->name('home');
         Route::get('/login_redirect', 'loginRedirect')->name('login_redirect');
@@ -23,6 +21,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/jobs/search', 'searchJobs');
         Route::get('/employee/profile/{user_d}', 'employeeProfile')->name('employeeProfile');
         Route::get('/post/{d}', 'post')->name('postDetails');
+        Route::get('/category/{id}/{slug}', 'category')->name('category.index');
+        Route::get('/delete_my_account', 'accountDelete')->name('user.delete_my_account');
+        Route::post('/job/share-job', 'shareJob')->name('share_job');
+        Route::get('/notifications', 'notifications')->name('notifications');
     });
 
     //Employer
@@ -69,14 +71,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/save/{id}', [JobSeekerController::class, 'saveJob']);
         Route::post('/unsave/{id}', [JobSeekerController::class, 'unSaveJob']);
     });
-
-
-
-    // Category route
-    Route::get('/category/{id}/{slug}', [HomeController::class, 'category'])->name('category.index');
-    Route::get('/delete_my_account', [HomeController::class, 'accountDelete'])->name('user.delete_my_account');
-    
-
-    // Email Route
-    Route::post('/job/share-job', [EmailController::class, 'shareJob'])->name('share_job');
 });

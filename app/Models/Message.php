@@ -23,4 +23,40 @@ class Message extends MessageBase
         }
         return $matchingRecords;
     }
+
+
+    public function employerMessages()
+    {
+        $newMessageCount = self::whereIn('group', ['employer', 'both'])->where('read', 0)->count();
+        $messages = self::whereIn('group', ['employer', 'both'])->orderBy('id', 'desc')
+            ->take(10)
+            ->get();
+        return [
+            'new_message_count' => $newMessageCount,
+            'messages' => $messages
+        ];
+    }
+
+    public function jobseekerMessages()
+    {
+        $newMessageCount = self::whereIn('group', ['job_seeker', 'both'])->where('read', 0)->count();
+        $messages = self::whereIn('group', ['job_seeker', 'both'])->orderBy('id', 'desc')
+            ->take(10)
+            ->get();
+        return [
+            'new_message_count' => $newMessageCount,
+            'messages' => $messages
+        ];
+    }
+
+    public function markMessageRead()
+    {
+        $group = 'job_seeker';
+        if (isEmployer()) {
+            $group = 'employer';
+        }
+        self::whereIn('group', [$group, 'both'])
+            ->where('read', 0)
+            ->update(['read' => 1]);
+    }
 }

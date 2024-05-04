@@ -48,6 +48,23 @@
                                             </li>
                                         @endif
 
+                                        @if (Auth::check())
+                                            <li class="has-children notification-sec px-4">
+                                                @include('frontend.partials.notifications')
+                                            </li>
+
+                                            <li class="has-children message-sec px-4">
+                                                <img width="28" height="28"
+                                                    src="{{ asset('external/images/message.png') }}" alt="message">
+                                                <span class="message-counter">2</span>
+                                            </li>
+
+                                            <li class="user-sec px-1">
+                                                <img width="28" height="28"
+                                                    src="{{ asset('external/images/user.png') }}" alt="user-img">
+                                            </li>
+                                        @endif
+
                                         @if (isEmployer() || isJobSeeker())
                                             <li class="has-children">
 
@@ -69,7 +86,7 @@
                                                         @endif
                                                     </li>
                                                     @if (isEmployer())
-                                                        <li><a href="{{ route('job.manage',[0]) }}">
+                                                        <li><a href="{{ route('job.manage', [0]) }}">
                                                                 {{ __('message.post_job') }}
                                                             </a>
                                                         </li>
@@ -101,9 +118,11 @@
                                                                 {{ __('message.saved_jobs') }}
                                                             </a></li>
                                                     @endif
-                                                    <li><a class="text-danger" onclick="return confirm('Are you sure want to delete your account? Once account deleted can\'t be restored.')" href="{{ route('user.delete_my_account') }}">
-                                                        {{ __('message.delete_my_account') }}
-                                                    </a></li>
+                                                    <li><a class="text-danger"
+                                                            onclick="return confirm('Are you sure want to delete your account? Once account deleted can\'t be restored.')"
+                                                            href="{{ route('user.delete_my_account') }}">
+                                                            {{ __('message.delete_my_account') }}
+                                                        </a></li>
                                                     <li>
                                                         <a class="text-danger" href="{{ route('logout') }}"
                                                             onclick="event.preventDefault();

@@ -3,16 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Custom\FrontendController;
+use App\Mail\SendJob;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\Job;
+use App\Models\Message;
 use App\Models\Post;
 use App\Models\Profile;
 use App\Models\Testimonial;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class HomeController extends FrontendController
 {
@@ -220,5 +223,53 @@ class HomeController extends FrontendController
             $request->session()->regenerateToken();
             return redirect('/login');
         }
+    }
+
+    public function shareJob(Request $request)
+    {
+
+        $this->validate($request, [
+            'friend_name' => 'required|string',
+            'friend_email' => 'required|email',
+
+        ]);
+
+        $homeUrl = url('/');
+        $jobId = $request->get('job_id');
+        $jobSlug = $request->get('job_slug');
+        $jobUrl = $homeUrl . '/' . 'job/' . $jobSlug . '/' . $jobId;
+
+        $data = [
+            'your_name' => Auth::user()->name,
+            'your_email' => Auth::user()->email,
+            'friend_name' => $request->get('friend_name'),
+            'title' => $request->get('title'),
+            'cname' => $request->get('cname'),
+            'position' => $request->get('position'),
+            'jobUrl' => $jobUrl,
+
+        ];
+
+        $emailTo = $request->get('friend_email');
+
+        try {
+
+            Mail::to($emailTo)->send(new SendJob($data));
+
+            return redirect()->back()->with('jobmsg', 'Job sent Successfully!');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error_msg', 'Something went wrong. Please try again later.');
+        }
+    }
+
+    public function notifications(Message $message)
+    {
+        if (isEmployer()) {
+            $data['notifications'] = $message->employerMessages();
+        } else {
+            $data['notifications'] = $message->jobseekerMessages();
+        }
+        $message->markMessageRead();
+        return view('frontend.notifications', $data);
     }
 }

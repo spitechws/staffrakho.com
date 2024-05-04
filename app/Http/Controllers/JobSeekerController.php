@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Custom\FrontendController;
 use App\Models\Category;
 use App\Models\City;
 use App\Models\Family;
@@ -14,15 +15,16 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
-class JobSeekerController extends Controller
+class JobSeekerController extends FrontendController
 {
    
     /**
      * Display a listing of the resource.
      */
-    public function index(User $user)
+    public function index(Request $request,User $user)
     {
         updateProfileCompleteness();
+        $data = $this->commonData($request);
         $data['model'] = $user->seekerDetails(Auth::user()->id);
         return view('frontend.job_seeker.dashboard', $data);
     }

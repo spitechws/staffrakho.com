@@ -247,66 +247,60 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="card">
+                    <form method="POST" action="{{ route('share_job') }}">
+                        @csrf
+                        <input type="hidden" name="job_id" value="{{ $job->id }}">
+                        <input type="hidden" name="job_slug" value="{{ $job->slug }}">
+                        <input type="hidden" name="title" value="{{ $job->title }}">
+                        <input type="hidden" name="cname" value="{{ $job->company->cname }}">
+                        <input type="hidden" name="position" value="{{ $job->position }}">
 
-                        <div class="card-body">
-                            <form method="POST" action="{{ route('share_job') }}">
-                                @csrf
+                        <div class="row mb-2">
+                            <label for="friend_name"
+                                class="col-md-12 col-form-label text-md-start">{{ __('Your friend name *') }}</label>
 
-                                <input type="hidden" name="job_id" value="{{ $job->id }}">
-                                <input type="hidden" name="job_slug" value="{{ $job->slug }}">
-                                <input type="hidden" name="title" value="{{ $job->title }}">
-                                <input type="hidden" name="cname" value="{{ $job->company->cname }}">
-                                <input type="hidden" name="position" value="{{ $job->position }}">
+                            <div class="col-md-12">
+                                <input id="friend_name" type="text"
+                                    class="form-control @error('friend_name') is-invalid @enderror"
+                                    name="friend_name" value="{{ old('friend_name') }}"
+                                    autocomplete="friend_name" autofocus>
 
-                                <div class="row mb-2">
-                                    <label for="friend_name"
-                                        class="col-md-12 col-form-label text-md-start">{{ __('Your friend name *') }}</label>
-
-                                    <div class="col-md-12">
-                                        <input id="friend_name" type="text"
-                                            class="form-control @error('friend_name') is-invalid @enderror"
-                                            name="friend_name" value="{{ old('friend_name') }}"
-                                            autocomplete="friend_name" autofocus>
-
-                                        @error('friend_name')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="row mb-2">
-                                    <label for="friend_email" class="col-md-12 col-form-label text-md-start">
-                                        {{ __('message.your_email') }}
-                                    </label>
-
-                                    <div class="col-md-12">
-                                        <input id="friend_email" type="email"
-                                            class="form-control @error('friend_email') is-invalid @enderror"
-                                            name="friend_email" value="{{ old('friend_email') }}"
-                                            autocomplete="friend_email" autofocus>
-
-                                        @error('friend_email')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
-                                </div>
-
-                                <div class="row mb-0">
-                                    <div class="col-md-12 ">
-                                        <button type="submit" class="btn btn-primary">
-                                            {{ __('message.share_job') }}
-                                        </button>
-
-
-                                    </div>
-                                </div>
-                            </form>
+                                @error('friend_name')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
                         </div>
-                    </div>
+                        <div class="row mb-2">
+                            <label for="friend_email" class="col-md-12 col-form-label text-md-start">
+                                {{ __('message.your_email') }}
+                            </label>
+
+                            <div class="col-md-12">
+                                <input id="friend_email" type="email"
+                                    class="form-control @error('friend_email') is-invalid @enderror"
+                                    name="friend_email" value="{{ old('friend_email') }}"
+                                    autocomplete="friend_email" autofocus>
+
+                                @error('friend_email')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="row mb-0">
+                            <div class="col-md-12 ">
+                                <button type="submit" class="btn btn-primary">
+                                    {{ __('message.share_job') }}
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </form>
                 </div>
 
             </div>
