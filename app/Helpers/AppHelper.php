@@ -110,6 +110,22 @@ function updateProfileCompleteness()
     $user->save();
 }
 
+function user()
+{
+    $user =  Auth::user();
+    if (isJobSeeker()) {
+        $profile = Profile::where('user_id', $user->id)->first();
+        $user->photo = $profile->avatar;
+        $user->profile = $profile;
+    }
+    if (isEmployer()) {
+        $profile = Company::where('user_id', $user->id)->first();
+        $user->photo = $profile->logo;
+        $user->profile = $profile;
+    }
+    return $user;
+}
+
 function isEmployer()
 {
     return Auth::check() && Auth::user()->user_type == USER_TYPE_EMPLOYER;

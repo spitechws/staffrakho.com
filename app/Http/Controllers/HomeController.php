@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Custom\FrontendController;
+use App\Mail\ApplyJob;
+use App\Mail\SendEmail;
 use App\Mail\SendJob;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Category;
@@ -87,25 +89,34 @@ class HomeController extends FrontendController
         $data = $this->commonData($request);
         $data['job_slug'] = $job_slug;
         $job = Job::with(['company'])->find($id);
-        if (empty($job->company)) {
-            return redirect()->back()->with('error', DATA_MISSING);
-        }
         $data['jobRecommendation'] = $jobModel->jobRecommendations($job);
         $data['job'] = $job;
         return view('frontend.jobs.show', $data);
     }
 
-
-
-
     /**
-     * Job apply method.
+     * Job apply method
      */
-    public function apply($id)
+    public function apply(Request $request, $id)
     {
-        $jobId = Job::find($id);
-        $jobId->users()->attach(Auth::user()->id);
-        return redirect()->back()->with('message', 'Job applied Successfully.');
+        if ($request->ajax()) {
+            $job = Job::find($id);
+            if (!empty($job->id)) {
+                $job->users()->attach(Auth::user()->id);
+
+                if (!empty(user()->email)) {
+                    $data = [
+                        'name' => user()->name,
+                        'job_title' => $job->title,
+                        'job_url' => url("/job/$job->slug/$job->id")
+                    ];
+                    Mail::to(user()->email)->send(new ApplyJob($data));
+                }
+                return $this->sendResponse([], 'Job applied successfully.');
+            } else {
+                return $this->sendResponse([], 'Job not exist');
+            }
+        }
     }
 
 

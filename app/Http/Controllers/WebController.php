@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Custom\FrontendController;
-use App\Mail\SendEmail;
 use App\Models\Company;
 use App\Models\Profile;
 use App\Models\User;
