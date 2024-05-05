@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-
+use App\Custom\FrontendController;
 use App\Models\Category;
 use App\Models\City;
 use App\Models\Company;
@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Throwable;
 
-class EmployerController extends Controller
+class EmployerController extends FrontendController
 {
 
     public function index(Request $request,User $user)
