@@ -1,5 +1,6 @@
 <img width="24" height="24" src="{{ asset('external/images/notification.png') }}" alt="notification">
-@if (!empty($notifications['messages']))
+
+@if (!empty($notifications['messages']->items))
     @php
         $new_message_count = $notifications['new_message_count'];
         $messages = $notifications['messages'];

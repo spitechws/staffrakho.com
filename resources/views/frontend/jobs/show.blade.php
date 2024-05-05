@@ -137,9 +137,9 @@
 
 
                     <div class="p-4 mb-3 bg-white">
-                        <h3 class="h5 text-black mb-3">Short Job Info</h3>
+                        <h3 class="h5 text-black mb-3">{{ __('message.short_job_info') }}</h3>
                         @if (!empty($job->company))
-                            <p>Company name: {{ $job->company->cname ?? '' }}</p>
+                            <p>Company Name: {{ $job->company->cname ?? '' }}</p>
                             <p>Address: {{ $job->address }}</p>
                             <p>Employment Type: {{ Str::ucfirst($job->type) }}</p>
                             <p>Position: {{ Str::ucfirst($job->position) }}</p>
@@ -147,18 +147,18 @@
                             <p>Last date to apply: {{ date('F d, Y', strtotime($job->last_date)) }}</p>
 
                             <p><a href="{{ route('companyProfile', [$job->company->id, $job->company->slug]) }}"
-                                    class="btn btn-warning" style="width: 100%;">Visit Company Page</a></p>
+                                    class="btn btn-warning" style="width: 100%;">{{ __('message.visit_company') }}</a></p>
                         @endif
 
                         @if (isJobSeeker())
                             @if (!$job->checkApplication())
-                                <p>
-                                    <apply-component jobid={{ $job->id }}></apply-component>
-
-                                </p>
+                                <div id="apply_job_container">
+                                    <button onclick="applyJob({{ $job->id }},'apply_job_container')" class="btn btn-success"
+                                        style="width: 100%;">{{ __('message.apply_now') }}</button>
+                                </div>
                             @else
-                                <p> <button type="button" class="w-100 text-black btn btn-warning " disabled>Already
-                                        applied</button></p>
+                                <p> <button type="button" class="w-100 text-black btn btn-warning "
+                                        disabled>{{ __('message.already_applied') }}</button></p>
                             @endif
 
                             <p> <favorite-component :jobid={{ $job->id }}
@@ -187,8 +187,8 @@
                     <div class="col-md-12 block-16">
                         <div class="d-flex mb-0">
                             <h2 class="mb-5 h3 mb-0">{{ __('message.recommended_jobs') }}</h2>
-                            <div class="ml-auto mt-1"><a href="#" class="owl-custom-prev">Prev</a> / <a href="#"
-                                    class="owl-custom-next">Next</a></div>
+                            <div class="ml-auto mt-1"><a href="#" class="owl-custom-prev">Prev</a> / <a
+                                    href="#" class="owl-custom-next">Next</a></div>
                         </div>
 
                         <div class="nonloop-block-16 owl-carousel">
@@ -261,9 +261,8 @@
 
                             <div class="col-md-12">
                                 <input id="friend_name" type="text"
-                                    class="form-control @error('friend_name') is-invalid @enderror"
-                                    name="friend_name" value="{{ old('friend_name') }}"
-                                    autocomplete="friend_name" autofocus>
+                                    class="form-control @error('friend_name') is-invalid @enderror" name="friend_name"
+                                    value="{{ old('friend_name') }}" autocomplete="friend_name" autofocus>
 
                                 @error('friend_name')
                                     <span class="invalid-feedback" role="alert">
@@ -279,9 +278,8 @@
 
                             <div class="col-md-12">
                                 <input id="friend_email" type="email"
-                                    class="form-control @error('friend_email') is-invalid @enderror"
-                                    name="friend_email" value="{{ old('friend_email') }}"
-                                    autocomplete="friend_email" autofocus>
+                                    class="form-control @error('friend_email') is-invalid @enderror" name="friend_email"
+                                    value="{{ old('friend_email') }}" autocomplete="friend_email" autofocus>
 
                                 @error('friend_email')
                                     <span class="invalid-feedback" role="alert">

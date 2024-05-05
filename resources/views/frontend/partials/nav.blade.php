@@ -39,7 +39,7 @@
                                                     {{ __('message.find_perfect_employee') }}
                                                 </a>
                                             @elseif (isJobSeeker())
-                                                <a href="{{ route('home') }}">{{ __('message.find_perfect_job') }}</a>
+                                                <a href="{{ route('search') }}">{{ __('message.find_perfect_job') }}</a>
                                             @endif
                                         </li>
                                         @if (isJobSeeker())
@@ -54,8 +54,7 @@
                                             </li>
 
                                             <li class="user-sec px-1">
-                                                <img width="28" height="28"
-                                                    src="{{ asset('external/images/user.png') }}" alt="user-img">
+                                                {{ showImage(user()->photo,['width'=>'28','height'=>'28']) }}
                                             </li>
                                         @endif
 

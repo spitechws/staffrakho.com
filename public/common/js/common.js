@@ -51,3 +51,19 @@ function getSubCategory(category_id, sub_category_id) {
         },
     });
 }
+
+function applyJob(job_id, message_showing_id) {
+    let csrfToken = $('meta[name="csrf-token"]').attr("content");
+    $.ajax({
+        url: BASE_URL + "job-apply/" + job_id,
+        type: "POST",
+        data: { _token: csrfToken },
+        dataType: "json",
+        success: function (response) {
+            $("#" + message_showing_id).html(response.message);
+        },
+        error: function (error) {
+            $("#" + message_showing_id).html(error.statusText);
+        },
+    });
+}

@@ -131,8 +131,7 @@ class Job extends JobBase
         if (!empty($category_id)) {
             $sql .= " AND j.sub_category_id=" . $sub_category_id;
         }
-        debug($sql);
-        $data = DB::select($sql);
-        return $data;
+       // debug($sql);
+       return DB::select($sql);
     }
 }
