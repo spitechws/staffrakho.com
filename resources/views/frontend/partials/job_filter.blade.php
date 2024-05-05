@@ -4,10 +4,7 @@
             @php
                 $value = SPS\Form::value('skill_id');
                 $aOption = array_merge(PROFILE_TYPE);
-                $extra = [
-                    'class' => 'form-control form-select',
-                ];
-                echo SPS\Form::select('skill_id', $aOption, $value, $extra);
+                echo SPS\Form::select('skill_id', $aOption, $value);
             @endphp
         </div>
         <div class="col-md-3 col-12 mb-3">
@@ -18,8 +15,7 @@
                     $aOption[$item->id] = $item->name;
                 }
                 $extra = [
-                    'class' => 'form-control form-select',
-                    'onChange'=>"getSubCategory(this.value,'sub_category_id')"
+                    'onChange' => "getSubCategory(this.value,'sub_category_id')",
                 ];
                 echo SPS\Form::select('category_id', $aOption, $value, $extra);
             @endphp
@@ -31,10 +27,7 @@
                 foreach ($aSubCategory as $item) {
                     $aOption[$item->id] = $item->name;
                 }
-                $extra = [
-                    'class' => 'form-control form-select',
-                ];
-                echo SPS\Form::select('sub_category_id', $aOption, $value, $extra);
+                echo SPS\Form::select('sub_category_id', $aOption, $value);
             @endphp
         </div>
         <div class="col-md-2 col-12 mb-3">
@@ -45,8 +38,7 @@
                     $aOption[$item->id] = $item->state_name;
                 }
                 $extra = [
-                    'class' => 'form-control form-select',
-                    'onChange'=>"getCity(this.value,'city_id')"
+                    'onChange' => "getCity(this.value,'city_id')",
                 ];
                 echo SPS\Form::select('state_id', $aOption, $value, $extra);
             @endphp
