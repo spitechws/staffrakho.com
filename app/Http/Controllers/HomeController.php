@@ -89,9 +89,6 @@ class HomeController extends FrontendController
         $data = $this->commonData($request);
         $data['job_slug'] = $job_slug;
         $job = Job::with(['company'])->find($id);
-        if (empty($job->company)) {
-            return redirect()->back()->with('error', DATA_MISSING);
-        }
         $data['jobRecommendation'] = $jobModel->jobRecommendations($job);
         $data['job'] = $job;
         return view('frontend.jobs.show', $data);
