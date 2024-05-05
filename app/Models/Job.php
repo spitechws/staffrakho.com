@@ -92,8 +92,8 @@ class Job extends JobBase
         $gender = $request->get('gender');
         $salary = $request->get('salary');
         $zip = $request->get('zip');
-        $business_type= $request->get('business_type');
-        $company_look= $request->get('company_look');
+        $business_type = $request->get('business_type');
+        $company_look = $request->get('company_look');
 
         $sql = "SELECT j.*,c.logo as company_logo FROM companies as c ";
         $sql .= "LEFT JOIN jobs as j on c.id=j.company_id where j.status=1 ";
@@ -131,7 +131,16 @@ class Job extends JobBase
         if (!empty($category_id)) {
             $sql .= " AND j.sub_category_id=" . $sub_category_id;
         }
-       // debug($sql);
-       return DB::select($sql);
+        return DB::select($sql);
+    }
+
+    public function deleteJob($jobId)
+    {
+        $model = self::find($jobId);
+        if (!empty($model->id)) {
+            Applications::where('job_id', $model->id)->delete();
+            Favorite::where('job_id', $model->id)->delete();
+            $model->delete();
+        }
     }
 }

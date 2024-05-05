@@ -24,18 +24,14 @@ function updateProfileCompleteness()
     $user = User::find(Auth::user()->id);
     if (isJobSeeker()) {
 
-        $familyDetailsCheck = Family::where('user_id', $user->id)->count();
         $workExperienceCheck = JobExperience::where('user_id', $user->id)->count();
         $profile = Profile::where('user_id', $user->id)->first();
 
         if (!empty($profile->avatar)) {
             $profile_completion_percent += 5;
         }
-        if ($familyDetailsCheck) {
-            $profile_completion_percent += 10;
-        }
         if ($workExperienceCheck) {
-            $profile_completion_percent += 15;
+            $profile_completion_percent += 25;
         }
         if (!empty($profile->resume)) {
             $profile_completion_percent += 20;
@@ -43,12 +39,8 @@ function updateProfileCompleteness()
         if (!empty($profile->dob)) {
             $profile_completion_percent += 10;
         }
-
-        if (!empty($profile->gender)) {
-            $profile_completion_percent += 5;
-        }
         if (!empty($profile->city)) {
-            $profile_completion_percent += 5;
+            $profile_completion_percent += 10;
         }
         if (!empty($profile->address)) {
             $profile_completion_percent += 5;
@@ -60,45 +52,19 @@ function updateProfileCompleteness()
 
         $company = Company::where('user_id', $user->id)->first();
         if (!empty($company->cname)) {
-            $profile_completion_percent += 5;
+            $profile_completion_percent += 20;
         }
         if (!empty($company->logo)) {
-            $profile_completion_percent += 5;
-        }
-        if (!empty($company->logo)) {
-            $profile_completion_percent += 5;
+            $profile_completion_percent += 15;
         }
         if (!empty($company->address)) {
-            $profile_completion_percent += 5;
+            $profile_completion_percent += 15;
         }
         if (!empty($company->city_id)) {
-            $profile_completion_percent += 5;
+            $profile_completion_percent += 15;
         }
         if (!empty($company->zip)) {
-            $profile_completion_percent += 5;
-        }
-        if (!empty($company->photo1)) { // interier first photo
-            $profile_completion_percent += 5;
-        }
-        if (!empty($company->photo4)) { // exterier first photo
-            $profile_completion_percent += 5;
-        }
-        if (!empty($company->business_type)) {
-            $profile_completion_percent += 5;
-        }
-        if (!empty($company->opening_days)) {
-            $profile_completion_percent += 5;
-        }
-
-        if (!empty($company->from_time) && !empty($company->end_time)) {
-            $profile_completion_percent += 10;
-        }
-
-        if (!empty($company->boys_from_time) && !empty($company->boys_end_time)) {
-            $profile_completion_percent += 10;
-        }
-        if (!empty($company->girls_from_time) && !empty($company->girls_end_time)) {
-            $profile_completion_percent += 10;
+            $profile_completion_percent += 15;
         }
     }
 
@@ -126,8 +92,7 @@ function user()
         $profile = Company::where('user_id', $user->id)->first();
         if (!empty($profile->id)) {
             $user->photo = $profile->logo;
-        }
-        else {
+        } else {
             $user->photo = '';
         }
     }
