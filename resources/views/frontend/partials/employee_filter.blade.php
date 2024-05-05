@@ -4,10 +4,7 @@
             @php
                 $value = SPS\Form::value('profile_type');
                 $aOption = array_merge(PROFILE_TYPE);
-                $extra = [
-                    'class' => 'form-control form-select',
-                ];
-                echo SPS\Form::select('profile_type', $aOption, $value, $extra);
+                echo SPS\Form::select('profile_type', $aOption, $value);
             @endphp
         </div>
         <div class="col-md-2 col-12 mb-3">
@@ -18,9 +15,9 @@
                     $aOption[$item->id] = $item->name;
                 }
                 $extra = [
-                    'class' => 'form-control form-select',
+                    'onChange' => "getSubCategory(this.value,'sub_category_id')",
                 ];
-                echo SPS\Form::select('category_id', $aOption, $value, $extra);
+                echo SPS\Form::select('category_id', $aOption, $value,$extra);
             @endphp
         </div>
         <div class="col-md-2 col-12 mb-3">
@@ -30,10 +27,7 @@
                 foreach ($aSubCategory as $item) {
                     $aOption[$item->id] = $item->name;
                 }
-                $extra = [
-                    'class' => 'form-control form-select',
-                ];
-                echo SPS\Form::select('sub_category_id', $aOption, $value, $extra);
+                echo SPS\Form::select('sub_category_id', $aOption, $value);
             @endphp
         </div>
         <div class="col-md-2 col-12 mb-3">
@@ -44,7 +38,6 @@
                     $aOption[$item->id] = $item->state_name;
                 }
                 $extra = [
-                    'class' => 'form-control form-select',
                     'onChange' => "getCity(this.value,'city_id')",
                 ];
                 echo SPS\Form::select('state_id', $aOption, $value, $extra);
@@ -53,14 +46,11 @@
         <div class="col-md-2 col-12 mb-3">
             @php
                 $value = SPS\Form::value('city_id');
-                $aOption = ['' => '-All-'];
+                $aOption = ['' => 'City'];
                 foreach ($citiesWithJobs as $item) {
                     $aOption[$item->id] = $item->city_name;
                 }
-                $extra = [
-                    'class' => 'form-control form-select',
-                ];
-                echo SPS\Form::select('city_id', $aOption, $value, $extra);
+                echo SPS\Form::select('city_id', $aOption, $value);
             @endphp
         </div>
         <div class="col-md-1 col-12 mb-3">

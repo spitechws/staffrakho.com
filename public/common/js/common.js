@@ -34,7 +34,7 @@ function getSubCategory(category_id, sub_category_id) {
         dataType: "json",
         success: function (response) {
             subCategory.empty();
-            subCategory.append("<option>-Select-</option>");
+            subCategory.append("<option value=''>-Select-</option>");
             $.each(response.data, function (index, value) {
                 subCategory.append(
                     '<option value="' +

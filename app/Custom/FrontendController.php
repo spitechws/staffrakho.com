@@ -60,15 +60,14 @@ abstract class FrontendController extends Controller
             }
             $data['cms'] = $cms;
         }
-        $data['categoryJobs'] = Category::has('jobs')->limit(5)->where('status', 1)->orderBy('name', 'asc')->get();
+        $data['categoryJobs'] = Category::limit(5)->where('status', 1)->orderBy('name', 'asc')->get();
         $data['companies'] = Company::inRandomOrder()->take(12)->get();
-        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+        $data['categories'] = Category::where('status', 1)->get();
         $data['aSubCategory'] = SubCategory::where('category_id', $request->get('category_id'))->get();
-        $data['citiesWithJobs'] = City::whereHas('jobs')->get();
-        $data['stateWithJobs'] = State::whereHas('jobs')->get();
+        $data['stateWithJobs'] = State::get();
+        $data['citiesWithJobs'] = [];
         $message = new Message();
         $data['notifications'] = $message->jobseekerMessages();
-        //debug($data['notifications']);
         $data['aSkill'] = [];
         return $data;
     }
