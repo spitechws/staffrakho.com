@@ -76,4 +76,9 @@ class Kernel extends HttpKernel
         'admin' => \App\Http\Middleware\Admin::class,
         'profileCompleted' => \App\Http\Middleware\CheckProfileCompleted::class,
     ];
+
+    protected $routeMiddleware = [
+        // other middleware entries
+        'checkUserSession' => \App\Http\Middleware\CheckUserSession::class,
+    ];
 }

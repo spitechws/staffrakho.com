@@ -18,7 +18,7 @@ use Throwable;
 class EmployerController extends FrontendController
 {
 
-    public function index(Request $request,User $user)
+    public function index(Request $request, User $user)
     {
         $data = $this->commonData($request);
         $data['count'] = $user->counts();
@@ -142,7 +142,7 @@ class EmployerController extends FrontendController
     /**
      * Show the form for creating a new resource.
      */
-    public function jobManage(Request $request,State $state, $id = 0)
+    public function jobManage(Request $request, State $state, $id = 0)
     {
         $data = $this->commonData($request);
         $model = Job::find($id);
@@ -223,7 +223,7 @@ class EmployerController extends FrontendController
 
 
     // Job applicant method
-    public function applicant(Request $request,Job $job)
+    public function applicant(Request $request, Job $job)
     {
         $data = $this->commonData($request);
         $data['jobs'] = $job->getMyJobCandidates();
@@ -240,10 +240,9 @@ class EmployerController extends FrontendController
     }
 
     // Job Deleted
-    public function deleteJob(string $id)
+    public function deleteJob(Job $job, string $id)
     {
-        $jobDel = Job::find($id);
-        $jobDel->delete();
+        $job->deleteJob($id);
         return redirect('/jobs/create')->with('success', 'Job deleted Successfully!');
     }
 
