@@ -115,13 +115,21 @@ function user()
     $user =  Auth::user();
     if (isJobSeeker()) {
         $profile = Profile::where('user_id', $user->id)->first();
-        $user->photo = $profile->avatar;
-        $user->profile = $profile;
+        if (!empty($profile->id)) {
+            $user->photo = $profile->avatar;
+        } else {
+            $user->photo = '';
+        }
     }
+
     if (isEmployer()) {
         $profile = Company::where('user_id', $user->id)->first();
-        $user->photo = $profile->logo;
-        $user->profile = $profile;
+        if (!empty($profile->id)) {
+            $user->photo = $profile->logo;
+        }
+        else {
+            $user->photo = '';
+        }
     }
     return $user;
 }
