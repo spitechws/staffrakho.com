@@ -96,8 +96,9 @@ class User extends UserBase
                     deleteMedia($profile->avatar);
                     deleteMedia($profile->cover_letter);
                     deleteMedia($profile->resume);
+                    $profile->delete();
                 }
-                $profile->delete();
+           
             } elseif ($user->user_type == USER_TYPE_EMPLOYER) {
 
                 //delete Jobs and job applications
@@ -119,8 +120,9 @@ class User extends UserBase
                     deleteMedia($company->photo4);
                     deleteMedia($company->photo5);
                     deleteMedia($company->photo6);
+                    $company->delete();
                 }
-                $company->delete();
+                
             }
             $user->delete();
         }
