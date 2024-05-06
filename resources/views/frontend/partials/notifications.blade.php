@@ -1,4 +1,4 @@
-<img width="24" height="24" src="{{ asset('external/images/notification.png') }}" alt="notification">
+<i class="fa-regular fa-bell notification-icon px-3"></i>
 
 @if (!empty($notifications['messages']->items))
     @php

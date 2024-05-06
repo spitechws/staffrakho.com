@@ -132,11 +132,8 @@
                                             </li>
                                         @endif
 
-
-
                                         <li class="has-children lang px-4">
-                                            <img width="38" height="38"
-                                                src="{{ asset('external/images/lang.png') }}" alt="language switch">
+                                            <i class="fa-solid fa-language lang-icon"></i>
                                             <ul class="dropdown arrow-top">
                                                 <li><a href="{{ url('/switch-lang/hi') }}"> <img width="25"
                                                             height="25"
@@ -147,8 +144,6 @@
                                                             alt="english"> &nbsp;English</a></li>
                                             </ul>
                                         </li>
-
-
                                     </ul>
                                 </div>
                             </nav>
