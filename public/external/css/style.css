@@ -525,7 +525,6 @@ a:hover {
     background-color: #fff;
     color: #333;
     padding: 10px;
-    margin-left: 20px;
     border-radius: 5px;
     box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
 }
@@ -537,6 +536,20 @@ a:hover {
 .custom-tooltip li {
     text-align: left;
     margin-bottom: 3px;
+}
+
+.tooltip.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.tooltip-inner {
+    background-color: white; /* Change this to your desired background color */
+}
+
+.tooltip-arrow {
+    display: none;
+    color: white;
 }
 
 .input-group-append button {
@@ -555,6 +568,18 @@ a:hover {
     margin-top: -38px;
     margin-left: 650px;
     border: none;
+}
+
+.lang-icon {
+    font-size: 24px;
+}
+
+.lang-icon ::before {
+    margin-top: 20px;
+}
+
+.notification-icon {
+    font-size: 24px;
 }
 
 @media (max-width: 767px) {
