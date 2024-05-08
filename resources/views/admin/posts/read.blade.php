@@ -6,7 +6,7 @@
         <div class="container text-center">
             <h1 class="mb-0" style="    color: #fff;
     font-size: 2.5rem;">{{ $post->title }}</h1>post
-            <p class="mb-0 unit-6"><a href="/">{{ __('message.home') }}</a> <span class="sep"> > <a
+            <p class="mb-0 unit-6"><a href="/">{{ __('message.home') }}</a> <span class="sep"> <a
                         href="/post">{{ __('message.blog') }}</a> </span> <span><span class="sep m-0">
                         ></span>{{ __('message.post_details') }} </span></p>
         </div>
@@ -69,7 +69,7 @@
                         @foreach ($featured as $feature)
                             <div class="border rounded p-4 bg-white">
                                 <h2 class="h5"><a
-                                        href="{{ route('job.show', [$feature->slug,$feature->id]) }}">{{ $feature->title }}</a>
+                                        href="{{ route('job.show', [$feature->slug, $feature->id]) }}">{{ $feature->title }}</a>
                                 </h2>
                                 <p>
 

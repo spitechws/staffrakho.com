@@ -7,7 +7,7 @@
             <h1 class="mb-0 page-title">{{ $model->title }}</strong></h1>
             <p class="mb-0 unit-6">
                 <a href="/">{{ __('message.home') }}</a>
-                <span class="sep"> > <span class="sep m-0">></span>{{ __('message.post') }}
+                <span class="sep"> <span class="sep m-0">></span>{{ __('message.post') }}
             </p>
         </div>
     </div>
