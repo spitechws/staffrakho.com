@@ -1279,7 +1279,7 @@ a:hover {
     color: #fff;
 }
 .unit-6 .sep {
-    color: rgba(255, 255, 255, 0.2);
+    /* color: rgba(255, 255, 255, 0.2); */
     margin: 0 10px;
 }
 
@@ -1595,4 +1595,7 @@ a:hover {
 }
 .notification-dropdown a {
     color: blue !important;
+}
+.badge-wrap {
+    display: flex !important;
 }
