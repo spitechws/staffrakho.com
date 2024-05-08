@@ -26,6 +26,7 @@ storage/framework/cache/*
 
 #ENV
 .env
+.env.dev
 .env.backup
 .env.production
 .env.local
