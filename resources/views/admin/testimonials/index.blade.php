@@ -70,12 +70,13 @@
                                         <td style="width: 18%">
                                             <a class="btn btn-sm btn-info"
                                                 href="{{ route('testimonial.manage', [$testimonial->id]) }}"><i
-                                                    class="material-icons">{{ __('message.edit') }}</i></a>
+                                                    class="material-icons"style="font-family: Arial, Helvetica, sans-serif">{{ __('message.edit') }}</i></a>
 
 
                                             <button class="btn btn-sm btn-danger" data-toggle="modal"
                                                 data-target="#testimonial-{{ $testimonial->id }}" type="button"><i
-                                                    class="material-icons">{{ __('message.delete') }}</i></button>
+                                                    class="material-icons"
+                                                    style="font-family: Arial, Helvetica, sans-serif">{{ __('message.delete') }}</i></button>
 
                                             <!-- Delete modal -->
                                             <div class="modal fade" id="testimonial-{{ $testimonial->id }}"

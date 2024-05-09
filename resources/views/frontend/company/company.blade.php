@@ -8,7 +8,7 @@
       font-size: 2.5rem;">{{ __('message.all_companies') }}</strong>
             </h1>
             <p class="mb-0 unit-6">
-                <a href="/">{{ __('message.home') }}</a> <span class="sep"> >
+                <a href="/">{{ __('message.home') }}</a> <span class="sep">
                     <a href="{{ route('company') }}">{{ __('message.company') }}</a>
                 </span> <span><span class="sep m-0"> ></span>{{ __('message.list') }}</span>
             </p>

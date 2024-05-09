@@ -7,7 +7,7 @@
         <div class="container text-center">
             <h1 class="mb-0" style="    color: #fff;
     font-size: 1.5rem;">{{ $job->title }}</h1>
-            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('search') }}">Jobs</a>
+            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> <a href="{{ route('search') }}">Jobs</a>
                 </span> <span><span class="sep m-0"> ></span> Job details</span></p>
         </div>
     </div>
@@ -61,7 +61,7 @@
             </div>
             <div class="row">
 
-                <div class="col-md-12 col-lg-8 mb-5">
+                <div class="col-md-12 col-lg-8 mb-5">P
                     <div class="p-5 bg-white">
                         <div class="mb-4 mb-md-4 mr-5">
                             <div class="job-post-item-header d-flex align-items-center">
@@ -153,8 +153,8 @@
                         @if (isJobSeeker())
                             @if (!$job->checkApplication())
                                 <div id="apply_job_container">
-                                    <button onclick="applyJob({{ $job->id }},'apply_job_container')" class="btn btn-success"
-                                        style="width: 100%;">{{ __('message.apply_now') }}</button>
+                                    <button onclick="applyJob({{ $job->id }},'apply_job_container')"
+                                        class="btn btn-success" style="width: 100%;">{{ __('message.apply_now') }}</button>
                                 </div>
                             @else
                                 <p> <button type="button" class="w-100 text-black btn btn-warning "

@@ -46,7 +46,7 @@
                         </div>
                         <div class="ml-5">
                             <h3>( {{ count($companies) }} )</h3>
-                            <p> Total Employes Jobs</p>
+                            <p>Total Employees Jobs</p>
                         </div>
                     </div>
                 </div>
