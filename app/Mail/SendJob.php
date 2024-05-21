@@ -29,7 +29,7 @@ class SendJob extends Mailable
     {
 
         return new Envelope(
-            subject: 'Strong Job Recommendation.',
+            subject: ucwords(config('app.name')).' - Job Recommendation',
         );
     }
 

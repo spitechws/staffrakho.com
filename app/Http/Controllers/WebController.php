@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Custom\FrontendController;
-use App\Mail\SendEmail;
 use App\Models\Company;
 use App\Models\Profile;
 use App\Models\User;
@@ -12,7 +11,6 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
@@ -103,7 +101,7 @@ class WebController extends FrontendController
             if (!empty($email)) {
                 $exist = User::where(['email' => $email])->first();
                 if ($exist) {
-                    return redirect()->back()->with(
+                    return redirect()->back()->withInput()->with(
                         'error',
                         'This email id is already registered, try login or register with another email id'
                     );
@@ -112,10 +110,10 @@ class WebController extends FrontendController
 
             //checking non empty unique mobile number
             $mobile = request('mobile');
-            if (!empty($email)) {
+            if (!empty($mobile)) {
                 $exist = User::where(['mobile' => $mobile])->first();
                 if ($exist) {
-                    return redirect()->back()->with(
+                    return redirect()->back()->withInput()->with(
                         'error',
                         'This mobile number is already registered, try login or register with another mobile number'
                     );
@@ -172,7 +170,7 @@ class WebController extends FrontendController
             if (!empty($email)) {
                 $exist = User::where(['email' => $email])->first();
                 if ($exist) {
-                    return redirect()->back()->with(
+                    return redirect()->back()->withInput()->with(
                         'error',
                         'This email id is already registered, try login or register with another email id'
                     );
@@ -181,10 +179,10 @@ class WebController extends FrontendController
 
             //checking non empty unique mobile number
             $mobile = request('mobile');
-            if (!empty($email)) {
+            if (!empty($mobile)) {
                 $exist = User::where(['mobile' => $mobile])->first();
                 if ($exist) {
-                    return redirect()->back()->with(
+                    return redirect()->back()->withInput()->with(
                         'error',
                         'This mobile number is already registered, try login or register with another mobile number'
                     );

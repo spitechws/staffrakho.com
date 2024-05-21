@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-
+use App\Custom\FrontendController;
 use App\Models\Category;
 use App\Models\City;
 use App\Models\Company;
@@ -12,22 +12,23 @@ use App\Models\SubCategory;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Throwable;
 
-class EmployerController extends Controller
+class EmployerController extends FrontendController
 {
 
-    public function index(User $user)
+    public function index(Request $request, User $user)
     {
+        $data = $this->commonData($request);
         $data['count'] = $user->counts();
         $data['title'] = 'Dashboard';
         return view('frontend.employer.index', $data);
     }
 
-    public function subscriptions()
+    public function subscriptions(Request $request)
     {
+        $data = $this->commonData($request);
         $data['title'] = 'My Subscriptions';
         return view('frontend.employer.subscriptions', $data);
     }
@@ -71,6 +72,7 @@ class EmployerController extends Controller
     public function company(Request $request, User $user, State $state)
     {
         updateProfileCompleteness();
+        $data = $this->commonData($request);
         $model  = $user->employerDetails(['user_id' => Auth::user()->id]);
         if (empty($model->id)) {
             return redirect()->back()->with('error', 'Company not exist.');
@@ -130,8 +132,9 @@ class EmployerController extends Controller
     /**
      * Single company all jobs
      */
-    public function jobs()
+    public function jobs(Request $request)
     {
+        $data = $this->commonData($request);
         $data['jobs'] = Job::where('user_id', auth()->user()->id)->get();
         return view('frontend.employer.jobs.index', $data);
     }
@@ -139,8 +142,9 @@ class EmployerController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function jobManage(State $state, $id = 0)
+    public function jobManage(Request $request, State $state, $id = 0)
     {
+        $data = $this->commonData($request);
         $model = Job::find($id);
         $category_id = \SPS\Form::value('category_id', $model);
         $data['aState'] = $state->indianStates();
@@ -212,16 +216,18 @@ class EmployerController extends Controller
         $model->last_date = request('last_date');
         $model->state_id = request('state_id');
         $model->city_id = request('city_id');
+        $model->profile_type = request('profile_type');
         $model->save();
         return redirect()->route('myjobs')->with('success', $msg);
     }
 
 
     // Job applicant method
-    public function applicant(Job $job)
+    public function applicant(Request $request, Job $job)
     {
-        $jobs = $job->getMyJobCandidates();
-        return view('frontend.employer.applicants', compact('jobs'));
+        $data = $this->commonData($request);
+        $data['jobs'] = $job->getMyJobCandidates();
+        return view('frontend.employer.applicants', $data);
     }
 
     // Job active/deactive
@@ -234,10 +240,9 @@ class EmployerController extends Controller
     }
 
     // Job Deleted
-    public function deleteJob(Request $request, string $id)
+    public function deleteJob(Job $job, string $id)
     {
-        $jobDel = Job::find($id);
-        $jobDel->delete();
+        $job->deleteJob($id);
         return redirect('/jobs/create')->with('success', 'Job deleted Successfully!');
     }
 

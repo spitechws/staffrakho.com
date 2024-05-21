@@ -7,7 +7,9 @@
         <div class="container text-center">
             <h1 class="mb-0" style="    color: #fff;
     font-size: 2.5rem;">{{ __('message.applicants') }}</h1>
-            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="#">Comapany</a> </span>
+            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> <a href="#">
+                        <td>{{ __('message.company') }}</td>
+                    </a> </span>
                 <span><span class="sep m-0"> ></span> {{ Auth::user()->company->cname }}</span>
             </p>
         </div>
@@ -21,38 +23,33 @@
                         <div class="card">
                             @foreach ($jobs as $job)
                                 <div class="card-header">{{ __('message.job_title') }}: <a
-                                        href="{{ route('job.show', [$job->slug]) }}">{{ $job->title }}</a>
+                                        href="{{ route('job.show', [$job->slug, $job->id]) }}">{{ $job->title }}</a>
                                 </div>
 
                                 @php
                                     $i = 0;
                                 @endphp
                                 @foreach ($job->candidates as $candidate)
-                                   @php
-                                       $i++;
-                                       $user= $candidate->user;
-                                   @endphp
+                                    @php
+                                        $i++;
+                                        $user = $candidate->user;
+                                    @endphp
                                     <div class="card-body">
                                         <table class="table text-center">
                                             <thead>
                                                 <tr>
-                                                    <th scope="col"> {{ __('message.si') }}:</th>
-                                                    {{-- {{ __('Create new Job') }} --}}
+                                                    <th scope="col"> {{ __('message.sn') }}:</th>
                                                     <th scope="col">{{ __('message.name') }}:</th>
-
                                                     <th scope="col">{{ __('message.email') }}:</th>
                                                     <th scope="col">{{ __('message.gender') }}:</th>
-
-                                                    <th scope="col">{{ __('message.bio') }}:</th>
-                                                    <th scope="col">{{ __('message.cover_letter') }}:</th>
-                                                    <th scope="col">{{ __('message.resume') }}:</th>
+                                                    <th scope="col">{{ __('message.bio') }}</th>
+                                                    <th scope="col">{{ __('message.cover_letter') }}</th>
+                                                    <th scope="col">{{ __('message.resume') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
-
                                                 <tr>
-
-                                                    <td scope="row">{{ $i }}</td>
+                                                    <td>{{ $i }}</td>
                                                     <td>{{ $user->name }}</td>
                                                     <td>{{ $user->email }}</td>
                                                     <td>{{ $user->profile->gender }}</td>
@@ -61,18 +58,18 @@
 
                                                     @if ($user->profile->cover_letter)
                                                         <td><a class="badge badge-secondary" target="_blank"
-                                                                href="{{ url('storage/' . $user->profile->cover_letter) }}">Cover
-                                                                letter</a></td>
+                                                                href="{{ download($user->profile->cover_letter) }}">{{ __('message.download') }}</a>
+                                                        </td>
                                                     @else
-                                                        <td>Not uploaded</td>
+                                                        <td>{{ __('message.not_found') }}</td>
                                                     @endif
 
                                                     @if ($user->profile->resume)
                                                         <td><a class="badge badge-secondary" target="_blank"
-                                                                href="{{ url('storage/' . $user->profile->resume) }}">Resume</a>
+                                                                href="{{ download($user->profile->resume) }}">{{ __('message.download') }}</a>
                                                         </td>
                                                     @else
-                                                        <td>Not uploaded</td>
+                                                        <td>{{ __('message.not_found') }}</td>
                                                     @endif
 
                                                 </tr>

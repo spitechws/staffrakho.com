@@ -13,8 +13,6 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('email')->nullable()->change();
-            $table->dropUnique('users_email_unique');
-            $table->unique('mobile');
         });
     }
 
@@ -25,8 +23,6 @@ return new class extends Migration
     {
         Schema::table('users', function (Blueprint $table) {
             $table->string('email')->nullable(false)->change();
-            $table->unique('email')->change();
-            $table->dropUnique('users_mobile_unique');
         });
     }
 };

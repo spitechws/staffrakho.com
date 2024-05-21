@@ -34,6 +34,7 @@ abstract class JobBase extends Model
         'last_date',
         'state_id',
         'city_id',
+        'profile_type',
     ];
 
     public function rules()
@@ -54,8 +55,6 @@ abstract class JobBase extends Model
             'city_id' => 'required',
         ];
     }
-
-
 
     public function company()
     {

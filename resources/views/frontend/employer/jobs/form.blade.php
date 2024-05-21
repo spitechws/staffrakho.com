@@ -8,7 +8,7 @@
             <h1 class="mb-0" style="    color: #fff;
       font-size: 2.5rem;">{{ $page_title }}</h1>
             <p class="mb-0 unit-6"><a href="/">{{ __('message.home') }}</a>
-                <span class="sep"> > <a href="{{ route('search') }}">{{ __('message.jobs') }}</a>
+                <span class="sep"> <a href="{{ route('search') }}">{{ __('message.jobs') }}</a>
                 </span> <span><span class="sep m-0"> ></span> {{ $button_action }}</span>
             </p>
         </div>
@@ -35,14 +35,27 @@
 
                             <div class="card-body">
 
-                                <div class="form-group">
-                                    {!! SPS\Form::label(__('message.title'), 'title', true) !!}
-                                    @php
-                                        $value = SPS\Form::value('title', $model);
-                                        echo SPS\Form::input('title', $value);
-                                    @endphp
-                                    {!! SPS\Form::error($errors, 'title') !!}
+                                <div class="form-group mt-3">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            {!! SPS\Form::label(__('message.title'), 'title', true) !!}
+                                            @php
+                                                $value = SPS\Form::value('title', $model);
+                                                echo SPS\Form::input('title', $value);
+                                            @endphp
+                                            {!! SPS\Form::error($errors, 'title') !!}
+                                        </div>
+                                        <div class="col-md-6">
+                                            {!! SPS\Form::label(__('message.profile_looking_for'), 'profile_type', true) !!}
+                                            @php
+                                                $value = SPS\Form::value('profile_type', $model);
+                                                echo SPS\Form::select('profile_type', PROFILE_TYPE, $value);
+                                            @endphp
+                                            {!! SPS\Form::error($errors, 'profile_type') !!}
+                                        </div>
+                                    </div>
                                 </div>
+
                                 <div class="form-group mt-3">
                                     <div class="row">
                                         <div class="col-md-6">
@@ -155,9 +168,8 @@
                                         {!! SPS\Form::label(__('message.job_type'), 'type', true) !!}
                                         @php
                                             $value = SPS\Form::value('type', $model);
-                                            $aOption = JOB_TYPE;
                                             $extra = ['class' => 'form-control form-select'];
-                                            echo SPS\Form::select('type', $aOption, $value, $extra);
+                                            echo SPS\Form::select('type', JOB_TYPE, $value, $extra);
                                         @endphp
                                     </div>
                                     <div class="col-md-6 col-12 mt-3">
@@ -250,7 +262,9 @@
                 </div>
             @else
                 <div class="row">
-                    <span class="text-danger">To post new jobs, company profile must be completed. <a href="{{ route('company.create') }}"> Click here </a> to complete your company profile.</span>
+                    <span class="text-danger">To post new jobs, company profile must be completed. <a
+                            href="{{ route('company.create') }}"> Click here </a> to complete your company
+                        profile.</span>
                 </div>
             @endif
 

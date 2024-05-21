@@ -39,12 +39,22 @@
                                                     {{ __('message.find_perfect_employee') }}
                                                 </a>
                                             @elseif (isJobSeeker())
-                                                <a href="{{ route('home') }}">{{ __('message.find_perfect_job') }}</a>
+                                                <a href="{{ route('search') }}">{{ __('message.find_perfect_job') }}</a>
                                             @endif
                                         </li>
                                         @if (isJobSeeker())
                                             <li class="{{ request()->routeIs('company') ? 'active' : '' }}">
                                                 <a href="{{ route('company') }}">{{ __('message.company') }}</a>
+                                            </li>
+                                        @endif
+
+                                        @if (Auth::check())
+                                            <li class="has-children notification-sec px-4">
+                                                @include('frontend.partials.notifications')
+                                            </li>
+
+                                            <li class="user-sec px-1">
+                                                {{ showImage(user()->photo,['width'=>'28','height'=>'28']) }}
                                             </li>
                                         @endif
 
@@ -69,7 +79,7 @@
                                                         @endif
                                                     </li>
                                                     @if (isEmployer())
-                                                        <li><a href="{{ route('job.manage',[0]) }}">
+                                                        <li><a href="{{ route('job.manage', [0]) }}">
                                                                 {{ __('message.post_job') }}
                                                             </a>
                                                         </li>
@@ -101,6 +111,11 @@
                                                                 {{ __('message.saved_jobs') }}
                                                             </a></li>
                                                     @endif
+                                                    <li><a class="text-danger"
+                                                            onclick="return confirm('Are you sure want to delete your account? Once account deleted can\'t be restored.')"
+                                                            href="{{ route('user.delete_my_account') }}">
+                                                            {{ __('message.delete_my_account') }}
+                                                        </a></li>
                                                     <li>
                                                         <a class="text-danger" href="{{ route('logout') }}"
                                                             onclick="event.preventDefault();
@@ -117,11 +132,8 @@
                                             </li>
                                         @endif
 
-
-
                                         <li class="has-children lang px-4">
-                                            <img width="38" height="38"
-                                                src="{{ asset('external/images/lang.png') }}" alt="language switch">
+                                            <i class="fa-solid fa-language lang-icon"></i>
                                             <ul class="dropdown arrow-top">
                                                 <li><a href="{{ url('/switch-lang/hi') }}"> <img width="25"
                                                             height="25"
@@ -132,8 +144,6 @@
                                                             alt="english"> &nbsp;English</a></li>
                                             </ul>
                                         </li>
-
-
                                     </ul>
                                 </div>
                             </nav>

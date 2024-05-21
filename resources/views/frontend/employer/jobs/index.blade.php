@@ -20,11 +20,12 @@
                     <div class="card">
                         <div class="card-header">
                             <div class="row">
-                                <div class="col-md-6 col-12">
+                                <div class="col-md-10">
                                     <h2>{{ __('message.my_jobs') }}</h2>
                                 </div>
-                                <div class="col-md-6 col-12 text-end">
-                                    <a class="btn btn-sm btn-primary" href="{{ route('job.manage', [0]) }}">+{{ __('message.post_job') }}</a>
+                                <div class="col-md-2 text-end">
+                                    <a class="btn btn-sm btn-primary"
+                                        href="{{ route('job.manage', [0]) }}">+{{ __('message.post_job') }}</a>
                                 </div>
                             </div>
                         </div>
@@ -33,12 +34,12 @@
                             <table class="table text-center">
                                 <thead>
                                     <tr>
-                                        <th scope="col">SL</th>
-                                        <th scope="col">Job Title:</th>
-                                        <th scope="col">Job Type:</th>
-                                        <th scope="col">Job posted:</th>
-                                        <th scope="col">Status:</th>
-                                        <th scope="col">Action:</th>
+                                        <th scope="col">{{ __('message.sn') }}</th>
+                                        <th scope="col">{{ __('message.job_title') }}</th>
+                                        <th scope="col">{{ __('message.job_type') }}</th>
+                                        <th scope="col">{{ __('message.job_posted') }}</th>
+                                        <th scope="col">{{ __('message.status') }}</th>
+                                        <th scope="col">{{ __('message.action') }}</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -48,9 +49,7 @@
                                         <?php $i++; ?>
                                         <tr>
                                             <th scope="row">{{ $i }}</th>
-
                                             <td width="25%">{{ $job->title }}</td>
-
                                             <td>
                                                 <span class="badge badge-secondary">
                                                     {{ Str::ucfirst($job->type) }}
@@ -64,22 +63,21 @@
                                             <td>
                                                 @if ($job->status == '0')
                                                     <a class="badge badge-lg badge-danger text-white"
-                                                        href="{{ route('job.toggle', [$job->id]) }}">{{ __('Draft') }}</a>
+                                                        href="{{ route('job.toggle', [$job->id]) }}">Draft</a>
                                                 @else
                                                     <a class="badge badge-lg badge-success text-white"
-                                                        href="{{ route('job.toggle', [$job->id]) }}">{{ __('Active') }}</a>
+                                                        href="{{ route('job.toggle', [$job->id]) }}">Active</a>
                                                 @endif
 
                                             </td>
                                             <td width="20%">
-
                                                 &nbsp;<a class="btn btn-success btn-sm"
-                                                    href="{{ route('job.show', [$job->slug]) }}">View</a>
+                                                    href="{{ route('job.show', [$job->slug, $job->id]) }}">{{__('message.view')}}</a>
                                                 &nbsp;<a href="{{ route('job.manage', [$job->id]) }}"
-                                                    class="btn btn-secondary btn-sm">Edit</a>
+                                                    class="btn btn-secondary btn-sm">{{__('message.edit')}}</a>
                                                 &nbsp;<button class="btn btn-sm btn-danger" data-toggle="modal"
                                                     data-target="#companyJobDelete-{{ $job->id }}"
-                                                    type="button">Delete</button>
+                                                    type="button">{{__('message.delete')}}</button>
 
                                                 <!-- Delete modal -->
                                                 <div class="modal fade" id="companyJobDelete-{{ $job->id }}"
@@ -98,7 +96,7 @@
                                                                 </button>
                                                             </div>
                                                             <div class="modal-body text-center">
-                                                                <h4> Do you want Delete?</h4>
+                                                                <h4>{{__('message.do_you_want_to_delete')}}</h4>
                                                             </div>
                                                             <form action="{{ route('job.delete', [$job->id]) }}"
                                                                 method="POST">
@@ -107,9 +105,9 @@
                                                                     <input type="hidden" name="id"
                                                                         value="{{ $job->id }}">
                                                                     <button type="button" class="btn btn-secondary"
-                                                                        data-dismiss="modal">Cancel</button>
+                                                                        data-dismiss="modal">{{__('message.cancel')}}</button>
                                                                     <button type="submit"
-                                                                        class="btn btn-danger">Delete</button>
+                                                                        class="btn btn-danger">{{__('message.delete')}}</button>
                                                                 </div>
                                                             </form>
 

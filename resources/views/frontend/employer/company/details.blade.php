@@ -62,12 +62,10 @@
                     {!! SPS\Form::label(__('message.type_of_business'), 'business_type', true) !!}
                     @php
                         $value = SPS\Form::value('business_type', $model);
-                        $aOption = BUSINESS_TYPES;
                         $extra = [
-                            'class' => 'form-control form-select',
                             'validate' => 'Required',
                         ];
-                        echo SPS\Form::select('business_type', $aOption, $value, $extra);
+                        echo SPS\Form::select('business_type', BUSINESS_TYPES, $value, $extra);
                         echo SPS\Form::error($errors, 'business_type');
                     @endphp
                 </div>
@@ -76,12 +74,10 @@
                     {!! SPS\Form::label(__('message.company_look'), 'company_look', true) !!}
                     @php
                         $value = SPS\Form::value('company_look', $model);
-                        $aOption = COMPANY_LOOK;
                         $extra = [
-                            'class' => 'form-control form-select',
                             'validate' => 'Required',
                         ];
-                        echo SPS\Form::select('company_look', $aOption, $value, $extra);
+                        echo SPS\Form::select('company_look', COMPANY_LOOK, $value, $extra);
                         echo SPS\Form::error($errors, 'company_look');
                     @endphp
                 </div>
@@ -177,7 +173,7 @@
                 <label for="state_id">{{ __('message.state') }}:<span class="required">*</span></label>
                 @php
                     $value = SPS\Form::value('state_id', $model);
-                    $aOptions = [];
+                    $aOptions = ['' => '-Select-'];
                     foreach ($aState as $item) {
                         $aOptions[$item->id] = $item->state_name;
                     }
@@ -195,7 +191,7 @@
                         <label for="city_id">{{ __('message.city') }}:<span class="required">*</span></label>
                         @php
                             $value = SPS\Form::value('city_id', $model);
-                            $aOptions = [];
+                            $aOptions = ['' => '-Select-'];
                             foreach ($aCity as $item) {
                                 $aOptions[$item->id] = $item->city_name;
                             }

@@ -7,6 +7,8 @@ use App\Models\Category;
 use App\Models\City;
 use App\Models\Cms;
 use App\Models\Company;
+use App\Models\Message;
+use App\Models\State;
 use App\Models\SubCategory;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
@@ -15,6 +17,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 
 abstract class FrontendController extends Controller
 {
+
 
     protected function loginRedirect()
     {
@@ -57,11 +60,14 @@ abstract class FrontendController extends Controller
             }
             $data['cms'] = $cms;
         }
-        $data['categoryJobs'] = Category::has('jobs')->limit(5)->where('status', 1)->orderBy('name', 'asc')->get();
+        $data['categoryJobs'] = Category::limit(5)->where('status', 1)->orderBy('name', 'asc')->get();
         $data['companies'] = Company::inRandomOrder()->take(12)->get();
-        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+        $data['categories'] = Category::where('status', 1)->get();
         $data['aSubCategory'] = SubCategory::where('category_id', $request->get('category_id'))->get();
-        $data['citiesWithJobs'] = City::whereHas('jobs')->get();
+        $data['stateWithJobs'] = State::get();
+        $data['citiesWithJobs'] = [];
+        $message = new Message();
+        $data['notifications'] = $message->jobseekerMessages();
         $data['aSkill'] = [];
         return $data;
     }

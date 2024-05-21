@@ -7,7 +7,7 @@
         <div class="container text-center">
             <h1 class="mb-0" style="    color: #fff;
     font-size: 1.5rem;">{{ $job->title }}</h1>
-            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> > <a href="{{ route('search') }}">Jobs</a>
+            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> <a href="{{ route('search') }}">Jobs</a>
                 </span> <span><span class="sep m-0"> ></span> Job details</span></p>
         </div>
     </div>
@@ -61,7 +61,7 @@
             </div>
             <div class="row">
 
-                <div class="col-md-12 col-lg-8 mb-5">
+                <div class="col-md-12 col-lg-8 mb-5">P
                     <div class="p-5 bg-white">
                         <div class="mb-4 mb-md-4 mr-5">
                             <div class="job-post-item-header d-flex align-items-center">
@@ -137,26 +137,28 @@
 
 
                     <div class="p-4 mb-3 bg-white">
-                        <h3 class="h5 text-black mb-3">Short Job Info</h3>
-                        <p>Company name: {{ $job->company->cname ?? '' }}</p>
-                        <p>Address: {{ $job->address }}</p>
-                        <p>Employment Type: {{ Str::ucfirst($job->type) }}</p>
-                        <p>Position: {{ Str::ucfirst($job->position) }}</p>
-                        <p>Posted: {{ $job->created_at->diffForHumans() }}</p>
-                        <p>Last date to apply: {{ date('F d, Y', strtotime($job->last_date)) }}</p>
+                        <h3 class="h5 text-black mb-3">{{ __('message.short_job_info') }}</h3>
+                        @if (!empty($job->company))
+                            <p>Company Name: {{ $job->company->cname ?? '' }}</p>
+                            <p>Address: {{ $job->address }}</p>
+                            <p>Employment Type: {{ Str::ucfirst($job->type) }}</p>
+                            <p>Position: {{ Str::ucfirst($job->position) }}</p>
+                            <p>Posted: {{ $job->created_at->diffForHumans() }}</p>
+                            <p>Last date to apply: {{ date('F d, Y', strtotime($job->last_date)) }}</p>
 
-                        <p><a href="{{ route('companyProfile', [$job->company->id, $job->company->slug]) }}"
-                                class="btn btn-warning" style="width: 100%;">Visit Company Page</a></p>
+                            <p><a href="{{ route('companyProfile', [$job->company->id, $job->company->slug]) }}"
+                                    class="btn btn-warning" style="width: 100%;">{{ __('message.visit_company') }}</a></p>
+                        @endif
 
-                        @if (Auth::check() && Auth::user()->user_type == 'seeker')
+                        @if (isJobSeeker())
                             @if (!$job->checkApplication())
-                                <p>
-                                    <apply-component jobid={{ $job->id }}></apply-component>
-
-                                </p>
+                                <div id="apply_job_container">
+                                    <button onclick="applyJob({{ $job->id }},'apply_job_container')"
+                                        class="btn btn-success" style="width: 100%;">{{ __('message.apply_now') }}</button>
+                                </div>
                             @else
-                                <p> <button type="button" class="w-100 text-black btn btn-warning " disabled>Already
-                                        applied</button></p>
+                                <p> <button type="button" class="w-100 text-black btn btn-warning "
+                                        disabled>{{ __('message.already_applied') }}</button></p>
                             @endif
 
                             <p> <favorite-component :jobid={{ $job->id }}
@@ -164,7 +166,8 @@
                         @endif
 
                         @if (!Auth::check())
-                            <p><a href="{{route('jobseeker.register')}}" class="btn btn-dark" style="width: 100%;">For apply need to
+                            <p><a href="{{ route('jobseeker.register') }}" class="btn btn-dark" style="width: 100%;">For
+                                    apply need to
                                     Register/Login.</a></p>
                         @endif
                         {{-- <p><a href="#" class="btn btn-primary  py-2 px-4">Apply Job</a></p> --}}
@@ -183,7 +186,7 @@
 
                     <div class="col-md-12 block-16">
                         <div class="d-flex mb-0">
-                            <h2 class="mb-5 h3 mb-0">{{__('message.recommended_jobs')}}</h2>
+                            <h2 class="mb-5 h3 mb-0">{{ __('message.recommended_jobs') }}</h2>
                             <div class="ml-auto mt-1"><a href="#" class="owl-custom-prev">Prev</a> / <a
                                     href="#" class="owl-custom-next">Next</a></div>
                         </div>
@@ -217,7 +220,7 @@
                                     </p>
                                     <p class="mb-0">{{ $recommendJob->roles }}</p>
 
-                                    <a href="{{ route('job.show', [$recommendJob->slug]) }}"><button
+                                    <a href="{{ route('job.show', [$recommendJob->slug, $recommendJob->id]) }}"><button
                                             class="btn btn-success btn-sm mt-4">Apply this Job</button></a>
                                 </div>
                             @endforeach
@@ -244,66 +247,58 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="card">
+                    <form method="POST" action="{{ route('share_job') }}">
+                        @csrf
+                        <input type="hidden" name="job_id" value="{{ $job->id }}">
+                        <input type="hidden" name="job_slug" value="{{ $job->slug }}">
+                        <input type="hidden" name="title" value="{{ $job->title }}">
+                        <input type="hidden" name="cname" value="{{ $job->company->cname }}">
+                        <input type="hidden" name="position" value="{{ $job->position }}">
 
-                        <div class="card-body">
-                            <form method="POST" action="{{ route('share_job') }}">
-                                @csrf
+                        <div class="row mb-2">
+                            <label for="friend_name"
+                                class="col-md-12 col-form-label text-md-start">{{ __('Your friend name *') }}</label>
 
-                                <input type="hidden" name="job_id" value="{{ $job->id }}">
-                                <input type="hidden" name="job_slug" value="{{ $job->slug }}">
-                                <input type="hidden" name="title" value="{{ $job->title }}">
-                                <input type="hidden" name="cname" value="{{ $job->company->cname }}">
-                                <input type="hidden" name="position" value="{{ $job->position }}">
+                            <div class="col-md-12">
+                                <input id="friend_name" type="text"
+                                    class="form-control @error('friend_name') is-invalid @enderror" name="friend_name"
+                                    value="{{ old('friend_name') }}" autocomplete="friend_name" autofocus>
 
-                                <div class="row mb-2">
-                                    <label for="friend_name"
-                                        class="col-md-12 col-form-label text-md-start">{{ __('Your friend name *') }}</label>
-
-                                    <div class="col-md-12">
-                                        <input id="friend_name" type="text"
-                                            class="form-control @error('friend_name') is-invalid @enderror"
-                                            name="friend_name" value="{{ old('friend_name') }}"
-                                            autocomplete="friend_name" autofocus>
-
-                                        @error('friend_name')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="row mb-2">
-                                    <label for="friend_email" class="col-md-12 col-form-label text-md-start">
-                                        {{ __('message.your_email') }}
-                                    </label>
-
-                                    <div class="col-md-12">
-                                        <input id="friend_email" type="email"
-                                            class="form-control @error('friend_email') is-invalid @enderror"
-                                            name="friend_email" value="{{ old('friend_email') }}"
-                                            autocomplete="friend_email" autofocus>
-
-                                        @error('friend_email')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
-                                </div>
-
-                                <div class="row mb-0">
-                                    <div class="col-md-12 ">
-                                        <button type="submit" class="btn btn-primary">
-                                            {{ __('message.share_job') }}
-                                        </button>
-
-
-                                    </div>
-                                </div>
-                            </form>
+                                @error('friend_name')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
                         </div>
-                    </div>
+                        <div class="row mb-2">
+                            <label for="friend_email" class="col-md-12 col-form-label text-md-start">
+                                {{ __('message.your_email') }}
+                            </label>
+
+                            <div class="col-md-12">
+                                <input id="friend_email" type="email"
+                                    class="form-control @error('friend_email') is-invalid @enderror" name="friend_email"
+                                    value="{{ old('friend_email') }}" autocomplete="friend_email" autofocus>
+
+                                @error('friend_email')
+                                    <span class="invalid-feedback" role="alert">
+                                        <strong>{{ $message }}</strong>
+                                    </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="row mb-0">
+                            <div class="col-md-12 ">
+                                <button type="submit" class="btn btn-primary">
+                                    {{ __('message.share_job') }}
+                                </button>
+
+
+                            </div>
+                        </div>
+                    </form>
                 </div>
 
             </div>
