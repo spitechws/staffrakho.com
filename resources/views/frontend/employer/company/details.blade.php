@@ -1,4 +1,4 @@
-<form id="photos_form" action="{{ route('company.photo.upload') }}" method="POST" enctype="multipart/form-data">
+<form id="banner_form" action="{{ route('company.photo.upload') }}" method="POST" enctype="multipart/form-data">
     @csrf
     @if (session('error'))
         <div class="alert alert-danger">
@@ -13,13 +13,13 @@
                 <div class="col-md-4 text-left">
                     <div>Logo</div>
                     {{ showImage($model->logo) }}
-                    <input type="file" name="logo" accept="image/*" onchange="submitForm('photos_form')">
+                    <input type="file" name="logo" accept="image/*" onchange="submitForm('banner_form')">
                 </div>
 
                 <div class="col-md-4 text-left">
                     <div>Banner</div>
                     {{ showImage($model->banner) }}
-                    <input type="file" name="banner" accept="image/*" onchange="submitForm('photos_form')">
+                    <input type="file" name="banner" accept="image/*" onchange="submitForm('banner_form')">
                 </div>
             </div>
         </div>
