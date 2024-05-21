@@ -6,4 +6,5 @@ use App\Models\Base\SubCategoryBase;
 
 class SubCategory extends SubCategoryBase
 {
+    
 }
