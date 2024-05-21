@@ -33,3 +33,5 @@ storage/framework/cache/*
 
 #upload folder
 public/uploads
+
+docker/db_data
