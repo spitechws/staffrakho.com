@@ -26,11 +26,11 @@
                         <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th width="2%">{{ __('message.sl') }}</th>
-                                    <th width="15%">{{ __('message.category') }}</th>
-                                    <th width="*">{{ __('message.sub_category_name') }}</th>
-                                    <th width="15%">{{ __('message.created_date') }}</th>                               
-                                    <th width="10%">{{ __('message.action') }}</th>
+                                    <th width="2%">SN</th>
+                                    <th width="15%">Category</th>
+                                    <th width="*">Sub Category</th>
+                                    <th width="15%">Created Date</th>                               
+                                    <th width="10%">Action</th>
                                 </tr>
                             </thead>
                             <tbody>

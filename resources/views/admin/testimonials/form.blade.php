@@ -54,7 +54,7 @@
                 </div>
 
                 <div class="form-group row">
-                    <div class="col-md-2">{!! SPS\Form::label('Vimeo video id', 'content', true) !!}</div>
+                    <div class="col-md-2">{!! SPS\Form::label('Vimeo video id', 'video_id', true) !!}</div>
                     <div class="col-md-4">
                         @php
                             $value = SPS\Form::value('video_id', $model);

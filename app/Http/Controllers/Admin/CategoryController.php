@@ -88,7 +88,7 @@ class CategoryController extends AdminController
     public function subCategory()
     {
         $data['aCategory'] = Category::get();
-        $data['aGrid'] = SubCategory::latest()->get();
+        $data['aGrid'] = SubCategory::with(['category'])->get();
         return view('admin.sub_category.index', $data);
     }
 

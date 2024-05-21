@@ -251,13 +251,32 @@ class EmployerController extends FrontendController
         $user_id = auth()->user()->id;
         try {
             $model = Company::where(['user_id' => $user_id])->first();
-            for ($i = 1; $i <= 6; $i++) {
-                $key = 'photo' . $i;
-                if ($request->hasFile($key)) {
-                    $file = $request->file($key);
-                    $model->$key = uploadMedia($file, 'company', $model->$key);
-                }
+           
+            if ($request->hasFile('photo1')) {
+                $file = $request->file('photo1');
+                $model->photo1 = uploadMedia($file, 'company', $model->photo1);
             }
+            if ($request->hasFile('photo2')) {
+                $file = $request->file('photo2');
+                $model->photo2 = uploadMedia($file, 'company', $model->photo2);
+            }
+            if ($request->hasFile('photo3')) {
+                $file = $request->file('photo3');
+                $model->photo3 = uploadMedia($file, 'company', $model->photo3);
+            }
+            if ($request->hasFile('photo4')) {
+                $file = $request->file('photo4');
+                $model->photo4 = uploadMedia($file, 'company', $model->photo4);
+            }
+            if ($request->hasFile('photo5')) {
+                $file = $request->file('photo5');
+                $model->photo5 = uploadMedia($file, 'company', $model->photo5);
+            }
+            if ($request->hasFile('photo6')) {
+                $file = $request->file('photo6');
+                $model->photo6 = uploadMedia($file, 'company', $model->photo6);
+            }
+
             if ($request->hasFile('logo')) {
                 $file = $request->file('logo');
                 $model->logo = uploadMedia($file, 'company', $model->logo);
@@ -269,7 +288,7 @@ class EmployerController extends FrontendController
             $model->save();
             return redirect()->back()->with('success', 'Photo updated successfully');
         } catch (Throwable $e) {
-            return redirect()->back()->with('errors', $e->getMessage());
+            dd($e->getMessage());
         }
     }
 }

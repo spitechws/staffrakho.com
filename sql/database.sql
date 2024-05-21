@@ -2,10 +2,10 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3306
--- Generation Time: Jan 08, 2024 at 02:44 AM
--- Server version: 8.2.0
--- PHP Version: 8.3.0
+-- Host: 127.0.0.1
+-- Generation Time: May 21, 2024 at 06:00 AM
+-- Server version: 10.11.7-MariaDB-cll-lve
+-- PHP Version: 7.2.34
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `staffrakho_new`
+-- Database: `u112224359_staffrakho_dev`
 --
 
 -- --------------------------------------------------------
@@ -27,12 +27,10 @@ SET time_zone = "+00:00";
 -- Table structure for table `cache`
 --
 
-DROP TABLE IF EXISTS `cache`;
-CREATE TABLE IF NOT EXISTS `cache` (
-  `key` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `value` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `expiration` int NOT NULL,
-  PRIMARY KEY (`key`)
+CREATE TABLE `cache` (
+  `key` varchar(190) NOT NULL,
+  `value` mediumtext NOT NULL,
+  `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -41,12 +39,10 @@ CREATE TABLE IF NOT EXISTS `cache` (
 -- Table structure for table `cache_locks`
 --
 
-DROP TABLE IF EXISTS `cache_locks`;
-CREATE TABLE IF NOT EXISTS `cache_locks` (
-  `key` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `owner` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `expiration` int NOT NULL,
-  PRIMARY KEY (`key`)
+CREATE TABLE `cache_locks` (
+  `key` varchar(190) NOT NULL,
+  `owner` varchar(255) NOT NULL,
+  `expiration` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -55,42 +51,41 @@ CREATE TABLE IF NOT EXISTS `cache_locks` (
 -- Table structure for table `categories`
 --
 
-DROP TABLE IF EXISTS `categories`;
-CREATE TABLE IF NOT EXISTS `categories` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `status` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+CREATE TABLE `categories` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `slug` varchar(255) NOT NULL,
+  `status` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `categories`
 --
 
 INSERT INTO `categories` (`id`, `name`, `slug`, `status`, `created_at`, `updated_at`) VALUES
-(1, 'Healthcare', 'healthcare', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(2, 'Medical Services', 'medical-services', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(3, 'Technology', 'technology', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(4, 'Software Development', 'software-development', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(5, 'Education', 'education', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(6, 'Engineering', 'engineering', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(7, 'Creative and Design', 'creative-and-design', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(8, 'Research and Development', 'research-and-development', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(9, 'Hospitality and Tourism', 'hospitality-and-tourism', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(10, 'Business and Management', 'business-and-management', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(11, 'Finance and Accounting', 'finance-and-accounting', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(12, 'Sales and Marketing', 'sales-and-marketing', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(13, 'Legal Services', 'legal-services', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(14, 'Media and Communication', 'media-and-communication', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(15, 'Manufacturing and Production', 'manufacturing-and-production', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(16, 'Transportation and Logistics', 'transportation-and-logistics', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(17, 'Environmental Services', 'environmental-services', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(18, 'Social Services', 'social-services', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(19, 'Agriculture and Farming', 'agriculture-and-farming', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(20, 'Construction and Skilled Trades', 'construction-and-skilled-trades', '1', '2024-01-01 04:44:37', '2024-01-01 04:44:37');
+(2, 'Food and Hospitality', 'food-and-hospitality', '1', '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(3, 'Professional Services', 'professional-services', '1', '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(4, 'Educational Institutions', 'educational-institutions', '1', '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(5, 'Manufacturing and Industry', 'manufacturing-and-industry', '1', '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(6, 'Transportation and Logistics', 'transportation-and-logistics', '1', '2024-02-17 07:51:25', '2024-02-17 07:51:25');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `chat`
+--
+
+CREATE TABLE `chat` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `conversation_id` bigint(20) NOT NULL,
+  `from_id` bigint(20) NOT NULL,
+  `to_id` bigint(20) NOT NULL,
+  `message` text NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -98,16 +93,14 @@ INSERT INTO `categories` (`id`, `name`, `slug`, `status`, `created_at`, `updated
 -- Table structure for table `city`
 --
 
-DROP TABLE IF EXISTS `city`;
-CREATE TABLE IF NOT EXISTS `city` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `country_id` bigint NOT NULL,
-  `state_id` bigint NOT NULL,
-  `city_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+CREATE TABLE `city` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `country_id` bigint(20) NOT NULL,
+  `state_id` bigint(20) NOT NULL,
+  `city_name` varchar(50) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=48357 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `city`
@@ -48096,139 +48089,94 @@ INSERT INTO `city` (`id`, `country_id`, `state_id`, `city_name`, `created_at`, `
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `cms`
+--
+
+CREATE TABLE `cms` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `page_title` varchar(255) NOT NULL,
+  `slug` varchar(255) NOT NULL,
+  `page_content` text NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `companies`
 --
 
-DROP TABLE IF EXISTS `companies`;
-CREATE TABLE IF NOT EXISTS `companies` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `user_id` bigint UNSIGNED NOT NULL,
-  `cname` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `address` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `phone` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `website` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `logo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `banner` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slogan` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
+CREATE TABLE `companies` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `cname` varchar(255) NOT NULL,
+  `slug` varchar(255) NOT NULL,
+  `address` varchar(255) NOT NULL,
+  `logo` varchar(255) NOT NULL,
+  `banner` varchar(255) NOT NULL,
+  `description` text NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `city_id` int DEFAULT NULL,
-  `zip` int DEFAULT NULL,
-  `business_type` int DEFAULT NULL,
-  `state_id` int DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `companies_user_id_foreign` (`user_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=103 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `city_id` int(11) DEFAULT NULL,
+  `zip` int(11) DEFAULT NULL,
+  `business_type` int(11) DEFAULT NULL,
+  `state_id` int(11) DEFAULT NULL,
+  `opening_days` varchar(255) DEFAULT NULL,
+  `floor` varchar(255) DEFAULT NULL,
+  `from_time` varchar(255) DEFAULT NULL,
+  `to_time` varchar(255) DEFAULT NULL,
+  `boys_from_time` varchar(255) DEFAULT NULL,
+  `boys_to_time` varchar(255) DEFAULT NULL,
+  `girls_from_time` varchar(255) DEFAULT NULL,
+  `girls_to_time` varchar(255) DEFAULT NULL,
+  `contact_no` varchar(255) DEFAULT NULL,
+  `company_look` varchar(255) DEFAULT NULL,
+  `photo1` varchar(255) DEFAULT NULL,
+  `photo2` varchar(255) DEFAULT NULL,
+  `photo3` varchar(255) DEFAULT NULL,
+  `photo4` varchar(255) DEFAULT NULL,
+  `photo5` varchar(255) DEFAULT NULL,
+  `photo6` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `companies`
 --
 
-INSERT INTO `companies` (`id`, `user_id`, `cname`, `slug`, `address`, `phone`, `website`, `logo`, `banner`, `slogan`, `description`, `created_at`, `updated_at`, `city_id`, `zip`, `business_type`, `state_id`) VALUES
-(1, 10, 'Lind-Walter', 'lind-walter', '327 Nina Glen Apt. 835\nFishermouth, MS 81808', '1-810-863-6387', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Dolore dolore occaecati error veniam. Enim itaque veritatis ipsam est. Quia repudiandae magni non consequuntur. Commodi dignissimos voluptatem iusto odit quia nostrum. Non minima ipsam voluptatem molestiae exercitationem soluta omnis aut. Ut nisi illum eum fugit ut excepturi. Nam sit voluptatem consequuntur ad voluptatem incidunt. Est dolores deserunt aperiam voluptas. Ut magni nisi non est quisquam quia quaerat.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(2, 9, 'Grant Ltd', 'grant-ltd', '94838 Padberg Junction\nHauckton, RI 36775-2421', '231-485-3287', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Dolor ex sapiente non. Quia voluptate excepturi corporis et. Debitis facere quibusdam voluptas nulla. Et ut et et deleniti quod. Ipsum impedit reprehenderit rerum expedita. Reiciendis accusamus aspernatur iste reiciendis.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(3, 38, 'Christiansen-Schaefer', 'christiansen-schaefer', '27476 Alvina Club\nEast Lia, LA 50288-1687', '+13522155878', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Porro laboriosam fuga eos vero ut itaque. Quasi est possimus tenetur optio vero optio modi. Animi tempore laborum dolorem dolor et enim. Amet assumenda est similique at nam aut.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(4, 7, 'Wunsch-Carter', 'wunsch-carter', '29037 Will Stravenue\nWest Armani, OK 56179-6715', '+1.352.226.9282', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Aut vero eligendi incidunt ratione quo minima sit porro. Quod ut molestias et voluptatem laudantium quae qui. Officiis asperiores itaque ullam animi animi voluptatibus quia. Tenetur voluptatibus est consequatur quisquam eligendi sit soluta. Eos quis dolor deserunt optio quos rerum. Est dolorum id voluptate exercitationem alias. Officia ipsa earum illo et perspiciatis. Quaerat eum nesciunt est veritatis reiciendis necessitatibus et. Harum et qui est sit.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(5, 32, 'Cummerata, Koepp and Corwin', 'cummerata-koepp-and-corwin', '687 Adell Fort\nNew Aubree, IA 08217-1722', '+1-646-417-7807', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Quo deserunt ex quaerat aliquid dolore et. Culpa et qui dolor quasi voluptatem unde. Et non aut ipsa voluptatem. Veniam voluptatem quia fugit asperiores est. Ipsum est tempora repellat tenetur illum.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(6, 11, 'Spinka PLC', 'spinka-plc', '8510 Jaime Ramp\nGoldnerland, AK 85778', '+1-810-508-9440', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Ullam ipsa saepe temporibus placeat. Dolorem enim aut possimus explicabo qui aperiam. Dolorum ab sapiente ut sunt ut omnis.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(7, 20, 'Ratke-Gerhold', 'ratke-gerhold', '9686 Okuneva Lake\nLake Carmelo, NC 28450-3346', '1-307-764-6265', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Maxime quia dicta exercitationem sit provident. Odit ex aut dolore et ut et est. Voluptatem molestiae totam velit. Sed voluptates rerum in ut nisi numquam odit. Vel debitis soluta rerum. Pariatur ex voluptatibus dolores labore minima exercitationem. Delectus quae eaque voluptas quo sit velit asperiores ut. Sed vel est velit enim et iure nisi.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(8, 5, 'Wehner-Boyle', 'wehner-boyle', '271 Lacey Skyway\nWest Jermeybury, AZ 35860-5121', '+12136589787', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Aut aut in sapiente et ratione sit. Molestiae deleniti at quo saepe et et accusantium. Eligendi sed est accusantium velit tempore atque. Asperiores voluptas similique ab est. Velit ad eum sunt cum similique quia rerum. Hic debitis aut qui. Molestias voluptatum illo quis maxime ea autem. Sit blanditiis accusantium provident dicta. Velit earum voluptate cum deserunt velit ut quidem. Et laudantium assumenda sint voluptas. Quasi voluptatem facilis similique sed.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(9, 27, 'Schmidt-Leffler', 'schmidt-leffler', '68632 Gerda Causeway\nKubville, NY 95389', '734.210.9203', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Placeat itaque qui laborum dolor. Quae aut iste dolores totam vel consequuntur deleniti. Quisquam fuga qui consectetur commodi est ipsum. Omnis tempora natus voluptas numquam fuga recusandae suscipit. Suscipit eligendi et in consequuntur. Cum id consequatur ullam accusantium nihil tempora voluptates. Quidem aut suscipit ut beatae ut ut provident.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(10, 13, 'Marquardt, Keeling and Mayert', 'marquardt-keeling-and-mayert', '323 Watsica Squares Apt. 740\nPort Mayra, MO 39701', '(585) 221-9468', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Tenetur non libero ut qui at repellat. Eum impedit provident quo animi corrupti. Distinctio vitae nihil quidem beatae sit. Maxime in animi soluta quisquam quas quas culpa. Laboriosam nisi ducimus quia voluptatem quia cupiditate error quas. Rem odio consequatur autem velit dolorem enim vero in. Illum est quod ipsa rerum omnis. Quo nam quos ab similique. Esse est aut illo consequatur rerum ut. Doloremque sed tenetur error omnis impedit nisi nobis.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(11, 3, 'Hartmann and Sons', 'hartmann-and-sons', '15643 Ramiro Wells Suite 318\nSouth Neha, UT 86494', '1-432-445-3861', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Quis sapiente numquam assumenda aut perferendis voluptate. Quia provident sit autem aut quae dignissimos aliquid. Excepturi esse eos optio sit. Et eaque excepturi reprehenderit dolores dolor error. Atque et cum rerum culpa ut nesciunt.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(12, 37, 'Parisian, Hagenes and Hintz', 'parisian-hagenes-and-hintz', '519 Blick Spring Apt. 523\nClairview, TX 22533', '+1 (220) 498-2040', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Voluptatem pariatur animi quis impedit sint harum. Quaerat et numquam quasi fugiat officiis reprehenderit. Placeat ea qui odit quas. Ut reiciendis hic est cumque repellendus soluta. Facilis tempora vero rerum excepturi saepe. Dolores eos modi soluta. Rerum cum qui repudiandae illum ut officia. Et iusto blanditiis delectus est perspiciatis minima. Dolore nulla ut hic autem laudantium porro. Veritatis aliquid amet eos est delectus error nisi.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(13, 19, 'Treutel, Reinger and Swaniawski', 'treutel-reinger-and-swaniawski', '69364 Kianna Fall\nLeannonshire, CT 45259', '+1.959.449.1714', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Tenetur rerum aliquam occaecati nobis molestias vel. Tenetur totam ullam quidem tenetur. Sed quia cum autem nulla.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(14, 29, 'Rolfson LLC', 'rolfson-llc', '155 Malachi Unions Apt. 627\nGrantchester, MA 34608', '+1-575-287-8330', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Officia nihil quia aut quia nihil. Ut quas aut asperiores officiis. Unde iure velit cupiditate adipisci. Ex est adipisci molestias eveniet rerum eos aut.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(15, 13, 'Strosin, Kutch and Hane', 'strosin-kutch-and-hane', '793 Marjory Gateway\nAidenview, AK 58414', '1-952-471-2321', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Nisi saepe occaecati qui illum adipisci occaecati vel. Aperiam recusandae dolorem eveniet minus ipsum nemo nobis. Est rerum consectetur voluptas veritatis laboriosam voluptas. Consequatur iure consequuntur eligendi vel laboriosam. Dolor eos reiciendis ullam fugiat alias.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(16, 34, 'Walsh, Zboncak and Hudson', 'walsh-zboncak-and-hudson', '4985 Isaiah Causeway Apt. 020\nNorth Lonzoport, CO 56359', '657.315.2696', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Dolore quia alias minus. Non inventore quibusdam architecto omnis. Iste animi assumenda sit autem excepturi et. Voluptatibus pariatur et necessitatibus possimus exercitationem. Hic eius facilis quia asperiores aliquam tenetur. Velit occaecati minima debitis omnis ea ratione aut. Voluptatem illum ea officia illo beatae.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(17, 23, 'Leffler PLC', 'leffler-plc', '33938 Queenie Trace Apt. 682\nGreenholtside, MT 51762', '+1-830-927-8409', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Nemo tenetur quia ipsa optio. Nisi enim optio sapiente rem placeat. Incidunt reiciendis id et. Ducimus consequuntur voluptatem sunt odit consequatur qui incidunt. Sit excepturi quaerat repellendus deserunt reprehenderit quia ea.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(18, 11, 'Shanahan, Kris and Satterfield', 'shanahan-kris-and-satterfield', '347 Cydney Haven\nCamdenport, AL 04086', '1-984-692-0732', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Rem dicta molestias officia. Maxime consequuntur esse est repellat est omnis et consequuntur.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(19, 9, 'Jaskolski PLC', 'jaskolski-plc', '54878 Luettgen Locks\nLake Schuyler, FL 52323-0896', '408-512-8809', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Tenetur minima nihil ut dolore deleniti excepturi libero. In qui qui et optio et fuga vitae sunt. Incidunt esse fugiat nulla consequuntur. Laudantium voluptatum earum alias porro non quia. Facilis labore repellat corrupti quo ut iste est. Impedit a recusandae aperiam sint qui inventore quia nam. Dicta sapiente aspernatur nihil eum laboriosam. Facilis delectus officiis enim quas. Natus quasi est corrupti aut praesentium ut non. Iusto qui voluptatum nemo delectus.', '2024-01-01 04:44:33', '2024-01-01 04:44:33', NULL, NULL, NULL, NULL),
-(20, 36, 'Sipes-Sawayn', 'sipes-sawayn', '5773 Ferry Land\nAssuntaport, AR 76862', '1-843-707-7088', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Et praesentium doloremque quos dolores qui et velit. Maiores expedita omnis laborum quibusdam sapiente perspiciatis. Voluptas sit aut cumque quam. Omnis ut quae dolores ducimus ut porro. Sed tempore sint et in nam doloremque. Molestiae sed et sed non aut.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(21, 12, 'Beer Group', 'beer-group', '3207 Rice Garden Suite 549\nFayhaven, VT 38509-1863', '+1 (279) 231-8354', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Nisi aut quaerat similique quo voluptas sit quod voluptas. Minus maxime officiis nisi facere et placeat. Ut quisquam laboriosam rem delectus quia ratione occaecati quas. Aut repudiandae aut eos placeat voluptatem. Voluptatem eum sunt eius nihil quasi ex et. Iste autem et consequatur earum voluptatem quaerat quos.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(22, 36, 'Feeney and Sons', 'feeney-and-sons', '97819 Helmer Island\nDemarcobury, WI 85636', '1-585-463-2775', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Aperiam incidunt sed voluptatem voluptatem. Eum sequi omnis veritatis est aspernatur eum reprehenderit. In ab a rem in illo molestiae aut. Est in ex corrupti rerum qui perferendis non architecto. Labore ut qui ut porro aut et voluptates. Dolorum dolorem natus nemo quod magni fugit commodi praesentium. Modi enim voluptas illo tempora dolorem sunt rerum.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(23, 35, 'Quitzon, Terry and Considine', 'quitzon-terry-and-considine', '859 Chris Via Apt. 980\nSoniaton, AR 68777-3415', '+1 (425) 604-0459', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Molestiae necessitatibus quis porro autem quas qui eos. Rerum nihil quo esse aut quasi itaque. Molestiae tempore sed minima est iusto asperiores. Incidunt et omnis doloribus et sit. Ut est officiis beatae in quas consequatur. Minus alias deserunt dolore exercitationem. Illo modi asperiores eius quo nisi qui. Et debitis eos repudiandae explicabo at. Nam suscipit harum earum unde. Est harum quae alias.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(24, 40, 'O\'Keefe-Hand', 'okeefe-hand', '100 Rutherford Street Suite 992\nNorth Nyasiaborough, MI 82881-9806', '(318) 900-5483', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Provident saepe optio neque ut possimus eius earum. Officia nulla id dolores cum sit maiores. Repudiandae modi dolor at doloribus ut esse qui libero. Deleniti expedita quia numquam voluptas. Aut blanditiis ad hic aspernatur sit.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(25, 27, 'Ondricka-Russel', 'ondricka-russel', '4181 Gerhold Corners\nSoniaview, WY 49578-7799', '1-689-966-9049', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Et dolorem quia quos qui est. Aspernatur consequatur perferendis assumenda et vitae reiciendis dolores. Eum qui rerum in enim sint magni enim. Et animi voluptates mollitia recusandae soluta rerum. Occaecati vero qui nam. Dolorum praesentium porro quo sed ut et. Veritatis nihil expedita asperiores vitae nihil. Perferendis repudiandae sunt nihil ut ullam.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(26, 22, 'Veum, Keeling and Gorczany', 'veum-keeling-and-gorczany', '60988 Macejkovic Camp\nProhaskaside, HI 09261', '+1 (781) 583-4018', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Omnis sit repellendus ut eos eum. Rerum facere nisi fugiat nemo non velit. Eius necessitatibus nam atque dolorum provident possimus aut.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(27, 14, 'Considine Inc', 'considine-inc', '82528 Luettgen Cove\nGibsonberg, ME 21987', '1-435-426-4885', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Nihil veniam aspernatur adipisci tenetur repudiandae sit. Inventore voluptatem cumque sit iure ducimus aut. Dolorem aut et doloremque saepe facilis. Saepe dolores recusandae sint exercitationem aut doloremque eos. Minima ipsa praesentium est quod vel. Vel accusantium eligendi iure nam quasi. Rerum ea voluptas qui consectetur quasi facere architecto. Tempora corporis tempora in ab. Atque facilis est ex placeat ad.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(28, 15, 'Kuvalis Inc', 'kuvalis-inc', '2645 Sipes Mountains Suite 432\nToreyton, HI 86757-4203', '(952) 290-0760', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Sunt ea magni quisquam fugiat suscipit. Corporis non voluptatem facilis magni quo omnis nostrum. Porro exercitationem qui quis. Est sunt cumque dolore qui in modi. Culpa eligendi dolores ut voluptatem qui nihil ab. Iste distinctio perspiciatis accusantium ad saepe ea tempore consequatur. Soluta ab recusandae quaerat saepe hic assumenda ut. Est vel exercitationem in doloribus doloremque qui.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(29, 32, 'Nicolas Group', 'nicolas-group', '5532 Nina Land\nNienowburgh, OH 76058', '+1 (404) 984-8315', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Modi aliquam at aut rem unde asperiores beatae. Et dolor cumque voluptatum. Expedita ut rerum omnis minima exercitationem.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(30, 36, 'Donnelly, Hamill and Hermiston', 'donnelly-hamill-and-hermiston', '7013 McGlynn Drive Suite 046\nNew Eunicehaven, AL 82618', '1-303-733-8089', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Perferendis iure architecto est repellendus ducimus voluptate distinctio. Iure et ducimus sint exercitationem sit. Sit a numquam tempore dolor architecto quia eligendi voluptatem.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(31, 40, 'Keebler-Stamm', 'keebler-stamm', '91117 Greenfelder Mill\nNew Shayne, HI 00232-4277', '+1-938-910-9222', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Omnis voluptate magnam veritatis minima inventore sunt. Veniam vitae sed id officia sint incidunt amet. Non consequatur repellat harum dolor. Esse et qui nihil qui. Omnis dolorem aut nihil tenetur amet. Molestias iusto dolores molestiae odit. Ducimus sunt nam eius odio. Possimus assumenda incidunt eum id ratione.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(32, 39, 'Wuckert-Fisher', 'wuckert-fisher', '30420 Walker Pike\nSelmermouth, DE 45043-1299', '+16198585071', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Placeat in iusto alias id. Soluta quaerat officia maxime id id vel. Inventore velit officiis quam minus vitae sed et. Rerum quidem expedita tempora et pariatur ea et. Similique laborum qui fugit ad. Vero aspernatur sint omnis voluptatem dignissimos. Perspiciatis aliquam vel autem. Quia et cupiditate deserunt harum voluptates. Aperiam maiores occaecati molestiae dicta. Harum sed dolore delectus voluptate et.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(33, 2, 'Gusikowski-Wilderman', 'gusikowski-wilderman', '9649 Chelsie Trace Apt. 369\nNew Sethmouth, GA 07686', '+1 (305) 738-9913', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Iure maxime possimus aperiam in autem eos. Quia et provident dicta culpa ut ut.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(34, 7, 'Windler Ltd', 'windler-ltd', '331 Myrtie Harbor\nLake Beverly, MA 94158-7446', '743.961.1876', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Perferendis sit voluptatum praesentium quisquam vel sunt iure. Quo aliquam eum nisi rem nemo omnis et eligendi. Sint vitae distinctio vel. Pariatur et ad ut accusamus cumque delectus est. Doloribus molestiae possimus consequuntur.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(35, 19, 'Greenholt-Steuber', 'greenholt-steuber', '96707 Margret Heights\nPouroston, AZ 97634-5447', '970-981-3774', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Ut et et qui dolorum quis fuga. Vitae qui modi in doloribus. Voluptas doloribus fuga non voluptas esse ad optio. Aut maiores quis quasi et eaque laboriosam at.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(36, 48, 'Herzog Ltd', 'herzog-ltd', '50337 Sanford Path Apt. 819\nNorth General, IL 20295-3523', '+13523176768', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Et tempore quo dolor harum ut aut. Qui voluptas molestias temporibus et alias ab.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(37, 45, 'Lesch, Heidenreich and Kovacek', 'lesch-heidenreich-and-kovacek', '34966 Hettinger Ports\nLake Allison, AZ 00039-1756', '(804) 617-0231', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Quo quod facere voluptate voluptate at neque qui. Non et temporibus ut facere voluptatem pariatur. Voluptatem dicta iure sed et quo molestias eaque tempora. Sunt iure distinctio fuga rerum perferendis consequatur sit est. Adipisci autem alias placeat corrupti. Eveniet saepe id quia dolores ratione. Possimus sed amet et omnis. Distinctio unde quaerat asperiores praesentium voluptate sit vero voluptatem. Aut animi beatae possimus dolorem voluptatem iusto repellendus. Et non perferendis modi a qui rerum.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(38, 36, 'Cummerata, Prosacco and Nicolas', 'cummerata-prosacco-and-nicolas', '7982 Kautzer Road Suite 770\nJoanieburgh, NM 43172-3458', '(434) 605-9480', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Atque sit qui tempore illum cupiditate adipisci. Odit eveniet doloremque maxime. Voluptatibus delectus consequatur quod natus. Quis nobis enim natus debitis aliquam est autem. Qui sapiente est animi et. Quo et tenetur vero qui rem et fugiat aut. Maxime inventore facere et eligendi. Quo laborum qui ut distinctio in sit. Dolorem tenetur dicta atque rerum ducimus possimus voluptatum.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(39, 13, 'Hagenes and Sons', 'hagenes-and-sons', '76672 Rebeka Circles Suite 998\nAbshireport, MD 23267', '+18549003894', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Sunt et voluptatem commodi recusandae nostrum. Qui tenetur esse et tenetur necessitatibus distinctio. Quo ab dolore voluptatem fugiat dicta perferendis. Soluta ea repellendus ut cum beatae voluptatem sapiente dolor. Nulla nisi exercitationem pariatur ea nulla. Quia omnis recusandae eaque.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(40, 10, 'Stark, Schultz and Lesch', 'stark-schultz-and-lesch', '8719 Anthony Dale\nAryannachester, ID 08772-2844', '234.735.0131', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Facere consectetur labore assumenda ab aspernatur nulla. Consequatur dolor sit nobis quidem. Porro voluptatem voluptatem cumque id. Enim nobis est voluptatem cupiditate veniam consequatur odio. Animi excepturi aut esse minima velit et modi. Harum voluptatem inventore error. Omnis et explicabo sunt rerum et nihil.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(41, 7, 'Nader-McLaughlin', 'nader-mclaughlin', '318 Kennedi Dam\nSouth Ashley, IN 71863-4153', '+1.854.981.0533', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Id sequi nam rem et magnam fuga molestiae. Praesentium quidem provident aut dolores quo nisi eius. Et aperiam eum ratione et ullam nostrum consequatur illum. Quia fugit quas sapiente qui et tempora. Sed rem beatae facilis maxime. Est quaerat quia et ea enim.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(42, 25, 'Wuckert, Herzog and Kutch', 'wuckert-herzog-and-kutch', '7131 Sporer Shoal\nMathewberg, LA 77886', '+1-262-523-3083', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Aliquid ut temporibus earum quis quis quidem et. Eos enim ducimus qui quia quasi facilis voluptatibus. In delectus possimus saepe maxime quae unde aliquam libero. Facilis illum enim porro asperiores et. Voluptates rerum omnis libero maiores quidem et.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(43, 19, 'Lakin-Wehner', 'lakin-wehner', '2928 Pollich Locks\nCorwinville, WV 75497', '(351) 293-4156', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Corporis sit autem qui voluptatem animi illo dolore. Qui veniam eum provident. Sunt ea aperiam enim nulla reiciendis facilis. Cupiditate quibusdam quo recusandae mollitia. Quia sunt facere deleniti qui consectetur ut ullam. Dolor voluptatem eveniet placeat non ea ab. Eius delectus quia ut.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(44, 38, 'Goldner, Altenwerth and Orn', 'goldner-altenwerth-and-orn', '334 Orlando Mill Suite 825\nKuvalisstad, TX 69834', '(727) 586-0064', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Excepturi quaerat rerum ipsam ut eius. Necessitatibus reiciendis sunt esse sit. Laudantium dolor non recusandae ut esse eos sed. Suscipit dolorem cupiditate aperiam sed. Praesentium sapiente ut ex tempore error. Saepe enim nulla cupiditate omnis. Ut maxime earum est tenetur accusamus possimus enim. Sint maiores soluta commodi. Aut autem repellat voluptas accusantium aut optio veritatis minima.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(45, 35, 'Schinner Ltd', 'schinner-ltd', '5021 Kariane Well Suite 946\nNew Felix, NC 86716-9757', '360-502-4195', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Aut itaque autem laboriosam laudantium. Non consequatur dolorem quod labore aut voluptatem.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(46, 40, 'Stroman Inc', 'stroman-inc', '374 Johns Mount Apt. 776\nSouth Concepcionmouth, FL 77701', '+1.941.547.8951', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Quae nesciunt omnis illo dolores id. Et dolore deserunt voluptatum rem pariatur quia at dicta. Odit eligendi est occaecati. Quis et occaecati quia rerum.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(47, 13, 'Witting-Bergstrom', 'witting-bergstrom', '45415 Kihn Loaf\nKeeblerfurt, WV 54656', '847-200-2953', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Eaque nobis et incidunt tempore. Aliquam sequi et corporis provident ut. Animi pariatur modi perferendis adipisci animi nihil. Et a amet explicabo asperiores. Ipsum consequuntur architecto dolore. Neque vel fugiat in placeat fugiat. Commodi natus nihil in recusandae dolor. Quo consequatur labore omnis voluptas alias. Beatae expedita incidunt ex dolorem. Inventore beatae possimus praesentium occaecati laborum corrupti debitis. Atque accusantium praesentium perspiciatis.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(48, 43, 'Von, Zieme and Haley', 'von-zieme-and-haley', '278 Grant Creek Apt. 910\nMarkhaven, TX 46322-6012', '+16693056561', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Aperiam nihil reprehenderit odit vel. Id quo vero reprehenderit nemo repellat quisquam et. Nulla ea maxime esse distinctio totam voluptates esse. Ut ut est ut ut enim eveniet. Ut et sequi minus ea quisquam quaerat assumenda.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(49, 5, 'VonRueden-Hills', 'vonrueden-hills', '930 Katherine Vista\nConorchester, PA 10190', '361-659-2889', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Rerum velit ea pariatur iste. Aliquid voluptas facere rerum ipsum similique quae ut. Iusto quod omnis soluta nisi sunt. Modi est placeat iusto quia. Asperiores perferendis minima ratione sit.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(50, 33, 'Hickle, Crist and Lebsack', 'hickle-crist-and-lebsack', '253 Ruecker Inlet\nNew Myles, PA 49933-4057', '323.262.6681', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Ratione ut aut id aut non ea sint. Et sint voluptatibus temporibus omnis.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(51, 26, 'Nader and Sons', 'nader-and-sons', '85620 Sabina Parkways Apt. 682\nVolkmanport, NV 97480-7220', '918.870.4930', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Distinctio numquam cupiditate nemo et. Non voluptas temporibus iusto rerum cupiditate nobis nihil. Consequatur incidunt corrupti sed ut deleniti possimus. In est laudantium quam non id sit voluptatibus. Facere pariatur id fugiat adipisci enim non. Est provident at inventore porro. Id excepturi enim quis omnis velit ut.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(52, 34, 'Kunze Group', 'kunze-group', '342 Toy Loop\nLake Cassandra, WV 68463', '1-727-753-0745', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Aut eos rerum similique dignissimos. Et deserunt aut ut. Voluptatem delectus tenetur eum molestias et neque. Assumenda ullam perspiciatis qui ea est nobis quam. Consequatur reprehenderit non est atque cum. Quas iusto ut debitis. Eveniet quia sequi autem ex aperiam expedita id quia. Quaerat voluptas consequatur inventore ullam itaque eum. Aliquid autem sed in est sit fugit. Officia reprehenderit inventore rem rerum. Reprehenderit in culpa eos qui.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(53, 50, 'Streich, Larkin and Zboncak', 'streich-larkin-and-zboncak', '2571 Esteban Plaza Suite 789\nWilhelmview, SD 69407-7910', '1-303-479-3717', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Doloremque voluptatem vero quia minus qui laudantium. Optio qui molestiae dolores. Dolorem sint molestias adipisci ab itaque ut ipsam. Officiis qui ipsa tenetur voluptatum qui at. Sint ut modi molestiae reiciendis. Ea dolor voluptatem expedita nam. Reiciendis ad autem sapiente accusantium provident omnis officiis. Doloribus eos repudiandae beatae nisi rerum minus.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(54, 41, 'Gislason LLC', 'gislason-llc', '85488 Runte Center\nEbertshire, CA 69035', '408-784-5262', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Distinctio ut dolorem alias. Consectetur error rerum dignissimos impedit aperiam quia.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(55, 49, 'Williamson-Conroy', 'williamson-conroy', '8455 Josefina Glen\nEast Myron, CA 66034', '+1.434.324.6927', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Sed ipsa non accusamus eaque officiis non. Vero ut eveniet dolores consequatur earum voluptatem. Quia repellat quia qui ex et. Et nostrum blanditiis nesciunt nihil nam.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(56, 28, 'Bins Inc', 'bins-inc', '84664 Bradtke Lodge\nSchroederview, SD 19905-4824', '(571) 851-8754', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Est et velit facere omnis provident consequatur. Aut autem voluptas molestiae excepturi. Laudantium sunt ipsa nisi temporibus. Ducimus nemo dolorem quo natus impedit quas nihil. Exercitationem aut hic et deserunt.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(57, 34, 'Ziemann-Hammes', 'ziemann-hammes', '100 Wilford Lake\nSouth Berneice, AR 16863-3099', '1-620-800-0724', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Vitae ut id placeat ducimus expedita sit rerum. Sint aut suscipit necessitatibus sunt quia quo officiis omnis. Rerum saepe nihil vel illo aut sint. Molestiae aut dolorem culpa quis praesentium natus occaecati quis. Qui sint eum modi odio voluptas et eum. Soluta earum possimus accusantium est. Voluptas quis facilis eos qui natus maiores dolores. Quas non consequatur iure eius tempora sapiente et. Eaque esse deleniti nihil consectetur qui.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(58, 14, 'VonRueden-Volkman', 'vonrueden-volkman', '70991 Nolan Neck\nHebertown, NV 02011', '+1.951.709.7970', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Repellendus et aliquid quasi dolore. Cum ut iure excepturi necessitatibus numquam neque est. Et sed dolores tempore ipsa.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(59, 9, 'Kirlin and Sons', 'kirlin-and-sons', '731 Koch Views Suite 485\nWeissnatfort, TN 42975-0507', '+17199693675', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Odio sequi voluptas dolor quo quaerat sint. Ut ut in iste maxime consequatur voluptas doloremque. Ratione eum sit ad omnis qui necessitatibus. Voluptatem doloribus voluptatem earum.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(60, 28, 'VonRueden-Kohler', 'vonrueden-kohler', '275 Klocko Flats Suite 958\nSavionland, OR 81443', '+1-661-456-7910', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Sapiente libero dolor nemo et deleniti rerum. Labore quod veritatis omnis culpa voluptatem ratione vitae. In optio sint voluptatem dolorem quam qui. Dolor porro molestiae nam voluptatibus quae. Perspiciatis aut illo sapiente. Totam dolore placeat nihil ipsam. Incidunt quaerat et cupiditate ut animi quae unde aut. Animi est cupiditate ratione unde vel consequatur. Consectetur dolores praesentium eos.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(61, 31, 'Hoppe, Hermann and Gerhold', 'hoppe-hermann-and-gerhold', '175 Ines Parkway Suite 137\nFeeneyview, PA 16161', '(385) 857-7421', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Hic nobis culpa velit et corrupti. Ut tenetur eos velit delectus magni ut veritatis qui. Et laudantium provident ut. Inventore voluptate voluptas cupiditate tenetur quae aliquam fugiat. Id et voluptatem est molestiae cum culpa sint. Autem et repellendus quas. Reprehenderit quos laborum ipsam non et. Consectetur voluptates qui impedit deserunt aut. Rerum ipsum asperiores in molestiae maiores repudiandae. Non beatae consectetur consequatur modi sunt aut. Natus et eaque dolore illo ut quasi odit animi.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(62, 7, 'Gutmann LLC', 'gutmann-llc', '9122 Hills Haven\nReichelstad, MT 06033-0514', '(434) 238-5355', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Quis harum est quos et possimus quia quo. Similique maiores culpa ipsa maiores. Nobis animi cupiditate voluptas possimus vel consequatur eos. Dolor ducimus cum voluptatem ipsam et numquam. Nihil at ut dolores explicabo doloremque suscipit. Quia deserunt aspernatur vitae iusto ipsam et. Voluptatem laboriosam autem reprehenderit eum nulla. Rerum alias ratione aliquid nihil est. Nihil nihil sed et.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(63, 35, 'Cartwright-Dickinson', 'cartwright-dickinson', '36527 Schultz Plains Suite 142\nWest Carmellaburgh, NM 04197', '+1 (740) 386-9756', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Itaque consequuntur eum ut. Voluptatem voluptas odio ut rem in. Totam quia sequi molestiae dolores quae. Inventore quo sit est ut. Autem consequatur quo perferendis autem voluptas debitis. Quod at assumenda omnis nostrum dolore et aut. Placeat sint ut est eligendi ut deserunt rem.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(64, 41, 'Little-Pfannerstill', 'little-pfannerstill', '45130 Parker Island\nNew Patmouth, CA 57189-9946', '661.299.6347', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Est ullam illo hic possimus. Quas eos velit quidem quisquam illum blanditiis tempore. Dignissimos sed eum ab qui alias. Eius iusto voluptatem eius reiciendis aut. Aut quaerat sint aut est et. Nisi iure corrupti sed dolor accusamus accusantium voluptate. Omnis aut enim ut culpa quis consequuntur.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(65, 34, 'Gleichner-Rippin', 'gleichner-rippin', '59341 Trinity Throughway Suite 549\nAnsleyburgh, NY 22425-8141', '1-762-751-3282', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Laborum reprehenderit tenetur aut sed maiores in consequatur. Sint corporis aut unde quo odio. Tempora eos dicta eius sint soluta sapiente. Laudantium molestias autem tempore ut fugiat non distinctio unde. Iusto sit facere iure dolore. Eos autem distinctio quos aliquam sed est est. Et dolores optio quidem ex sint. Inventore sunt est dolores id quia et. Voluptatem nihil architecto minima et ipsa repudiandae iste. Hic voluptas sed rerum odio qui ipsam tenetur et. Voluptas blanditiis quam est ipsa ipsum incidunt.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(66, 32, 'D\'Amore-Satterfield', 'damore-satterfield', '510 Fadel Points Apt. 253\nNorth Kurtiston, KS 71026', '712-847-0573', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Aut ut et est omnis in. Architecto quidem harum laborum. Et voluptatibus perferendis earum deleniti aliquam necessitatibus ipsum. Temporibus corporis voluptas ut qui et.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(67, 16, 'Stracke Group', 'stracke-group', '136 Collin Mews\nYadirastad, NY 44683', '425-540-6778', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Sed qui sunt libero illum. Repellendus in beatae sint iste. Ut sint et quia esse rem velit quisquam debitis. Porro ut autem aliquam ea. Tenetur numquam ullam qui maiores architecto dolorem ex praesentium. Omnis sunt et est veniam dolores illo rerum vel. Voluptatem ab laudantium alias. Et non qui qui provident adipisci. Quaerat adipisci libero aut tempore dolores sed aspernatur. Aut autem consequatur tempore doloremque labore dolore. Et occaecati consequatur dolores dolores. Illum esse nesciunt nihil rerum doloribus qui. Officia iure ipsa facilis aut ipsam voluptatem.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(68, 12, 'Rau Inc', 'rau-inc', '2746 Vanessa Lakes Apt. 608\nNestorberg, DE 45584', '(760) 890-0376', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Fugiat quas fugiat reprehenderit et. Ut eum dicta velit. Distinctio et quae nisi ullam necessitatibus voluptas. Repellendus porro qui commodi quos perferendis. A eum vel atque molestiae. Illo labore suscipit tempore odio. Officia enim officiis consequatur ut.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(69, 12, 'Spinka and Sons', 'spinka-and-sons', '851 Jake Pike Apt. 087\nHannahborough, AL 12654', '623-979-9898', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Non sequi aut commodi deleniti accusantium quod. Commodi sit beatae veniam amet ab. Quod incidunt eaque possimus nulla. Quo velit aut aut cumque soluta. Voluptatibus eveniet tempora optio et amet harum error. Nisi et totam dolores minima. Atque in optio delectus blanditiis ut atque dolores.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(70, 32, 'Lowe and Sons', 'lowe-and-sons', '8600 Swift Road\nFlatleytown, KS 94025-1158', '+19062622818', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Voluptas non nesciunt aut voluptas fuga. Beatae sed est magni. Nihil ullam quia quos placeat suscipit minus. Numquam aut rerum eos expedita reiciendis natus.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(71, 10, 'Roob, Wisoky and Brown', 'roob-wisoky-and-brown', '922 Windler Parkway Suite 202\nNorth Carletonstad, SD 41795', '+1-757-968-3051', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Harum aut error non voluptas consequatur ea repellat. Itaque sit deleniti amet qui id et magnam. Delectus aliquam maxime rerum.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(72, 25, 'Russel, Hintz and Emmerich', 'russel-hintz-and-emmerich', '269 Andres Plain Suite 787\nWest Lloydbury, DE 46503', '+1-215-312-6453', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Facere qui eum est eveniet sed doloremque adipisci quas. Eos quaerat ad id neque voluptatibus voluptatem qui. Totam vel cum id et fugiat itaque assumenda accusantium. Nobis nisi voluptas consequatur quia est et. Voluptatem distinctio enim possimus autem consequuntur earum. Vel amet in ipsa. Fugiat adipisci repellendus quis dolor. Ipsa possimus ullam deserunt mollitia itaque quaerat. Deserunt quia aspernatur rem dolore. Dolor pariatur sed eveniet explicabo ut reiciendis vitae. Voluptas ipsam et debitis quam. Et ut amet id voluptas sed et sunt. Molestiae neque dolorem nihil ipsa qui et.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(73, 33, 'Ryan, Kuhic and Roberts', 'ryan-kuhic-and-roberts', '864 Kailee Inlet\nRodriguezton, HI 29918-2460', '1-903-771-4078', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Harum enim et est similique velit. Nihil vel accusamus veritatis ratione.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(74, 5, 'Krajcik-Anderson', 'krajcik-anderson', '3414 Anderson Vista Apt. 211\nJuniormouth, DE 99748-1354', '1-805-594-1063', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Nihil fuga voluptatem ratione culpa. Quia quia repellat necessitatibus voluptatem. Ullam distinctio sit ad ducimus. Iusto mollitia sed nemo totam consequatur facere. Voluptate cumque reprehenderit fugiat odit qui. Non porro amet voluptatem enim dignissimos.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(75, 41, 'Runolfsdottir Ltd', 'runolfsdottir-ltd', '5619 West Fields Suite 317\nCollinschester, PA 44483-6700', '+1-804-581-7924', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Assumenda ad commodi minus dicta modi ducimus explicabo aut. Sint enim laborum doloremque rerum eos nostrum doloribus architecto. Aut aut cupiditate odio.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(76, 32, 'Mayert-Torphy', 'mayert-torphy', '43714 Gerda Locks Suite 681\nSwaniawskistad, MO 20266', '408.244.3074', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Facilis omnis quia ea illo. Laudantium a magnam perspiciatis ratione.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(77, 2, 'Ritchie-Lind', 'ritchie-lind', '9081 Gregoria Club\nLockmanmouth, VT 60558-3862', '1-352-894-2090', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Ipsam blanditiis ea repellat nihil. A nihil quam eum. Hic ad dolores porro aspernatur voluptas non aspernatur sequi. Placeat quam autem consequuntur reiciendis itaque. Optio veniam autem quia aut provident exercitationem explicabo. Dolor et amet consequatur labore. Fugit illum qui et voluptatibus. Distinctio placeat et nihil itaque voluptatibus. Voluptatem labore perferendis ullam neque debitis. Et voluptates dolor ut labore illum natus totam. Eos perferendis voluptates inventore suscipit quis. Voluptatem et dolore voluptatem sapiente vel hic.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(78, 41, 'Little, McKenzie and Yundt', 'little-mckenzie-and-yundt', '10614 Laura Harbor\nPort Wilburn, IA 53564-3174', '1-820-503-7528', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Aut impedit est dolore voluptatem officia. Laudantium et expedita earum aliquam aut eaque. Iste sunt veniam alias voluptas et debitis. Ipsum quis id vitae hic et quos. Quae porro eos iure quis sint officiis accusamus.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(79, 5, 'Legros, Koelpin and Gottlieb', 'legros-koelpin-and-gottlieb', '518 Zulauf Freeway Apt. 334\nTiarashire, WY 56482', '(708) 483-1786', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Amet dignissimos facilis quae. Quas odio sed consequatur voluptatem incidunt consequatur. Facilis veritatis voluptate possimus iure rerum. Consequatur praesentium ullam id et reprehenderit corporis vero. Quas quos ad ut dolor cupiditate in. Et dolore possimus aspernatur ab odit esse debitis. Labore a doloribus dolorem repellendus ratione sequi.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(80, 38, 'Denesik PLC', 'denesik-plc', '2898 Sophie Shore\nArnebury, NC 96045-2543', '332.630.9894', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Iusto aliquam pariatur vel eos non. Saepe et blanditiis et veniam.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(81, 46, 'Bartoletti-Hane', 'bartoletti-hane', '52677 Rachel Viaduct\nAbdullahborough, SC 19475', '(651) 235-3242', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Quo sed ut architecto voluptatum ea ipsum exercitationem ut. Aperiam quos vitae qui quod. Cum id aut optio quis beatae non. Molestiae beatae deserunt esse vel id error.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(82, 22, 'Olson, Koepp and Weber', 'olson-koepp-and-weber', '165 Paul Wall Apt. 617\nKonopelskifort, ID 80567', '+1-303-206-4156', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Non similique sunt qui inventore. Quaerat omnis facilis facilis accusantium. Veniam dolores ex qui ipsam quia omnis. Odio maiores et atque enim non. Vero ad fugit voluptatibus. Praesentium dignissimos laboriosam nesciunt corrupti. Iste ut nam sed quos. Tenetur non vel optio eius et.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(83, 8, 'Jakubowski-Thompson', 'jakubowski-thompson', '8237 Gaylord Hill\nLefflerport, WI 46722-1371', '458.785.0407', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Quis qui voluptatibus est hic et. Qui dolores quo enim et iste veritatis voluptatibus. Voluptates voluptates fuga eaque excepturi. Facere repudiandae sequi aut ab voluptatem. Nihil voluptatum ipsam consequatur sed. Possimus nihil similique ut omnis. Pariatur placeat iure quia harum voluptate doloribus ullam. Velit quaerat facere reprehenderit et sunt.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(84, 20, 'Romaguera, Schroeder and Abernathy', 'romaguera-schroeder-and-abernathy', '969 Madaline Field\nKautzertown, HI 42058', '(540) 367-4626', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Vero sed molestiae consectetur aut dolores laboriosam quaerat. Nisi sit tempore dicta mollitia et. Deserunt sit aliquid dolorum illo repellendus in. Excepturi praesentium consequatur enim delectus eaque necessitatibus quo ea.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(85, 32, 'Farrell, Renner and Simonis', 'farrell-renner-and-simonis', '13754 Brando Terrace Apt. 563\nNorth Catalina, NH 68710', '+1.863.245.7168', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Maiores laboriosam ipsam qui voluptates laboriosam. Incidunt alias maiores minus laborum quo. Est repudiandae eos ut aut reprehenderit id et. Tenetur minus unde aut molestiae necessitatibus ipsa. In ipsam est minus enim repudiandae sit unde. A quas fuga hic. Alias iure deleniti veritatis laudantium consequatur ab. Ratione sit rerum est vel rem voluptatum. Voluptatem ipsum culpa ipsa porro provident. Et vero repudiandae sunt culpa. Dolor cum omnis enim omnis. Voluptas porro dolorem commodi enim. Nihil natus sit ex et et vero voluptates.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(86, 1, 'Emmerich, Morar and Hills', 'emmerich-morar-and-hills', '4394 Fay Curve Suite 104\nBoyleside, AR 07134-4099', '347-924-4009', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Et voluptatum velit minus. Qui qui corporis saepe rerum est magnam. Qui exercitationem sint vel ea et. Nobis atque itaque rerum. Qui doloremque voluptas quam totam. Tempore ipsum inventore nemo molestiae tempore et. Ratione excepturi ut aliquid repellendus eius et. Eligendi ut quia sit. Facilis quae id dicta veniam aliquam facere aliquam iure. Officiis deleniti excepturi consequatur.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(87, 44, 'O\'Hara Group', 'ohara-group', '906 Langworth Mews Apt. 157\nNew Vidal, MD 76594-3919', '+1-951-368-5776', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Aut unde dicta aperiam. Molestiae hic quo nostrum est corrupti. Perferendis fugit excepturi voluptatum eius debitis. Aut dicta quia nobis molestias ipsa. Velit quisquam cum ducimus iure qui. Rerum sequi voluptas est exercitationem est reprehenderit ex. Id et quas porro itaque nemo. Dolor repudiandae distinctio velit enim voluptatum autem voluptatem. Et repudiandae nulla dolores temporibus. Dolores placeat fuga assumenda fuga fugit. Ullam est error itaque fugiat.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(88, 35, 'Mayer-Koelpin', 'mayer-koelpin', '31064 Ankunding Valleys Apt. 090\nTowneland, SC 73545', '+1 (651) 841-4221', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Quod aut sint omnis illo libero autem. Voluptas repellat neque doloribus et rerum consequatur. Debitis aut illo quae tenetur et nesciunt molestiae. Numquam doloribus ut dicta dolor natus tempore.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(89, 5, 'Effertz, Huels and Romaguera', 'effertz-huels-and-romaguera', '870 Jacobson Well\nLoweport, NM 16144', '+1-806-219-4684', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Voluptates aut sunt soluta libero excepturi doloribus. Modi ipsa doloribus harum aut tempora natus. Libero reprehenderit quo odit velit et id. Praesentium voluptatum odit magni. Earum veritatis in consequatur inventore aut alias est numquam. Similique tempore laborum non.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL);
-INSERT INTO `companies` (`id`, `user_id`, `cname`, `slug`, `address`, `phone`, `website`, `logo`, `banner`, `slogan`, `description`, `created_at`, `updated_at`, `city_id`, `zip`, `business_type`, `state_id`) VALUES
-(90, 25, 'Spinka-Schulist', 'spinka-schulist', '7316 Lucie Park Apt. 475\nOrloville, WY 69297-9298', '+1-820-690-1624', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Fuga ut ut quo expedita ducimus non molestiae. Velit sint dolore repellendus et sed. Necessitatibus consectetur harum nulla modi.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(91, 8, 'Waters, O\'Kon and Olson', 'waters-okon-and-olson', '479 Zemlak Cliff\nHirambury, MN 31162-0553', '404.212.5570', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Illum alias est laudantium non. Minus ratione beatae eveniet quis.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(92, 6, 'Swaniawski-Schoen', 'swaniawski-schoen', '701 Kertzmann Crescent Suite 043\nNew Zoey, SC 29589', '1-682-277-3257', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Sed ut repudiandae maiores dolorem sint eveniet. Earum quis voluptatem expedita aperiam itaque rerum qui iusto. Odio natus assumenda voluptas quia nulla. Consequatur earum asperiores quos nobis facilis necessitatibus.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(93, 17, 'Grant-Ebert', 'grant-ebert', '73569 Friesen Mountains Apt. 458\nEast Christelleside, NM 98465-8160', '(636) 879-8009', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Deleniti beatae sit dicta et a hic dolorum. Eaque voluptate quibusdam eum quo quo numquam. Maiores sapiente mollitia hic autem explicabo ratione. Culpa commodi consequuntur sint quis temporibus et. Ea corporis voluptatem porro sit. Tempora explicabo officia officia similique voluptatem qui. Sit doloribus nostrum non eos deleniti quis. Expedita quia ut accusantium numquam. Molestiae a voluptatibus sapiente modi omnis sunt. Nihil quisquam maiores iste animi dolores quos vel maxime. In dolorum est vel minima omnis itaque.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(94, 15, 'Kris, Bartell and Ullrich', 'kris-bartell-and-ullrich', '106 Hagenes Lane Apt. 359\nEast Arlene, PA 74182-5501', '+1.772.447.3633', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Totam rem officia esse et veritatis explicabo. Maiores ut voluptate accusantium voluptas esse labore nobis non. Illum qui iusto saepe est. Et libero non corporis quam. Excepturi explicabo aut reprehenderit exercitationem minus aut. Quidem corrupti nobis dolor dolore. Harum maiores repellat illo quidem et est est pariatur.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(95, 7, 'Monahan, Von and Wiegand', 'monahan-von-and-wiegand', '14028 Leanne Plaza Suite 118\nBulahshire, NH 13566-7124', '+1.938.231.4340', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Est consequatur ipsa ea dolorem quo dolorem. Rerum est reiciendis delectus veritatis.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(96, 6, 'Beer, O\'Hara and Zieme', 'beer-ohara-and-zieme', '32951 Kiera Shores\nPort Murlport, WI 07476-4778', '1-254-622-0142', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Reprehenderit dolor non perspiciatis. Sapiente eligendi aspernatur qui soluta sit. Blanditiis perspiciatis quidem aliquid explicabo distinctio. Sit est sint debitis in aut ex.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(97, 3, 'Hudson-Ankunding', 'hudson-ankunding', '34451 Fannie Lodge\nGabrielchester, KY 26521', '+1 (623) 371-2437', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Iure quam sapiente perferendis excepturi. Rerum est officia reprehenderit earum doloremque. Qui ipsam dolorum consequatur omnis facilis totam. Fugiat dolore earum magnam fugiat. Officiis magnam adipisci doloremque neque voluptas totam. Velit est quis soluta dolores magni quae.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(98, 46, 'Crooks, Hintz and Hoppe', 'crooks-hintz-and-hoppe', '294 Cruickshank Mount\nKassulkeshire, WV 20365-5050', '+1-657-437-2653', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Magni consequatur illum ea tenetur quod architecto. Esse et aspernatur voluptatum et aliquam sed. Consequatur iure ex fuga. Totam culpa molestiae vero maiores ducimus.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(99, 12, 'Von-Crist', 'von-crist', '72069 Araceli View\nJaidenberg, WI 61953', '341.520.2717', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Magnam laborum suscipit aliquam odit. Enim quas velit qui nulla earum occaecati quasi. Ut provident labore est consequatur rerum iste facere. Tempore ut neque dicta ut ut. Esse totam mollitia dolores repudiandae a. Maiores eligendi et dolorem maxime quisquam. Iusto vel enim magnam aperiam neque culpa sint. Temporibus illum cum iste et porro a. Veritatis autem et placeat similique. Reprehenderit facere architecto dolorum rerum est voluptatibus.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(100, 46, 'Casper, Mohr and Schimmel', 'casper-mohr-and-schimmel', '2999 Cormier Well Suite 289\nJefferyshire, WY 86992-4780', '832.985.8675', 'https://nababur.info', 'gridtemplate.png', 'banner.png', 'Learn-earn-grow', 'Autem accusantium unde rem temporibus numquam. Quia reiciendis non reiciendis id repellat exercitationem accusantium. Et qui aut cum cumque corporis. Praesentium saepe eaque et impedit consequatur itaque dicta.', '2024-01-01 04:44:34', '2024-01-01 04:44:34', NULL, NULL, NULL, NULL),
-(102, 55, 'spitech', 'spitech', 'wewewew sasa sas aqqwq q', '12345678912', 'wewe', 'uploads/employer/1704654944.png', '', 'wewe aaeqeqweqweqw', 'eqweqweqweqweqweqweqwe qweqweqweqweqw eqweqweqwe qweqweqweqweqw    dasasasasasa eweqweqweqw\r\n                                                       eqweqweqweqweqweqweqwe qweqweqweqweqw eqweqweqwe qweqweqweqweqw    dasasasasasa eweqweqweqw', '2024-01-07 04:58:42', '2024-01-07 13:45:44', 1, 121211, 1, 1);
+INSERT INTO `companies` (`id`, `user_id`, `cname`, `slug`, `address`, `logo`, `banner`, `description`, `created_at`, `updated_at`, `city_id`, `zip`, `business_type`, `state_id`, `opening_days`, `floor`, `from_time`, `to_time`, `boys_from_time`, `boys_to_time`, `girls_from_time`, `girls_to_time`, `contact_no`, `company_look`, `photo1`, `photo2`, `photo3`, `photo4`, `photo5`, `photo6`) VALUES
+(2, 6, 'MayHem Tech Us.', 'mayhem-tech-us', '', '', '', '', '2024-02-24 11:19:16', '2024-02-24 11:19:16', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(7, 12, 'Google', 'google', '', 'uploads/company/1708795803.JPEG', '', '', '2024-02-24 17:29:02', '2024-02-24 17:30:49', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'uploads/company/1708795849.psd', NULL, NULL, NULL, NULL, NULL),
+(9, 13, 'Tata Consultancy Services', 'tata-consultancy-services', '', '', '', '', '2024-02-24 20:47:53', '2024-02-24 20:47:53', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(10, 14, 'RedGear', 'redgear', '', 'uploads/company/1708808266.png', 'uploads/company/1708808276.png', '', '2024-02-24 20:52:46', '2024-02-24 20:57:56', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(12, 16, 'Acer', 'acer', '', '', '', '', '2024-02-26 06:55:14', '2024-02-26 06:55:14', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(13, 17, 'ProTorq Tyres Pvt. Ltd.', 'protorq-tyres-pvt-ltd', '', '', '', '', '2024-02-26 07:03:35', '2024-02-26 07:03:35', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(14, 18, 'SpiTech', 'spitech', '', '', '', '', '2024-02-27 12:05:01', '2024-02-27 12:05:01', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(21, 28, 'Oracle', 'oracle', 'Rukmini nivas', 'uploads/company/1714998454.png', 'uploads/company/1714998460.png', 'Lorem ipsum dolor sit amet consectetur adipiscing elit a at quisque velit, leo proin justo gravida eget dapibus metus mollis augue tellus, vivamus ligula ac quis netus placerat orci risus non sociosqu. Vehicula sodales nunc risus orc', '2024-03-26 14:38:57', '2024-05-06 17:57:51', 5211, 221106, 1, 38, 'a:5:{i:0;s:3:\"Mon\";i:1;s:3:\"Tue\";i:2;s:3:\"Wed\";i:3;s:3:\"Thu\";i:4;s:3:\"Fri\";}', '0', '12:08', '16:05', '12:09', '16:09', '12:11', '15:06', '78787878788', '1', 'uploads/company/1714113548.png', 'uploads/company/1714113567.png', 'uploads/company/1714113576.png', 'uploads/company/1714113610.png', 'uploads/company/1714113622.png', 'uploads/company/1714113630.png'),
+(25, 46, 'SP Soni', 'sp-soni', 'Sheetal Nagar Colony', 'uploads/company/1714235081.png', 'uploads/company/1714235094.png', 'Software Company', '2024-04-27 21:48:18', '2024-04-27 21:56:54', 4539, 221002, 1, 38, 'a:3:{i:0;s:3:\"Mon\";i:1;s:3:\"Tue\";i:2;s:3:\"Wed\";}', '2', '21:55', '04:54', '11:01', '11:11', '11:01', '11:01', '7828796979', '1', NULL, NULL, NULL, NULL, NULL, NULL),
+(26, 47, 'Sheetala Prasad', 'sheetala-prasad', '', '', '', '', '2024-04-27 21:57:39', '2024-04-27 21:57:39', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(27, 48, 'Amrabati Soni', 'amrabati-soni', '', '', '', '', '2024-04-27 21:58:03', '2024-04-27 21:58:03', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(30, 57, 'Bbhome Ckbt5', 'bbhome-ckbt5', '', '', '', '', '2024-04-30 20:14:28', '2024-04-30 20:14:28', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(32, 62, 'Bugs Beats', 'bugs-beats', '', '', '', '', '2024-05-04 18:31:10', '2024-05-04 18:31:10', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(33, 64, 'Staff Rakho', 'staff-rakho', '', '', '', '', '2024-05-04 21:05:14', '2024-05-04 21:05:14', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(34, 65, 'Gautam Wadhwani', 'gautam-wadhwani', '', '', '', '', '2024-05-05 00:26:26', '2024-05-05 00:26:26', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(35, 66, 'Wadhwani Group', 'wadhwani-group', 'Ward no. 13, chakarbhata', 'uploads/company/1714938214.jpg', 'uploads/company/1714938227.jpg', 'Cloth store deals in all types of varieties', '2024-05-06 01:10:03', '2024-05-06 10:43:45', 613, 495220, 1, 7, 'a:7:{i:0;s:3:\"Mon\";i:1;s:3:\"Tue\";i:2;s:3:\"Wed\";i:3;s:3:\"Thu\";i:4;s:3:\"Fri\";i:5;s:3:\"Sat\";i:6;s:3:\"Sun\";}', '2', '08:12', '03:12', '08:12', '05:12', '08:12', '06:12', '6263588143', '1', NULL, NULL, NULL, NULL, NULL, NULL),
+(37, 70, 'Sachin Dubey', 'sachin-dubey', 'Bilaspur', 'uploads/company/1715058934.jpg', '', '', '2024-05-07 10:43:48', '2024-05-07 10:45:34', 706, 222001, 1, 10, 'a:7:{i:0;s:3:\"Mon\";i:1;s:3:\"Tue\";i:2;s:3:\"Wed\";i:3;s:3:\"Thu\";i:4;s:3:\"Fri\";i:5;s:3:\"Sat\";i:6;s:3:\"Sun\";}', '1', '10:03', '07:30', '09:03', '22:44', '10:44', '22:44', '9721653636', '1', NULL, NULL, NULL, NULL, NULL, NULL),
+(38, 73, 'Banke bihari kapda bazaar', 'banke-bihari-kapda-bazaar', '', '', '', '', '2024-05-09 18:56:43', '2024-05-09 18:56:43', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `conversation`
+--
+
+CREATE TABLE `conversation` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) NOT NULL,
+  `summary` bigint(20) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -48236,17 +48184,14 @@ INSERT INTO `companies` (`id`, `user_id`, `cname`, `slug`, `address`, `phone`, `
 -- Table structure for table `country`
 --
 
-DROP TABLE IF EXISTS `country`;
-CREATE TABLE IF NOT EXISTS `country` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `country_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+CREATE TABLE `country` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `country_name` varchar(50) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `short_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `unique_country_name` (`country_name`)
-) ENGINE=InnoDB AUTO_INCREMENT=247 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `code` varchar(255) NOT NULL,
+  `short_name` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `country`
@@ -48506,16 +48451,14 @@ INSERT INTO `country` (`id`, `country_name`, `created_at`, `updated_at`, `code`,
 -- Table structure for table `email_template`
 --
 
-DROP TABLE IF EXISTS `email_template`;
-CREATE TABLE IF NOT EXISTS `email_template` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `subject` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
-  `body` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+CREATE TABLE `email_template` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `subject` varchar(255) NOT NULL,
+  `body` text NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `email_template`
@@ -48530,18 +48473,45 @@ INSERT INTO `email_template` (`id`, `name`, `subject`, `body`, `created_at`, `up
 -- Table structure for table `failed_jobs`
 --
 
-DROP TABLE IF EXISTS `failed_jobs`;
-CREATE TABLE IF NOT EXISTS `failed_jobs` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `uuid` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `connection` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `queue` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payload` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `exception` longtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `failed_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`)
+CREATE TABLE `failed_jobs` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `uuid` varchar(190) NOT NULL,
+  `connection` text NOT NULL,
+  `queue` text NOT NULL,
+  `payload` longtext NOT NULL,
+  `exception` longtext NOT NULL,
+  `failed_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `family`
+--
+
+CREATE TABLE `family` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) NOT NULL,
+  `name` varchar(50) NOT NULL,
+  `relation` varchar(50) NOT NULL,
+  `living_with_you` varchar(10) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `family`
+--
+
+INSERT INTO `family` (`id`, `user_id`, `name`, `relation`, `living_with_you`, `created_at`, `updated_at`) VALUES
+(1, 9, 'Ramesh', '1', 'Yes', '2024-02-25 02:49:52', '2024-02-25 02:49:52'),
+(2, 29, 'Ramesh', '4', 'No', '2024-03-26 17:50:48', '2024-03-26 17:50:48'),
+(3, 29, 'Rakesh', '4', 'Yes', '2024-04-27 17:53:47', '2024-04-27 17:53:47'),
+(4, 50, 'Ganesh Soni', '1', 'Yes', '2024-04-27 22:56:49', '2024-04-27 22:56:49'),
+(5, 50, 'Ramesh', '1', 'Yes', '2024-04-27 23:03:39', '2024-04-27 23:03:39'),
+(6, 52, 'Rahul', '3', 'No', '2024-04-29 10:48:38', '2024-04-29 10:48:38'),
+(7, 54, 'ashish tawde', '1', 'No', '2024-04-29 20:23:10', '2024-04-29 20:23:10'),
+(8, 69, 'Abhay dubey', '1', 'Yes', '2024-05-07 10:42:30', '2024-05-07 10:42:30');
 
 -- --------------------------------------------------------
 
@@ -48549,16 +48519,22 @@ CREATE TABLE IF NOT EXISTS `failed_jobs` (
 -- Table structure for table `favorites`
 --
 
-DROP TABLE IF EXISTS `favorites`;
-CREATE TABLE IF NOT EXISTS `favorites` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `user_id` bigint UNSIGNED NOT NULL,
-  `job_id` int NOT NULL,
+CREATE TABLE `favorites` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `job_id` int(11) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `favorites_user_id_foreign` (`user_id`)
+  `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `favorites`
+--
+
+INSERT INTO `favorites` (`id`, `user_id`, `job_id`, `created_at`, `updated_at`) VALUES
+(10, 29, 6, '2024-03-27 13:27:57', '2024-03-27 13:27:57'),
+(12, 29, 11, '2024-04-26 12:22:09', '2024-04-26 12:22:09'),
+(13, 29, 7, '2024-04-26 12:24:27', '2024-04-26 12:24:27');
 
 -- --------------------------------------------------------
 
@@ -48566,241 +48542,87 @@ CREATE TABLE IF NOT EXISTS `favorites` (
 -- Table structure for table `jobs`
 --
 
-DROP TABLE IF EXISTS `jobs`;
-CREATE TABLE IF NOT EXISTS `jobs` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `user_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `company_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `roles` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `category_id` int NOT NULL,
-  `position` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `address` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `featured` int NOT NULL,
-  `type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `status` int NOT NULL,
+CREATE TABLE `jobs` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` varchar(255) NOT NULL,
+  `company_id` varchar(255) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `slug` varchar(255) NOT NULL,
+  `description` text NOT NULL,
+  `roles` text NOT NULL,
+  `category_id` int(11) NOT NULL,
+  `position` varchar(255) NOT NULL,
+  `address` varchar(255) NOT NULL,
+  `featured` int(11) NOT NULL,
+  `type` varchar(255) NOT NULL,
+  `status` int(11) NOT NULL,
   `last_date` date NOT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `number_of_vacancy` int NOT NULL,
-  `experience` int NOT NULL,
-  `gender` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `salary` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=202 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `number_of_vacancy` int(11) NOT NULL,
+  `experience` int(11) NOT NULL,
+  `gender` varchar(255) NOT NULL,
+  `salary` varchar(255) NOT NULL,
+  `sub_category_id` int(11) NOT NULL DEFAULT 0,
+  `state_id` bigint(20) DEFAULT NULL,
+  `city_id` bigint(20) DEFAULT NULL,
+  `profile_type` varchar(50) NOT NULL DEFAULT 'any'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `jobs`
 --
 
-INSERT INTO `jobs` (`id`, `user_id`, `company_id`, `title`, `slug`, `description`, `roles`, `category_id`, `position`, `address`, `featured`, `type`, `status`, `last_date`, `deleted_at`, `created_at`, `updated_at`, `number_of_vacancy`, `experience`, `gender`, `salary`) VALUES
-(1, '26', '68', 'Provident saepe unde a ut magni nobis blanditiis.', 'provident-saepe-unde-a-ut-magni-nobis-blanditiis', 'Quae ea voluptas impedit atque possimus vel. Rerum eum qui omnis placeat dolore voluptatum. Repudiandae labore eligendi aut. Inventore similique laboriosam omnis asperiores aut qui ratione consequatur. Velit veritatis eos officia et libero facere quia suscipit.', 'Aliquid dicta ipsum rerum quos voluptates. Sunt quia et illo. Non eum vitae quia molestiae iusto blanditiis quo.', 16, 'Veterinarian', '6392 Carissa Hills Apt. 899\nWest Maurine, AL 45517-6981', 0, 'fulltime', 0, '2020-12-31', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 1, 9, 'female', '24769'),
-(2, '18', '73', 'Ducimus vero dolore ratione quo.', 'ducimus-vero-dolore-ratione-quo', 'Reprehenderit quia unde nostrum impedit. Nulla delectus eos est eum quis ut quo et. Excepturi ut sit id beatae autem. Est aut ut nihil et modi non. Aliquam sapiente tenetur alias libero enim omnis velit quidem. Nisi quam omnis maiores explicabo incidunt quae. Est alias eligendi aut inventore nulla similique veniam. Tempora voluptatum dolorem id voluptatum tempora. Expedita ut recusandae molestiae quia dignissimos et.', 'Quod ut voluptatem rerum earum nobis provident ut. Consequatur dolores error adipisci dolorem magni sapiente quasi in. Corporis ut error ad molestiae at ipsum ex maxime. Vel assumenda vitae adipisci aliquid similique quo sapiente. Et velit architecto non pariatur blanditiis consectetur. Nemo maiores ut voluptas aut. Beatae aliquid quis inventore qui. Nemo molestiae reiciendis ut sit nisi ut dicta tenetur. Eos sint eum ut et. Dolor quos perferendis delectus qui voluptatem laudantium.', 3, 'Computer Science Teacher', '337 Gerhold Highway\nMarionmouth, NV 10176', 0, 'fulltime', 0, '2009-03-19', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 4, 1, 'female', '63899'),
-(3, '25', '1', 'Est molestiae modi maiores.', 'est-molestiae-modi-maiores', 'Qui incidunt non non sit tempora. Sapiente molestias mollitia laudantium culpa aut voluptatem. Est qui vero et molestiae voluptatem. Est explicabo laborum unde perferendis voluptas et qui. Consequatur sequi itaque quae quos corrupti fugit sint et. Asperiores omnis numquam odit est neque non.', 'Minima facere ut dolor et qui voluptates. At placeat eligendi eaque consequuntur officia perspiciatis autem. Aut ea iste ad voluptates ut est magni adipisci. Et facilis sit et qui blanditiis. Earum rerum quia occaecati impedit doloribus blanditiis qui.', 5, 'Mathematical Science Teacher', '210 Johan Highway Apt. 725\nEast Jesse, WA 95773', 0, 'fulltime', 1, '1983-12-30', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 2, 8, 'female', '75498'),
-(4, '35', '51', 'Rerum quos sequi vel qui.', 'rerum-quos-sequi-vel-qui', 'Aut eum eos facere sit quia qui fuga quos. Odio soluta maiores nemo sed consequatur. Aut totam velit facilis laboriosam ipsum.', 'Sint consequuntur a corrupti nulla. Non provident voluptatum et excepturi. A quaerat qui est dolores minima. Dolor vel aut ut alias. Doloribus enim molestiae et voluptatem nulla. Veritatis et et autem velit nihil quia quisquam. Temporibus eum quis aut eum. Doloremque officia aut veniam harum. Nam impedit aut aut animi quisquam beatae. Consequatur id expedita aut mollitia cumque. Nulla omnis aut iure eaque eveniet.', 18, 'Manager Tactical Operations', '51075 Ryan Creek Suite 524\nUptonborough, FL 94683-1064', 0, 'fulltime', 0, '1978-07-12', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 9, 'male', '71230'),
-(5, '21', '46', 'Dolores amet ut maxime cumque distinctio dolorem.', 'dolores-amet-ut-maxime-cumque-distinctio-dolorem', 'Odit et qui est vero magnam. Ducimus suscipit officiis temporibus aut excepturi. Assumenda et quia magni.', 'Error suscipit illo et autem magni. In porro et cum et blanditiis illo molestias quas. Saepe at qui velit laborum. Nihil harum esse molestiae illo tenetur quia facere. Nihil culpa totam eos nesciunt sit soluta. Eligendi ipsa provident corporis debitis rerum quia. Nemo dolorem qui asperiores reprehenderit. Aspernatur perspiciatis numquam adipisci illo voluptas saepe ut. Nihil odit repellendus sunt. Quia aut consectetur cupiditate. Excepturi iure harum ipsam molestiae magnam incidunt porro. Aliquid similique ipsam qui est amet doloribus laudantium. Tenetur consequuntur neque quod voluptatibus cumque eos tempora.', 18, 'Procurement Clerk', '8247 Daugherty Hills\nRubyfurt, CA 11592', 1, 'fulltime', 1, '1980-08-09', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 2, 9, 'male', '23654'),
-(6, '32', '22', 'Molestias ipsum corrupti minima.', 'molestias-ipsum-corrupti-minima', 'Minima delectus fugiat consequatur quod qui ducimus quae tempora. Officia omnis ex rerum laboriosam ullam et aliquid quisquam. Sit et quidem dolores ullam repellendus autem. Sit iusto numquam esse voluptatibus est ipsa. Velit dolore inventore earum provident. Commodi rerum iusto perspiciatis pariatur alias voluptates. Inventore porro sit et doloremque magnam dolorum dolor. Unde dolores eum sit labore harum qui. Ratione totam qui minima sit voluptate ex. Aliquid officia a exercitationem dolores. Voluptatibus accusantium ratione dolorem ratione.', 'Sunt illo dolor aut velit minima. Quasi qui cupiditate perferendis aut qui dolor magni.', 15, 'Pantograph Engraver', '535 Rylan Street\nAlexandriamouth, SC 76701-7916', 0, 'fulltime', 0, '1989-09-29', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 9, 'male', '24363'),
-(7, '36', '52', 'Neque vel officia minima dolorem repellat quos.', 'neque-vel-officia-minima-dolorem-repellat-quos', 'Magni at enim et illo voluptates dolorem. Distinctio corrupti dolor nihil repudiandae suscipit a cupiditate. Pariatur incidunt aut qui autem. Praesentium omnis quo dolore deleniti voluptatem et voluptas.', 'Id id velit alias cumque nulla. Voluptates sapiente fugit id aut nostrum.', 1, 'Illustrator', '830 Schmitt Plains Apt. 401\nNew Emilioport, NM 63625-6471', 0, 'fulltime', 0, '2020-08-10', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 7, 8, 'female', '25225'),
-(8, '28', '36', 'Aut totam est dolore nostrum eligendi.', 'aut-totam-est-dolore-nostrum-eligendi', 'Velit aut molestias cupiditate veniam error rerum aliquam. Minus et sapiente nisi impedit. Perspiciatis voluptas quasi praesentium eius animi et. Beatae quia esse iure aut reiciendis ipsa. Eos eum voluptates ut. Amet molestiae ut doloribus. Ipsum repellat debitis sed dolorem aspernatur.', 'Velit occaecati ut in est quos. Atque suscipit blanditiis nihil et est et voluptas. Voluptatem quia molestiae unde qui ut nihil. Ut officia porro ab inventore nulla exercitationem et. Reprehenderit eligendi temporibus omnis eos adipisci molestiae. Commodi aut totam vel sit aut. Reiciendis aspernatur dolor ipsa excepturi dolorem et et ut.', 20, 'Municipal Clerk', '5276 Avery Run Suite 739\nSpinkashire, NV 79875-9679', 1, 'fulltime', 1, '2017-10-07', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 3, 4, 'female', '79852'),
-(9, '45', '53', 'Repellat sapiente voluptates sequi illo.', 'repellat-sapiente-voluptates-sequi-illo', 'Aut exercitationem nulla delectus qui. Vitae nemo cum consequatur alias. Rerum quae vel et quia atque aliquam at. Fugit praesentium distinctio accusamus optio quia.', 'Debitis sint odio ut corrupti in. Consequatur autem ullam magnam et.', 16, 'Industrial-Organizational Psychologist', '350 Janae Brook\nEast Clemens, LA 98177-9820', 0, 'fulltime', 1, '1988-04-19', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 5, 'male', '53793'),
-(10, '33', '81', 'Ut adipisci iusto qui quidem.', 'ut-adipisci-iusto-qui-quidem', 'Dicta perspiciatis est ratione ut officia. Aliquam neque quia sed suscipit molestias dolores repellendus sapiente. Est tempore et esse laborum. Ad magnam sint officia qui ut incidunt. Quae dicta in non dignissimos quos. Aliquam facere dolor veritatis itaque. Eaque quo sequi error quo explicabo. Dicta ut in consequatur.', 'Voluptatem omnis sed omnis culpa ad. Ut ut autem ut totam. Molestias officiis fugit sed pariatur. Eum reiciendis ab alias harum tenetur voluptate. Aut illum vero odio molestias perspiciatis et ullam. Pariatur officia dolorum dicta illum laborum. Quod similique pariatur doloribus sunt perferendis illo et.', 9, 'Medical Scientists', '643 Herminio Rest\nReginaldshire, OK 27720', 1, 'fulltime', 1, '1970-09-22', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 9, 8, 'male', '44861'),
-(11, '6', '88', 'Alias molestiae at architecto.', 'alias-molestiae-at-architecto', 'Dolor occaecati autem quaerat modi repellendus nam. Et dolores et minus perspiciatis. Consequatur aperiam minus vero maxime error. Rerum iure ullam sed consequatur adipisci. Libero quaerat dicta quibusdam qui nesciunt eum est.', 'Voluptas quisquam delectus quae aliquam. Delectus sapiente quis dolores eaque iusto sit. Aspernatur non quae fugiat natus ut ut eos odit. Eveniet accusamus dicta vero incidunt officiis beatae. Unde vero exercitationem iste ut.', 13, 'Animal Trainer', '34608 Weimann Skyway\nMaudville, CT 99899', 1, 'fulltime', 0, '1998-10-30', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 8, 'male', '64064'),
-(12, '27', '28', 'Non rerum sunt mollitia voluptatum.', 'non-rerum-sunt-mollitia-voluptatum', 'Aut iste molestiae numquam repellendus. Qui reprehenderit laudantium cum fugiat. Dolorem consectetur et odit cumque et. Alias nulla dicta nisi quo rerum suscipit. Ut provident odit placeat voluptas neque. Laboriosam ut doloremque ducimus reprehenderit esse iste. Non praesentium architecto eveniet nulla itaque laborum enim. Ratione et qui ut iure eos sit nemo. Perspiciatis aut tempore porro laborum. Natus repudiandae qui omnis accusamus. Inventore corporis et autem ut labore. Veniam voluptate est asperiores rerum nulla praesentium voluptates. Libero ut maiores debitis perferendis quisquam repellat earum. Dolore nesciunt commodi tempore minus maiores necessitatibus optio minus.', 'Atque ea illum repellat eum dolorum. Dignissimos magni possimus nobis ea quia odit. Quae totam rem assumenda natus. Ea est sint nostrum voluptates nisi officiis ut. Aliquam deserunt necessitatibus commodi nihil ea qui. Aliquam itaque incidunt illum dolores. Quis perferendis quia nam facere.', 10, 'Office Machine Operator', '770 Johnpaul Vista\nSouth Amandaview, IL 60641', 1, 'fulltime', 0, '2002-10-18', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 9, 'male', '51983'),
-(13, '20', '22', 'Distinctio maxime quisquam id.', 'distinctio-maxime-quisquam-id', 'Id optio et error quis sed error sunt cum. Tenetur saepe eum esse voluptatem qui soluta.', 'Aut et et quae aliquam magni ut. Pariatur adipisci distinctio excepturi vel explicabo. Voluptatem ullam aut qui modi. Saepe iure rerum enim quasi enim. Dignissimos id qui et id asperiores inventore. Mollitia sed aut enim possimus.', 11, 'Automotive Technician', '5868 Hagenes Forks Apt. 282\nLake Leilaburgh, SC 59543', 0, 'fulltime', 1, '1981-09-28', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 3, 7, 'female', '24052'),
-(14, '11', '100', 'Facere ut quis dolorem in.', 'facere-ut-quis-dolorem-in', 'Dignissimos id sed et aperiam. Doloremque sint provident ex quos nihil doloremque non. Sit voluptas dolores commodi ipsam consequatur soluta praesentium et. Mollitia placeat quo id nostrum. Aut voluptas et iure dolorem corporis cupiditate.', 'Ex occaecati molestiae sed. Aliquid velit quae eaque minima. Ipsa reprehenderit repudiandae dolorem alias ut delectus. Perspiciatis quo odio dolore odit et. Ea non consequuntur quo ullam deserunt iste. Nemo non ab quia dicta vel aliquam. Perspiciatis dolorum numquam et adipisci eveniet recusandae a.', 20, 'Gaming Service Worker', '306 Kassulke Mews\nPort Isobel, NY 49996-6563', 0, 'fulltime', 1, '1994-10-14', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 3, 7, 'male', '19771'),
-(15, '45', '24', 'Nihil dolor ratione nemo rerum ut sit.', 'nihil-dolor-ratione-nemo-rerum-ut-sit', 'Quae voluptas et dignissimos quam et. Aliquid voluptatum suscipit est dolore accusamus et. Ipsum et cumque est ad illo dicta. Soluta expedita ut modi sunt quod. Nulla debitis ut pariatur iusto et sequi consequatur. Voluptas voluptates occaecati excepturi. Voluptate voluptatem et rerum reiciendis cumque debitis ullam. Consequatur sint distinctio rerum harum asperiores est rerum.', 'Voluptatem nulla enim ipsum libero ullam esse ad. Vero recusandae libero eum aut fugit. Id velit quia ut corporis. Ipsum eveniet aut consectetur magnam qui est laborum. Velit veritatis nostrum sit incidunt excepturi natus totam. Commodi nemo quasi suscipit reprehenderit quam voluptate.', 9, 'Fire Investigator', '788 Treva Loop Apt. 716\nPort Travonshire, CO 08790-1955', 1, 'fulltime', 1, '2022-11-10', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 4, 9, 'male', '17833'),
-(16, '38', '62', 'Omnis et aut at quia.', 'omnis-et-aut-at-quia', 'Consequatur rerum nemo aspernatur ipsa officia. Et est ut sint fugiat consequuntur labore est.', 'Amet autem quasi ut et eos. Omnis fugit aperiam sed saepe et reiciendis. Non non quia dolores voluptates assumenda.', 14, 'Portable Power Tool Repairer', '4233 Adolphus Drives\nConnellyport, WI 46759', 0, 'fulltime', 0, '1989-11-28', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 4, 2, 'female', '11807'),
-(17, '9', '16', 'Et dolorem error et dicta sit.', 'et-dolorem-error-et-dicta-sit', 'A sed dolores molestias laudantium ut quisquam. Quasi quas quaerat omnis dolorem libero. Deleniti ipsum voluptates ut inventore. Dolor quam ea quis laboriosam. Eveniet impedit doloribus consequatur non sint ex. Et fugiat ea qui facilis quaerat provident.', 'Ut quas fuga laudantium et et. Enim similique dolore aspernatur enim accusantium deleniti. Nulla quod molestias repellendus id eaque. Eligendi mollitia aut inventore. Quis et cumque alias facere. Qui fuga autem itaque. Illum ex dicta itaque est et. Qui expedita repudiandae perferendis eos aut eos sit. Et quis vero aliquam nisi.', 1, 'Psychologist', '8141 Auer Square Apt. 395\nPort Adanland, RI 55558-3972', 0, 'fulltime', 0, '1971-11-08', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 1, 9, 'female', '41822'),
-(18, '24', '32', 'In nisi natus voluptates.', 'in-nisi-natus-voluptates', 'Doloribus nostrum cum rerum molestiae. Voluptas dolor non quos aut beatae. Laudantium dolores iure vel fuga qui dolor. Enim ipsum expedita et error. Quasi voluptatem autem rerum quo reiciendis. Natus adipisci quis et odit qui perferendis. Veritatis et veritatis eum et sapiente qui adipisci. Quia sed laborum facilis beatae.', 'Sit esse autem fugit accusamus consequuntur alias unde. Voluptas laudantium quos sint voluptatibus sint magnam ducimus. A magnam sint commodi perspiciatis iure quia et aut. Aliquid et voluptatibus rerum. Amet fugiat mollitia modi quam nesciunt dolor. Soluta cumque est quis facilis provident tempore. Sint quia harum doloremque accusantium est minima ut quia.', 13, 'Gas Distribution Plant Operator', '61928 Una Ports Apt. 902\nWest Jeffery, MI 89729', 0, 'fulltime', 1, '2012-06-02', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 7, 1, 'female', '59782'),
-(19, '50', '97', 'Saepe recusandae magnam minus.', 'saepe-recusandae-magnam-minus', 'Voluptatum ipsum excepturi fugiat corrupti iure non quasi. Eum beatae voluptatibus aliquam cum nisi beatae. Quas totam odio eum saepe. Ipsam recusandae voluptas non quo debitis molestiae quos. Possimus quisquam provident consectetur illum alias saepe sint. Aut cupiditate et molestiae ut ad voluptatibus assumenda.', 'Enim rem cupiditate pariatur necessitatibus quo. Pariatur accusamus ex officiis eum repellendus eligendi dolorem. Totam est labore suscipit ullam. Aperiam numquam animi ipsum dolorem quam voluptas. Sed corporis similique odit accusantium. Dolor qui et aperiam itaque inventore odio maiores. Earum expedita sit ut excepturi eos unde quam. Quis iure eveniet porro ut illo sed laborum. Dicta in consequatur perspiciatis possimus qui. Nisi ut voluptatem quae.', 12, 'Engineer', '85686 Verdie Mews Suite 561\nShannastad, GA 29885-3797', 0, 'fulltime', 0, '2010-03-16', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 2, 5, 'male', '63992'),
-(20, '33', '27', 'Quibusdam sunt neque asperiores quae dolor.', 'quibusdam-sunt-neque-asperiores-quae-dolor', 'Et vel ipsum necessitatibus reprehenderit et ducimus. Maiores earum a velit id ab. Aut ut quas ea. Repudiandae accusamus sint ut porro minus ut aspernatur.', 'Aspernatur quasi maxime illo. Temporibus dicta delectus eaque animi quibusdam facilis quia.', 12, 'Engineering', '97261 Hermiston Forges Apt. 242\nElectafort, KS 63313-5703', 1, 'fulltime', 0, '2013-03-06', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 4, 'male', '18650'),
-(21, '37', '31', 'Qui vero molestias est.', 'qui-vero-molestias-est', 'Reprehenderit incidunt et ut quidem corrupti. Deleniti laboriosam qui molestias quod aut deleniti minus. Ipsum omnis dolorem qui natus qui. Quam fugiat quisquam aut voluptates perferendis inventore nobis. Fugit distinctio dicta repudiandae rerum non sint. Sapiente incidunt voluptatem sint explicabo. Ut voluptatem nisi et natus sed.', 'Qui eaque dicta illo. Eos saepe eum nulla doloremque expedita facere ut quibusdam.', 19, 'Production Helper', '758 Johns Square Suite 224\nNorth Ellis, HI 39741', 0, 'fulltime', 0, '2023-05-31', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 6, 'female', '32405'),
-(22, '4', '65', 'Ipsa quam quas illo consequatur maxime vel.', 'ipsa-quam-quas-illo-consequatur-maxime-vel', 'Aspernatur aliquam mollitia odio est doloribus velit vitae. Porro consectetur non ab. Veritatis sed ratione molestiae dignissimos assumenda corporis consequatur. Vel autem quae autem qui perspiciatis at laborum odit. Laboriosam harum commodi enim maiores perspiciatis. Commodi in mollitia culpa ea aut autem qui dolor. Nihil nobis dolor minus eum a ducimus autem. Consequatur aliquid placeat voluptas.', 'Voluptas tempore similique quia sed eligendi odio doloremque. Doloremque eligendi quis exercitationem qui occaecati nemo fugiat. Quas harum ratione vel ut aut doloribus. Natus a ut dolores blanditiis. Quo corrupti ut aut aut odit. Qui rerum et voluptatem inventore quidem debitis. Quia omnis earum et eveniet accusamus et qui. Voluptatem dolore architecto ut excepturi. Corporis aspernatur voluptatibus magni. Aliquid incidunt repudiandae mollitia at aliquam fugit quos. Delectus aut voluptatem dolore optio aut ipsam. A et quibusdam consequuntur atque.', 16, 'Outdoor Power Equipment Mechanic', '422 Hand Islands Suite 696\nEzequielburgh, NC 44150', 0, 'fulltime', 1, '2018-06-04', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 4, 'female', '37901'),
-(23, '26', '100', 'Eaque ullam quia quo quasi sint voluptate.', 'eaque-ullam-quia-quo-quasi-sint-voluptate', 'Dolore voluptas qui laboriosam adipisci quae unde aspernatur explicabo. Sed deleniti possimus nesciunt deserunt ipsa voluptatem quidem. Et harum vel dolorem iste illo nihil. Inventore ut molestias esse quis consequuntur quae repellendus. Earum quia autem in doloribus consequatur et nihil. Harum temporibus consequuntur nihil repellendus molestias voluptatem velit quis. Officiis debitis enim ipsum earum ab voluptatem non. Unde nesciunt dolore tempora at doloremque ea vero. Amet dolorem aut dolor beatae quia voluptatem. Iure tempore illo et veritatis.', 'Atque vitae placeat officia veritatis nemo natus. Et dolor consequatur nesciunt. Facere qui dolore qui autem eveniet sequi blanditiis. Iste harum officia magni dignissimos. In molestiae possimus assumenda.', 20, 'Shampooer', '56511 Bailey Isle\nPort Carlottaborough, MT 38432-7226', 0, 'fulltime', 1, '2005-02-12', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 10, 'male', '76545'),
-(24, '2', '94', 'Cum excepturi accusamus quis consequatur aut ex.', 'cum-excepturi-accusamus-quis-consequatur-aut-ex', 'Esse est voluptatem suscipit maiores ut eligendi dolor. Nam temporibus suscipit nemo dicta sed laborum. Non quis nulla voluptas quis dicta blanditiis ut. Sequi earum beatae rem. Rerum voluptatem ab ab dolor repellendus accusamus. Et saepe explicabo quia aperiam alias eius sed. Deleniti vel et corporis voluptates porro enim tempore. Ut alias tenetur odio consectetur accusamus dolores. Est ullam facere id dolorem nihil delectus natus. Ut sit maiores doloremque provident. Eaque qui unde repellendus sed quisquam non.', 'Non repudiandae vitae accusamus qui quaerat. Tempore vel aliquid aliquid odio asperiores. Eos odio et possimus sit perferendis ut. Nobis labore ratione tempora aliquid voluptatem numquam. Alias sit quo itaque iusto sit corporis aspernatur. Maiores id molestias molestiae qui unde. Illum esse ducimus id sunt fugiat explicabo exercitationem quos. Adipisci qui hic non occaecati aut enim est. Error commodi dignissimos magni veritatis voluptatem. Quo qui iusto eaque et quo corporis.', 8, 'Transportation Manager', '98780 Stracke Isle\nBruenton, OH 00937', 0, 'fulltime', 0, '2007-09-05', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 3, 3, 'male', '16844'),
-(25, '11', '100', 'Ut deserunt unde ea libero odit.', 'ut-deserunt-unde-ea-libero-odit', 'Error exercitationem excepturi et in voluptatibus. Cum aspernatur hic laborum autem rem sed. Dolor quasi quam quos voluptatem molestiae. Et qui ab aut. Adipisci qui voluptas beatae id eos.', 'Nostrum magnam repellat vel nulla assumenda sint. Et fuga necessitatibus earum ea perferendis. Adipisci et dolor consequatur veritatis explicabo dolorem atque totam. Veritatis rerum veritatis labore nihil voluptates. Ullam sapiente sequi hic consequatur ut. Et ut similique rem dicta quibusdam repudiandae. Provident ad distinctio totam enim in.', 3, 'Patternmaker', '68824 Aida Court Apt. 608\nKertzmannview, AR 61912', 1, 'fulltime', 0, '2015-07-29', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 2, 'male', '51952'),
-(26, '17', '77', 'Magnam alias dolorem et voluptas et.', 'magnam-alias-dolorem-et-voluptas-et', 'Ullam voluptatem quibusdam est neque. Mollitia beatae iste dolor est suscipit tempore. Numquam voluptate culpa nisi distinctio sit dolorem. Neque dolore consequuntur officiis neque aut praesentium magni officiis. Optio dignissimos qui assumenda laudantium. Earum expedita adipisci totam sequi et. Quam id qui occaecati sapiente quo quo. Nostrum tempora ratione qui ab ex aut pariatur. Libero dolore ut rerum ab deleniti ut.', 'Et impedit iure quam consequatur et sed. Molestias nisi sint voluptatum. Ad et dolor velit. Ut nihil vitae dolorum ut vero a. Unde ea molestiae quas velit quam nisi nam voluptatibus. Quo et consequatur quae aliquid qui voluptas. Eos totam quas ut. Explicabo dolor recusandae et voluptas aut. Saepe sit sunt ab voluptatum ut earum laudantium amet. Fugit voluptatem non delectus.', 3, 'Illustrator', '66749 Dejuan Isle Apt. 993\nEast Cristobalhaven, ID 89571-8896', 0, 'fulltime', 0, '1976-11-06', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 1, 'male', '33482'),
-(27, '19', '59', 'Dolores explicabo voluptatem voluptas est.', 'dolores-explicabo-voluptatem-voluptas-est', 'Non qui debitis corrupti eaque quia. Culpa pariatur nihil asperiores ex autem. Iste voluptatem natus voluptatum labore dignissimos expedita. Officia et incidunt neque nostrum sed beatae. Qui omnis velit ut perspiciatis culpa asperiores. Voluptates dolore dignissimos pariatur autem blanditiis sint. Et eos tenetur iure. Quas expedita ea aut maiores autem. Quod dolores optio laborum ut adipisci. Tempora et est in qui ut. Consequatur vel praesentium quidem est facilis provident sapiente.', 'Quasi nemo eum aliquid dolor. Aspernatur quam laborum reiciendis fugit quos labore officia dicta. Facilis in numquam doloremque ut similique. Doloribus error et facere labore perferendis ut nobis. Facilis consequuntur iste est vel. Laboriosam quia aut quae qui ipsa sit. Labore atque nihil reprehenderit sequi quam. Autem dolores enim et eveniet aliquam similique. Illum cumque repellendus rerum quia recusandae adipisci fugiat. Est veritatis voluptates sit eos in corporis aut est.', 16, 'Financial Specialist', '9080 Lionel Cliffs\nGoldnerton, WI 75072-6884', 1, 'fulltime', 1, '1985-12-05', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 1, 9, 'male', '52606'),
-(28, '6', '46', 'Aut doloribus excepturi facere est ut.', 'aut-doloribus-excepturi-facere-est-ut', 'Velit eum culpa illo sunt provident est. Beatae voluptatem itaque iusto aut. Ut a dolores sunt distinctio commodi laudantium. Placeat ea earum iste quasi. Aut porro accusantium non voluptas voluptatum ea. Saepe minus et dolores illum laborum. Perspiciatis perspiciatis est velit amet. Architecto cumque nobis aut qui. Dolore cumque delectus expedita exercitationem eos. Asperiores sed facilis voluptates ratione eum labore necessitatibus. Reprehenderit libero voluptas impedit et et quasi. Corrupti quod ut sequi numquam at. Maxime quod sit sint. Et dolorem laborum suscipit est quam aut et.', 'Non unde eius non recusandae. Dolores id at ipsa consectetur sapiente at asperiores debitis. Dolores numquam maiores qui deleniti culpa voluptas voluptate. Ut quia suscipit modi cum. Facilis est tempora iure est aut. Sed voluptatem eius rerum quas sapiente.', 2, 'Excavating Machine Operator', '943 Haag Hollow\nRhiannonborough, VA 07459-1837', 0, 'fulltime', 0, '1998-01-31', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 4, 'male', '16321'),
-(29, '14', '47', 'Asperiores molestias omnis sapiente velit.', 'asperiores-molestias-omnis-sapiente-velit', 'Et voluptas dolores ut quaerat ipsum. Impedit voluptas eum dolorum blanditiis fuga in. Autem blanditiis delectus magni hic voluptatum mollitia dignissimos. In sunt sit nihil aspernatur. Eveniet cupiditate quo velit voluptatem fugiat. Illum excepturi cumque quo nisi nihil qui. Illum repellat at voluptatem delectus qui. Asperiores dolorum assumenda id quibusdam corrupti neque doloribus. Ut qui laudantium possimus natus.', 'Quia non temporibus nulla ut similique. Quod consequatur aut voluptatum quis ad sit. Dolor officiis dolor consectetur architecto eligendi doloremque ut velit. Ut atque delectus eum est ut. Aut qui necessitatibus nihil illo quis. Accusantium fuga sit non vel accusamus earum ut. Nihil facere esse aut earum laboriosam qui et. Numquam fugiat cumque velit rerum aut et.', 13, 'Substation Maintenance', '10939 Gutkowski Shoal Apt. 264\nSouth Quentin, ME 10061-8511', 0, 'fulltime', 0, '1972-03-16', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 7, 'male', '32851'),
-(30, '27', '27', 'Nihil est fugiat ducimus et numquam.', 'nihil-est-fugiat-ducimus-et-numquam', 'Qui possimus mollitia nihil qui et est labore. Et cum sint minima illum.', 'Perferendis commodi enim atque necessitatibus. Velit quasi molestiae quisquam voluptas vero voluptate molestiae eveniet. Eius quia repellat facilis labore et quasi cumque aspernatur. Alias quasi explicabo harum ipsum et quis. Sed quisquam repellat vel sunt dignissimos neque.', 2, 'Legislator', '85072 Amos Harbor\nSouth Herta, MO 89837', 0, 'fulltime', 1, '2014-09-23', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 2, 'male', '70258'),
-(31, '48', '84', 'Occaecati impedit quis dolores dolorem.', 'occaecati-impedit-quis-dolores-dolorem', 'Modi quia itaque dicta impedit a exercitationem. Quia et ab ea recusandae. Ad recusandae quasi qui. Nesciunt vel maiores soluta ut. Vel rerum odio non quibusdam atque aut. Quia explicabo eos accusamus est ea dolorum exercitationem. Nihil suscipit ullam magni vero.', 'Dolorem quia corrupti eos et nam. Pariatur laudantium aut similique aspernatur ipsa vel mollitia. Sed culpa facilis ad ratione. Aspernatur incidunt exercitationem voluptatum perferendis quaerat voluptatem. Exercitationem autem consequatur est iure facere. Et dolore ullam distinctio non veritatis vel est. Sunt fuga provident quas molestias at excepturi.', 9, 'Aviation Inspector', '65557 Raoul Underpass Apt. 031\nSouth Kevonside, MI 34367', 0, 'fulltime', 1, '1984-03-08', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 6, 'female', '69244'),
-(32, '31', '70', 'Earum sed aut placeat.', 'earum-sed-aut-placeat', 'Tenetur non maiores dolor tenetur fugiat. Deleniti velit quo ut aliquid. Nihil possimus consequuntur voluptas accusamus et ex. Temporibus hic et totam sed mollitia similique. Ut ea sed aliquid natus quae eos quasi. Possimus in nihil exercitationem et voluptatem ut magni in.', 'At nisi repellat et molestias autem. Et odit officia dolorem tempora. Sit animi facilis omnis quod cum libero. Rerum ut consequatur tempora. Nostrum architecto reprehenderit sit asperiores ut. Fugiat rerum unde ab cum. Architecto neque voluptatem dolor qui in. Vel repudiandae voluptates ex quia magni. Exercitationem tempore odit consectetur ut assumenda aut maxime. In labore voluptate facilis quae ut. Veritatis odit nemo delectus et cum consequatur.', 3, 'Upholsterer', '8831 Littel Summit\nKennedyhaven, CA 96981', 1, 'fulltime', 1, '1975-08-23', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 4, 'male', '10098'),
-(33, '7', '51', 'Numquam enim dolore et asperiores suscipit vitae.', 'numquam-enim-dolore-et-asperiores-suscipit-vitae', 'Et omnis iste omnis iure culpa deserunt. Quia occaecati voluptatum hic asperiores. Quo vel magnam quo. Veritatis doloremque eos dolorem error illo sed. Quia eum qui temporibus recusandae omnis velit officia. Nesciunt hic tempora debitis voluptas. Ut id alias sed et laborum dolorem. Quis non necessitatibus porro dolores iure aut facilis. Molestias in quo necessitatibus et.', 'Harum eaque molestias aperiam deleniti odio consectetur. Nisi est accusamus vel voluptas ipsum earum sit quo. Rerum hic hic asperiores rerum alias rerum est. Facere beatae earum accusamus nesciunt. Explicabo corporis fugiat aperiam officia. Et quia voluptatem aspernatur id consequatur. Et culpa est quia voluptatibus.', 6, 'Geologist', '567 Greenholt Burgs Suite 557\nWest Brenda, AK 87161', 0, 'fulltime', 0, '2021-03-07', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 7, 5, 'female', '55034'),
-(34, '41', '10', 'Aliquam qui non non amet dolorem praesentium.', 'aliquam-qui-non-non-amet-dolorem-praesentium', 'Est temporibus totam autem nulla labore eaque a nihil. Perferendis aut aut quisquam ipsum minima sit maxime. Voluptatem nulla reiciendis qui et soluta a odio. Exercitationem reiciendis facere quia rerum voluptate fugit beatae autem. Iure qui sed minima sed ex veritatis. Blanditiis soluta sed commodi quos. Quasi assumenda sint doloremque sed at et aliquam. Illum exercitationem ut voluptatem velit mollitia. Error veritatis recusandae culpa rem et quia voluptatibus. Et voluptate aut architecto incidunt eos dolore illum. Quas provident possimus delectus voluptate similique consectetur soluta consequatur.', 'Quas architecto occaecati est distinctio. Aspernatur non atque blanditiis fugit doloremque non. Voluptatem error et cumque sed. Beatae laborum est et accusantium error provident. Et molestias rem omnis inventore. Repellendus aspernatur voluptas aut velit ipsum consectetur. Et ut autem unde sed quasi harum magnam. Earum unde et quo delectus enim. Eos facilis nesciunt quis.', 10, 'Gas Pumping Station Operator', '5213 Bailey Valleys\nNorth Selina, IN 56624', 0, 'fulltime', 0, '1990-08-11', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 4, 4, 'female', '73896'),
-(35, '12', '89', 'Magni at et accusamus neque.', 'magni-at-et-accusamus-neque', 'Ipsa non qui cupiditate vel est dolorem placeat cupiditate. Delectus iure ut voluptatem nihil et sed sint. Deleniti voluptas omnis dicta distinctio quis est est quia. Atque dolorum quos aliquid voluptatum est et maiores. Molestias ullam et neque assumenda. Ea velit dolor rerum sit dolorum autem accusantium.', 'Ut atque voluptates blanditiis accusantium deserunt quibusdam. Quia blanditiis deleniti est soluta distinctio. Excepturi et ducimus iusto consequatur.', 20, 'Homeland Security', '4519 Gerda Plains Suite 504\nWest Kellibury, IN 51784-8432', 0, 'fulltime', 0, '1989-04-07', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 7, 4, 'female', '59778'),
-(36, '39', '53', 'Alias non dolores voluptas quae eos.', 'alias-non-dolores-voluptas-quae-eos', 'Nam neque architecto illo aut ducimus. Nihil aperiam magnam architecto amet ea voluptates ut. Ut repellendus omnis nesciunt.', 'Beatae repudiandae aut consequatur autem voluptatem. Est velit commodi numquam sint dolorum esse ipsa. Voluptatum quia accusantium voluptate voluptatem quam. Nihil vero fuga qui deleniti velit.', 8, 'Precision Printing Worker', '897 West Corners\nEast Vladimir, LA 45810-7774', 0, 'fulltime', 1, '1980-08-03', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 1, 1, 'female', '28170'),
-(37, '46', '7', 'Est et quo vel illo quia ipsam hic.', 'est-et-quo-vel-illo-quia-ipsam-hic', 'Exercitationem explicabo unde officiis reiciendis atque. Optio architecto suscipit iure aliquid nihil quo placeat. Ea illo ipsa doloribus laboriosam incidunt error. Voluptates ut quas asperiores aliquid rerum dolorum saepe. Blanditiis enim dolores aut nostrum dolorem est quo. Et dolor quas et molestiae cum officia.', 'Sit iste omnis voluptatem ratione a. Suscipit atque et quo. Sit ipsum optio vero repellendus magnam. Libero ratione quas qui nobis. Accusamus et est cupiditate quis sequi.', 19, 'Fashion Designer', '88090 Kiehn Shoal\nPort Nils, KY 47478-7737', 0, 'fulltime', 1, '2015-08-08', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 7, 'female', '17318'),
-(38, '31', '83', 'Nihil iste et voluptatibus dolor reprehenderit.', 'nihil-iste-et-voluptatibus-dolor-reprehenderit', 'Aut doloremque vitae beatae enim. Et aut dolor id molestiae officiis aut nam. Enim incidunt aperiam rem molestias qui sint. Voluptatem soluta voluptatibus qui esse doloremque deserunt repudiandae. Id recusandae voluptate enim quos quis voluptates dolorem. In aspernatur nihil adipisci est. Ex nobis id delectus eum. Quia sunt repellendus sint ut non quia consequatur quod. Ullam repellendus sint maxime rerum aut vitae eum. Et et reiciendis fugiat minus.', 'Incidunt est dolores assumenda placeat et dolore est. Quod earum nesciunt et. Amet et praesentium quis. Debitis fugiat velit ad aliquam natus expedita. Nostrum quia non consequatur rerum asperiores. Quia voluptate dolor quibusdam perspiciatis sunt repellendus pariatur deleniti.', 19, 'Motion Picture Projectionist', '12779 Macejkovic Pass Suite 358\nBryonport, MA 71257', 0, 'fulltime', 1, '2014-09-19', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 9, 10, 'female', '28017'),
-(39, '1', '8', 'Et ut beatae ducimus.', 'et-ut-beatae-ducimus', 'Eveniet architecto vel vel fugiat distinctio. Veniam eum sunt vel alias magnam aliquid doloremque laboriosam. Voluptates itaque aut provident eius ipsum omnis et.', 'Earum non ducimus neque esse et. Ducimus ducimus voluptatum neque sed sint vitae. Nihil consequatur ab atque rem culpa ab.', 4, 'Teller', '143 Ada Stream\nManteport, KS 81429', 1, 'fulltime', 1, '2006-08-01', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 7, 2, 'male', '41440'),
-(40, '4', '30', 'Doloremque repudiandae est omnis exercitationem.', 'doloremque-repudiandae-est-omnis-exercitationem', 'Omnis eos nobis a ut. In repellendus et dolorum quidem. Voluptatem nostrum neque ullam at non dignissimos sit beatae. Voluptatem dolorem laborum nulla. Est voluptatem assumenda aperiam repellat et mollitia.', 'Officia quae odio dolores doloremque. Dolores quidem dolorem voluptates in. Impedit quisquam velit delectus vel quas temporibus quas numquam. Nisi sed eaque voluptatum pariatur est laborum. Voluptatem ut vero laudantium qui asperiores aliquam accusamus similique.', 9, 'Mental Health Counselor', '66086 Christa Extensions\nKarsonland, SD 78557', 0, 'fulltime', 0, '2002-09-24', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 9, 9, 'female', '16607'),
-(41, '47', '28', 'Facilis voluptas at at et.', 'facilis-voluptas-at-at-et', 'Modi earum voluptatem illo ratione. Ea ipsa sed eos dolore veritatis. Est necessitatibus consequatur dolorum veniam.', 'Facere ullam aspernatur qui quia id voluptas. Optio repellat quidem voluptas autem atque voluptate est. Doloremque fugit totam earum. Beatae eum nemo eos.', 9, 'Shipping and Receiving Clerk', '81280 Berge Coves Suite 094\nBeerfurt, IL 60362', 1, 'fulltime', 0, '1981-12-19', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 2, 8, 'female', '61397'),
-(42, '48', '78', 'In qui quia possimus necessitatibus.', 'in-qui-quia-possimus-necessitatibus', 'Repudiandae ducimus et est sunt qui corrupti et. Accusantium odio iure incidunt dolores dicta cumque est. Adipisci iure soluta voluptatibus corporis. Qui consequuntur voluptas enim totam. Totam culpa accusamus consequuntur dolore delectus facilis repellat. Rerum animi saepe et et. Voluptas omnis dolor dolores nam corrupti esse ut quo.', 'Assumenda necessitatibus qui ex commodi fuga repudiandae cupiditate molestiae. Debitis quibusdam culpa repudiandae numquam.', 19, 'Brake Machine Setter', '5378 Kozey Roads\nEladioview, PA 36283', 0, 'fulltime', 0, '1997-06-13', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 4, 'female', '41217'),
-(43, '24', '86', 'Atque earum nemo sed natus.', 'atque-earum-nemo-sed-natus', 'Aspernatur culpa natus facilis quo est cumque. Omnis facilis natus voluptatibus. Aperiam amet sed temporibus et veritatis numquam ipsam. Sint et ex vitae. Repellat in dolorum quia et blanditiis et nemo ut. Sunt temporibus maiores sint aut ratione.', 'Quaerat eligendi deserunt est. Natus voluptatibus maiores occaecati magnam incidunt saepe exercitationem perferendis. Neque rem sint dolorum nisi nam porro. Ab vel quos nulla voluptate.', 17, 'Plate Finisher', '797 Alaina Gateway\nAngelport, VT 14419-1707', 0, 'fulltime', 1, '2002-08-28', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 3, 2, 'female', '34343'),
-(44, '25', '1', 'Vel neque atque vitae voluptatum rem perferendis.', 'vel-neque-atque-vitae-voluptatum-rem-perferendis', 'Est autem repellendus est expedita hic distinctio et est. Voluptas cupiditate sed dignissimos ratione eius in magni. Quos perspiciatis eos natus ut. Autem et libero officia iure aut. Voluptates et molestiae eum libero. Facilis perspiciatis facilis totam eum. Placeat quaerat est sunt sunt tenetur est dolor sed. Dolorem dolorem vel ut. Quos et molestiae error facilis nihil. Et assumenda sunt accusamus. Sed dolores doloremque dignissimos recusandae inventore est.', 'Adipisci sed quis ea. Ipsum non impedit nisi et laboriosam omnis soluta. In molestias sint officia eius. Aut debitis ut aut ut cum dicta in. Perspiciatis animi perspiciatis consequatur porro error. Iste occaecati quia non qui voluptatem. Incidunt vel unde ut sint minima velit quidem.', 8, 'Photographic Processing Machine Operator', '9246 Prosacco Locks\nSouth Effiemouth, MI 62592-4426', 0, 'fulltime', 1, '1988-05-30', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 2, 'female', '67516'),
-(45, '20', '100', 'Atque ab odit sed aut reprehenderit vero.', 'atque-ab-odit-sed-aut-reprehenderit-vero', 'Iusto voluptas est qui ut quo perferendis rem doloribus. Quis hic officia et ut necessitatibus quod illum natus. Est distinctio a officia nisi et assumenda. Quis sunt hic facere reprehenderit cumque quam. Et non possimus laboriosam. Dolor nisi rerum ab voluptas eum. Ratione non qui ex laudantium. Nulla eum quis exercitationem doloribus sint. Fuga temporibus est in rerum sed voluptas. Harum voluptatem qui corporis laudantium. Deleniti et aperiam quas est quos. Voluptatem eos dolore sed minima non quas ut est. Dolorem sit assumenda iure tenetur laudantium enim.', 'Quas provident non dolore nihil. Magnam et et deleniti. Provident ex sapiente hic itaque. Qui ut voluptatem beatae architecto. Vel qui debitis non recusandae et quaerat debitis. Ut at aliquam ea dolor aperiam aut et.', 10, 'Dentist', '1957 Lenora Corner Apt. 858\nJaidenfort, OR 43061', 1, 'fulltime', 1, '2023-08-22', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 3, 'female', '64020'),
-(46, '9', '94', 'Rerum voluptatum iure et aliquam.', 'rerum-voluptatum-iure-et-aliquam', 'A possimus tempore nesciunt veniam eos sit. Totam neque et fugit. Et sunt rerum laborum et. Asperiores est voluptatibus illo qui sunt accusamus sed.', 'Autem aut minima et expedita ullam qui praesentium. Quo facere modi adipisci vel facilis qui modi. Possimus blanditiis aperiam quis. Eius earum veniam perspiciatis sunt. Eum numquam sint dolor impedit aliquam rerum laudantium. Doloribus qui laudantium debitis dicta itaque consequatur. Veritatis error illum vitae molestiae tenetur.', 13, 'English Language Teacher', '478 Bernier Ports\nNorth Lindseyburgh, TX 74851-6443', 1, 'fulltime', 0, '1978-07-04', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 2, 6, 'male', '50436'),
-(47, '22', '73', 'Mollitia veniam sed perspiciatis qui quod.', 'mollitia-veniam-sed-perspiciatis-qui-quod', 'Odit laudantium exercitationem laborum. Quos ab consequuntur et et adipisci. Saepe autem molestiae rerum adipisci minima. Commodi autem itaque sed sit optio. Minus molestiae iusto voluptatem quia nobis. Hic et assumenda voluptatem placeat consequuntur. Cum sed maxime consequatur illo sed culpa est. Vel hic est quisquam. Provident nisi natus est quis quo facilis.', 'Officiis esse ab est esse maxime quae et. Qui doloremque ab quis tenetur sint aliquid ut sit. Inventore eos adipisci qui dolor consequatur autem sequi perspiciatis. Architecto reprehenderit consequatur molestiae similique quam rerum.', 16, 'Network Admin OR Computer Systems Administrator', '56871 Conroy Extension Apt. 277\nHaleyhaven, MS 69020-2393', 1, 'fulltime', 1, '1992-12-25', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 7, 6, 'female', '31779'),
-(48, '26', '1', 'Eum provident eligendi cum voluptatibus quia et.', 'eum-provident-eligendi-cum-voluptatibus-quia-et', 'Asperiores magnam autem et quia necessitatibus ratione totam. Recusandae corrupti laboriosam quia qui temporibus. Cumque officia dignissimos ratione impedit esse quos labore at. Quos animi voluptates ut iste est. Sit veniam quisquam voluptatum aut est laboriosam.', 'Sed adipisci est molestiae consequatur. Aliquid nam eos accusamus quas. Voluptate quis omnis nam consequatur consequuntur velit. Quia ratione cupiditate voluptatem quo distinctio.', 17, 'Designer', '8445 Edmond Glens Suite 851\nLake Theodorafurt, AL 26731', 0, 'fulltime', 0, '1975-12-27', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 2, 2, 'male', '49608'),
-(49, '33', '82', 'Ut quos fugiat qui et quas repudiandae.', 'ut-quos-fugiat-qui-et-quas-repudiandae', 'Sunt nesciunt delectus officia sed. Numquam commodi qui nam vero rerum. Nihil et quam labore quibusdam ducimus. Ut et molestiae vel sunt veniam esse sit.', 'Ipsum iste molestiae natus porro est nemo pariatur voluptas. Eos inventore possimus at architecto dolores voluptates iste et.', 16, 'Floor Finisher', '35130 Effertz Road Apt. 218\nFaheymouth, MD 20684-7413', 0, 'fulltime', 0, '2020-10-01', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 1, 2, 'male', '18064'),
-(50, '31', '88', 'Aut nesciunt et maxime. Et id commodi aut.', 'aut-nesciunt-et-maxime-et-id-commodi-aut', 'Voluptas porro fugit itaque eaque aut aut culpa. Ut ullam explicabo assumenda inventore quia dolorem sed provident. Accusamus impedit veniam quo cum asperiores eum. Ut alias sit id. Nemo autem cupiditate animi fuga. Eos consequatur est esse atque eum eius voluptatibus. Nisi explicabo iste quasi in quaerat molestias nobis.', 'Est sequi dolore voluptas est velit modi saepe. Earum non est et voluptatum. Excepturi sed qui blanditiis sit vitae ipsam. Cumque optio facilis aliquam veritatis atque qui quis voluptates. Aperiam quidem magni enim id quaerat id. Et voluptas magni possimus blanditiis perferendis.', 10, 'Credit Authorizer', '51354 Sauer Wall Apt. 339\nOlenfurt, NC 00345', 1, 'fulltime', 1, '1988-08-11', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 2, 'female', '74276'),
-(51, '39', '71', 'Placeat quia et et repellat corporis.', 'placeat-quia-et-et-repellat-corporis', 'Ad quasi velit eaque eos. Suscipit quaerat mollitia iusto perspiciatis in voluptas odio. Amet temporibus velit est asperiores. Possimus veniam nemo sunt fugiat eligendi tenetur animi. Aliquam ut odio vel qui nostrum. Officiis explicabo possimus dolorem voluptates atque consequatur cumque.', 'Numquam amet repudiandae eos eum qui. Quibusdam omnis ea voluptas mollitia. Consequatur magni quo ea perferendis itaque sapiente. Aperiam delectus perspiciatis assumenda repudiandae. Et aliquam veniam maiores quibusdam sunt dolore. Ad dolores eveniet voluptate saepe. Vel quod et illum iure. Est sunt laudantium dicta eos maxime. Quis ad enim aut voluptatum molestias.', 15, 'Logging Worker', '88772 Sally Lake Apt. 550\nCorineland, DC 90870', 0, 'fulltime', 1, '2017-03-15', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 6, 'female', '49237'),
-(52, '13', '52', 'Iusto in est unde nemo quae voluptates vel.', 'iusto-in-est-unde-nemo-quae-voluptates-vel', 'Est modi a nobis repellat distinctio assumenda odio. Qui voluptatem voluptatum tempora. Aut et quis voluptate expedita. Magni pariatur reprehenderit numquam natus. Et autem sapiente vero error a et. Mollitia dolorem modi in aut libero. Voluptas dolorum totam culpa quae. Et neque odio magni molestias in quod illo. Rerum et eos praesentium repellendus necessitatibus amet quaerat aut.', 'Tempore sunt laborum ab quibusdam vitae ipsam dolorem. Fugit dolorum non eaque harum ad eum odio.', 14, 'Self-Enrichment Education Teacher', '5360 Upton Heights\nJadynton, NE 89349-2406', 1, 'fulltime', 0, '1979-12-04', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 7, 6, 'male', '66338'),
-(53, '40', '11', 'Debitis cupiditate voluptatem fugiat.', 'debitis-cupiditate-voluptatem-fugiat', 'Qui rerum adipisci est earum odit. Hic suscipit et ut dolorem facilis quae. Ipsum illo ut porro nemo excepturi. Est id sit aut animi delectus. Illum ea amet vel voluptatibus. Est aut asperiores soluta id pariatur id non.', 'Non aut doloribus autem itaque omnis qui numquam. Occaecati et qui facere. Labore numquam voluptatem aut saepe dolore nulla asperiores.', 10, 'Calibration Technician OR Instrumentation Technician', '72240 Tamara Rapids\nGoodwinborough, UT 70249-9101', 0, 'fulltime', 1, '1986-07-01', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 10, 'male', '64526'),
-(54, '30', '96', 'Quaerat exercitationem voluptates est quidem in.', 'quaerat-exercitationem-voluptates-est-quidem-in', 'Ut suscipit id et nisi accusantium maxime. Impedit modi temporibus laboriosam earum. Facilis consectetur omnis dignissimos quaerat. Harum similique ad aut perferendis aspernatur quis voluptatum. Dolores cum architecto dolor consequatur. Quibusdam id reiciendis a libero. Eaque nostrum ea deleniti voluptas.', 'Sit ut veritatis perferendis a reprehenderit esse. Natus doloremque natus et qui et. Beatae ut voluptatum delectus possimus possimus nulla mollitia. Et explicabo magni minus possimus cupiditate expedita eos. Rem nostrum esse excepturi et molestiae.', 15, 'Agricultural Crop Farm Manager', '60741 Rosenbaum Station\nEast Clemmiemouth, GA 44787-4808', 0, 'fulltime', 0, '2012-12-28', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 1, 'male', '48070'),
-(55, '31', '72', 'Itaque quis aliquid consequatur harum.', 'itaque-quis-aliquid-consequatur-harum', 'Voluptate quis quod omnis. Sed illum asperiores similique labore qui non.', 'Veritatis quia iusto cum eum ut neque. Beatae voluptatem provident laudantium hic praesentium corporis. Autem est aut ab et expedita eligendi. Dolorem placeat necessitatibus animi enim tempore natus blanditiis reprehenderit. Aspernatur nisi omnis qui et sunt et. Sunt vitae aliquam quam ut voluptate accusantium. Debitis quos voluptate minima quo quisquam dolores ab. Aspernatur laborum et corporis rerum ea repellat. Id quos beatae occaecati.', 4, 'Manager', '4845 Rolfson Junction Apt. 324\nNew Ethanton, UT 99677-0633', 1, 'fulltime', 1, '1993-03-28', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 1, 'female', '30872'),
-(56, '15', '30', 'Facilis officia sunt maxime dolor laboriosam.', 'facilis-officia-sunt-maxime-dolor-laboriosam', 'Ad quisquam ut et enim velit consequatur cupiditate expedita. Est ut eius soluta ut suscipit repudiandae tempora. Minus nam inventore ducimus inventore error aut. Doloribus porro inventore autem sequi error sunt.', 'Nisi eligendi ipsam iure velit. Sunt aut dolor doloremque beatae qui quod. Praesentium voluptatem quia sunt illum. Nobis inventore reiciendis omnis et nihil recusandae recusandae recusandae.', 1, 'Animal Husbandry Worker', '429 Hills Forks Suite 853\nLake Andres, AL 60820-5644', 1, 'fulltime', 0, '2014-03-31', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 9, 'female', '53117'),
-(57, '43', '43', 'Unde cum et labore quis id.', 'unde-cum-et-labore-quis-id', 'Id earum doloribus debitis. Ut architecto voluptatibus consectetur soluta ad commodi quidem.', 'Aperiam dicta fugit dolor officiis. Voluptatem dolorum nulla laboriosam aliquid magni numquam. Sapiente et officia ullam sit fugiat. Eligendi nemo ipsa nesciunt distinctio. Enim dicta qui hic ea eum vitae. Voluptatum sed pariatur sit iste. Et cum quis minima excepturi earum est.', 5, 'Computer Security Specialist', '535 Reinhold Ville Suite 901\nEmiliechester, MO 41170', 0, 'fulltime', 1, '1973-11-08', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 9, 'female', '52842');
-INSERT INTO `jobs` (`id`, `user_id`, `company_id`, `title`, `slug`, `description`, `roles`, `category_id`, `position`, `address`, `featured`, `type`, `status`, `last_date`, `deleted_at`, `created_at`, `updated_at`, `number_of_vacancy`, `experience`, `gender`, `salary`) VALUES
-(58, '33', '46', 'Similique saepe ea ut nulla dolores.', 'similique-saepe-ea-ut-nulla-dolores', 'Enim incidunt nam aut qui mollitia perferendis vel. Nemo incidunt numquam voluptatum qui aut provident officiis sint. Quis omnis maiores hic a et qui. Id atque reprehenderit at et rerum laborum voluptas. Enim deserunt est provident aperiam excepturi consequatur molestias. Omnis sequi dolores doloremque similique eum mollitia.', 'Consequatur veniam maxime modi molestiae laborum laboriosam mollitia sequi. Neque odit non fugiat et omnis voluptas tempora. Accusantium dignissimos quia vel voluptatem exercitationem. Earum et dolor odit explicabo dolore voluptatem. Ex aperiam inventore est laudantium corporis.', 14, 'Dot Etcher', '3501 Pfeffer Pike Apt. 171\nMosciskimouth, SD 10868-0017', 0, 'fulltime', 1, '1983-03-05', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 4, 'female', '21294'),
-(59, '48', '2', 'Odio assumenda sed non.', 'odio-assumenda-sed-non', 'Sunt dolore ea quia est expedita qui. Consequatur officia neque ipsam qui culpa a exercitationem. Aut quia qui amet similique et ut tempora et. Odit sed dolorum expedita id. Accusamus voluptas reiciendis voluptas libero corrupti ex. Cumque aut id eos dolor quod. Quibusdam ab dolorem labore illo omnis consequatur et accusamus. Nulla ea voluptate explicabo voluptas sed rem.', 'Quod et vero assumenda quia laudantium saepe. Quae delectus quasi dolorem rerum odio. Dolor maxime aut ea soluta consequatur debitis perspiciatis voluptatem. Quia laboriosam modi tempore. A nisi debitis aut nulla porro repellat magni sed. Omnis fugiat libero perspiciatis.', 14, 'Biochemist', '26301 Hudson Highway Suite 094\nLake Vince, DE 33780', 0, 'fulltime', 0, '2001-01-19', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 10, 'female', '22235'),
-(60, '40', '82', 'Quos minima quibusdam a provident officiis.', 'quos-minima-quibusdam-a-provident-officiis', 'Eaque natus necessitatibus numquam autem fuga. Sunt reiciendis sint omnis neque sed. Eveniet reprehenderit excepturi architecto facere nobis quam. Ut blanditiis enim ut pariatur sapiente ut. Soluta nihil ut quod qui numquam debitis officiis. Deleniti dolorem ut sapiente rerum rerum. Sequi possimus accusamus est ut.', 'Iure aut et delectus at quia est alias. Sint enim ratione repudiandae et et quas. Vel impedit quas modi pariatur fugiat voluptates. Quidem et vel molestiae nihil consequatur. Eos voluptatem quia quo nam expedita. Perferendis sit quis sed quod earum modi. Similique veniam omnis beatae et. Omnis quis rerum ratione quos.', 15, 'Barber', '97904 Hammes Expressway\nWest Nona, OR 96336', 0, 'fulltime', 0, '2010-08-24', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 1, 'male', '67936'),
-(61, '40', '11', 'Ut nesciunt impedit quisquam quia at et porro.', 'ut-nesciunt-impedit-quisquam-quia-at-et-porro', 'Deserunt quidem aliquid neque velit possimus officia quaerat. Voluptas deserunt dolor praesentium sequi sapiente officia voluptatem. Nihil et id corporis qui error in consectetur soluta. Ut est atque reiciendis consequuntur repellendus.', 'Sapiente consequatur eaque repellat esse iure explicabo error. Commodi quaerat nobis deleniti ea voluptatem. Quam temporibus et ad sint aspernatur nihil. Molestias et ullam corporis harum qui enim. Laboriosam eligendi optio corrupti quam aut. Veniam et qui tempora sint et nobis. Omnis iste quidem perspiciatis alias magnam harum.', 18, 'Police and Sheriffs Patrol Officer', '8247 Treutel Bypass\nSchambergermouth, NE 27410-0193', 0, 'fulltime', 1, '2018-07-08', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 4, 'female', '57115'),
-(62, '1', '83', 'Rerum vel blanditiis enim labore impedit ipsa.', 'rerum-vel-blanditiis-enim-labore-impedit-ipsa', 'Assumenda totam eaque molestiae dolorem. Qui facilis deserunt eum quia doloremque qui vitae. Commodi delectus accusantium numquam voluptas. Est consequatur minima sed voluptatem quis modi. Delectus autem dolore totam eum quo omnis quibusdam. Ducimus sit in consequuntur aut ut. Sed ducimus cumque tempora rerum id.', 'Et ducimus et sit beatae quisquam. Tempore ut consequatur labore similique et. Et consequatur ut ut laudantium aut numquam unde. Velit rem ut voluptatem neque inventore dolores. Porro dolores sequi error molestiae quia expedita. Placeat id nobis ut voluptas. Voluptatibus atque officiis quia distinctio qui. Et dolorum eius tempore. Quo omnis dignissimos sunt quasi.', 15, 'Curator', '8390 Patrick Views Suite 966\nNew Mekhiton, OR 72019', 0, 'fulltime', 0, '2015-09-12', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 6, 'male', '17913'),
-(63, '43', '91', 'Voluptates veritatis in sit amet quisquam fugit.', 'voluptates-veritatis-in-sit-amet-quisquam-fugit', 'Est maxime dignissimos autem saepe. Magnam et magnam est assumenda ut. Magnam tempore non ut quam magnam.', 'Sit quia enim odio est et recusandae. Sint minus hic cupiditate rerum facilis. Architecto ipsam est quia eos id voluptas unde. Iure sed cupiditate rerum porro. Unde recusandae at et quos a animi et rerum. Aliquid ut voluptas sunt aut eligendi. Est explicabo hic aut quos quidem.', 10, 'Chemist', '1600 Borer Unions Apt. 662\nWuckertside, NJ 56592', 0, 'fulltime', 1, '1998-05-24', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 4, 10, 'male', '56012'),
-(64, '34', '13', 'Voluptate et tempora assumenda officia.', 'voluptate-et-tempora-assumenda-officia', 'Sit earum minus ipsam quia aut velit. Atque eius est quam cupiditate mollitia voluptas. Quo dolor dolorem tenetur doloribus provident. Error impedit accusamus molestiae sed pariatur numquam. Architecto est maxime accusantium qui iste quis. Et ut ut recusandae accusamus.', 'Impedit est unde dolorum nobis et aut commodi. Molestiae quis nulla ipsam repellendus. Consequuntur et assumenda aut sequi similique vitae facilis. Ut esse consectetur ut. Voluptatibus ex ut aperiam iusto eum dolorem explicabo laboriosam. Ipsum occaecati corporis corporis eligendi accusantium quia sunt. Veniam et sunt incidunt. Atque non earum enim aut molestiae minima.', 1, 'Plant Scientist', '138 Pagac Lake\nNew Erling, NH 02410-6542', 0, 'fulltime', 1, '1976-10-28', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 3, 1, 'male', '26317'),
-(65, '22', '78', 'Velit magni qui optio. Enim possimus a aut enim.', 'velit-magni-qui-optio-enim-possimus-a-aut-enim', 'Numquam incidunt est assumenda quaerat asperiores. Iusto voluptatem sit saepe. Itaque vero rem debitis nam. In esse dolor rerum officia maxime quia et eligendi. Dolor eos eos necessitatibus illum aspernatur. Quisquam nihil unde consequuntur dolores dicta non ab quis.', 'Id molestiae provident modi. Id occaecati eum a labore aut commodi. Ducimus quos omnis quam reiciendis sit. Architecto est dolor quisquam doloremque ut non. Aut tempore quo nesciunt velit aut molestias autem. Explicabo explicabo est assumenda nemo.', 6, 'Brake Machine Setter', '67526 Jackie Hills\nNorth Tryciafurt, NM 57775-5329', 0, 'fulltime', 0, '2004-10-28', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 1, 4, 'female', '74996'),
-(66, '42', '58', 'Nesciunt autem et sequi ipsa.', 'nesciunt-autem-et-sequi-ipsa', 'Nobis voluptatem corrupti et aspernatur sed. Similique quas officia tenetur sit cum omnis reprehenderit. Amet explicabo tempora accusamus. Qui voluptate reiciendis iure explicabo doloribus. Neque corporis et ut eaque. Facilis laborum ut repellendus quod. Totam reprehenderit nemo cumque ut iure necessitatibus. Ducimus id iste deleniti ea laboriosam recusandae. Et reprehenderit dolor et aliquid.', 'Quod voluptatem nam qui non quia numquam et. Quidem tempore debitis qui mollitia rerum voluptatum consequatur. Est accusantium magnam dolores non illo officiis. Maxime ab aperiam ratione voluptatem rem error odit. Inventore dolores rerum optio aut nemo natus. Odit repellendus sed vero exercitationem consequatur dolorem illo. Repellat rem incidunt voluptatem ipsa cumque. Nisi veritatis mollitia rerum nobis.', 13, 'Excavating Machine Operator', '36823 Valentine Flats Suite 245\nWest Roderick, TN 63791', 0, 'fulltime', 1, '2003-09-28', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 1, 'male', '10998'),
-(67, '31', '92', 'Quibusdam iste voluptate qui ab minus minima.', 'quibusdam-iste-voluptate-qui-ab-minus-minima', 'Nobis est consequuntur sit nemo necessitatibus placeat voluptatem. Voluptatibus excepturi illo numquam autem vel numquam. Nam quae dolore autem ut sed porro sequi.', 'Velit quaerat ut consectetur qui sint dolorem voluptatum. Sed ut blanditiis nulla dicta nihil. Harum minus dolor aut modi animi tenetur recusandae. Recusandae voluptatem laboriosam suscipit dicta.', 13, 'Transportation Equipment Painters', '62913 Jaden Parkway Suite 056\nWest Devynfurt, CT 12656-0656', 0, 'fulltime', 0, '2012-11-22', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 3, 4, 'male', '11864'),
-(68, '16', '10', 'Et qui eius tempore eum itaque voluptatum.', 'et-qui-eius-tempore-eum-itaque-voluptatum', 'Deserunt minus ut dolores asperiores culpa quo. Nostrum necessitatibus officia repellendus suscipit. Eos est alias vero. Voluptatibus omnis minima qui dolorem. Sapiente commodi nihil saepe id voluptatem delectus. Consequuntur quisquam enim cupiditate est ut. Quia aut a ut iste delectus quos. Dolor assumenda sunt non omnis sed adipisci laborum. Aut labore sed ut consequatur sapiente autem odit. Porro officia soluta unde nobis hic. Adipisci hic eos qui eius quo aut. Minima ratione explicabo dolor quisquam eos necessitatibus aut. Et omnis at et dolores aut fugit.', 'Ex labore facere architecto atque commodi. Aut nisi porro ipsa officia illum aperiam numquam. Consequatur et quae beatae et dicta harum necessitatibus ipsum. Voluptatibus aut ab consequatur.', 16, 'Forest Fire Fighting Supervisor', '4901 O\'Reilly Centers\nDaynaville, DC 87847-5780', 1, 'fulltime', 0, '2018-12-14', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 9, 'male', '59679'),
-(69, '30', '100', 'Eaque est ut voluptatem quos.', 'eaque-est-ut-voluptatem-quos', 'Sit quod possimus commodi sunt dolor vel. Dignissimos sed iure commodi cupiditate reprehenderit ratione est.', 'Corrupti odio beatae quis consequatur harum temporibus. Dicta libero neque nihil sit autem beatae quaerat error. Quibusdam fuga modi voluptatem et ea. Sint impedit reiciendis laboriosam inventore commodi. Consequatur doloremque non quos provident voluptatem aut assumenda. Molestiae repellendus repellat optio voluptas vero delectus.', 18, 'Postsecondary Education Administrators', '36238 Strosin Rue Apt. 022\nLake Dameonburgh, DE 64817', 1, 'fulltime', 0, '1977-12-22', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 4, 4, 'female', '31777'),
-(70, '33', '55', 'Eius sed doloribus id vel qui rem ut officia.', 'eius-sed-doloribus-id-vel-qui-rem-ut-officia', 'Rerum assumenda cum voluptas. Tempora et veritatis maxime nemo est incidunt totam. Labore aut ut quos itaque similique. Beatae voluptas sint harum voluptates exercitationem neque. Sit amet sed vel voluptas labore. Quo exercitationem ea harum facere soluta. Placeat nulla illo rerum laboriosam at in. Officia non sit omnis id. Quis sit tempore asperiores debitis fuga.', 'Sint quis magnam rerum delectus nulla. Autem eos voluptas aliquid. Eos qui nostrum ea suscipit beatae dolorem voluptates sit. Nihil dolores velit animi. Ea est aut a voluptas et omnis temporibus. Sunt voluptatem molestiae dolore repellendus ad aut. Sit aliquam quisquam error ex quaerat laboriosam ratione.', 1, 'Psychiatric Technician', '1264 Wiegand Track\nEast Geovanny, RI 64823', 0, 'fulltime', 1, '1986-12-30', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 3, 'male', '33387'),
-(71, '6', '29', 'Nam voluptatem animi voluptatem sit earum.', 'nam-voluptatem-animi-voluptatem-sit-earum', 'Et suscipit nulla quas aut dolorem excepturi. Fugiat nesciunt dolorem itaque dolore alias eius dicta molestiae. Unde harum et sed rem aliquam itaque. Omnis et ex minus quae autem. Dolorem quia assumenda voluptas libero qui. Ipsam sed consequatur ea consequatur quis. Molestiae repellat cumque corporis hic. Sed commodi nobis dicta aut magni illum doloremque. Rerum repellat nesciunt ea ut quos quod quia voluptas. Quas non voluptatem minus eum.', 'Recusandae iure exercitationem ipsum consectetur nulla et et. Quae dolores velit at sint optio tempore laborum. Sit ullam harum rem delectus enim sit qui ut. Eius non id eum in molestias. Numquam ipsam expedita velit harum sit omnis. Et eligendi cumque et sequi totam. Unde voluptas aut ea. Aperiam architecto aut eos amet ut cupiditate voluptas.', 7, 'Recreation and Fitness Studies Teacher', '104 Cremin Shore Suite 756\nKlockochester, SD 36883', 1, 'fulltime', 0, '1982-11-26', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 7, 10, 'male', '60246'),
-(72, '30', '78', 'Ut dolores doloremque est quis.', 'ut-dolores-doloremque-est-quis', 'Repudiandae iusto quis tempora. Sint totam odit dolor quod. Alias nostrum eaque dolorem sed praesentium quia. Ea aut aut voluptates accusantium unde voluptatem nobis. Eos sint non ea culpa.', 'Fugit voluptatem eius dolorem aliquid enim. Sit aut in possimus qui rerum inventore. Id esse praesentium qui nemo est. Eum est amet eius commodi sit. Ex earum repellendus eaque vel rem omnis quia.', 2, 'Municipal Court Clerk', '2061 Rutherford Trace\nWinstonshire, ME 38203-4789', 1, 'fulltime', 0, '1977-04-03', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 5, 'male', '39459'),
-(73, '47', '98', 'Earum mollitia ad ut ullam quia.', 'earum-mollitia-ad-ut-ullam-quia', 'Possimus aut numquam est alias facilis nobis cum. Optio molestias nihil quibusdam pariatur quod corrupti provident ut.', 'Quae velit animi quo architecto distinctio. Voluptas aperiam aliquid odit. Sequi hic aspernatur enim animi facilis. Omnis eos eos voluptatibus iure autem. Nihil omnis vitae voluptate voluptatem doloribus libero. Sunt consectetur aut possimus sit unde. Cum qui sequi rerum et numquam.', 7, 'Movers', '698 Wuckert Valleys Apt. 802\nPort Linneamouth, KY 79108-5065', 0, 'fulltime', 0, '1976-04-12', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 2, 'male', '29427'),
-(74, '1', '71', 'Vero magni illo impedit veniam.', 'vero-magni-illo-impedit-veniam', 'Quasi nobis non dignissimos ea autem. Sint officiis enim sit minima cum tempore illum tempora. Cumque vel quo ullam quas dolores sit aspernatur. Et voluptatibus soluta nam ipsam praesentium nisi error. Quisquam ut minima dolorem maxime similique sed. Perferendis illum libero sapiente enim.', 'Excepturi inventore sint unde iste commodi atque animi. Odio cum cumque eum ut nostrum deserunt. Fuga amet eveniet et est eum laboriosam.', 1, 'Pipefitter', '82261 Alaina Trail Suite 409\nLake Mabelle, CA 43384', 1, 'fulltime', 1, '2019-02-25', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 4, 1, 'female', '31132'),
-(75, '35', '83', 'Ea quasi at qui perferendis cum non pariatur.', 'ea-quasi-at-qui-perferendis-cum-non-pariatur', 'Veritatis est cum quidem animi sunt rerum architecto. Rerum dolorem aut repellendus sed dolore. Et dolorem rerum cum molestias. Soluta iusto et esse ut rem minima. Eos qui temporibus magnam error et ut. Soluta autem asperiores et omnis.', 'Non ipsa consequatur dolor ut odio veritatis enim. Exercitationem odio aut illo ullam in. Itaque non quisquam natus est qui magnam quos. Ipsa autem voluptatem perspiciatis sed rerum.', 6, 'Claims Adjuster', '385 Emmy Shore\nReillyport, MT 74572-7580', 1, 'fulltime', 0, '1980-03-02', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 7, 'male', '74589'),
-(76, '22', '83', 'At a cum et suscipit.', 'at-a-cum-et-suscipit', 'Numquam dolor cupiditate enim voluptatibus et quia labore quo. Voluptatum est a aut molestiae officiis eos. Distinctio velit consequatur ex accusamus voluptatem ut voluptatem. Eos illum autem et repudiandae molestiae sit. Ratione architecto dolore et sit excepturi architecto ut et.', 'Eos animi reprehenderit velit voluptatem id dolore placeat. Officiis unde ut nulla voluptas voluptatum ut. Ut voluptas laborum voluptatibus labore. Exercitationem vitae voluptates velit ipsa rerum tempora maxime. Fugit totam illum molestiae voluptas dolorem possimus repellendus. Perferendis rem et beatae. Fuga corporis incidunt itaque omnis aperiam eum eum. Beatae est consequuntur nostrum deserunt aut et a dolor. Impedit nesciunt doloribus est et mollitia. Temporibus voluptas minus laborum ratione et impedit aliquid. Enim ut omnis et necessitatibus alias est recusandae. Nulla neque qui omnis sint. Enim facilis facere sit aperiam. Amet dolore sed cupiditate possimus repellendus voluptas cumque aliquid. Rerum totam expedita tenetur.', 3, 'Food Batchmaker', '84021 Micaela Glens Suite 350\nNickolaschester, GA 96440-1057', 1, 'fulltime', 1, '2005-04-02', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 9, 3, 'male', '28596'),
-(77, '22', '86', 'Voluptatibus facilis at exercitationem non vel.', 'voluptatibus-facilis-at-exercitationem-non-vel', 'Similique vero consequuntur veritatis asperiores consequatur totam. Odio nihil quaerat molestiae similique est ut. Nobis voluptatem qui sit.', 'Optio ut aspernatur iure alias eos dolor earum. Voluptatem dignissimos laboriosam quibusdam dolore eum cupiditate voluptas. Illo id aut non laborum rem repellendus. Sunt quam aut sint hic. Ipsam perferendis harum ut. Animi illo excepturi qui quidem quaerat voluptas eum. Eligendi molestias ea sapiente voluptas et facilis.', 8, 'Pharmacy Aide', '85777 Mante Junction\nCummingsfort, OH 17093', 0, 'fulltime', 0, '2014-04-04', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 3, 'female', '51398'),
-(78, '8', '40', 'Atque et incidunt dolores.', 'atque-et-incidunt-dolores', 'Explicabo ex nemo perspiciatis alias dolorum. Temporibus distinctio excepturi iure sint vitae architecto. Aut temporibus odit ipsum qui quo. Ipsa culpa dicta ad quaerat voluptatem ut. Eligendi veniam aut nulla nisi ea dolor a. Eius non quia dolor nobis impedit.', 'Repellendus et blanditiis voluptas consectetur. Dolorem hic vero et. Culpa quod recusandae unde qui sed debitis. Nesciunt sed quasi numquam vitae ut molestiae. Ut accusamus sed quae impedit.', 15, 'Self-Enrichment Education Teacher', '697 Emmanuel Place\nNew Roger, MS 38132-4731', 0, 'fulltime', 1, '1972-06-13', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 1, 9, 'male', '66908'),
-(79, '17', '25', 'Repellendus aliquid quae magni veritatis iusto.', 'repellendus-aliquid-quae-magni-veritatis-iusto', 'Ipsam aliquam vitae consequatur excepturi recusandae ullam hic. Aut fugit distinctio debitis cum et. Rerum voluptate illum eveniet qui nemo et quia. Unde libero qui ea dolor est esse quisquam quis. Error voluptatum quia eum tempore. Vitae asperiores veritatis voluptates. Reiciendis atque nobis sit nemo sint sunt optio nemo.', 'Enim quia molestiae suscipit modi dolor. Velit quia ut est. Id rerum voluptas consequuntur iure et. Aut et sunt tempore omnis sed quia. Et vero et debitis sit ducimus in consectetur. Quod error ut ipsa fuga. Odit quo adipisci ipsum. Error asperiores quisquam id rem quo voluptatibus porro. Eos et corrupti omnis voluptate.', 8, 'Criminal Investigator', '757 Brekke Road\nDeckowmouth, OH 06734', 0, 'fulltime', 1, '1974-11-03', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 10, 'male', '72461'),
-(80, '14', '78', 'Modi impedit doloremque laboriosam ut.', 'modi-impedit-doloremque-laboriosam-ut', 'Vero et earum corporis. Voluptates ratione tenetur quasi inventore et ut dignissimos ipsam. Veniam molestiae sit temporibus quia aliquam inventore. Ipsam porro recusandae et. Repellendus corporis ea aperiam vitae maiores nihil voluptas et. Voluptatum reiciendis consequatur laudantium quas dolor magnam dolore odit. Sint voluptas laboriosam sapiente quam ex qui qui. Adipisci commodi voluptates tenetur sequi quidem.', 'Iure vel harum autem eum eveniet. Modi error et deserunt debitis ipsum. Repudiandae incidunt sit odit est quia et saepe. Ducimus possimus quidem praesentium aliquid. Aut ullam nihil aut quae ab commodi. Velit consequatur exercitationem mollitia nostrum ea impedit. Debitis natus placeat saepe ut iusto.', 11, 'Broadcast News Analyst', '98105 Weber Points\nAnabellebury, DE 32832-2268', 1, 'fulltime', 0, '1986-11-29', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 7, 4, 'male', '26414'),
-(81, '48', '100', 'Ducimus ea sit culpa velit. Voluptas et ut iure.', 'ducimus-ea-sit-culpa-velit-voluptas-et-ut-iure', 'Sit in vero et quam est reprehenderit non. Rem natus dolorem qui autem. Magni sunt pariatur tempora et porro praesentium sequi. Delectus dolor tenetur mollitia quia placeat. Libero deleniti similique eaque accusamus id in libero odio. Expedita quia laboriosam labore harum consequuntur sunt.', 'Et debitis quia illo sed quod quisquam a non. Hic accusamus vero natus modi sed. In quia eum ut est laborum id est. Aut voluptate nostrum rerum numquam ipsum sint ad quidem. Asperiores ipsum ullam distinctio quis. Hic voluptas autem est pariatur officiis non rerum.', 1, 'Woodworking Machine Setter', '339 Wiza Wells Suite 239\nPeytonmouth, AL 09310', 0, 'fulltime', 0, '2004-12-25', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 4, 'female', '62701'),
-(82, '6', '77', 'Qui tenetur est impedit itaque.', 'qui-tenetur-est-impedit-itaque', 'Quos eaque molestiae ratione iure. Ut voluptas sed recusandae aperiam. Atque ipsam quasi a quo ex. Vitae ullam illo sint magnam esse adipisci. Alias aut soluta voluptas expedita. Error ipsa aut tenetur ducimus. Ipsam aut soluta natus odio debitis eveniet recusandae. Et quia a deleniti libero. Eligendi ut blanditiis est. Hic dolores sapiente eum molestiae aut repellendus totam.', 'Tempora eum nostrum ut eveniet delectus ipsam. Possimus et debitis quasi amet incidunt debitis. Ipsam vel nobis quia. Modi repellendus ducimus impedit. Maiores corporis nihil blanditiis occaecati dolor eius non. Beatae aut quia in velit quia dolores. Occaecati odit illum et.', 4, 'Rail Car Repairer', '3248 Colleen Ranch Suite 331\nGillianchester, RI 15934-9183', 0, 'fulltime', 0, '1988-01-27', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 9, 'male', '20312'),
-(83, '2', '71', 'Ab velit et aut voluptatem hic sed.', 'ab-velit-et-aut-voluptatem-hic-sed', 'Temporibus saepe tempora molestiae perferendis repellendus consequatur. Dicta qui id dolore quis enim ut voluptatum. Cupiditate omnis quasi et quia tempora maxime inventore eum. Voluptatem labore veritatis architecto rerum ea est consequuntur. Sint odio quia omnis rem ut dignissimos. Quidem neque numquam omnis et. Quia animi aut officiis facilis ab tempore necessitatibus. Blanditiis et sed incidunt nesciunt laudantium.', 'Impedit facilis quia ab qui minima. Perferendis deserunt occaecati laboriosam corrupti et non. Quo tenetur natus voluptatem culpa.', 8, 'Hunter and Trapper', '3209 Freeda Fall\nWest Bria, LA 23192', 1, 'fulltime', 0, '1983-07-15', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 2, 4, 'male', '45778'),
-(84, '14', '37', 'Dolores eaque recusandae ullam rerum.', 'dolores-eaque-recusandae-ullam-rerum', 'Maiores esse in facere. Amet temporibus libero inventore vitae quas. Quaerat repellendus rerum quidem fuga aliquam vitae consequatur. Quam in porro aut. Quae voluptatum repellendus sed tenetur deleniti magnam. In impedit commodi nostrum dolorem minima. Laudantium corporis omnis dolor iusto provident et voluptate non.', 'Quibusdam facilis qui quis autem. Odio itaque odit fuga sed rerum. Odit est blanditiis id dolore assumenda ut. Et minima eius iste excepturi animi. Vel et quis non ut officia. Reprehenderit ea possimus aliquam dolorum sed libero. Rerum dignissimos adipisci quo sed. Est ducimus est facilis nihil minus. Aut iure adipisci officiis aut. Est itaque incidunt quod quia dolorum ex aut. Dolor non tempora dolore.', 14, 'Sound Engineering Technician', '462 Cassidy Mountains\nSouth Fredyberg, VT 09549', 1, 'fulltime', 1, '1991-10-06', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 4, 'female', '51204'),
-(85, '29', '93', 'Impedit et velit placeat facilis.', 'impedit-et-velit-placeat-facilis', 'Praesentium quas ea tenetur sit laborum. Nam quia ab quo voluptas libero. Sunt minima dolorem vel omnis. Sit corporis sit qui soluta. Animi nulla adipisci autem quisquam.', 'Aliquam dolorum non quod qui tempora. Sequi maxime provident dolorum eius est. Aut distinctio et maxime quis delectus aut ullam. Sint dignissimos id dolor. Quis ad doloremque explicabo est id sed magnam. Aliquid minima earum et nulla accusantium labore impedit non. Dolores iste atque nesciunt vel sed culpa autem veritatis. Tenetur omnis perferendis qui labore soluta facilis ut omnis.', 4, 'Securities Sales Agent', '48046 Arnold Turnpike\nSouth Dinoton, CA 35664-1914', 1, 'fulltime', 1, '2018-08-28', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 9, 6, 'male', '57453'),
-(86, '33', '94', 'Non atque ut vero et nobis est iusto.', 'non-atque-ut-vero-et-nobis-est-iusto', 'Porro velit voluptatibus necessitatibus minima. Doloremque omnis quidem velit mollitia qui occaecati exercitationem. Sed consectetur et sunt quidem. Eos ea sint ab exercitationem necessitatibus ab temporibus ex. Error voluptates assumenda harum ducimus reprehenderit enim voluptate quis.', 'Vitae et modi omnis enim dolorum. Libero sunt tempore dolore quisquam blanditiis sit commodi. Rerum ut dolore quod adipisci qui et ipsum. Qui est id qui aspernatur ea. Consequuntur nemo incidunt exercitationem accusamus in modi quas. Eveniet ut at dolor et voluptas. Sequi quae aperiam sed aut recusandae. Velit dolore inventore cupiditate exercitationem dolorum placeat. Repellendus laborum quis quibusdam labore.', 8, 'Engineering Technician', '141 Hettinger Pines\nSouth Maxinehaven, IN 22704-7326', 0, 'fulltime', 0, '1996-02-13', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 4, 'female', '59170'),
-(87, '4', '21', 'Voluptas et magnam eum voluptate aliquid nemo.', 'voluptas-et-magnam-eum-voluptate-aliquid-nemo', 'Impedit molestias explicabo nam quos quis adipisci nesciunt. Beatae et facere culpa rerum et distinctio. Rem eum et dicta. Dolores eius aut assumenda facere temporibus.', 'Laudantium voluptates facere tempore repudiandae excepturi tenetur. Repellendus expedita doloremque nemo. Quam enim qui in voluptas velit ab. Nesciunt autem quo magnam perferendis quam. Voluptatem voluptatum non architecto ut. Fugit unde cumque a enim est earum. Omnis reprehenderit quo laboriosam blanditiis quod laborum. Molestiae vel modi suscipit veritatis voluptas sit. Autem architecto enim quidem id aliquid dolorem. Sit ipsum ab provident omnis at autem. Consectetur nihil odit suscipit molestiae aut. Et nihil id culpa porro voluptatem aspernatur perspiciatis aliquam. Est rerum sit amet ducimus ad. Voluptatem delectus laborum et recusandae ut delectus.', 6, 'Dental Assistant', '5316 Abbott Drive Suite 432\nNew Vanessaberg, IN 66099-3379', 0, 'fulltime', 0, '2022-05-14', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 3, 3, 'male', '60264'),
-(88, '26', '53', 'Ab consequatur modi aut nobis alias.', 'ab-consequatur-modi-aut-nobis-alias', 'Vero adipisci corrupti nesciunt eaque dolorum dignissimos. Doloremque amet quos placeat dolore explicabo. Rem laborum commodi repellendus quia ipsa ea. Accusamus qui velit accusantium eos illo. Animi qui quisquam impedit omnis atque omnis aut rerum. Libero quia et et totam totam.', 'Dolores dignissimos vero quibusdam magnam porro voluptas. Necessitatibus hic exercitationem quis est ex. Voluptas ea dolor et sit. Possimus et aliquam voluptatem magni. Cupiditate id mollitia qui. Voluptatem qui omnis tempora ducimus ex. Molestias esse sed libero fugiat consequatur.', 5, 'Courier', '276 Domenic Landing\nLionelland, MS 38111-5962', 1, 'fulltime', 1, '2016-01-20', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 8, 'male', '13143'),
-(89, '38', '59', 'Quis voluptas aut nemo sunt.', 'quis-voluptas-aut-nemo-sunt', 'Dolorem dolorem perspiciatis et saepe. Dolorem expedita recusandae nobis dolor reprehenderit saepe officiis. Asperiores eum corporis omnis vero est qui qui necessitatibus. Velit amet fuga expedita architecto deleniti corrupti. Vero blanditiis eos minus exercitationem. Rerum quis voluptas voluptatem quia. Perspiciatis sint ipsa reiciendis in rerum. Consequatur unde consequuntur deserunt ducimus inventore nostrum modi illum. Error placeat voluptatem dicta ducimus. Omnis molestiae nemo error ut et eum omnis. Quis eum est rerum voluptas consectetur id omnis. Voluptatem quisquam ab qui et laudantium. Atque quia eveniet enim qui ex. Ab maiores ut iste quos itaque sed sint. Dolores officiis veniam porro occaecati.', 'Fuga aut corrupti tenetur doloribus. Ducimus aut sit praesentium sint et magni. Iusto eos nisi soluta facere. Aut ipsum deserunt repellat et omnis fugiat quo. Ullam veniam est ut doloremque reiciendis possimus.', 8, 'Sys Admin', '1410 Ahmed Hill Apt. 890\nAnnettatown, MI 21874-7688', 0, 'fulltime', 1, '1985-11-21', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 10, 'male', '69635'),
-(90, '34', '26', 'Quis ipsa sit dolores illum.', 'quis-ipsa-sit-dolores-illum', 'Voluptas cumque eum nesciunt quibusdam natus. Quas cupiditate expedita quis libero ullam. Corporis enim nesciunt quis tenetur labore fuga nisi. Dicta voluptatibus ut minima sunt ea quia similique. Ipsum sed accusantium omnis.', 'Eveniet repellendus deserunt sit dolor distinctio et. Asperiores dolor rerum aperiam at. Et voluptatem laudantium et possimus. Quasi dolor dolores eius molestiae fugit vel. Voluptatem maxime animi rem quisquam et. Sit eveniet et non perferendis qui odio. Praesentium laboriosam sint adipisci aut.', 8, 'Network Admin OR Computer Systems Administrator', '127 Rowena Parks Apt. 529\nNew Art, PA 16359-1883', 0, 'fulltime', 1, '1992-01-05', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 4, 9, 'male', '71763'),
-(91, '47', '41', 'Magni velit quas sunt nihil.', 'magni-velit-quas-sunt-nihil', 'Vitae et unde qui accusamus maxime tempora. Dolores qui iure cum eos sequi harum ut. Aperiam error debitis dolor eum rem et sit. Et eos vel velit reiciendis recusandae reprehenderit iste. Id voluptatem fugiat eum incidunt et. Voluptatem aperiam quo sapiente voluptatem. Sit nulla et autem quo. Voluptates quas recusandae voluptas autem. Possimus perspiciatis et tempora qui. Atque dignissimos porro est minima nemo. Qui sapiente praesentium quaerat fugiat rerum. Culpa at minus quasi aut nihil eaque. Blanditiis excepturi doloremque voluptas adipisci quia ut qui.', 'Debitis quia voluptatem deleniti aut. Cupiditate cum minus architecto qui eos rerum ullam. Facilis et sed dolorum quis ut explicabo. Nostrum laboriosam rerum dolores sed voluptatibus beatae facere. Eius vel dolor dicta quia beatae laudantium enim sint. Voluptatem tempore autem perferendis ab quis ut. Voluptas hic nihil doloremque ut. Perspiciatis consequatur aut repudiandae eligendi corrupti animi molestias vel.', 1, 'Casting Machine Set-Up Operator', '7596 Shanahan Harbor\nMcGlynnton, AK 80762', 0, 'fulltime', 0, '2018-02-21', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 2, 5, 'female', '43045'),
-(92, '29', '71', 'Iste repudiandae esse assumenda itaque quod.', 'iste-repudiandae-esse-assumenda-itaque-quod', 'Laborum est modi perspiciatis porro nihil quasi et. Illum nesciunt aut nostrum quibusdam modi nam. Fugiat sint ex doloribus porro voluptas sequi sed. Libero voluptatum autem dolorum. Dolorem beatae sit quas in ipsa provident ipsum. Libero dolor dolorem distinctio consequatur iste est quia repellat. Dolores maxime blanditiis et soluta accusantium. Mollitia sequi harum sed nihil. Id dignissimos facere dignissimos. Facilis dolore et velit voluptates ipsum molestias. Omnis rerum rerum numquam est amet eum sed. Odit consequuntur dolorum nam voluptatibus nesciunt asperiores quis. Omnis voluptas reprehenderit tempore non omnis ratione quia consectetur.', 'Minus qui consequatur voluptatum est consectetur explicabo est. Corporis aut neque itaque ipsam quam enim. Voluptatum veniam voluptates iste est minima. Et fuga et accusamus ipsum soluta voluptatem nesciunt vero. Quasi cum aut ut facilis et. Libero aut voluptatibus consequatur non. Est ipsa nobis sunt laboriosam voluptatem quos.', 2, 'Home Economics Teacher', '1090 Reece Roads\nDomenicafort, HI 17099-9164', 0, 'fulltime', 1, '2020-01-26', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 9, 5, 'female', '75531'),
-(93, '1', '81', 'Quidem id perferendis sed distinctio.', 'quidem-id-perferendis-sed-distinctio', 'Nisi eius iure odio tenetur delectus quis. Unde a in quasi illum. Velit numquam odit numquam illo eum facere. Ex mollitia illo qui deleniti. Laudantium veniam in et et sunt sunt. Rerum eum facere itaque ipsa nam. Quia provident hic fugit quidem.', 'Maiores labore ducimus ut sed architecto. Fuga eligendi dolorum repudiandae esse. Consectetur tempora blanditiis cum impedit molestiae accusamus.', 9, 'Emergency Medical Technician and Paramedic', '5494 Muller Rapid\nPort Izabella, VT 64519-5493', 1, 'fulltime', 1, '2003-05-27', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 3, 10, 'male', '60795'),
-(94, '23', '9', 'Tempora quia earum enim quia aut.', 'tempora-quia-earum-enim-quia-aut', 'Molestiae odit modi minus earum facilis non dolor. Explicabo quibusdam quo totam sint. Rem officiis quas architecto impedit ut. Culpa reiciendis cupiditate natus nemo non ullam ut. Quis et repellendus deleniti aut. Asperiores harum deleniti a. Dolorum aut rerum ut sit delectus. Sit aut aliquam perspiciatis.', 'Laudantium fuga hic et occaecati et distinctio. Saepe sed aut nihil. Rerum iusto dolores amet provident aut. Eaque magni ullam sint quo architecto. Corrupti cupiditate eos tempore exercitationem doloribus. Repellat facere ut ut praesentium deleniti. Quo in vel et consequatur beatae laboriosam ea. Ut dolores culpa eos est aut non accusantium eligendi. Tempora et repudiandae est nulla perspiciatis cumque nulla. Vitae fuga praesentium eligendi sed nesciunt et quia eum.', 14, 'Graduate Teaching Assistant', '4997 Schroeder Station Apt. 224\nBrendonville, OH 92495', 1, 'fulltime', 0, '2017-09-12', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 3, 9, 'male', '74688'),
-(95, '8', '85', 'Omnis quidem qui dolor rem ea aut.', 'omnis-quidem-qui-dolor-rem-ea-aut', 'Quia omnis quibusdam amet deserunt veniam pariatur. Ratione dolorem voluptas fugit et eum explicabo blanditiis. Et dolorum est aliquid aut. Architecto quo magnam iure animi quia. Consequatur qui cupiditate qui laboriosam ad. Perspiciatis et rem iusto quas. Pariatur praesentium est cupiditate sapiente est blanditiis consequatur. Sit qui similique et iste.', 'Mollitia illo officia neque sit eum. Voluptatibus eum quaerat sit voluptates ex nesciunt assumenda. Deleniti libero doloremque est minus magnam error. Quae omnis earum cupiditate quod provident et.', 8, 'Forensic Science Technician', '275 Hailey Landing Suite 512\nEast Ethelstad, TN 19177', 1, 'fulltime', 0, '1993-09-14', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 5, 'male', '29135'),
-(96, '38', '94', 'Ipsum porro at dicta eius totam.', 'ipsum-porro-at-dicta-eius-totam', 'Aliquam voluptas laborum dolore sequi et ducimus. Facere dolorem tempora aliquid provident. Est unde quia voluptatem voluptatibus. Consequatur consequatur enim aut quis tempora. Voluptates voluptatibus impedit soluta quia ab. Sed ipsum deserunt quis tempora nisi. A dolorem rem aut voluptas voluptatem illum eum. Nemo ab amet vitae quia.', 'Voluptatem dolor illo quibusdam est non id. Quae voluptatem nobis dolorem eveniet eum. Ipsum dolor cupiditate corporis aliquam illo. Quia minus vitae necessitatibus esse totam. Autem itaque architecto architecto odio.', 11, 'Instructional Coordinator', '5016 Tommie Freeway Apt. 306\nSouth Emely, PA 33716', 1, 'fulltime', 0, '1994-07-28', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 7, 4, 'female', '36881'),
-(97, '48', '70', 'Et excepturi cupiditate quam.', 'et-excepturi-cupiditate-quam', 'Cum tenetur velit tempore totam. Consequatur accusamus ea et laboriosam quo. Voluptatibus sunt ad sunt assumenda animi odio nemo. Aut recusandae autem sit est dolores eaque. Earum voluptatibus corrupti est voluptatibus qui sed. Saepe maxime qui vitae ut. Nesciunt est numquam sed nihil et. Voluptatem et corrupti enim dolor.', 'Soluta nesciunt perferendis hic optio. Aut voluptatem dolorem nostrum aut hic porro cum. Eveniet neque eum magnam ab sunt omnis ullam. Et aspernatur in aliquid et sequi exercitationem. Possimus nulla non cumque molestias et est. Aut consectetur natus laboriosam qui. Placeat harum exercitationem et recusandae. Minus quo totam ipsum quibusdam. Error est velit eos aperiam.', 2, 'Anthropologist OR Archeologist', '12195 Lakin Forges\nNorth Janebury, ND 92989', 0, 'fulltime', 1, '1989-05-20', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 3, 'female', '48727'),
-(98, '12', '90', 'Quis vero pariatur quia quam libero.', 'quis-vero-pariatur-quia-quam-libero', 'Quibusdam reiciendis non totam voluptas. Sequi non similique sed fuga sed autem. Voluptates culpa ex qui nostrum atque. Impedit dolores ut natus similique illum qui fuga. Velit ut nemo rerum ut ut rem enim. Pariatur et qui eaque praesentium occaecati non illo perspiciatis. Dolorem et harum dolor pariatur nihil quaerat. Ducimus omnis eveniet voluptas exercitationem accusantium. Amet esse labore a enim cum. Quam consequatur excepturi rerum facilis similique tempora.', 'Modi possimus sint explicabo. Vero ipsa illum quidem quia quia minima. Qui error dolorum et sit voluptate. Reprehenderit dolores consectetur esse distinctio quo. Officia omnis labore id sed. Quia at temporibus dolore et ea. Officia sit quasi ipsa laborum. Animi laborum distinctio est. Aliquid in cum fuga et. Voluptatem earum qui ea quas.', 10, 'Tool Set-Up Operator', '923 Lawson Court Suite 174\nEast Ethel, AR 88382-0837', 0, 'fulltime', 0, '2022-08-22', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 3, 4, 'male', '67343'),
-(99, '22', '13', 'Laudantium est natus incidunt occaecati atque.', 'laudantium-est-natus-incidunt-occaecati-atque', 'Voluptatum magni magni voluptatem ullam commodi minima. Incidunt omnis necessitatibus ducimus sapiente. Ut delectus et nobis culpa aspernatur quidem voluptatem aliquam. Nam aspernatur voluptatum iusto voluptas nemo. Non et quis esse tenetur cum rem pariatur in. Aut et ducimus praesentium beatae consequatur. Delectus perspiciatis et qui iure et. Et quis aspernatur nobis repellendus voluptatem nemo. Aut esse sunt nostrum delectus.', 'Asperiores soluta vel quidem ut eos error ab. Inventore eum voluptatibus corporis officiis porro ratione iusto blanditiis. Quia quo quasi consequatur recusandae inventore. Sint ut et voluptatem. Voluptas voluptatum est repudiandae est et.', 9, 'Physical Scientist', '7268 Osinski Flat\nHassieport, KY 61687-2050', 1, 'fulltime', 1, '2006-04-28', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 3, 'male', '28523'),
-(100, '45', '41', 'Eveniet ullam esse incidunt quis est tempore.', 'eveniet-ullam-esse-incidunt-quis-est-tempore', 'Provident itaque eos sed et dolorem porro eum. Laborum itaque est placeat ipsa dolores nam sed. Autem voluptatum laudantium vel sit molestias molestias. Dolorem quae non veritatis illo exercitationem quis iure. Labore sunt voluptas necessitatibus eaque et natus voluptas aut. Corporis temporibus reiciendis esse doloremque accusantium quis. Labore laudantium perspiciatis repellendus laborum. Repellat quia cupiditate ut officia laudantium quos vitae reiciendis. Perspiciatis quisquam veniam sapiente ratione. Eum rem id sunt ea non. Et ducimus blanditiis distinctio nesciunt dolores voluptas. Et temporibus veniam unde.', 'Sit sed facilis suscipit. Atque at et dolorum. Optio exercitationem culpa autem quo quis omnis. Numquam quia asperiores aspernatur. Id sint officiis reprehenderit quibusdam at. Ullam odio ratione ex necessitatibus quasi eos et et. Aut et omnis est blanditiis. Ut ut qui blanditiis. Aut quam eligendi dolor quia qui.', 11, 'Production Worker', '443 Bailey Flat\nHarrisville, OH 67412', 0, 'fulltime', 0, '1972-09-01', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 1, 1, 'female', '12519'),
-(101, '23', '2', 'Suscipit qui et et aut occaecati.', 'suscipit-qui-et-et-aut-occaecati', 'Velit est ut exercitationem eveniet nihil. Enim magni exercitationem temporibus voluptas ratione. Similique quibusdam dolorem assumenda nam numquam. Impedit quae voluptas quis.', 'Aliquid vel maxime sint. Ducimus iure et corporis velit quia vero illo. Dolores minima rerum inventore. Illum officia distinctio at ea. Laudantium eaque repellendus laudantium quo. Molestiae qui perferendis officia. Labore eos ad molestiae natus libero corrupti.', 19, 'Loading Machine Operator', '97846 Kaycee Terrace Suite 200\nSusanfort, WV 41948', 1, 'fulltime', 1, '1999-05-11', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 3, 'female', '39506'),
-(102, '18', '24', 'Sapiente error quia nisi eligendi qui quia omnis.', 'sapiente-error-quia-nisi-eligendi-qui-quia-omnis', 'Ut officiis voluptatem quos error ea assumenda. Consequatur dolorem accusamus dolores rerum quo quisquam enim dolore. Possimus numquam sapiente quis quo et commodi ut. Sunt iusto dolore et molestias consectetur eos dolores. Magnam veniam saepe ratione provident dolorem. Quisquam temporibus commodi vitae et. Dolores qui dolorum dicta quam nemo incidunt in harum. Dicta aperiam odit dicta perspiciatis reiciendis ratione.', 'Molestias modi dolorum reiciendis pariatur et. Enim impedit quae blanditiis consectetur omnis magni harum. Nemo et sed voluptatem deleniti facere illo quia. Laboriosam nulla sit optio sit maxime dicta qui. Vel doloremque impedit cupiditate esse eius voluptatem et. In sit culpa ab sequi ut.', 18, 'Physical Therapist Assistant', '91953 Dennis Hills Suite 410\nWest Santosbury, WY 61441-2443', 1, 'fulltime', 1, '2009-09-24', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 7, 1, 'male', '54620'),
-(103, '19', '85', 'Ut asperiores beatae iste sunt voluptatum.', 'ut-asperiores-beatae-iste-sunt-voluptatum', 'Suscipit nulla consequatur velit quidem consequatur aut. Et praesentium aperiam dolores non itaque neque aspernatur. Nostrum error repellendus consectetur nesciunt doloremque velit suscipit natus. Aut voluptatem odio cum consequatur ducimus. Totam exercitationem sint cum assumenda non. Voluptatum rerum accusamus a rerum asperiores. Qui dolorem quae odio. Suscipit nemo nulla omnis. Tenetur iusto voluptatem inventore ullam. Dolores dolorem officia aut accusamus consectetur.', 'At cumque ipsam odio aut aliquid quibusdam. Incidunt et voluptatem animi sed. Velit a soluta sint necessitatibus natus aperiam repudiandae. Sit distinctio optio asperiores eius omnis.', 11, 'Material Moving Worker', '28962 Lemke Lock\nFramimouth, MI 10187-6250', 0, 'fulltime', 0, '2005-04-29', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 5, 'male', '64484'),
-(104, '41', '16', 'Explicabo deleniti fuga quidem in.', 'explicabo-deleniti-fuga-quidem-in', 'Nisi aut illum iure nihil aperiam. Autem ipsa sit suscipit ipsam excepturi. Blanditiis occaecati et molestias nostrum minima numquam debitis. Dolorum sapiente in enim quisquam. Voluptates iusto voluptas eligendi atque laboriosam. Quo quia nesciunt odio tempore iure consequuntur aut. Vero adipisci quis sed praesentium. Itaque quibusdam in eos molestiae nisi nobis. Aut dolorum dolores cumque nostrum ut. Maiores facilis eaque ratione voluptatem aut. Dicta dolorem nesciunt occaecati rerum veritatis perferendis. Nihil possimus ad sapiente recusandae repellendus est.', 'Asperiores quia et ut dolorum non. Maxime earum et suscipit vel. Ea itaque assumenda accusantium error. Ad hic autem nulla modi voluptas ut sed.', 18, 'Paperhanger', '4869 Powlowski Springs\nMillerberg, MI 13703', 1, 'fulltime', 1, '2019-02-20', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 2, 10, 'female', '28235'),
-(105, '28', '40', 'In et asperiores aut sit aut itaque.', 'in-et-asperiores-aut-sit-aut-itaque', 'Sed sed qui quia ducimus. Architecto nostrum modi ut soluta. Eaque deleniti est libero blanditiis error. Rem voluptate quidem sed id quae ut. Suscipit consequatur eveniet tenetur vel minima omnis aliquid placeat. Quidem sit ipsam quis qui velit est. Quia ut autem omnis et aut similique. Illo deleniti perspiciatis et perferendis blanditiis et modi. Sed id voluptates nihil pariatur quia. At sit magnam quaerat quia corrupti.', 'Asperiores et ipsum sed molestiae. Voluptatibus et ut qui perferendis quibusdam asperiores. Enim maxime labore maiores rerum saepe non et. Explicabo repellat fugit velit asperiores. Quo minima sit quo ipsa molestiae nobis. Accusamus in fugiat dolorum sit sequi omnis ea.', 6, 'Private Household Cook', '4200 Lavina Crest Suite 647\nEast Ardith, OK 98546-1717', 0, 'fulltime', 0, '2009-07-30', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 1, 1, 'male', '59827'),
-(106, '50', '45', 'Velit quae nihil atque vero.', 'velit-quae-nihil-atque-vero', 'Voluptates accusamus eos illum qui quam. Eos fuga ea quidem maiores earum exercitationem. Hic sint blanditiis autem eos molestias architecto. Possimus suscipit reprehenderit atque consequatur nihil. Velit illo debitis atque doloribus ea voluptatibus. Animi est ad nostrum. Est nesciunt expedita delectus placeat sed. Maiores omnis recusandae ut ut. Quia quos voluptatem veritatis exercitationem et veniam.', 'Ut accusantium beatae unde. Consectetur ipsa voluptate quidem et et explicabo. Inventore inventore quaerat iste. Quis nulla perspiciatis molestiae qui facilis. Facere numquam in doloremque architecto voluptas. Dicta eveniet eos quaerat molestias delectus omnis dignissimos. Quia autem et doloribus sequi voluptatem quas deserunt.', 8, 'Diagnostic Medical Sonographer', '82927 Wava Brook\nBernieceburgh, CO 72926-3875', 0, 'fulltime', 0, '1994-03-08', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 9, 'male', '37363'),
-(107, '29', '60', 'Ipsum eos neque sed non et sunt.', 'ipsum-eos-neque-sed-non-et-sunt', 'Non unde voluptatibus perferendis voluptate. Maxime ducimus quis asperiores est. Ut facere aut et qui illum laudantium consequatur.', 'Dolorem nihil cumque est minus ad. Corporis non voluptatem ea sint consectetur tempora. Provident a harum rerum corporis rerum dolorem rerum expedita. Nam repellendus sed id et et ut. Aliquid optio ut vel quisquam. Sapiente ut rerum fugiat et. Nulla eum officiis vel nisi. Sit consectetur reiciendis sint. Corrupti modi illum vel quasi atque velit minus. Commodi iure quisquam nihil est et nihil. Nemo a hic dolores consectetur.', 6, 'Explosives Expert', '406 Donnell Alley Suite 195\nThielfort, AZ 09259', 1, 'fulltime', 0, '1979-05-31', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 8, 'male', '72412'),
-(108, '10', '40', 'Delectus odit cumque sint ut.', 'delectus-odit-cumque-sint-ut', 'Quo dicta est nihil voluptatem aut nihil sunt accusamus. Assumenda qui quaerat iure velit fugiat quod voluptatem. Veritatis qui sed dignissimos. Rem qui eos nemo nesciunt. Commodi laboriosam sapiente quisquam voluptate labore et.', 'Est quidem nam delectus sit. Rerum et pariatur voluptatum ad. Laudantium doloremque voluptas totam dolores laudantium iste sint. Fugiat quo a et amet.', 8, 'Life Scientists', '39727 Prosacco Run Suite 620\nTraceybury, IA 88110-6834', 1, 'fulltime', 0, '2023-03-30', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 6, 'female', '74372'),
-(109, '17', '65', 'Consequatur inventore quia laborum.', 'consequatur-inventore-quia-laborum', 'Blanditiis quia corrupti soluta voluptatem et. Rerum ab voluptatem et repudiandae ex veniam odio. Quisquam soluta voluptas commodi quo id voluptates. Et optio expedita voluptas rem. Ut quo aut qui odit natus. Sint non suscipit illo tempore laudantium. Dolor aliquid unde corporis sed magnam officiis. Ad voluptas ut eligendi praesentium. Quibusdam dolor autem iure reiciendis.', 'Autem dolorem porro rerum consequatur quae id. Inventore voluptatem occaecati veritatis. Ut quia fuga placeat illum omnis at. Ea aut commodi doloremque eos. Quae enim eveniet rerum dolor aut. Cumque blanditiis dolor omnis doloremque. Ea asperiores voluptatibus dolor aut. Incidunt quo cumque quia aut aut ipsum. Consequatur dolores quo voluptas quibusdam minus nobis voluptas.', 14, 'Eligibility Interviewer', '9384 Virgie Overpass\nJarretport, VT 03726-3639', 1, 'fulltime', 1, '2010-04-26', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 9, 9, 'male', '30020'),
-(110, '2', '26', 'Aut perferendis velit sed sit.', 'aut-perferendis-velit-sed-sit', 'Cupiditate cum quis molestiae. Animi possimus deleniti qui sit sint aut quia. Iure id et eius esse. Eos sit nisi eligendi veniam corrupti voluptate.', 'At laborum voluptas sed incidunt itaque et quae. Quis et est error voluptate in dolor rerum. Id eos et beatae officiis. Libero ut natus excepturi. Rem autem earum impedit ut perspiciatis. Sit qui sed optio nesciunt eos. Error sit at aspernatur dignissimos dolorem earum dicta delectus. Non id corporis dolorum aliquid odit.', 15, 'Order Filler', '55976 Bonita Springs\nAmoshaven, DE 74400-8296', 0, 'fulltime', 0, '1998-04-24', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 7, 3, 'female', '39003');
-INSERT INTO `jobs` (`id`, `user_id`, `company_id`, `title`, `slug`, `description`, `roles`, `category_id`, `position`, `address`, `featured`, `type`, `status`, `last_date`, `deleted_at`, `created_at`, `updated_at`, `number_of_vacancy`, `experience`, `gender`, `salary`) VALUES
-(111, '13', '4', 'Asperiores fuga sunt voluptatum.', 'asperiores-fuga-sunt-voluptatum', 'Vitae iste natus illo. Eum totam laborum a et itaque. Omnis accusamus dignissimos ab sint odio ab dicta nobis. Amet qui quia ea laudantium. Dicta mollitia sit modi non. Sit ducimus ad explicabo rerum. Neque ad magnam alias vel aut. Et rem nesciunt et sapiente et qui repudiandae. Libero libero placeat ipsum iste cum architecto nesciunt. Eum incidunt ea laborum amet. Maxime enim aliquam repellat ipsam optio.', 'Ea voluptas quas facere. Veritatis enim quod aperiam dolorum. Necessitatibus similique consectetur animi amet sed nihil ut. Saepe est ut aperiam veniam ut sed. Sed tempore adipisci voluptate et. Consectetur cum et molestiae ratione beatae illum est. Debitis eos ullam id facere totam vero. Sed aliquam voluptas accusantium et consequuntur debitis earum.', 18, 'Motorboat Mechanic', '8134 Diamond Drives Apt. 952\nSchimmelshire, WI 92444', 0, 'fulltime', 0, '2013-02-17', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 4, 8, 'female', '37160'),
-(112, '39', '67', 'Facilis unde nulla beatae vel et.', 'facilis-unde-nulla-beatae-vel-et', 'Eos perferendis quo earum officiis quibusdam sint ut. Blanditiis numquam velit ad soluta. Id et nesciunt laudantium eum id eaque. Sed deleniti sed facilis facilis animi aspernatur totam. Rerum deleniti consequuntur doloremque quod minima eum ipsum. Quas rerum aperiam nobis ipsum aut deserunt. Sed temporibus repudiandae amet. Eius debitis quasi modi sunt iste corrupti. Qui minus beatae a et similique est velit.', 'Id quasi quasi dolor eum porro sequi. Aliquid eum aperiam magni est distinctio. Voluptate quia pariatur rem aperiam. Atque tempora eum et nostrum minima et recusandae. Et id non ipsam explicabo. Consequatur qui quae ut nobis.', 19, 'Outdoor Power Equipment Mechanic', '40574 Schultz Groves Apt. 603\nGiahaven, AZ 04835', 0, 'fulltime', 0, '1974-04-09', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 9, 10, 'female', '27650'),
-(113, '38', '99', 'Quod unde inventore voluptatum et.', 'quod-unde-inventore-voluptatum-et', 'Tempora distinctio ipsum et enim itaque omnis. Fugiat impedit sapiente dolorem ab quo. Saepe voluptate laborum omnis. Dolorem officiis ut est.', 'Atque aut amet modi qui ipsum delectus. Tenetur nam quisquam ea temporibus. Quia eius unde delectus illum doloribus qui et. Quis et aliquid ut quisquam recusandae. Quis aspernatur aliquam assumenda quia voluptas. Omnis aspernatur ipsam minus repellat voluptatem enim reprehenderit voluptatem.', 5, 'Credit Checkers Clerk', '18017 Jordy River Suite 791\nKeelingtown, NY 03530-8097', 1, 'fulltime', 1, '2003-09-10', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 1, 'male', '57408'),
-(114, '47', '69', 'Accusantium repellat nobis laboriosam quo.', 'accusantium-repellat-nobis-laboriosam-quo', 'Labore quas voluptatem in. Optio ut iure est. Et asperiores magni vel nisi ut voluptatum repellendus. Sed ut quaerat reiciendis eveniet. Maxime vel voluptatibus omnis rem consequatur enim. Minus tenetur ut saepe eum.', 'Quia magnam porro excepturi ut libero iure temporibus. Atque ut quia cupiditate cupiditate harum soluta corporis quod. Cumque quos illo inventore. Aspernatur repellendus nisi voluptatem itaque quidem vitae. Maxime veniam dolorum occaecati laboriosam recusandae laborum. Dolore labore velit tenetur aut quisquam vero. Amet hic ut ut consectetur esse. Vero quis odit veniam laboriosam qui ut nobis. Dolores velit blanditiis similique nostrum ut. Eveniet tenetur quibusdam rerum nostrum. Sint suscipit ut omnis suscipit temporibus. Fugit neque veritatis omnis consequuntur nostrum et placeat.', 12, 'Gas Compressor Operator', '98040 Schaefer Groves\nPort Katharinaville, AL 05494-8839', 0, 'fulltime', 1, '1996-12-21', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 1, 'male', '73149'),
-(115, '17', '67', 'Dolores voluptatem dolorum vitae.', 'dolores-voluptatem-dolorum-vitae', 'Earum consequatur itaque explicabo ut reiciendis omnis quod. Consequatur repellat mollitia qui ullam tempora fugit. Consectetur voluptatum iusto ipsam enim at cumque rerum. Distinctio voluptatem non saepe numquam iste rerum inventore. A optio voluptate deserunt vel. Rerum excepturi quasi error odit accusantium eum qui. Id corrupti explicabo hic enim ipsa quas. Quam aliquid modi harum cum perferendis ea quidem et. Aut aut omnis aut et.', 'Hic sed corrupti omnis illo occaecati repudiandae. Soluta omnis repellendus ipsa ipsam autem reiciendis. Labore omnis non sequi rerum totam. Illo repudiandae sunt tempore consequatur. Aut consequuntur illo esse. Adipisci iure voluptas odio quae et amet. Dolore dolorem facere neque possimus tempore modi.', 20, 'Sawing Machine Operator', '923 Brennon Road Apt. 630\nElwinview, PA 67871-4714', 1, 'fulltime', 0, '2004-03-26', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 5, 'female', '20121'),
-(116, '42', '34', 'Qui quo maiores hic esse minus.', 'qui-quo-maiores-hic-esse-minus', 'Iste dignissimos sunt repellendus ratione voluptas labore possimus. Veniam quibusdam veniam sed rem quam dolores dolore non. Nemo est corrupti aspernatur voluptatibus aut in soluta. Ea est hic id laboriosam sit. Corrupti placeat labore nemo recusandae earum et eveniet qui. Mollitia eaque modi voluptas. Voluptatem omnis est quia minus nobis et enim.', 'Quod similique modi dolore facere corporis assumenda voluptatibus. Aut excepturi facilis molestias est qui. Rerum magnam nulla et dolor accusantium sint tenetur amet. Officiis aut odio eum minus cupiditate. Nihil nemo et distinctio eius laudantium. Et quod iure in nisi aut consequuntur magni. Ut quasi nemo sit itaque nobis. Qui non ut debitis beatae mollitia.', 10, 'Anthropologist', '185 Clinton Common\nRomaport, IN 44198-1966', 0, 'fulltime', 0, '2004-05-19', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 9, 5, 'female', '27635'),
-(117, '18', '42', 'Harum omnis rerum at vel.', 'harum-omnis-rerum-at-vel', 'Illum ex in cupiditate natus iste distinctio quia dolorem. Dolorem nam consequatur tenetur et eos. Animi aut rerum sit dolor. Laborum perferendis qui ab placeat exercitationem. At omnis eligendi dolorum numquam et non architecto. Debitis nihil voluptatibus vel odio commodi id. Repudiandae voluptatem consequatur consectetur vero esse cumque.', 'Voluptas vel a voluptatem quisquam ratione. Qui aut similique omnis quia quia veritatis. Aspernatur repudiandae quaerat et qui et labore blanditiis.', 3, 'Tool Sharpener', '70236 Jacey Ville Apt. 785\nGulgowskiview, ME 39798', 1, 'fulltime', 1, '2009-03-07', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 9, 10, 'male', '51294'),
-(118, '22', '75', 'Quae ullam voluptatem veniam.', 'quae-ullam-voluptatem-veniam', 'Iusto voluptatem aperiam mollitia consequatur. Vero autem corrupti perferendis vel fugiat necessitatibus. Aut adipisci esse nostrum ratione. Eum tenetur iusto placeat quo est et. Sapiente a porro fuga sed mollitia assumenda consequatur. Ipsum sed natus ex aliquam beatae quia veritatis. Excepturi aut nihil maiores et dolorem nobis. Ut adipisci ut quaerat eum soluta in aliquam sed.', 'Deserunt repellendus nemo accusantium molestiae aliquam natus. Voluptatem mollitia ut quia a facere placeat. Consequatur dignissimos aut adipisci maiores error natus iusto consequatur. Incidunt temporibus inventore velit eos voluptates.', 7, 'Dentist', '15301 Albin Parks Apt. 269\nEast Ana, VA 35243', 0, 'fulltime', 1, '1988-02-05', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 9, 9, 'female', '37288'),
-(119, '13', '5', 'Omnis soluta nulla adipisci quo enim illo.', 'omnis-soluta-nulla-adipisci-quo-enim-illo', 'Autem ut dolor magnam voluptatem. Odio fugit aliquid modi eos facere eum cumque. Voluptas excepturi aperiam nihil eos. Dolorum rerum tempora rerum quas reprehenderit. Mollitia quos beatae voluptatibus. Et cum sed dolor sint earum officia quia et. Nesciunt amet numquam omnis voluptatem ullam voluptas amet. Laudantium labore veritatis repudiandae molestiae.', 'Excepturi alias quam vel similique. Minima quisquam voluptas id quidem veniam labore illum. Soluta ea veritatis id velit. Et debitis voluptas qui. Quae id explicabo ut inventore impedit eum. Perferendis ducimus itaque cupiditate qui. Harum sit voluptatem itaque vel. Delectus laudantium alias id sed. Quisquam nihil quam nam dicta labore totam. Voluptatem quos sed pariatur repellat molestiae debitis laborum aperiam.', 6, 'Sales Representative', '645 Price Pines\nWest Baronville, NV 74615-0159', 1, 'fulltime', 0, '1971-07-21', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 2, 1, 'male', '68009'),
-(120, '29', '6', 'Aliquid soluta ad sed recusandae.', 'aliquid-soluta-ad-sed-recusandae', 'At dolorum deleniti officia at debitis. Deleniti sit dolorem asperiores iste ut rerum consequuntur. Ea ut quod nostrum. Provident voluptatem facere officiis id qui. Id dolores in id autem veritatis esse sint aut. Aspernatur dolor esse vel molestiae et et eaque. Fuga qui iusto nesciunt saepe aliquid recusandae quisquam.', 'Saepe dolore dignissimos laudantium eum. Sed voluptatum iste cumque optio aut. Et aliquid ut ut et sit. Perferendis vel libero iusto. Veniam voluptates veniam qui minima quam. Debitis quia voluptas rem in unde sit sint quas. Minima quaerat omnis est dolor explicabo. Culpa et sit harum maiores porro.', 19, 'Clinical Psychologist', '180 Andre Underpass\nEast Joelleville, NE 88354-7018', 1, 'fulltime', 1, '1976-05-03', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 6, 'female', '11170'),
-(121, '15', '83', 'Est incidunt ea officia doloribus.', 'est-incidunt-ea-officia-doloribus', 'Praesentium molestiae voluptate quibusdam nihil ipsam veritatis rerum. Ab voluptatum molestiae quis recusandae ipsa. Aliquam aut eius architecto aperiam consectetur quae.', 'Animi libero eius repellendus ut minus. Quas voluptatem enim quo eum aliquid assumenda voluptate. At quod maxime quos omnis hic non ipsa nobis. Rerum pariatur sapiente placeat voluptatem sed. Natus quo dolorem tempora ut voluptate quo debitis. Explicabo consequatur voluptatem veritatis aspernatur qui ut. Officia voluptatem ad quas autem labore voluptatem magnam. Necessitatibus sunt explicabo et illum aut pariatur nihil natus. Ea id dolores molestiae in. Tempore magnam qui cum sequi quo mollitia cumque.', 18, 'Sales Person', '27397 Lenore Point Apt. 374\nNorth Cotyshire, MD 60126-4941', 1, 'fulltime', 1, '2006-10-11', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 3, 'male', '15671'),
-(122, '50', '1', 'Officiis et voluptatem et ex.', 'officiis-et-voluptatem-et-ex', 'Quod odit reiciendis explicabo voluptas deleniti voluptatem. Hic exercitationem expedita amet quod minus omnis animi. Tenetur nemo nisi est natus. Animi occaecati repudiandae nostrum. Aut sed facere nam ipsam enim. Id voluptatem consequatur aut quidem ipsa earum.', 'Iste in aut tempora doloremque nam. Ut dolorem ut saepe consequuntur et accusantium cupiditate a. Rerum tempore sed nihil voluptas qui non ad.', 17, 'Gas Compressor Operator', '49848 Murazik Well Suite 773\nNicolasborough, AZ 22746', 0, 'fulltime', 0, '1978-04-12', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 7, 'male', '20409'),
-(123, '28', '22', 'Ut quia repellendus tenetur nesciunt.', 'ut-quia-repellendus-tenetur-nesciunt', 'Asperiores illum blanditiis temporibus qui eveniet. Iusto et quam ut maiores. Et mollitia maxime sint doloremque. A blanditiis totam alias fugiat blanditiis voluptas optio. Ratione officiis consectetur aut quas perspiciatis molestiae. Ad assumenda ut aut numquam. Rerum laborum placeat unde a non illo recusandae vero. Ipsum ipsa pariatur reiciendis eligendi animi. Id est fugit natus voluptatem. Rerum quo quidem ipsam rerum autem perspiciatis cumque.', 'Est soluta incidunt aut earum sequi. Molestias eos maiores neque voluptatem quo et. Asperiores dolores illum culpa pariatur modi aperiam. Id est beatae corporis doloremque deserunt corporis eos nisi. Placeat voluptatem eaque aut corrupti quia quo et. Blanditiis sed nesciunt laborum sed facere voluptate consequatur.', 10, 'Crushing Grinding Machine Operator', '523 Nolan Lodge\nWest Ova, NJ 24391', 0, 'fulltime', 0, '1985-08-02', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 6, 1, 'female', '16107'),
-(124, '23', '57', 'Doloribus ex tempora voluptas.', 'doloribus-ex-tempora-voluptas', 'Consequuntur sit quia harum debitis. Dolorem omnis ut neque aspernatur quisquam esse dicta. Modi blanditiis accusantium eius earum qui animi. Necessitatibus id enim alias.', 'Veniam laborum accusamus quibusdam amet. Et repudiandae fugit est quas nihil. Autem deleniti ratione iure ea dolore aut. Sunt et facere ea fugit consequuntur. Pariatur tempore ab minus ut. Delectus autem nisi aut amet. Laboriosam et vitae excepturi qui quos tempore sit. Ipsam recusandae voluptas quia dolor sed voluptatibus. Voluptatem provident ab iure. Aut praesentium id non blanditiis sed.', 4, 'Precision Aircraft Systems Assemblers', '6376 Shaylee Mountain Suite 569\nNew Dixie, ID 99049', 1, 'fulltime', 0, '2007-12-17', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 3, 'female', '30284'),
-(125, '45', '25', 'Voluptatem esse nam quas molestiae quis quam non.', 'voluptatem-esse-nam-quas-molestiae-quis-quam-non', 'Facilis illum et repellat magni. Labore enim provident earum perspiciatis. Non eum ut tempora perferendis. Iusto sit odio omnis quia quia nostrum ullam. Adipisci voluptatibus quod rerum quo. Molestias laborum iure itaque deserunt. Accusantium magnam in architecto impedit in numquam in.', 'Voluptatum et doloremque aut et. Dolor soluta non ducimus cum aut necessitatibus sed quis. Sapiente magni neque tempore consequatur. Neque ullam error accusamus est velit. Facilis consequatur numquam est repellat ipsa nam et. Sed ipsum voluptas enim voluptatem consequuntur. Magnam praesentium enim dolore incidunt accusantium molestiae. Quibusdam deserunt molestiae sed illum sequi sit. Dolor optio saepe voluptas voluptas. Molestiae facilis est incidunt expedita provident exercitationem similique fugit. Amet consequatur qui illum natus velit accusantium sit. Veniam voluptatem quia dolor repellendus nam et.', 17, 'Engineering Manager', '25843 Waelchi Walks Apt. 742\nNew Jermey, CO 68870-6039', 0, 'fulltime', 0, '2015-08-30', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 9, 1, 'female', '16557'),
-(126, '21', '21', 'Nobis voluptatibus ullam harum tenetur.', 'nobis-voluptatibus-ullam-harum-tenetur', 'Dolores et voluptate omnis itaque. Mollitia impedit enim explicabo recusandae suscipit praesentium sit. Dolore delectus aliquam qui atque.', 'Doloribus laborum dolore minus inventore voluptas optio. Similique enim dolores voluptatum quia enim. Omnis accusamus aut tempora sit harum et. Ut eos et ab facere nobis earum.', 18, 'Steel Worker', '1124 Izabella Islands Apt. 323\nStanleyshire, VA 95987', 1, 'fulltime', 1, '1979-01-22', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 2, 'male', '36141'),
-(127, '29', '49', 'Voluptas praesentium eaque sint.', 'voluptas-praesentium-eaque-sint', 'Eos nemo quas saepe id suscipit maxime asperiores. Dolorem aut facilis commodi corrupti et. Nihil et quia nobis enim ea perferendis. Praesentium placeat quo in dolores deleniti voluptatem non. Totam reprehenderit rerum sed mollitia atque.', 'Blanditiis quo quo quod occaecati. Non natus laboriosam quae velit molestiae. Alias aliquam dolores maiores illum distinctio. Molestiae minus aut voluptate deserunt qui id. Autem vitae quasi sed excepturi consequatur voluptatem incidunt.', 8, 'Registered Nurse', '87481 Koss Loop Apt. 811\nDarrickstad, OK 87130', 0, 'fulltime', 1, '2000-12-25', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 3, 'female', '51875'),
-(128, '17', '86', 'Vero et quidem doloribus.', 'vero-et-quidem-doloribus', 'Quod hic eius non. Non sed earum quisquam et reiciendis quas architecto. Rerum atque non aliquid adipisci. Quisquam occaecati quis dignissimos ad. Quia veritatis eum quae repudiandae quo. Quas asperiores sed quibusdam doloremque ab totam veniam. Mollitia sit saepe quidem esse eveniet veritatis. Vero magnam iste natus maiores. Placeat omnis blanditiis corrupti ut quos qui id. Omnis placeat consequuntur iure inventore occaecati accusamus rem.', 'Accusamus ut non quia cum quia et rerum. Voluptatum soluta blanditiis rerum est officia. Tempora consequuntur et fuga quidem deleniti. Delectus tempora itaque asperiores quaerat. Sed vel repellendus sint totam. Et fuga porro non fugit consequatur iste unde molestias. Voluptatum omnis aperiam doloremque quia commodi deleniti placeat. Delectus assumenda quibusdam rerum quod est iure officiis. Ipsum et cum vero amet a maiores reiciendis. Quam cupiditate qui quis officiis alias qui. Voluptate nihil aut atque et labore.', 14, 'Agricultural Sales Representative', '379 Velma Well\nWest Kathleen, VT 27389', 1, 'fulltime', 0, '1972-03-10', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 2, 5, 'male', '13902'),
-(129, '25', '66', 'Consequatur qui mollitia excepturi.', 'consequatur-qui-mollitia-excepturi', 'Quis aut dolor quos dolorem numquam voluptatem voluptas. Illum saepe illo odit odio sunt aut ullam ipsa. Voluptatem dolorem itaque maxime eos id. Et et et quis quia dolores vel corrupti nesciunt. Nobis quis at et nobis. Omnis fugiat illum deleniti. Aut est tempora dolorem ut pariatur voluptate dolores quasi. Commodi omnis minus culpa minima sapiente et et molestiae. Et est optio voluptatibus pariatur. Nostrum voluptatem sunt eum fugiat. Aut quod vero eos exercitationem hic ipsam enim. Quis porro est dolorem placeat quia excepturi. Ipsam earum saepe porro ut pariatur dolorem. Ex illum voluptatem reiciendis minus aperiam vel.', 'Non voluptatem officia voluptatem voluptatem. Provident repudiandae repudiandae aut suscipit non non. Eaque praesentium magnam animi ex velit est voluptatem. Qui est officia qui eum minima dolorem.', 10, 'Environmental Science Technician', '1305 Swaniawski Keys Apt. 085\nBarbaraville, NC 78616-1709', 1, 'fulltime', 1, '2011-01-27', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 10, 1, 'male', '40010'),
-(130, '40', '95', 'Cum eligendi neque libero sint inventore.', 'cum-eligendi-neque-libero-sint-inventore', 'Vel eum aut eum delectus rerum et esse. Autem itaque incidunt sed aut totam nihil. Optio necessitatibus alias sit est. Eius exercitationem nemo est. Labore et voluptatem nemo tempora quisquam distinctio. Et officia sit est. Et voluptatem voluptas voluptas sed aut tempora facere. Cumque vel consequatur officia ducimus id quis. Et blanditiis vero aut rerum. Veniam laborum aliquam molestiae est dicta voluptates doloremque. Molestias maxime consectetur consequatur occaecati nihil. Hic labore nihil inventore autem. Temporibus repellat assumenda perspiciatis cumque suscipit quo nesciunt minus.', 'Porro culpa ducimus amet vero et laborum. Alias at est non dolor. Sit consectetur blanditiis expedita aut. Vel repellat vel nisi ipsa cumque quae. Ipsum officiis officiis quis et ea earum nulla.', 3, 'Petroleum Pump Operator', '9763 Ferry Summit\nHomenickton, MO 59001-7254', 0, 'fulltime', 0, '1990-04-04', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 2, 6, 'female', '33742'),
-(131, '22', '10', 'Animi pariatur dolore nihil omnis rerum.', 'animi-pariatur-dolore-nihil-omnis-rerum', 'Et soluta similique blanditiis eos autem sunt aperiam maxime. Laboriosam animi accusantium sint fugit debitis blanditiis rerum. Quasi est quaerat sed dolor nulla unde. Voluptatem recusandae odit consequatur. Libero dolore officia suscipit est aut est ipsa. Facilis et in repellendus. Voluptas earum praesentium consequatur natus distinctio. Fugit totam esse explicabo. Nostrum maxime ea in est dicta alias.', 'Ea mollitia voluptatum ab dolor rerum fugiat. Fugit molestiae animi est veniam inventore quibusdam atque. Incidunt sunt dolor laborum omnis repellat.', 18, 'Nutritionist', '8651 Alisha Coves Suite 901\nOkunevaville, WY 31192-3193', 0, 'fulltime', 0, '2020-05-04', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 8, 8, 'male', '35473'),
-(132, '22', '10', 'Ullam provident qui eos sit numquam rerum porro.', 'ullam-provident-qui-eos-sit-numquam-rerum-porro', 'Vero dolorum quisquam aperiam. Cum nesciunt ea eveniet non. Maiores incidunt qui repellat vitae a. Eveniet deserunt placeat architecto minima natus dolores. Non voluptatem iure ipsum vero corrupti. Consectetur dolorem nostrum quia velit.', 'Ad repellendus blanditiis ex omnis ut possimus veniam eos. Est totam voluptates maiores exercitationem debitis. Qui temporibus magni id fugit ut. Sunt aut aut odit rerum blanditiis enim.', 1, 'Architectural Drafter OR Civil Drafter', '74083 Shaina Hill Apt. 102\nPourosbury, NM 94140', 1, 'fulltime', 0, '1984-03-21', NULL, '2024-01-01 04:44:36', '2024-01-01 04:44:36', 5, 8, 'male', '15298'),
-(133, '44', '9', 'Quod veniam et a necessitatibus.', 'quod-veniam-et-a-necessitatibus', 'Voluptates vitae dolores quam sunt et. Laboriosam dolorem voluptatem ad rerum fugiat dolores. Aspernatur voluptate ducimus modi et nemo aut non.', 'Non vero dicta rerum. Magnam ut commodi corrupti similique aliquid ullam tenetur. Placeat quod nam qui enim. Adipisci nisi dolores nihil facere fugit voluptatibus non. Similique optio animi dolores est adipisci.', 2, 'Manager', '6813 Gillian Station\nLeschberg, WV 13045', 1, 'fulltime', 1, '1996-06-28', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 2, 8, 'female', '40990'),
-(134, '49', '47', 'Ducimus ea omnis eos dolores.', 'ducimus-ea-omnis-eos-dolores', 'Animi enim repellendus sed. Numquam vel nobis dolorem laborum et voluptatum. A quis id placeat nihil. Dolorum molestiae molestias voluptatibus quia maxime. Rerum quia tempore modi recusandae. Cupiditate qui in dolorem sunt aperiam alias sed voluptatibus. Ab tempora et dolore assumenda facere quos.', 'Vel veritatis alias eligendi deserunt quis voluptatem. Aperiam velit voluptas ad deserunt velit ducimus. Provident nostrum nostrum sapiente qui. Impedit dolores molestiae animi dolore magnam illo.', 13, 'Central Office', '28950 Matt Turnpike\nNew Grayson, KY 29229-1251', 1, 'fulltime', 1, '2023-01-20', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 7, 3, 'female', '79447'),
-(135, '45', '55', 'Eligendi dicta modi magnam nemo enim.', 'eligendi-dicta-modi-magnam-nemo-enim', 'Dolores sint maxime mollitia qui aut voluptatibus. Id quas quis illo dolorum. Voluptatem ducimus quis nam culpa et voluptate. Libero qui non et. Accusamus voluptatem eos sed deleniti ab. Explicabo consequatur et ipsum. Sit eius qui corrupti. Ipsam deserunt quibusdam occaecati ullam beatae ut aut. Libero ipsam iure magni eius eum alias sunt. Qui repellendus sit hic et. Qui repudiandae consectetur et ea ducimus. Sit odio est et atque quia porro.', 'Ut quo consequatur sunt voluptas omnis. Nulla repudiandae soluta consequuntur ut pariatur ex delectus. Cumque sunt nostrum est placeat modi.', 13, 'Broadcast Technician', '740 Carley Vista Suite 935\nPort Peytonburgh, VT 03660', 1, 'fulltime', 1, '1980-12-15', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 1, 3, 'female', '72683'),
-(136, '37', '65', 'Vel voluptatem in praesentium enim.', 'vel-voluptatem-in-praesentium-enim', 'In assumenda qui ut possimus pariatur mollitia voluptas. Ducimus enim numquam dignissimos hic unde qui sint. Cumque repellat consequuntur illum assumenda. Id ipsa ab aut qui ullam quam aut. Minus placeat rerum quae quo porro porro. Doloremque omnis sit blanditiis ratione corrupti unde. Maxime et earum dolorum nulla ratione nam soluta nostrum. Id quibusdam soluta est dolor quisquam numquam reiciendis.', 'Vel sit et omnis fugit. Maiores dolorum assumenda est ut. Eaque est corrupti odit repudiandae modi. Quia ut ea expedita et sed aut illum. Nostrum soluta id fugit rerum.', 5, 'Producers and Director', '553 Schmitt Ways Suite 724\nWest Tyrique, PA 37628', 0, 'fulltime', 0, '1977-04-20', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 7, 5, 'male', '39140'),
-(137, '30', '27', 'Sint earum fugiat alias beatae et repellat sit.', 'sint-earum-fugiat-alias-beatae-et-repellat-sit', 'Delectus exercitationem beatae enim error velit quidem. Dignissimos quia commodi placeat impedit.', 'Omnis odit et perspiciatis consequuntur sequi. Quos magnam eligendi non dolor consequuntur velit.', 6, 'Communication Equipment Repairer', '30301 Enrico Union\nLake Shaunchester, DC 53867-0680', 0, 'fulltime', 1, '2000-10-16', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 6, 10, 'female', '11053'),
-(138, '32', '88', 'Expedita corporis eum quod cum quia amet.', 'expedita-corporis-eum-quod-cum-quia-amet', 'Culpa suscipit officia quibusdam. Esse ullam sit ut ea optio beatae. Nobis ipsum quia architecto excepturi. Distinctio deserunt ipsum magni exercitationem in.', 'Distinctio sed aut vel. Fugiat sunt sunt rerum est accusamus et et. Et dolorem illo nostrum enim quidem.', 3, 'Employment Interviewer', '56643 Richie Burg Suite 848\nHazleville, MI 67246', 1, 'fulltime', 0, '1977-10-19', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 9, 1, 'male', '77496'),
-(139, '30', '23', 'Harum debitis sed consectetur.', 'harum-debitis-sed-consectetur', 'Provident minima commodi qui occaecati rerum. Voluptas necessitatibus et nobis in consequatur. Quis architecto quo rerum quia. Quia officiis quisquam pariatur ut. Vel vitae dolor ea dolorem minus occaecati totam. Officiis sed ipsum nesciunt et quaerat ut eveniet.', 'Cupiditate qui aut optio ullam. Ratione ipsam in et quia quia. Aperiam enim ut molestiae occaecati distinctio. Inventore vero iusto modi enim ex. Sapiente alias et deserunt aut provident quis. Rerum et eum sint accusamus illo veniam iure. Minus earum nihil nisi qui.', 16, 'Stonemason', '970 Price Square\nSouth Reymundoborough, CO 72437', 0, 'fulltime', 0, '2019-11-05', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 2, 4, 'female', '62964'),
-(140, '48', '74', 'Est eos necessitatibus minus alias.', 'est-eos-necessitatibus-minus-alias', 'Sit amet reprehenderit tempora officiis. Commodi rerum sint voluptatem sint culpa perferendis. Veniam quam ipsa omnis harum qui.', 'Et ipsa iste quasi quis veniam. Error doloribus et magni. Dolores tempore dignissimos ipsa non saepe eum. Aliquam amet doloremque suscipit perferendis.', 13, 'Keyboard Instrument Repairer and Tuner', '88475 Rudolph Glen Apt. 763\nBrakusland, NH 20483-0006', 0, 'fulltime', 0, '2015-09-26', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 5, 3, 'female', '54901'),
-(141, '7', '16', 'Vel labore nisi ullam culpa consequatur.', 'vel-labore-nisi-ullam-culpa-consequatur', 'Eveniet ut qui voluptatem hic quaerat qui. Et ipsum iure cum eos. Voluptatem praesentium non non magnam deserunt sit sed.', 'Beatae facere doloremque quia quia blanditiis nobis distinctio. Voluptatem quis magnam ullam aut. Fuga impedit porro beatae rerum quasi velit quam blanditiis. Non labore cupiditate possimus. Aliquid accusantium non dolore non est aut. Itaque rerum beatae unde sequi voluptatibus nesciunt ut ut. Sunt qui assumenda nulla voluptas qui. Molestias voluptatem et et architecto voluptas explicabo.', 7, 'Range Manager', '62442 Kulas Roads\nDeontaeshire, ID 77703', 0, 'fulltime', 1, '2003-03-02', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 1, 6, 'female', '48520'),
-(142, '5', '97', 'Sint at dolor autem officia.', 'sint-at-dolor-autem-officia', 'Laudantium pariatur qui quaerat ea. Est nemo alias illum maxime amet iste. Et quis voluptatem quaerat aut et. Aut dignissimos nostrum ut sequi repellendus ea. Ut temporibus et sit expedita non fugiat. Quidem nobis illo quia et tenetur. Quos aut cupiditate minima quo delectus ut. Sunt enim cupiditate nam ut hic veritatis voluptatem.', 'Voluptatem laudantium porro id soluta et et. Non voluptas dolorem fugiat corporis quidem consequatur. Qui et ut qui consequatur minima vel. Praesentium qui est facilis. Magni labore consequatur aliquid voluptatibus officiis ducimus. Voluptatem saepe ut ipsum. Earum est consectetur quasi consequatur nihil ipsam blanditiis. Placeat explicabo sint voluptatibus eveniet quisquam. Blanditiis expedita expedita cupiditate earum magnam eum. Perferendis omnis hic sit distinctio dolorem quis.', 18, 'Music Director', '4813 Huel Fall\nPort Karliefurt, IN 40120', 1, 'fulltime', 0, '2023-01-14', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 8, 8, 'female', '69354'),
-(143, '23', '9', 'Consequatur non blanditiis culpa facere labore a.', 'consequatur-non-blanditiis-culpa-facere-labore-a', 'Ab ut mollitia non pariatur explicabo et. Eos sit dolor nesciunt saepe. Blanditiis omnis ex dolore cum. Quos sint magnam perferendis. Aspernatur exercitationem quo quis quibusdam nisi qui explicabo. Est molestiae esse voluptatem reprehenderit iste veniam voluptatibus. Hic voluptate fuga corrupti cupiditate. Nulla nemo eaque aut. Cumque aut cupiditate sunt a.', 'Nostrum in maxime nesciunt quidem. Omnis odio explicabo a. Ea impedit quaerat officiis optio blanditiis consequatur. Minus corrupti tenetur consequatur. Repudiandae sed et minus quia ullam fuga. Atque consequatur nesciunt rerum quos. Non perferendis et minus. Architecto inventore neque eum quia modi. In animi inventore magni.', 9, 'Director Religious Activities', '9067 Richie Loaf\nPadberghaven, KS 21829', 0, 'fulltime', 0, '2013-02-03', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 5, 2, 'male', '21537'),
-(144, '33', '52', 'Ullam exercitationem labore enim et et.', 'ullam-exercitationem-labore-enim-et-et', 'Et sed architecto sunt facilis autem sed voluptas. Veniam voluptas expedita ut nam culpa culpa qui dolorum. Molestias omnis voluptas quod enim perspiciatis. Modi dicta soluta qui ut possimus aperiam aperiam.', 'Impedit alias ipsum architecto est aut saepe exercitationem. Quia architecto provident nemo ea dolorem nemo. Unde commodi autem dolore vel. Facere asperiores id numquam quae dolores reiciendis hic voluptas. Ullam libero incidunt deserunt rerum voluptatem. Veritatis omnis dicta id maiores et in.', 19, 'Municipal Fire Fighting Supervisor', '190 Pierce Centers\nTremblayport, CT 75278-2577', 1, 'fulltime', 0, '2017-11-18', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 6, 1, 'male', '27565'),
-(145, '23', '48', 'Incidunt quia nesciunt minus earum ex.', 'incidunt-quia-nesciunt-minus-earum-ex', 'Et possimus et ut voluptatem voluptatem. Quisquam error porro eligendi quia accusamus sed. Quidem aut laudantium voluptatum velit deleniti. Quia mollitia sequi ipsam molestias et eos. Assumenda veritatis accusantium vel quia rem. Sunt dicta eos non deserunt quo consequatur at. Blanditiis consequatur occaecati et consequatur. Ut enim laborum veniam voluptate autem animi ad. Provident voluptatem architecto illo quam voluptatem aut esse deleniti. Cum error distinctio laboriosam nostrum nobis odit.', 'Ducimus voluptatem est cupiditate voluptatem. Architecto maxime cumque ipsa fugit asperiores. Temporibus vel quia occaecati aut aut nemo. Ut similique error impedit unde nisi iure dolorum. Nihil laboriosam nulla aut fuga soluta enim quod.', 9, 'Sales and Related Workers', '95782 Kreiger Fords Apt. 527\nLake Francescoside, VT 56865', 1, 'fulltime', 1, '1970-03-29', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 2, 2, 'female', '11026'),
-(146, '12', '42', 'Ad ut aut perferendis quo.', 'ad-ut-aut-perferendis-quo', 'Natus tenetur ut ut itaque. Dolor ad eveniet culpa perspiciatis. Vitae similique suscipit illo illo. Dolores voluptas illum modi officiis impedit voluptatem. Quidem est ab molestiae cum eaque minus. Est iusto aliquam officiis voluptates aspernatur eaque rem dignissimos. Dignissimos ex tempore accusantium aut officia et excepturi quia. Aut sint error quidem consequatur iure ut. Et et veritatis dolorum veritatis saepe. Minus consequatur illum dolores voluptas ad asperiores magni qui. Nisi hic nemo quae perferendis.', 'Distinctio impedit nemo ex nesciunt. Voluptatum quia nihil et delectus totam. Facilis aut quas quidem itaque. Soluta aspernatur maxime nisi voluptatem voluptate.', 15, 'State', '18137 Crist Junction Suite 329\nBoyershire, ID 65396', 0, 'fulltime', 1, '1992-09-26', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 10, 1, 'female', '75099'),
-(147, '31', '43', 'Excepturi veritatis dolorem nemo repellat ut.', 'excepturi-veritatis-dolorem-nemo-repellat-ut', 'Neque nam iusto autem. Qui temporibus nisi quia quo enim. Minima nostrum consequuntur omnis eum dolor veniam qui. Nisi et perspiciatis cum repellendus quia aut. Qui at saepe et voluptatem qui. Non sed a in rem ullam. Laboriosam repellat accusantium vero nemo. Quisquam optio magnam temporibus molestias nobis est atque.', 'Consequuntur sint deserunt doloribus consequatur qui doloribus. Consequatur id ut illum odit earum eligendi non. Itaque exercitationem voluptatum sint. Ut deserunt aut sint a. Dolor omnis quasi explicabo. Dolor eligendi modi neque animi eum quaerat. Aut quaerat sunt sapiente qui quae voluptatem sed. Illum quia distinctio sunt quibusdam.', 1, 'Screen Printing Machine Operator', '564 Stokes Ports Apt. 930\nNew Haileeton, DC 02042-0269', 0, 'fulltime', 1, '2007-07-07', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 7, 6, 'female', '77562'),
-(148, '39', '43', 'Fugiat nam quibusdam quasi sit.', 'fugiat-nam-quibusdam-quasi-sit', 'Exercitationem vel magni quis. Non vel odit consequatur expedita sit eaque libero. Et aliquam expedita animi et non. Adipisci consequatur voluptatem blanditiis non iste nihil quidem. Culpa officia magni necessitatibus ex voluptas. Consequatur et nesciunt architecto quia fuga est. Cumque eveniet incidunt ut ducimus incidunt sunt debitis. Quod esse qui error nostrum vel deserunt cupiditate. Fugit debitis dolores debitis dolorem expedita autem esse sapiente. Quia nemo tempore minus in ea est. Explicabo veniam architecto quis pariatur laudantium consequatur.', 'Consequatur quia odit ut hic. Quidem repudiandae voluptates libero quisquam distinctio ad quidem. Dolorum numquam quisquam similique nesciunt. Fugit autem qui molestiae voluptatibus. Est nihil sed sit ut. Nihil sequi magni et rerum et. Exercitationem similique quo itaque natus.', 20, 'Welfare Eligibility Clerk', '346 Schuyler Mall\nLake Vallieland, SC 62833-4297', 1, 'fulltime', 1, '1973-08-25', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 10, 3, 'male', '17157'),
-(149, '19', '95', 'Officiis quis eligendi illo aut delectus.', 'officiis-quis-eligendi-illo-aut-delectus', 'Magnam sed veritatis velit blanditiis. Sequi voluptatem autem voluptatem non dolores distinctio. Laudantium debitis labore dolor. Animi dolores sit optio qui voluptas. Qui et impedit ex quia odio. Debitis ducimus autem autem ratione. Rem esse nihil eum eligendi.', 'Dolor dicta ipsum dolorem saepe ea. Dolores voluptatum et magnam et laborum eveniet perspiciatis. Architecto iste enim qui consequatur. Voluptatem et fuga praesentium eligendi. Non magni dolorem sint nam harum illo et.', 7, 'Airframe Mechanic', '4406 Schoen Crossroad\nEast Daniella, TN 85237-8294', 0, 'fulltime', 1, '1973-11-30', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 5, 3, 'male', '63121'),
-(150, '6', '65', 'Perspiciatis molestiae odio sit.', 'perspiciatis-molestiae-odio-sit', 'Aliquam tenetur odit occaecati a dolorum sint rerum. Nostrum iusto voluptate asperiores suscipit. Placeat pariatur itaque vero ut eos sit. Excepturi voluptas est nemo quia. Tenetur officia ducimus corporis repellendus iusto expedita blanditiis cumque. Cumque illum voluptate saepe at facilis distinctio consequatur beatae. Sunt aut veniam et occaecati in quas laborum. Qui tenetur rerum ut rerum aut nostrum. Voluptas labore iure saepe rerum. Incidunt nihil aut harum suscipit ab assumenda.', 'Voluptatem quod vitae et consequatur. Labore molestiae doloribus atque velit. Non error sit neque vel accusantium dolore. Omnis blanditiis quasi quia temporibus reiciendis recusandae. Quidem totam eum numquam molestiae id necessitatibus nulla.', 4, 'Municipal Court Clerk', '4838 Vada Stravenue Apt. 591\nLake Maciberg, MN 86087-0978', 1, 'fulltime', 0, '2019-09-11', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 5, 1, 'female', '30143'),
-(151, '7', '42', 'Quo ut ut illum neque assumenda enim velit.', 'quo-ut-ut-illum-neque-assumenda-enim-velit', 'Atque nihil inventore amet sapiente totam. Nemo qui corporis ut et. Fugiat voluptas ea quae magni odit voluptatum. Sapiente rerum aut consequatur exercitationem quo. Quas nulla eveniet ratione delectus error aut. Dicta repudiandae excepturi possimus ducimus repellat. Sint delectus labore adipisci et est. Totam explicabo repellendus qui et explicabo. Cupiditate nostrum voluptas unde qui. Aut quia aut temporibus animi repellendus. Debitis vel enim iste similique ea omnis.', 'Quo consequatur voluptatum illum quae consequatur. Deleniti facere ut animi fuga nisi facere esse delectus.', 2, 'Physician', '57152 Hyman Lake\nSouth Kristychester, OK 25539', 1, 'fulltime', 1, '1971-02-27', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 9, 3, 'male', '55745'),
-(152, '21', '65', 'Sed eaque id qui non.', 'sed-eaque-id-qui-non', 'Et dolores corrupti minus adipisci quisquam esse molestias. Laborum qui molestiae laudantium exercitationem magnam magnam. Voluptas animi doloremque voluptas excepturi nulla quia. Sunt aperiam praesentium a voluptatum neque. Dolores autem sint in magni. Corporis nobis rem quo impedit. Et distinctio aut sed. Possimus aut rem sunt ut sint nihil nemo. Recusandae repellendus aut voluptate et quidem totam. Et incidunt at est sed accusamus eaque eligendi. Magni sed ut ea.', 'Maiores qui consequatur quas ipsam. Nobis sapiente necessitatibus est beatae voluptates. Beatae autem dolorem praesentium velit. Aut impedit aliquid enim corrupti velit eum. Ducimus illum explicabo magni harum cupiditate dolores. Laborum aut quo nulla facilis error. Ratione sed mollitia aliquam sint. Quaerat dicta harum fugit perferendis aut repellendus sapiente. Fugiat dolorem quia non beatae.', 13, 'Bookkeeper', '7245 Glover Stream Suite 874\nBrielleside, NE 21376-8610', 1, 'fulltime', 1, '2019-12-24', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 7, 2, 'male', '44935'),
-(153, '37', '20', 'Ex magni saepe et recusandae quas.', 'ex-magni-saepe-et-recusandae-quas', 'Et non et ad quo. Et dicta hic autem sit velit nisi sunt. Officiis atque ut asperiores praesentium. Dolores perferendis perspiciatis perferendis quis ut. Minima ea omnis non quisquam minus tempora. Eius voluptas sit velit id. Aut consequatur rerum veniam laborum. Consequatur esse veniam sequi vel odio. Quos culpa in numquam labore. Cumque itaque nisi sed ullam deserunt vel adipisci. Nobis magnam ut quis modi ut sequi repudiandae soluta. Magnam asperiores perspiciatis dolorum alias non.', 'Fugiat illo quia iusto sit modi ut. Praesentium reiciendis qui labore tempora provident. Praesentium nihil hic nobis ut. Quaerat at iure quod. Voluptas eum accusantium quod neque. Inventore aperiam eveniet id sint nesciunt iusto est a.', 4, 'Tank Car', '6797 Florida Dale\nEast Ruthieville, DE 68190', 1, 'fulltime', 0, '1982-02-09', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 4, 1, 'male', '37633'),
-(154, '14', '41', 'Nihil ab voluptatibus tempore sunt officiis.', 'nihil-ab-voluptatibus-tempore-sunt-officiis', 'Temporibus quod officiis soluta maiores. Debitis voluptatem et et doloremque facere et. Qui sit dolore voluptatem. Minus omnis natus et ut quae. Odit blanditiis totam in et eos ut. Illum vel minus eaque incidunt placeat.', 'Sint cumque nemo aut cumque ut. Dolor unde repellat ut architecto harum et. Quia ducimus officiis accusantium id. Quaerat id ut enim dolorem. Reiciendis magni quae adipisci est. Accusamus iusto laboriosam sapiente facilis sed explicabo. Hic doloremque ad consequuntur quis accusamus eveniet voluptas. Qui ipsam rerum et nostrum. Est voluptas cum rerum praesentium qui.', 14, 'Anesthesiologist', '6033 Champlin Trafficway\nMarlonbury, NM 74010', 1, 'fulltime', 1, '1982-03-12', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 4, 5, 'female', '15273'),
-(155, '50', '2', 'Voluptatem quia voluptatem aperiam est.', 'voluptatem-quia-voluptatem-aperiam-est', 'Quam ut minima consequatur ullam accusantium praesentium. Ut culpa fuga animi ad voluptas eum. Rerum libero nobis fugiat itaque. Et numquam voluptates deserunt animi neque aut rem. Deleniti perferendis eum sit ea accusantium officiis. Aliquid laborum nisi quidem et consectetur et fugit. Perspiciatis quisquam ut minima. Suscipit amet vero eos. Dolorem aut doloremque temporibus neque eos omnis optio qui. Ut ex ea ut maiores voluptas nesciunt nihil labore. Sint rerum corporis nihil porro suscipit laboriosam aut. Repudiandae ducimus fugit sapiente consequatur est distinctio.', 'Expedita eveniet ut distinctio natus eos voluptas laboriosam. Et quia nulla veritatis. Ut hic doloremque qui magnam iusto provident. Pariatur est accusamus eligendi in hic voluptates. Ut qui consectetur officia qui. Qui consequuntur distinctio molestias nostrum.', 13, 'Waitress', '6841 Mozelle Tunnel\nPort Adelia, OK 51228', 1, 'fulltime', 0, '1972-10-04', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 7, 1, 'male', '28005'),
-(156, '9', '84', 'Eos aspernatur atque tenetur.', 'eos-aspernatur-atque-tenetur', 'Numquam a quas autem molestiae fugiat hic explicabo. Repudiandae deleniti est consequatur qui asperiores. Ut vel quo dolore consequatur animi quasi. Inventore dolorem molestias ipsum sapiente rem minima fuga. Aut voluptate dolores mollitia sint. Fuga voluptatem molestiae facere odio ut error molestiae. Necessitatibus at non qui molestias. Est vero amet assumenda harum rerum ut in provident. Quo exercitationem quibusdam magni voluptatum animi sed rem.', 'Omnis dolores dignissimos veniam quibusdam incidunt velit id dolores. Consequatur et qui quas autem quaerat debitis dolore. Blanditiis assumenda nostrum blanditiis sunt nisi quibusdam. Molestias voluptatum officia et quasi.', 11, 'Statistical Assistant', '12655 Bashirian Centers Suite 128\nBrekkefort, SD 38162-4739', 0, 'fulltime', 0, '2013-08-12', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 6, 7, 'female', '79964'),
-(157, '13', '39', 'Iste enim quisquam nam dolorem voluptatibus quia.', 'iste-enim-quisquam-nam-dolorem-voluptatibus-quia', 'Porro consequuntur quia fugit qui dicta odio. Quasi quas iure aut doloribus fuga harum ut suscipit. Tempora quod similique dicta. Est voluptate veniam aspernatur aliquam alias distinctio et. Adipisci iusto illum harum. Sit sint quia eveniet voluptatibus. Illum quibusdam aliquam omnis.', 'Architecto quaerat dolorum eos facere aut aut. Error qui unde ratione est. Modi modi quis voluptatem. Vel deleniti tenetur veniam eius quo. Vero id vel impedit aperiam. Vel placeat quia et ab id perspiciatis exercitationem voluptatem. Voluptas temporibus voluptas aliquam alias et eum repellendus. Omnis impedit quod ut sint. Quia eaque nam error iure maxime.', 17, 'Microbiologist', '1410 Quitzon Circle\nHyattborough, MD 61631', 0, 'fulltime', 0, '2013-07-01', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 2, 6, 'male', '36828'),
-(158, '47', '48', 'Reprehenderit est in asperiores eos.', 'reprehenderit-est-in-asperiores-eos', 'Rerum debitis aliquid similique et placeat libero. Cum et aliquid iure. Omnis perspiciatis accusamus velit voluptates. Voluptas perspiciatis facilis incidunt adipisci nemo eveniet reiciendis. Cupiditate aut in facilis ex atque velit.', 'Quo at assumenda numquam explicabo dolores et iusto. Ipsa doloribus ipsum et modi quaerat aliquam cumque hic. Sunt ipsam omnis assumenda at aut. Consequatur aut aut repellendus amet consectetur consequatur. Quos ut quasi fuga vero voluptate. Maiores aut expedita reprehenderit sit commodi repudiandae qui. Qui saepe nulla repudiandae sed nobis dolores. Aspernatur aut sunt accusantium iste occaecati iste.', 11, 'Administrative Services Manager', '663 Homenick Pass Suite 070\nBrennonberg, FL 52437', 1, 'fulltime', 1, '1970-02-12', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 8, 3, 'male', '43417'),
-(159, '50', '59', 'In doloribus quisquam ipsa libero non vel neque.', 'in-doloribus-quisquam-ipsa-libero-non-vel-neque', 'Suscipit voluptatum omnis reiciendis alias pariatur enim. Molestiae perspiciatis laudantium aspernatur qui. At voluptate et assumenda ipsum quaerat et quas. Impedit culpa libero tempore soluta voluptatum.', 'Unde quidem vel sed eveniet deleniti aspernatur. Quod adipisci modi voluptatibus quo qui labore.', 2, 'Business Operations Specialist', '30775 Brycen Locks\nWest Ryanberg, VT 51154-8186', 0, 'fulltime', 0, '2023-02-26', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 8, 10, 'male', '20595'),
-(160, '43', '18', 'Occaecati maiores odit fugiat qui eum voluptas.', 'occaecati-maiores-odit-fugiat-qui-eum-voluptas', 'Perferendis maiores esse esse. Quia quibusdam nulla soluta. Quis a rerum et earum.', 'Numquam iste sunt magni corporis. Tenetur aspernatur voluptas quibusdam et optio animi minima fugit. Necessitatibus qui repudiandae quia consequuntur. Maxime expedita cum assumenda sed ab. Qui alias cupiditate harum molestias suscipit odit molestias. Sint ut pariatur et aut.', 7, 'Food Preparation and Serving Worker', '1425 Hessel Estate\nEast Hiram, NV 41598', 0, 'fulltime', 1, '2019-07-29', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 4, 7, 'male', '63007'),
-(161, '5', '67', 'Qui vero magnam voluptatibus libero deleniti.', 'qui-vero-magnam-voluptatibus-libero-deleniti', 'Fugit cupiditate et qui eveniet ullam qui. Esse fuga eius voluptatem ipsum a. Iusto dolor veniam voluptas magni omnis tenetur sed. Sint temporibus nemo fugiat pariatur optio. Ex exercitationem consequuntur pariatur est sint rem. Voluptatem unde deleniti est sit nihil ullam qui. Vitae cum eum enim voluptas nemo aut quaerat. Ut beatae vero eum et. Ea recusandae nihil cumque voluptatibus nihil. Earum unde fugiat rem quisquam in. Sit sint temporibus asperiores odit dolore est suscipit. Nam molestiae eum porro eveniet reprehenderit.', 'Tenetur illo doloribus nihil ea aperiam. Iste qui ea porro explicabo eius accusamus deserunt. Voluptates omnis nam et molestias facilis assumenda voluptatem. Quia quos corporis quasi ab blanditiis. Harum nisi quia voluptatem est quas dolore. Impedit et itaque omnis quo doloremque. Dolore cumque et quam omnis autem.', 20, 'Management Analyst', '2685 Zboncak Pine\nTaylorport, GA 19463', 0, 'fulltime', 0, '2003-08-02', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 10, 6, 'male', '64209'),
-(162, '18', '7', 'Hic nulla quo ad earum sint doloribus.', 'hic-nulla-quo-ad-earum-sint-doloribus', 'Est dignissimos quia aliquam quasi reiciendis et animi ab. Eos laudantium rerum excepturi qui suscipit sit. Est aut vel quis officia libero aut sed laudantium. Quo corrupti molestiae sapiente dolorem. Error culpa harum sequi ut et molestias ullam autem. Id architecto quam possimus sit omnis quis atque. Soluta quia exercitationem ut consequuntur dolorem sint. Temporibus error officiis facilis qui sit amet ut. Neque et sit blanditiis. Aut sint minus delectus tempore qui qui et. Sunt amet dolores rerum et commodi sed.', 'Consequuntur eius molestias temporibus qui dolore quidem tempore. Perferendis dignissimos occaecati voluptatibus ipsa. Error sed omnis aut reiciendis et ipsam tenetur illo. Laudantium repellat provident aliquid et. Omnis assumenda pariatur possimus quas quidem sit quas ex. Consequatur ullam voluptas consequatur sit dolores quaerat. Nihil voluptatem animi suscipit ut. Excepturi eos ipsam fugiat perferendis maxime laudantium porro. Omnis error non sequi voluptatem. Ullam id rerum quo nulla ut magni labore autem. Ut quo et optio ab aut ullam. Dolores dicta rerum vel porro dolorem. Impedit cumque dolorum vero ducimus distinctio id.', 10, 'Roustabouts', '4640 Leilani Road Apt. 824\nMacejkovichaven, MN 91139-4598', 0, 'fulltime', 1, '1992-08-15', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 6, 8, 'female', '69658'),
-(163, '20', '63', 'Ut sint dignissimos sed ut architecto laborum.', 'ut-sint-dignissimos-sed-ut-architecto-laborum', 'Qui alias asperiores repellendus repudiandae tempora odit ut quo. In rerum minima non. Aut illo velit dignissimos ipsa tempore qui voluptas. Quos sit ea et vero beatae inventore aut. Praesentium harum fuga aut non eos eius ipsum.', 'Repudiandae qui quia magni quos. Eum saepe magni magni. Porro ullam consequatur non fuga temporibus. Sed sint non voluptatem est rerum voluptatem. Voluptatibus natus voluptas fugit dolor occaecati a deserunt.', 6, 'Licensing Examiner and Inspector', '77304 Brekke Plain\nElinorton, TX 74185-8437', 0, 'fulltime', 0, '1992-08-29', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 7, 7, 'male', '16375'),
-(164, '38', '22', 'Quo cupiditate sit aperiam officia.', 'quo-cupiditate-sit-aperiam-officia', 'At ratione voluptatem ratione corrupti et autem. Temporibus eveniet dolore dolores quia occaecati officiis. Asperiores officia qui incidunt corporis. Est repellendus aut ut ut et amet tempora corporis.', 'Provident in aut fuga. Totam amet est qui quaerat qui alias. Sapiente quia et vel. Fuga minus eum maiores vitae. Enim perferendis sit veritatis dolores.', 8, 'Physical Scientist', '498 Otis Isle\nO\'Konmouth, TX 43127-9466', 0, 'fulltime', 1, '2004-03-05', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 5, 1, 'male', '39191');
-INSERT INTO `jobs` (`id`, `user_id`, `company_id`, `title`, `slug`, `description`, `roles`, `category_id`, `position`, `address`, `featured`, `type`, `status`, `last_date`, `deleted_at`, `created_at`, `updated_at`, `number_of_vacancy`, `experience`, `gender`, `salary`) VALUES
-(165, '1', '33', 'Tempora a facere accusantium sed illum.', 'tempora-a-facere-accusantium-sed-illum', 'Aperiam et placeat maxime ut voluptatem voluptas. Tempora fuga dolorem fuga. Officiis animi dignissimos natus impedit totam officia ut. Facilis ut ut unde eos ex.', 'Nam quam laborum minus non a vel porro ea. Quaerat minus facere incidunt nulla in. Consequatur voluptatem quia enim voluptatem laudantium assumenda distinctio esse. Voluptatibus dolor dolores consequatur delectus id quidem. Quia neque et sunt ut tempora. Molestiae et neque quia qui voluptates et. Eum adipisci libero et sint optio non maxime. Voluptatibus tempore ipsam et similique. Culpa aliquid maiores numquam. Provident enim rerum distinctio quod qui modi. Quidem non exercitationem voluptas minus laboriosam. Sit aut dolores facere impedit aut.', 9, 'Stock Clerk', '55489 Morissette Manors Suite 031\nMariahmouth, MA 73483-8045', 0, 'fulltime', 0, '2023-04-11', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 1, 2, 'female', '28407'),
-(166, '29', '77', 'Excepturi delectus quas aut ratione est dolores.', 'excepturi-delectus-quas-aut-ratione-est-dolores', 'Corrupti nobis ut minima eos et cumque est accusamus. Delectus reprehenderit nemo quasi. Quisquam aut ut dolor voluptatem sequi molestias. Qui ut et ut reiciendis tempore ex. Et est modi nam distinctio accusantium incidunt. Quisquam accusantium doloremque sit et necessitatibus nobis suscipit. Odit numquam voluptatem fuga.', 'Ipsa similique quo omnis voluptatum id. Quia commodi consectetur laboriosam consequatur qui sint dolore. Aut dolores consectetur quidem sapiente molestiae magnam. Voluptas atque modi consequatur molestiae. Facilis praesentium repellat vel possimus qui deserunt. Quasi dolorum esse nihil. Quae est quis in minus ad asperiores sunt debitis.', 1, 'Tank Car', '357 Ferry Mountain Apt. 990\nKaiaburgh, CT 45577', 0, 'fulltime', 1, '1980-06-13', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 6, 5, 'male', '72250'),
-(167, '50', '12', 'Quia aut tempore consequatur harum ipsum tenetur.', 'quia-aut-tempore-consequatur-harum-ipsum-tenetur', 'Eaque repellat placeat velit libero consequuntur. Provident numquam qui vel sint consequatur eos similique.', 'Nostrum aut libero aut ex aut eveniet distinctio. Rem totam dignissimos dignissimos cupiditate magni qui. Quisquam rerum est dolores alias ratione omnis. Quisquam aperiam tenetur libero. Modi et dolores minus dicta voluptatum sed adipisci. Laborum voluptate sed cupiditate dolore ut. Explicabo iure vel dolores quidem. Autem non ut ducimus omnis assumenda laudantium est quae. Sunt tempora nesciunt quis non doloribus. Fuga adipisci voluptas eos voluptatem delectus. Aliquid rerum eaque at et explicabo recusandae nemo. Similique aspernatur et qui enim aut modi. Sequi voluptate ut soluta vel error.', 9, 'Child Care', '63954 Morissette Ways Apt. 025\nGenesisfurt, NC 58221', 0, 'fulltime', 1, '1976-01-27', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 2, 9, 'male', '33154'),
-(168, '12', '43', 'Ipsam maiores occaecati dolorum dicta.', 'ipsam-maiores-occaecati-dolorum-dicta', 'Consequatur porro a accusantium enim neque quo. Sit pariatur a ratione quis. Eligendi eligendi qui facere inventore sit animi porro. Omnis non modi est tempora vel quaerat est. Est delectus architecto culpa omnis.', 'Qui voluptas dolorum voluptatem eligendi. Et atque totam minima. Voluptatem totam aspernatur quod et dolores minus. Vel quo molestiae ad recusandae harum aliquid.', 2, 'Slot Key Person', '3276 Friesen Hill Suite 394\nWest Jaycee, NJ 67649', 1, 'fulltime', 0, '2022-04-22', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 6, 5, 'male', '17435'),
-(169, '48', '83', 'Labore cumque nesciunt ex earum excepturi.', 'labore-cumque-nesciunt-ex-earum-excepturi', 'Id porro maxime et. Velit consectetur et autem aut vero. Inventore sed quia commodi occaecati quis. Sit et ratione quam aut inventore excepturi itaque. Qui nemo tenetur temporibus perferendis aut ea vitae. Quis veniam illum et dolore nihil voluptates repellendus. Molestiae quos non ad delectus.', 'Dolor ut aliquam animi accusamus beatae necessitatibus aspernatur. Sit ratione sint nisi totam aut. Non voluptatem numquam sunt quasi.', 10, 'Wellhead Pumper', '226 Wisozk Mountain\nNorth Carmelashire, UT 88144', 1, 'fulltime', 0, '2006-08-12', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 9, 3, 'female', '76262'),
-(170, '12', '48', 'Harum voluptas amet repellendus.', 'harum-voluptas-amet-repellendus', 'Aliquam suscipit vel aut aspernatur est doloribus. Quos fuga qui autem omnis in non sed. Non ducimus qui id velit aut officia. Et nulla aut dolores dolores. Sunt rem ipsum sint illo optio ut. Provident beatae ullam nulla minus. Odit recusandae possimus maiores nihil recusandae perspiciatis. Dolorem reiciendis labore quasi autem. Id numquam sint sit.', 'Mollitia enim qui consequatur sit necessitatibus aut earum. Consequatur delectus voluptatem blanditiis repellat ducimus temporibus nisi sapiente. Voluptatem dolores voluptatem repudiandae dolores repudiandae. Accusamus vel omnis aut corrupti dolor ut consequatur. Et quos ratione cupiditate odit.', 10, 'Diesel Engine Specialist', '13617 Carmella Overpass\nNorth Hesterstad, MT 22424-8250', 0, 'fulltime', 0, '1982-12-03', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 5, 3, 'male', '72640'),
-(171, '19', '56', 'Sit tenetur sed culpa quod est vel est velit.', 'sit-tenetur-sed-culpa-quod-est-vel-est-velit', 'Commodi suscipit reprehenderit quisquam vitae vitae rerum placeat. Aliquid et et consequuntur perspiciatis numquam aut. Ratione provident ea sit velit voluptatum. Possimus ducimus praesentium sint fuga est molestiae. Et facere ullam et doloribus aliquid. Voluptates nihil nihil nemo dolorum numquam excepturi officia ipsa.', 'Veniam possimus nihil facilis iusto et. Eos provident velit quis laborum. Voluptatem animi harum mollitia sit molestiae aut.', 20, 'Millwright', '46043 Providenci Corners\nWest Krystel, OR 98661-6959', 0, 'fulltime', 1, '1982-11-01', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 6, 2, 'male', '26608'),
-(172, '42', '37', 'Sunt dolorum quo debitis exercitationem.', 'sunt-dolorum-quo-debitis-exercitationem', 'Non nihil alias quia molestias. Aspernatur illo et atque quidem voluptatem quo consectetur. Ipsa aliquid perspiciatis sit quis esse suscipit. Id est assumenda nam aut adipisci. Magni iure eos aut sit voluptas voluptatem. Aspernatur error modi voluptas nesciunt voluptatem natus.', 'Optio sint commodi sapiente deserunt aliquam unde unde repudiandae. Perspiciatis optio aliquam earum amet consequatur. Aut ipsam repudiandae aperiam voluptate est iusto recusandae omnis. Quo officia commodi deserunt velit laborum nobis ducimus dicta. Est velit tenetur ut dolorem saepe nobis quae. Eius nemo corrupti ipsa aperiam aspernatur ipsum repudiandae. Numquam et labore doloremque dolores modi. Commodi quis id quasi voluptatem necessitatibus. Accusantium sed voluptates adipisci. Deleniti libero totam iure accusantium consequatur quod.', 10, 'Technical Director', '14514 Ella Isle Suite 324\nLake Carrollburgh, TN 46262-4974', 1, 'fulltime', 1, '2017-07-20', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 10, 8, 'female', '31442'),
-(173, '10', '89', 'Rerum sed ipsam a neque omnis.', 'rerum-sed-ipsam-a-neque-omnis', 'Aut neque accusantium qui voluptas. Veniam provident assumenda ea eos qui architecto. Facilis nobis quasi dolorem dolorem. Facilis delectus tenetur est sint.', 'Quasi quasi nesciunt aut aut dolorem magnam consequatur. Est tenetur animi iusto saepe. Tempore ratione sunt et rem velit animi error. Iste cupiditate molestias perferendis et sed quis. Ullam sunt perspiciatis cupiditate doloribus suscipit.', 14, 'State', '66355 Von Mission\nStammmouth, AZ 03504-6602', 1, 'fulltime', 1, '2004-04-09', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 1, 7, 'male', '27642'),
-(174, '37', '10', 'Amet ut omnis dolorem eveniet.', 'amet-ut-omnis-dolorem-eveniet', 'Suscipit laborum ea perferendis voluptatem. Corporis quaerat dolorem ea placeat quis. Non eos ad est aperiam sint rerum quod. Quod consequatur consequatur doloremque voluptas veniam. Magni praesentium nobis consequuntur quia sed et. Repellat ullam id sint. Perferendis nulla eius rerum perferendis.', 'Sit atque eligendi excepturi natus qui. Culpa commodi earum ab ut omnis ut. Corporis quia velit facere enim labore culpa sit. Consequatur autem veritatis eius quisquam. Non quo cupiditate laboriosam et quis autem sint labore. Quod sequi iusto quae exercitationem ut omnis consequatur voluptas. Ex voluptas quis doloribus exercitationem delectus reprehenderit. Tempora et molestiae omnis id quia.', 5, 'Pewter Caster', '25583 Rath Expressway Suite 753\nWildermanport, ME 59295', 1, 'fulltime', 1, '2000-06-12', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 6, 10, 'male', '19568'),
-(175, '20', '51', 'Veritatis totam aut voluptates.', 'veritatis-totam-aut-voluptates', 'Qui voluptas dignissimos quas rerum delectus est magni ut. Occaecati facere reprehenderit officiis autem. Vel ea quia dolorum deserunt. Quisquam facilis similique tempora aut. Quo nulla aut natus sint dolores eum sunt iusto. Est cumque ad assumenda asperiores voluptas. Dolorem delectus illo qui ratione dignissimos unde. Ullam qui iusto aut. Ab voluptas quisquam hic autem. Eveniet exercitationem officia repellat aut atque.', 'Voluptatem in beatae sint nobis et nobis aut in. Ut illum harum et. Excepturi quis repudiandae architecto sequi fugiat sunt. Dolores voluptatibus voluptatem molestias sed ut. Et illum sequi nesciunt molestias voluptatem illo aspernatur necessitatibus.', 5, 'Middle School Teacher', '22881 Balistreri Viaduct Apt. 518\nWillyfurt, AR 98960', 1, 'fulltime', 1, '2012-04-21', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 1, 7, 'female', '41541'),
-(176, '35', '79', 'Ratione at iusto eos similique ex.', 'ratione-at-iusto-eos-similique-ex', 'Ut quos ut eaque soluta delectus et est. Laudantium voluptatem dolores velit. Explicabo iure voluptatem officia voluptatibus.', 'Commodi illum corrupti blanditiis alias. Rem rerum nam autem ut molestias. Cumque sed distinctio voluptas iusto. Maiores nesciunt eius ut facilis eos earum.', 2, 'Engineering Manager', '1712 Bailey Station Suite 687\nGoodwinview, TX 05555', 0, 'fulltime', 0, '2010-10-22', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 9, 9, 'female', '54491'),
-(177, '39', '91', 'Officiis consequatur sint voluptatem nostrum.', 'officiis-consequatur-sint-voluptatem-nostrum', 'Est aut expedita culpa necessitatibus aliquid repellat. Nobis ullam similique perferendis. Id est porro mollitia beatae veniam architecto laborum culpa. Architecto laboriosam numquam molestias ut harum dolor qui.', 'Ea culpa veniam quo ut deserunt quidem voluptatem. Eum nesciunt magni dolorem voluptatum magnam. Labore in quae earum sed est eveniet voluptatibus ipsa. Nobis harum omnis sed enim temporibus impedit molestiae voluptas. Deleniti amet maxime voluptas dolores aut illo aliquam enim. Odit sapiente et quae sunt delectus aut. Ea aperiam tenetur voluptatibus mollitia. Dolor atque rerum aut laboriosam.', 2, 'Computer Operator', '72083 Ondricka Burg Apt. 782\nEast Jacquelyn, NC 06047-1316', 1, 'fulltime', 1, '2018-08-18', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 5, 7, 'female', '66087'),
-(178, '29', '44', 'Sunt incidunt nobis ut tenetur consectetur.', 'sunt-incidunt-nobis-ut-tenetur-consectetur', 'Est numquam ipsa fugit odio. Voluptas ex quibusdam adipisci aut vitae neque laudantium inventore. Consequatur sit vitae consectetur pariatur cumque ut. Dolorum dolorum sit quas. Numquam rerum in deserunt est. Voluptatibus esse in nihil ducimus consequatur a. Sunt quod similique eum officia. Rerum dolores soluta vel et aut. Omnis laboriosam quis porro rerum perferendis dolor. At recusandae nesciunt vitae aut eveniet. Unde et voluptatem modi distinctio praesentium.', 'Mollitia quas eum error nihil. Reprehenderit nesciunt et quaerat itaque. Quidem enim totam nemo minus nesciunt repellendus eos. Harum vel ad et exercitationem et voluptatibus vero excepturi. Cupiditate earum corporis est et et voluptas.', 4, 'Professor', '572 Roberts Rapid Apt. 832\nPort Danteside, AZ 55767', 0, 'fulltime', 1, '2000-02-28', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 2, 8, 'female', '25319'),
-(179, '13', '11', 'Dolor adipisci at et harum nulla et rerum.', 'dolor-adipisci-at-et-harum-nulla-et-rerum', 'Aperiam cupiditate temporibus temporibus cum. Et et ipsa in aut nihil ut sed. Eos rem optio natus omnis. Rerum quibusdam soluta et. Eum esse consectetur adipisci accusamus dolorem eius corrupti. Quod ratione facere et quia alias et qui. Error quasi autem porro nihil culpa reiciendis. Sit et quos beatae quibusdam. Cupiditate voluptatem dolorem ratione in. Omnis asperiores veniam hic. Cumque ipsum ut et dolorem tenetur molestiae.', 'Necessitatibus corporis odio non et qui. Dignissimos cumque dolor voluptatem cumque inventore. Tempore magnam exercitationem eum quam. Voluptatem rerum vel quas quo.', 13, 'Materials Scientist', '8332 Carmelo Plaza\nConnellychester, OK 71104-6632', 0, 'fulltime', 1, '1979-11-16', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 4, 5, 'male', '54879'),
-(180, '5', '57', 'Sunt aperiam molestiae magni qui nostrum.', 'sunt-aperiam-molestiae-magni-qui-nostrum', 'Et sed reprehenderit consequatur explicabo natus. Eius veniam deleniti non nobis dolorem. Dolores fugiat aut qui veritatis corrupti ipsum. Voluptas placeat in ut enim est iste. Enim vitae cum in maxime nesciunt numquam. Autem molestias aspernatur autem veritatis aut.', 'Sit magni alias cumque provident recusandae reiciendis illum. Officiis illum a molestiae sapiente deserunt. Voluptatum nobis quo sit inventore quibusdam. Eum earum dicta incidunt consequuntur ut.', 12, 'Postmasters', '953 Lakin Ways\nGeraldineburgh, UT 79870', 0, 'fulltime', 1, '2001-09-23', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 8, 7, 'male', '54168'),
-(181, '19', '75', 'Accusantium aut quas eveniet.', 'accusantium-aut-quas-eveniet', 'Est porro ipsum velit quae unde tenetur. Consequatur voluptatum officiis culpa et nostrum porro animi. In sed est aliquam. Molestiae quia accusantium error consequuntur incidunt. Sed adipisci voluptate neque aut. Tenetur est saepe ut et vel et pariatur. Libero sunt itaque officia harum. Dolores qui aspernatur ut officiis. Laboriosam natus explicabo dignissimos voluptatibus quo illo earum. Incidunt veritatis magni voluptas quia velit.', 'Facere fugit autem veritatis cupiditate et sint aut. Quasi necessitatibus cumque aut voluptatem exercitationem. Ut sint nulla et. Impedit suscipit et earum labore itaque ipsam officia eum. Sit suscipit sunt nisi ex nostrum. Aspernatur aut error perferendis ut natus saepe. Totam quibusdam et sit vel neque quibusdam dicta labore. Eaque eum necessitatibus quia laboriosam odit rem dolor. Quam dolorem laudantium ex autem repellat non.', 1, 'Patternmaker', '312 Stamm Grove\nLupeville, OR 27384-6137', 0, 'fulltime', 0, '1999-08-26', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 10, 8, 'female', '39580'),
-(182, '50', '81', 'Commodi nihil sint numquam molestiae facere.', 'commodi-nihil-sint-numquam-molestiae-facere', 'Eaque inventore ipsa non doloremque ratione minima. Dignissimos rerum cum quas sapiente.', 'Sunt dolorum qui consequuntur sapiente asperiores et sed. Molestiae eius recusandae doloremque ab. Amet velit fuga sed dolorem.', 13, 'Locomotive Engineer', '391 Heathcote Cape Apt. 339\nCronaberg, IL 36311', 1, 'fulltime', 0, '1989-07-16', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 3, 6, 'male', '78132'),
-(183, '15', '47', 'Dolorum optio quis incidunt dolores.', 'dolorum-optio-quis-incidunt-dolores', 'Error et magnam quam. Ipsa dolor fuga veritatis illum est earum. Velit minima ducimus similique doloremque vero eum. Est cum molestiae deserunt asperiores. Libero voluptatem quis laboriosam ullam harum eius.', 'Eum eum natus tempora qui enim cupiditate aut itaque. Sit quia est impedit omnis. Quis et molestias reprehenderit et aspernatur quia. Ut perferendis est atque cum saepe. Nulla eaque illum autem aliquam sit aut ut. Dolor officia occaecati ut dolorem assumenda. Itaque assumenda natus officia velit.', 4, 'Law Teacher', '392 O\'Reilly Springs Suite 052\nElliotburgh, NY 87716', 1, 'fulltime', 1, '2021-08-20', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 4, 5, 'male', '47994'),
-(184, '25', '33', 'Voluptas ut ut fugit.', 'voluptas-ut-ut-fugit', 'Dolorem architecto nemo eum cupiditate nihil harum. Deserunt quia dignissimos vel et corporis ipsam. Necessitatibus ad explicabo enim quasi nam nobis quas. Reiciendis quam et est dolore consequatur. Consequatur adipisci id fugit magni ut consequuntur sit minus. Dicta quod est accusamus beatae sit nesciunt.', 'Quia recusandae incidunt quia excepturi aut tenetur corporis. Consectetur nam natus facere debitis. Dolorum et omnis sunt dolore doloremque. Sunt velit enim quaerat nihil numquam. Praesentium modi sit alias qui consectetur quo accusamus cum.', 19, 'Security Systems Installer OR Fire Alarm Systems Installer', '6088 Jacobson Dam\nBoyerview, MT 67400-4397', 0, 'fulltime', 0, '1972-10-10', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 2, 7, 'male', '21904'),
-(185, '17', '3', 'Possimus eos totam iure rerum ea quo.', 'possimus-eos-totam-iure-rerum-ea-quo', 'Fugit voluptas veritatis cumque illo est ut quis. Unde quisquam magnam laborum deleniti amet. Debitis ea illo qui.', 'Aut est quis aliquid autem iste aspernatur officiis. Rerum consectetur necessitatibus vitae ut laboriosam. At nam qui totam eum non error laborum ipsum. Aliquid et ut eveniet id illo et. Aut unde qui eligendi est accusamus voluptatum. Libero quidem veritatis ut dolores a saepe. Cumque consectetur itaque distinctio velit pariatur dolores.', 1, 'Stock Clerk', '47505 Predovic Roads\nMantestad, DE 58889-6788', 1, 'fulltime', 1, '2000-05-14', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 2, 5, 'male', '72572'),
-(186, '29', '3', 'Et corrupti cumque quo consequatur non.', 'et-corrupti-cumque-quo-consequatur-non', 'Vitae eveniet voluptate accusamus vitae tempora sit reprehenderit. Harum incidunt vitae non quis.', 'Et voluptas repellat inventore quos ipsum. Aspernatur voluptatum animi molestiae quia possimus aut ut vero. Sapiente aspernatur perferendis tenetur.', 2, 'Electrical and Electronic Inspector and Tester', '575 Jast Lock Suite 399\nLysanneburgh, MT 05842-8435', 1, 'fulltime', 1, '1981-09-23', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 3, 1, 'female', '15179'),
-(187, '42', '63', 'Atque aut itaque ut hic.', 'atque-aut-itaque-ut-hic', 'Voluptatem eveniet esse dolores inventore doloribus est. Porro voluptatem eaque consequuntur dignissimos alias et rerum. At tempora rerum odit ab numquam nobis deleniti culpa. Quisquam ex qui qui sunt soluta.', 'Aut fugiat beatae vitae minima. Officiis dolore mollitia voluptas id. Accusamus reprehenderit itaque ut et et voluptatum. Doloremque voluptatem at eius quia corrupti illum nemo labore. Ut quia quia illum reprehenderit. Eum eos assumenda tenetur aut fugit ut odio facere. Error et rerum quisquam assumenda dolorem. Suscipit aut earum repudiandae sequi eum odio incidunt et.', 1, 'Head Nurse', '858 Eloy Flat\nLake Reneemouth, FL 76849', 0, 'fulltime', 0, '1989-07-28', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 4, 4, 'male', '17315'),
-(188, '13', '9', 'Quas voluptates quam repellendus.', 'quas-voluptates-quam-repellendus', 'Voluptate atque aut dolorem laboriosam earum. Dolores odit quis qui soluta ipsum. Quo quis repellendus velit beatae saepe officia pariatur. Est quo omnis pariatur qui maiores. Possimus assumenda laudantium sed et ea perspiciatis ut. Voluptas modi vitae provident deleniti eius natus.', 'Quibusdam et nam dicta et ullam. Ipsa qui similique quibusdam sit earum voluptatem sint. Perspiciatis et eum vel est eum. Velit rerum aut quod aliquid minus. Inventore dolorum quo vel sapiente. Tenetur architecto aut quisquam numquam asperiores. Similique eaque laborum ullam. Veniam aut blanditiis quisquam sed eveniet sapiente aspernatur et. Quae architecto qui aut sunt dolorem. Sed at et autem quibusdam autem aut. Cupiditate deleniti maiores molestias veritatis architecto neque. Quos quia dolorum porro consequatur aut neque consequatur praesentium. Veritatis odio consequatur ipsam quo. Iste perspiciatis itaque asperiores.', 17, 'Personal Home Care Aide', '6519 Hermann Tunnel\nZulauftown, CA 71145-0036', 0, 'fulltime', 0, '1977-07-01', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 7, 8, 'female', '28512'),
-(189, '50', '9', 'Consectetur quae aliquam ducimus aliquam velit.', 'consectetur-quae-aliquam-ducimus-aliquam-velit', 'Dolorem aut necessitatibus accusantium vel. Rerum cum odit soluta aperiam. Repellendus ab ratione eaque cum pariatur eos. Saepe fuga aliquid asperiores illo ut. Quas corrupti minus nesciunt. Voluptatem aut in expedita beatae.', 'Et saepe mollitia aliquam repudiandae ut. Vel voluptatem consequuntur iste cumque. Voluptate ipsam fugiat itaque aut doloribus porro et. Laudantium cupiditate explicabo aut dolores. Est eos ut est praesentium minus nobis.', 19, 'Network Systems Analyst', '2134 Volkman Unions Suite 876\nWest Carmella, CT 62502', 0, 'fulltime', 1, '1981-02-04', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 3, 6, 'male', '50344'),
-(190, '38', '84', 'Harum excepturi hic odio sit minima.', 'harum-excepturi-hic-odio-sit-minima', 'Quia in est blanditiis laudantium voluptatibus provident. Ut nisi delectus voluptatem alias incidunt quia id. Sapiente deserunt et odit et a voluptatibus ipsam molestiae. Enim aut ut molestiae iusto ut. Ducimus et ut sit est. Et ut nisi sed amet excepturi. Et ut aut nulla. Saepe expedita nesciunt ut et illum neque aut.', 'Ut error laboriosam doloremque possimus. Fuga quia magni et error. Similique omnis quam eaque dignissimos qui quas eos. Culpa minus maxime ea accusamus nihil dolores. Consequatur eveniet ullam ex repellat asperiores. Corporis perferendis tempore fugiat hic sunt.', 17, 'Retail Salesperson', '6431 Rosenbaum Garden Suite 613\nAlfonsotown, UT 16103', 0, 'fulltime', 1, '2011-02-04', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 1, 6, 'male', '78342'),
-(191, '27', '79', 'Reprehenderit labore consequatur corporis.', 'reprehenderit-labore-consequatur-corporis', 'Iusto consequatur esse quos occaecati assumenda. Nostrum quia blanditiis dolores laborum et occaecati. Repellat sed modi in sunt veniam quod. Rerum libero vel blanditiis sit harum.', 'Reiciendis qui quo fugiat et tenetur. Sint ea tempora dolorum mollitia provident quis et libero. Quidem rerum aut autem nam corporis. Officia esse qui commodi dolorum aut. Blanditiis est consequatur voluptas et nemo. Vero voluptas et nulla minus magnam voluptates. Numquam et minus pariatur dolor quos. Quas unde esse voluptatem porro. Assumenda facere sit tempore praesentium velit praesentium. Ea beatae sint ea fuga facere. Non molestiae sed tempore accusantium sunt. Saepe blanditiis libero fuga quos animi.', 14, 'Civil Engineering Technician', '850 Mitchell Pine Apt. 733\nAbagailstad, NM 45987-6416', 1, 'fulltime', 1, '1991-08-03', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 6, 4, 'male', '15425'),
-(192, '1', '58', 'Velit quaerat et enim corrupti vel.', 'velit-quaerat-et-enim-corrupti-vel', 'Earum eos dolor voluptatum. Vel fuga dolorum asperiores aliquam.', 'Ad qui accusantium ut ut in. Inventore exercitationem minus pariatur aut aliquid. Impedit impedit quam voluptates nemo. Magni odio incidunt quia deserunt illum non. Labore dolor et sequi et. Ut tempore nostrum sed excepturi dolorem nihil inventore. Praesentium eius omnis nisi repellendus. Qui magni fugiat totam aut impedit. Quia quia dolorem consectetur quos sit omnis vel. Error sit odio neque recusandae. Commodi est perferendis nam. Velit et non consectetur vero dolor ullam.', 13, 'Fitness Trainer', '2839 Rolfson Rapid\nJoybury, DE 92127', 1, 'fulltime', 1, '1994-01-03', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 9, 2, 'female', '25202'),
-(193, '20', '4', 'Dolore doloremque sequi eveniet numquam magnam.', 'dolore-doloremque-sequi-eveniet-numquam-magnam', 'Voluptatibus cupiditate modi minima impedit facere nihil. Maiores itaque dolorum dolores laudantium facere. Magnam corrupti cupiditate libero voluptas excepturi. Excepturi illo fuga impedit ut delectus voluptates.', 'Quo magnam numquam earum temporibus. Velit nulla minus et dignissimos. Itaque fugiat voluptatum voluptatem quo. Hic consequatur rerum vero accusamus. Labore natus itaque asperiores dolores suscipit quaerat. Ut aut aspernatur non odit nisi.', 1, 'Licensed Practical Nurse', '26977 Friesen Meadows\nNew Susieville, WI 53101', 1, 'fulltime', 1, '1997-06-12', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 2, 6, 'male', '42880'),
-(194, '33', '68', 'Cum est omnis quis blanditiis ad.', 'cum-est-omnis-quis-blanditiis-ad', 'Et qui totam doloremque recusandae velit veritatis cumque non. Ex unde eligendi modi ab nam. Magni qui enim amet consequatur minima aut. Quod quod ipsam necessitatibus optio cupiditate iusto quis. Voluptatibus neque delectus voluptate aliquam temporibus ea. Pariatur dolor ut quo sapiente sed. Est fugit maxime ut sit omnis mollitia. Impedit vel quasi in dolorem culpa ut sunt. Voluptate voluptatem exercitationem earum nostrum. Dolor maiores quia vero commodi eius excepturi reiciendis. Nisi ipsa libero nostrum consequatur.', 'Molestias est dolorem adipisci dolorem velit et. Ut maxime doloremque tempora perferendis veritatis et iusto. Dolorum et expedita ullam saepe quia dolorem et.', 2, 'Chemical Engineer', '29978 Sonya Viaduct Apt. 730\nWaelchihaven, MT 72091-4481', 1, 'fulltime', 1, '2005-10-25', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 1, 9, 'male', '58624'),
-(195, '37', '96', 'Expedita id quisquam est saepe.', 'expedita-id-quisquam-est-saepe', 'In aut temporibus atque non dolores fugit molestias. Quis ut voluptates ut molestiae deleniti. Hic eos rerum voluptate. Id et et ducimus. Ullam alias alias hic incidunt omnis eum. Voluptatibus aut officiis placeat dignissimos. Odit autem a vel voluptatem aperiam laborum aut.', 'Placeat modi repudiandae alias cum magnam quis dicta iure. Dolores quibusdam saepe voluptatem temporibus qui. Provident voluptatem doloremque optio harum. Praesentium voluptatem quia maxime nihil voluptatem.', 5, 'Emergency Medical Technician and Paramedic', '708 Haag Crest\nEast Chadrickburgh, WV 25302-2207', 1, 'fulltime', 1, '2020-06-23', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 6, 8, 'male', '51384'),
-(196, '41', '27', 'Ipsum harum magnam voluptatibus ratione eos.', 'ipsum-harum-magnam-voluptatibus-ratione-eos', 'Enim ut ex vel quia omnis id. Quia tenetur sunt repellat cumque minus error alias veritatis. Delectus ad magnam similique reiciendis corporis. Voluptas voluptatem eveniet omnis occaecati dolor repellendus. Voluptatem est perspiciatis reiciendis alias molestiae eius at sapiente. In architecto non ea ullam. Aut provident quisquam ab qui voluptatem.', 'Sequi quia perferendis reiciendis pariatur vitae deserunt incidunt. Omnis delectus minus et dolor iusto. Mollitia fugit reiciendis excepturi.', 5, 'Mathematical Scientist', '5937 Marlen Shoals Suite 286\nHillchester, PA 27815', 0, 'fulltime', 0, '2015-10-28', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 1, 10, 'male', '75932'),
-(197, '50', '62', 'Officia et amet dolorum beatae quibusdam ipsa.', 'officia-et-amet-dolorum-beatae-quibusdam-ipsa', 'Voluptatum aliquam perferendis iusto aut. Aut numquam culpa voluptate voluptatem ut. Aut dolores praesentium itaque quaerat doloremque. Aut tempora accusantium omnis sunt. Rerum laboriosam quia aperiam error dolor sit dignissimos quo. Qui aliquid ut qui nisi ut enim ea officiis. Nisi possimus dignissimos voluptas odio voluptate delectus harum. Eligendi temporibus unde sint. Perferendis consectetur nisi quidem adipisci iure repudiandae. Ut sed suscipit error esse quibusdam expedita. Beatae maiores dolores optio commodi ut sit. Dolorem distinctio eos sed sint. Aut occaecati non veniam pariatur. Dicta ex ut nostrum alias sunt nam recusandae.', 'Architecto sunt qui sit possimus. Sit ea cumque suscipit est.', 1, 'Aircraft Engine Specialist', '29945 Morissette Villages Suite 276\nSchaefertown, MI 79842-6381', 1, 'fulltime', 1, '1995-02-21', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 6, 2, 'male', '55789'),
-(198, '28', '68', 'Reprehenderit excepturi quia hic aliquam.', 'reprehenderit-excepturi-quia-hic-aliquam', 'Voluptatum omnis nemo voluptatibus occaecati distinctio molestias eos. Illo autem expedita dignissimos praesentium. Quisquam officia voluptatum distinctio voluptatem iusto. Quam dolores quia tempore impedit deserunt. Dolores in veniam praesentium nam illo. Exercitationem laboriosam quia dolorum ut debitis odit. Quia porro eligendi non laboriosam rem.', 'Delectus voluptatibus vel voluptatem est illo ut. Culpa sed quibusdam facilis dolorum officia ea. Tempora voluptatum velit id. Voluptatem est excepturi commodi sit quod. Et nam odio doloremque nam. Delectus id fuga velit repellendus. Labore non nisi ut enim quia facilis veritatis maxime. Asperiores corporis illo sit aliquid nulla omnis dignissimos molestias. Ipsa similique voluptatem soluta et qui. Aut consequuntur dolores reiciendis minus ut saepe. Suscipit blanditiis delectus voluptas qui veniam odit temporibus. Blanditiis commodi fugit ipsam dolor esse esse. Aliquid deleniti et autem labore laborum.', 1, 'Manager of Air Crew', '66881 Satterfield Extension Suite 604\nMayerview, MA 40531-7092', 0, 'fulltime', 1, '1986-10-30', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 2, 2, 'female', '33439'),
-(199, '23', '68', 'Suscipit quia esse maxime minima incidunt magnam.', 'suscipit-quia-esse-maxime-minima-incidunt-magnam', 'Quia culpa voluptates dolor. Corrupti dolorem nesciunt dicta voluptatum dicta. Ex aut neque qui quisquam aspernatur explicabo natus. Quidem ullam eveniet facere est ut. Eum dolores laudantium nihil molestiae in error dolorem.', 'Non quod quibusdam placeat nostrum deleniti odit tempora inventore. Voluptates iste excepturi itaque libero minus eaque aut atque.', 12, 'Structural Iron and Steel Worker', '73321 Leonel Branch\nRethastad, VA 59635-0452', 0, 'fulltime', 1, '2010-02-24', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 1, 6, 'female', '73931'),
-(200, '38', '24', 'Exercitationem reprehenderit veniam aut est ut.', 'exercitationem-reprehenderit-veniam-aut-est-ut', 'Aut enim omnis amet aut deleniti sed. Atque dolores porro perferendis dolor quia. Minus dolorem repellendus officia. Consequuntur ut voluptatem est sunt. Fugit eos est nulla nulla sit quidem. Reiciendis incidunt reiciendis laudantium molestias qui sint.', 'Distinctio ut laboriosam eum aliquam sit. Voluptatem doloribus nulla eos. Molestiae dolores iste tenetur. Quam error distinctio praesentium. Sunt culpa reiciendis temporibus.', 4, 'Fashion Designer', '15773 Yundt Ridge Apt. 511\nKarolannchester, NV 68978', 1, 'fulltime', 0, '2019-10-25', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37', 4, 10, 'male', '68878'),
-(201, '53', '101', 'PHP Deeveloper', 'php-deeveloper', 'PHP Developer', 'PHP Developer', 18, '10', 'Bilaspur', 0, 'fulltime', 0, '2024-01-27', NULL, '2024-01-01 05:14:28', '2024-01-01 05:14:28', 10, 1, 'male', '2000-5000');
+INSERT INTO `jobs` (`id`, `user_id`, `company_id`, `title`, `slug`, `description`, `roles`, `category_id`, `position`, `address`, `featured`, `type`, `status`, `last_date`, `deleted_at`, `created_at`, `updated_at`, `number_of_vacancy`, `experience`, `gender`, `salary`, `sub_category_id`, `state_id`, `city_id`, `profile_type`) VALUES
+(1, '10', '5', 'Urgent Opening For Laravel Developer (Backend Developer)', 'urgent-opening-for-laravel-developer-backend-developer', 'We are looking for a Backend Developer responsible for managing back-end services and the\r\ninterchange of data between the server and the users. Your primary focus will be the development of all server-side logic, definition and maintenance of the central database, and ensuring high performance and responsiveness to requests from the front-end. You will also be responsible for integrating the front-end elements built by your co-workers into the application. Therefore, a strong understanding of front-end technologies is necessary as well.\r\n\r\n\r\nResponsibilities:\r\n1. Integration of user-facing elements developed by front-end developers\r\n2. Build efficient, testable, and reusable PHP modules\r\n3. Solve complex performance problems and architectural challenges\r\n4. Integration of data storage solutions(MySQL/MongoDB,Redis, S3,Elasticsearch)\r\n5. Updating and altering application features to enhanceperformance.\r\n6. Integration of Amazon Web Services (RDS, S3, CloudFront, Elasticsearch Service etc.)\r\n7. Troubleshoot, test and maintain the core productsoftware and databasesto ensure strong\r\noptimization and functionality\r\n8. Code review of Co-workers and Software Developers\r\n9. Managing code repository (GIT)\r\n10. Managing tasks in Jira\r\n\r\n\r\nSkills:\r\n1. Strong knowledge of Laravel (PHP web framework)\r\n2. Understanding the fully synchronous behavior of PHP\r\n3. Understanding of MVC design patterns\r\n4. Solid grasp of front-end technologies,such asJavaScript/Ajax, jQuery, HTML5, and CSS3\r\n5. Knowledge of object-oriented PHP programming\r\n6. Understanding accessibility and security compliance\r\n7. Strong knowledge of the common PHP or web server exploits and their solutions\r\n8. Understanding fundamental design principles behind a scalable application\r\n9. User authentication and authorization between multiple systems,servers, and environments\r\n10. Integration of multiple data sources and databases into onesystem\r\n11. Familiarity with limitations of PHP as a platform and its workarounds\r\n12. Creating database schemas that represent and support businessprocesses\r\n13. Familiarity with SQL/NoSQL databases and their declarative query languages\r\n14. Proficient understanding of code versioning tools, such as Git\r\n15. Self-motivated and ready for challenges\r\n16. Passion to learn and to Grow\r\n17. Team member with excellent communication skills.\r\n18. A desire to learn new skills and technologies\r\n19. The ability to seek solutions independently\r\n20. The drive to work in a fast-paced environment\r\n\r\n\r\nQualification:\r\n1. BTech/BE:ComputersScience/InformationTechnology/Electronics andCommunication\r\n2. Experience 3 - 7 Years\r\n3. Skillsrequired:PHP,MySQL/MongoDB,JS/jQuery,MVCFrameworks(Laravel),Apache/\r\nNginx, Redis/ Memcached, HTML/HTML5, CSS/CSS3,\r\n\r\nRole: Back End Developer\r\nIndustry Type: Internet (E-Commerce)\r\nDepartment: Engineering - Software & QA\r\nEmployment Type: Full Time, Permanent\r\nRole Category: Software Development', '', 4, 'Laravel Developer', 'new delhi', 0, 'partime', 1, '2024-02-24', NULL, '2024-02-24 17:08:51', '2024-02-24 17:08:51', 2, 2, 'any', '50000-500000', 36, 15, 1273, 'any'),
+(2, '10', '5', 'Web developers-PHP/ Full stack/ Word press/ CMS Part time /Freelancer', 'web-developers-php-full-stack-word-press-cms-part-time-freelancer', 'We have 30 openings for Web developers - PHP/ Laravel/ CodeIgniter or word press or full stack / E-commerce or side builders / CMS freelance/Part time/Retainership basis for large online Services portal. Exp-2 to 25 years\r\nCall 8920902473\r\nfor details', '', 2, 'Web developers', 'Bilaspur', 0, 'fulltime', 1, '2024-02-25', NULL, '2024-02-24 17:16:00', '2024-02-24 17:16:00', 3, 0, 'any', '5000-10000', 13, 6, 594, 'any'),
+(3, '10', '5', 'PHP Developer', 'php-developer', 'Good with OOPS\r\n\r\nLaravel / CS Cart/ SuiteCRM (any of the three)\r\n\r\nGood with Design Patterns (OOAD)', '', 3, 'Application Developer', 'jaunpur Uttar Pradesh', 0, 'partime', 1, '2024-02-15', NULL, '2024-02-24 17:17:24', '2024-02-24 17:17:24', 12, 4, 'female', '600000 plus', 23, 13, 1096, 'any'),
+(4, '10', '5', 'Wordpress Developer | Noida | SNVA Group', 'wordpress-developer-noida-snva-group', 'Proven experience as a WordPress Developer,with a strong portfolio showcasing previous projects\r\nExperience with WordPress theme development and customization\r\nExperience with front-end frameworks like React or Vue.js', '', 4, 'Web developers', 'jaunpur Uttar Pradesh', 0, 'fulltime', 1, '2024-02-10', NULL, '2024-02-24 17:18:52', '2024-02-24 17:18:52', 12, 3, 'female', '10000-20000', 34, 12, 779, 'any'),
+(5, '10', '5', 'Urgent opening For Odoo Developer || Gurgaon(Work from Office) ||', 'urgent-opening-for-odoo-developer-gurgaonwork-from-office', '3 to 5 years of experience in Odoo development.  \r\n\r\nExcellent knowledge of web development languages (HTML, CSS, and JavaScript).  \r\nKnowledge of Python development frameworks & Linux system operating system  \r\nExposure to AWS and should have worked on APIs Design, Development, and unit testing of  \r\nOdoo (OpenERP) modules, projects, products, and interfaces. Object-oriented programming and problem-solving skills  \r\nUnderstanding of software development life cycle in an Agile environment. Good logical, reasoning, and communication skills\r\n\r\nPreferred candidate profile\r\n\r\nGood communication\r\nMust have worked on Odoo framework.\r\nOpen doing Work from Office from Gurgaon location.\r\n\r\n\r\nWith best regards,\r\n\r\nReema\r\n\r\nM: 9205353464\r\n\r\nE: reema.gupta@binarysemantics.com\r\n\r\n\r\n\r\nRole: Back End Developer\r\nIndustry Type: IT Services & Consulting\r\nDepartment: Engineering - Software & QA\r\nEmployment Type: Full Time, Permanent\r\nRole Category: Software Development', '', 6, 'Odoo', 'Bilaspur', 0, 'remote', 1, '2024-02-08', NULL, '2024-02-24 17:20:53', '2024-02-24 17:20:53', 30, 2, 'male', '10000-20000', 49, 10, 706, 'any'),
+(6, '12', '7', 'Senior PHP Developer', 'senior-php-developer', '3 -12 years Full stack experience in developing custom websites and web applications using PHP\r\n2+years relevant experience in Laravel Framework\r\nProficient in PHP, HTML5, CSS3,JavaScript, JQuery\r\nExcellent relational database skills with MySQL\r\nExperience with building restful JSON web services\r\nExperience in client co-ordination and team management\r\nRole: Front End Developer\r\nIndustry Type: IT Services & Consulting\r\nDepartment: Engineering - Software & QA\r\nEmployment Type: Full Time, Permanent\r\nRole Category: Software Development\r\nEducation\r\nUG: Any Graduate\r\nPG: Any Postgraduate\r\nDoctorate: Doctorate Not Required', '', 1, 'Senior PHP Developer', 'Bangalore', 0, 'fulltime', 1, '2024-02-01', NULL, '2024-02-24 17:34:07', '2024-02-24 20:55:34', 500, 2, 'any', 'negotiable', 1, 6, 594, 'any'),
+(7, '17', '13', 'Web Developer', 'web-developer', 'Minimum of 7 to 9 years of ABAP RICEFW development experience\r\n       Strong knowledge Reports, ALE-IDOC, BAPI, Interface (ALE-IDOC, ODATA), Object Oriented program\r\n      ABAP on HANA Experience is preferable \r\n     SAP Certification is added advantage', '', 4, 'Senior Dev', 'Surya group of institutions lucknow', 0, 'fulltime', 1, '2024-02-29', NULL, '2024-02-26 07:32:16', '2024-02-26 07:32:16', 4, 2, 'male', '10000-20000', 37, 10, 706, 'any'),
+(8, '14', '10', 'Java Developer', 'java-developer', 'Know what it’s like to work and grow at Brillio: Click here\r\nRole: Full Stack Developer\r\nIndustry Type: IT Services & Consulting\r\nDepartment: Engineering - Software & QA\r\nEmployment Type: Full Time, Permanent\r\nRole Category: Software Development', '', 3, 'Brillio is one of the fastest growing digital technology service providers and a partner of choice for many Fortune 1000 companies seeking to turn disruption into a competitive advantage through innovative digital adoption. Born digital in 2014, Brillio a', 'Surya group of institutions lucknow', 0, 'fulltime', 1, '2024-02-29', NULL, '2024-02-26 08:25:22', '2024-02-26 08:25:22', 4, 3, 'female', '5000-10000', 29, 11, 712, 'any'),
+(9, '17', '13', 'DotNet Dev', 'dotnet-dev', 'Brillio, renowned for its world-class professionals, referred to as \"Brillians,\" distinguishes itself through their capacity to seamlessly integrate cutting-edge digital and design thinking skills with an unwavering dedication to client satisfaction. Brillio takes pride in its status as an employer of choice, consistently attracting the most exceptional and talented individuals due to its unwavering emphasis on contemporary, groundbreaking technologies, and exclusive digital projects. Brillio\'s relentless commitment to providing an exceptional experience to its Brillians and nurturing their full potential consistently garners them the Great Place to Work® certification year after year.', '', 4, 'Senior Software Development Engineer', 'Surya group of institutions lucknow', 0, 'fulltime', 1, '2024-03-08', NULL, '2024-02-26 08:31:14', '2024-02-27 12:49:03', 2, 3, 'any', '50000-500000', 38, 11, 725, 'any'),
+(10, '18', '14', 'Web Developer For C++', 'web-developer-for-c', 'Lorem ipsum dolor sit amet consectetur adipiscing elit, odio penatibus pharetra nullam pellentesque enim, etiam ultrices primis eu lacinia integer.', '', 3, 'Tech Lead', 'Surya group of institutions lucknow', 0, 'fulltime', 1, '2024-03-10', NULL, '2024-02-27 12:12:19', '2024-02-28 06:52:37', 2, 2, 'any', '5000-10000', 23, 12, 924, 'any'),
+(11, '28', '21', 'SDE 2', 'sde-2', 'data analytics, Artificial Intelligence, platform and product engineering, cloud infrastructure, and security to help clients quickly innovate for growth, create digital products, build service platforms, and drive smarter, data-driven performance.', 'Brillio is one of the fastest growing digital technology service providers and a partner of choice for many Fortune 1000 companies seeking to turn disruption into a competitive advantage through innovative digital adoption. Born digital in 2014, Brillio applies its expertise in customer experience transformation,', 3, 'TL', 'Surya group of institutions Delhi', 0, 'fulltime', 0, '2024-03-30', NULL, '2024-03-26 17:00:02', '2024-05-07 11:52:50', 2, 4, 'any', '50000-500000', 29, 10, 706, 'any'),
+(12, '28', '21', 'SDE-92', 'sde-92', 'Lorem ipsum dolor sit amet consectetur adipiscing elit, nisl proin curabitur augue auctor morbi ultricies venenatis, curae sollicitudin viverra feugiat tempor faucibus. Integer vitae facilisi nam augue porttitor litora', 'Words\r\nBytes\r\nLists\r\nRich TextHTML\r\nCopy\r\nLorem ipsum dolor sit amet consectetur adipiscing elit, conubia dignissim ve', 3, 'Software Dev', 'Rukmini nivas', 0, 'partime', 1, '2024-05-31', NULL, '2024-05-06 17:59:21', '2024-05-06 17:59:21', 2, 2, 'male', '3', 29, 38, 4598, 'skilled'),
+(13, '70', '37', 'Php Full Stack Developer', 'php-full-stack-developer', 'We are looking for PHP Full Stack Developer in Subhash Nagar , Delhi . interested candidates can drop their resume on hr@weddingbanquets.in or can call us on 85856003363 .\r\n\r\n\r\nSkills Required - PHP and Laravel ( Atleast a year) , Reactjs & Nextjs ( Atleast 6months) ,Node.js ( If have, it\'s a plus) , VPS Hosting ( must)\r\nSalary - Upto 40k in hand', 'Developing front end website architecture.\r\nDesigning user interactions on web pages.\r\nDeveloping back-end website applications.\r\nCreating servers and databases for functionality.\r\nEnsuring cross-platform optimization for mobile phones.\r\nEnsuring responsiveness of applications.\r\nWorking alongside graphic designers for web design features.\r\nSeeing through a project from conception to finished product.\r\nDesigning and developing APIs.\r\nMeeting both technical and consumer needs.\r\nStaying abreast of developments in web applications and programming languages.\r\nFull Stack Developer Requirements:\r\n\r\nDegree in computer science.\r\nStrong organizational and project management skills.\r\nProficiency with fundamental front-end languages such as HTML, CSS, and JavaScript.\r\nFamiliarity with JavaScript frameworks such as Reactjs, and Nextjs\r\nProficiency with server-side languages such as PHP, and Laravel.\r\nNode.js is an advantage if have\r\nFamiliarity with database technology such as MySQL, Oracle, and MongoDB.\r\nExcellent verbal communication skills.\r\nGood problem-solving skills.\r\nAttention to detail.', 1, 'Php and laravel developers', 'New Delhi( Subhash Nagar ), Delhi / NCR', 0, 'fulltime', 1, '2024-05-07', NULL, '2024-05-07 10:49:01', '2024-05-07 10:49:41', 3, 0, 'male', '3', 1, 10, 707, 'skilled'),
+(14, '70', '37', 'Web developers-PHP/ Full stack/ Word press/ CMS Part time /Freelancer', 'web-developers-php-full-stack-word-press-cms-part-time-freelancer', 'We have 30 openings for Web developers - PHP/ Laravel/ CodeIgniter or word press or full stack / E-commerce or side builders / CMS freelance/Part time/Retainership basis for large online Services portal. Exp-2 to 25 years\r\nCall 8920902473\r\nfor details', 'Role: IT Support - Other\r\nIndustry Type: IT Services & Consulting\r\nDepartment: IT & Information Security\r\nEmployment Type: Part Time, Freelance/Homebased\r\nRole Category: IT Support\r\nEducation\r\nUG: Graduation Not Required\r\nKey Skills\r\nSkills highlighted with ‘‘ are preferred keyskills', 1, 'Web developers-PHP/ Full stack/ Word press', 'Hiring office located in Delhi / NCR', 0, 'fulltime', 1, '2024-05-07', NULL, '2024-05-07 10:53:05', '2024-05-07 10:54:04', 3, 0, 'any', '2', 1, 10, 707, 'any'),
+(15, '66', '35', 'Salesman', 'salesman', 'Salesman', 'Salesman', 3, 'Saleman in clothing category readymade', 'Ward no. 13, chakarbhata', 0, 'fulltime', 1, '2024-05-30', NULL, '2024-05-08 16:50:15', '2024-05-08 16:50:15', 2, 0, 'male', '0', 28, 7, 613, 'skilled');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `job_experience`
+--
+
+CREATE TABLE `job_experience` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) NOT NULL,
+  `category_id` bigint(20) NOT NULL COMMENT 'Job Category Id',
+  `sub_category_id` bigint(20) NOT NULL COMMENT 'Job Sub Category Id',
+  `from_date` date NOT NULL COMMENT 'Job Joining Date',
+  `to_date` date DEFAULT NULL COMMENT 'Job Releasing Date',
+  `reason_for_change` varchar(255) NOT NULL,
+  `shop_name` varchar(255) NOT NULL,
+  `role` varchar(255) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `job_experience`
+--
+
+INSERT INTO `job_experience` (`id`, `user_id`, `category_id`, `sub_category_id`, `from_date`, `to_date`, `reason_for_change`, `shop_name`, `role`, `created_at`, `updated_at`) VALUES
+(1, 11, 2, 13, '2024-02-16', '2024-02-09', 'salary', 'test', 'software engineer', '2024-02-24 17:24:15', '2024-02-24 17:24:15'),
+(2, 8, 1, 3, '2022-07-25', '2024-02-23', 'Growth', 'Ahuja Retailers', 'HR', '2024-02-24 20:18:31', '2024-02-24 20:18:31'),
+(3, 4, 3, 27, '2023-11-09', '2024-02-16', 'Growth', 'Realiance India', 'CA', '2024-02-24 20:38:44', '2024-02-24 20:38:44'),
+(4, 29, 3, 28, '2022-06-26', '2024-03-20', 'Growth', 'Resiliance India', 'CAAAA', '2024-03-26 17:50:09', '2024-04-26 12:16:13'),
+(5, 29, 2, 16, '2024-04-28', '2024-04-28', 'Growth', 'Ahuja Retailers', 'CAAAA', '2024-04-27 16:48:48', '2024-04-27 16:48:48'),
+(6, 54, 1, 2, '2012-05-08', '2024-12-03', 'salary', 'banke bihari kapda bazaar', 'salesman , managing and selling clothes and readymade products', '2024-04-29 20:22:41', '2024-04-29 20:22:41'),
+(7, 69, 2, 13, '2023-01-01', '2024-05-07', 'salary', 'AKS', 'Management', '2024-05-07 10:42:13', '2024-05-07 10:42:13');
 
 -- --------------------------------------------------------
 
@@ -48808,16 +48630,55 @@ INSERT INTO `jobs` (`id`, `user_id`, `company_id`, `title`, `slug`, `description
 -- Table structure for table `job_user`
 --
 
-DROP TABLE IF EXISTS `job_user`;
-CREATE TABLE IF NOT EXISTS `job_user` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `user_id` bigint UNSIGNED NOT NULL,
-  `job_id` int NOT NULL,
+CREATE TABLE `job_user` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `job_id` int(11) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `job_user`
+--
+
+INSERT INTO `job_user` (`id`, `user_id`, `job_id`, `created_at`, `updated_at`) VALUES
+(12, 29, 11, '2024-03-26 18:09:01', '2024-03-26 18:09:01'),
+(13, 29, 6, '2024-03-27 13:27:56', '2024-03-27 13:27:56'),
+(14, 29, 7, '2024-04-26 12:24:26', '2024-04-26 12:24:26'),
+(15, 50, 6, '2024-04-29 16:18:15', '2024-04-29 16:18:15'),
+(17, 69, 6, '2024-05-07 10:43:21', '2024-05-07 10:43:21');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `messages`
+--
+
+CREATE TABLE `messages` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `message` text NOT NULL,
+  `group` varchar(191) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `job_user_user_id_foreign` (`user_id`)
+  `image` varchar(191) DEFAULT NULL,
+  `video` varchar(191) DEFAULT NULL,
+  `page_display` varchar(191) DEFAULT NULL,
+  `read` int(11) NOT NULL DEFAULT 0,
+  `summary` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `messages`
+--
+
+INSERT INTO `messages` (`id`, `message`, `group`, `created_at`, `updated_at`, `image`, `video`, `page_display`, `read`, `summary`) VALUES
+(1, 'test', 'employer', '2024-03-03 20:17:10', '2024-03-03 20:17:10', NULL, NULL, NULL, 0, ''),
+(2, 'Lorem ipsum dolor sit amet consectetur adipiscing elit primis malesuada, congue condimentum tincidunt mattis lacus tempus mi natoque facilisi', 'both', '2024-05-06 10:57:03', '2024-05-07 11:36:58', NULL, NULL, 'profile', 0, 'test message'),
+(3, 'New update', 'employer', '2024-05-07 11:37:38', '2024-05-07 11:37:38', NULL, '1', 'profile', 0, 'Updates'),
+(4, 'Lorem ipsum dolor sit amet consectetur adipiscing elit nunc, ut tristique tincidunt conubia luctus taciti dui accumsan lobortis, lectus aenean risus sociosqu venenatis vivamus sollicitudin. Mollis blandit lacus praesent eu in,', 'both', '2024-05-07 15:59:55', '2024-05-07 15:59:55', NULL, NULL, 'profile', 0, 'New best Job in the Market'),
+(5, 'Launching soon Staffrakho', 'both', '2024-05-09 00:16:23', '2024-05-09 00:16:23', NULL, NULL, 'profile', 0, 'Launching soon Staffrakho'),
+(6, 'Launching soon the platform', 'both', '2024-05-17 00:55:52', '2024-05-17 00:55:52', NULL, 'https://youtube.com/@staff-rakho?si=Joq13e0WGwdUrtxq', 'profile', 0, 'Launching soon Staffrakho');
 
 -- --------------------------------------------------------
 
@@ -48825,13 +48686,11 @@ CREATE TABLE IF NOT EXISTS `job_user` (
 -- Table structure for table `migrations`
 --
 
-DROP TABLE IF EXISTS `migrations`;
-CREATE TABLE IF NOT EXISTS `migrations` (
-  `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
-  `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `batch` int NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE `migrations` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `migration` varchar(255) NOT NULL,
+  `batch` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `migrations`
@@ -48854,12 +48713,35 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (14, '2023_08_26_091900_create_role_user_table', 1),
 (15, '2023_08_28_133322_create_posts_table', 1),
 (16, '2023_08_30_134159_create_testimonials_table', 1),
-(18, '2024_01_06_085456_add_mobile_to_users_table', 2),
-(19, '2024_01_07_100804_create_cache_table', 3),
-(20, '2024_01_07_114037_adding_few_coloums_to_companies_table', 3),
-(21, '2024_01_07_183901_create_city_table', 4),
-(22, '2024_01_07_183901_create_state_table', 4),
-(23, '2024_01_07_183901_create_country_table', 5);
+(17, '2024_01_06_085456_add_mobile_to_users_table', 1),
+(18, '2024_01_07_100804_create_cache_table', 1),
+(19, '2024_01_07_114037_adding_few_coloums_to_companies_table', 1),
+(20, '2024_01_07_183901_create_city_table', 1),
+(21, '2024_01_07_183901_create_country_table', 1),
+(22, '2024_01_07_183901_create_state_table', 1),
+(23, '2024_01_26_064014_create_subcategories_table', 1),
+(24, '2024_01_26_070431_email_template_table', 1),
+(25, '2024_01_26_100146_add_sub_category_id_to_jobs_table', 1),
+(26, '2024_01_26_100146_create_settings_table', 1),
+(27, '2024_01_28_030610_create_cms_table', 1),
+(28, '2024_02_03_010655_add_social_login_field', 1),
+(29, '2024_02_17_054805_add_columns_to_profiles_table', 1),
+(30, '2024_02_17_071124_create_family_table', 1),
+(31, '2024_02_17_171218_create_job_experience_table', 2),
+(32, '2024_02_18_234737_add_columns_to_companies_table', 3),
+(33, '2024_02_20_040408_remove_website_and_slogan_from_companies_table', 4),
+(34, '2024_02_24_153132_add_city_and_state_to_jobs_table', 5),
+(35, '2024_03_03_134714_create_messages_table', 6),
+(36, '2024_03_06_132040_add_profile_type_to_profile_table', 7),
+(37, '2024_03_23_125819_add_user_id_to_testimonials_table', 8),
+(38, '2024_04_20_225341_update_users_table_unique_constraint', 9),
+(39, '2024_04_20_230234_add_profile_complete_column_to_users_table', 9),
+(40, '2024_04_21_184627_remove_photo_from_users_table', 10),
+(41, '2024_04_27_213902_drop_mobile_unique_constraint_from_users_table', 10),
+(42, '2024_04_28_074716_add_profile_type_to_jobs_table', 11),
+(43, '2024_05_04_063624_add_columns_to_messages_table', 12),
+(44, '2024_05_04_121853_create_conversation_table', 13),
+(45, '2024_05_04_122018_create_chat_table', 13);
 
 -- --------------------------------------------------------
 
@@ -48867,12 +48749,10 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 -- Table structure for table `password_resets`
 --
 
-DROP TABLE IF EXISTS `password_resets`;
-CREATE TABLE IF NOT EXISTS `password_resets` (
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  KEY `password_resets_email_index` (`email`)
+CREATE TABLE `password_resets` (
+  `email` varchar(190) NOT NULL,
+  `token` varchar(255) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -48881,12 +48761,10 @@ CREATE TABLE IF NOT EXISTS `password_resets` (
 -- Table structure for table `password_reset_tokens`
 --
 
-DROP TABLE IF EXISTS `password_reset_tokens`;
-CREATE TABLE IF NOT EXISTS `password_reset_tokens` (
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `token` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`email`)
+CREATE TABLE `password_reset_tokens` (
+  `email` varchar(190) NOT NULL,
+  `token` varchar(255) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -48895,31 +48773,18 @@ CREATE TABLE IF NOT EXISTS `password_reset_tokens` (
 -- Table structure for table `personal_access_tokens`
 --
 
-DROP TABLE IF EXISTS `personal_access_tokens`;
-CREATE TABLE IF NOT EXISTS `personal_access_tokens` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `tokenable_type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tokenable_id` bigint UNSIGNED NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `token` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `abilities` text COLLATE utf8mb4_unicode_ci,
+CREATE TABLE `personal_access_tokens` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `tokenable_type` varchar(255) NOT NULL,
+  `tokenable_id` varchar(255) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `token` varchar(190) NOT NULL,
+  `abilities` text DEFAULT NULL,
   `last_used_at` timestamp NULL DEFAULT NULL,
   `expires_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `personal_access_tokens_token_unique` (`token`),
-  KEY `personal_access_tokens_tokenable_type_tokenable_id_index` (`tokenable_type`,`tokenable_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `personal_access_tokens`
---
-
-INSERT INTO `personal_access_tokens` (`id`, `tokenable_type`, `tokenable_id`, `name`, `token`, `abilities`, `last_used_at`, `expires_at`, `created_at`, `updated_at`) VALUES
-(1, 'App\\Models\\User', 54, 'api-token', 'e39728da4e20f20990cfd82e8127018d0b252a171d4a3bbefdefe5415a0ed6f3', '[\"*\"]', NULL, NULL, '2024-01-06 04:04:42', '2024-01-06 04:04:42'),
-(2, 'App\\Models\\User', 54, 'api-token', '0b0a2a4bed62f4829e6a4c06ea2010537dd82996902cd5d63d48eca8c6d5ade7', '[\"*\"]', '2024-01-06 04:08:25', NULL, '2024-01-06 04:05:05', '2024-01-06 04:08:25'),
-(3, 'App\\Models\\User', 54, 'api-token', '90563e7eb71f5751d699092372295c5cfd80ec758e3df6b67320c0b71271cc97', '[\"*\"]', '2024-01-06 04:15:22', NULL, '2024-01-06 04:15:18', '2024-01-06 04:15:22');
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -48927,76 +48792,28 @@ INSERT INTO `personal_access_tokens` (`id`, `tokenable_type`, `tokenable_id`, `n
 -- Table structure for table `posts`
 --
 
-DROP TABLE IF EXISTS `posts`;
-CREATE TABLE IF NOT EXISTS `posts` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `slug` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `category_id` int NOT NULL,
-  `post_thumbnail` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `status` text COLLATE utf8mb4_unicode_ci NOT NULL,
+CREATE TABLE `posts` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `slug` varchar(255) NOT NULL,
+  `category_id` int(11) NOT NULL,
+  `post_thumbnail` varchar(255) NOT NULL,
+  `description` text NOT NULL,
+  `status` text NOT NULL,
   `deleted_at` timestamp NULL DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=51 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `posts`
 --
 
 INSERT INTO `posts` (`id`, `title`, `slug`, `category_id`, `post_thumbnail`, `description`, `status`, `deleted_at`, `created_at`, `updated_at`) VALUES
-(1, 'Rerum rerum et provident nostrum.', 'rerum-rerum-et-provident-nostrum', 4, 'uploads/posts.jpg', 'Sed praesentium voluptate magnam omnis. Iure qui laudantium unde beatae. Earum vel necessitatibus veniam voluptas voluptatem. Voluptatibus et assumenda quas facere. Fugiat quas ipsum nihil unde. Nemo et ea adipisci voluptatem et voluptas minima. Sit qui sit temporibus veritatis aliquid a.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(2, 'Tempore rerum architecto cum sequi quam.', 'tempore-rerum-architecto-cum-sequi-quam', 1, 'uploads/posts.jpg', 'Eum alias quod similique. Est et ut rerum ea quaerat. Id et voluptas expedita vel quam provident eum. Natus rerum aut quia provident dolores. Et delectus rem aut enim odio. Sint necessitatibus cumque numquam voluptatem est sed. Id velit est amet eum repudiandae nulla molestias.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(3, 'Earum deleniti voluptatum nihil recusandae.', 'earum-deleniti-voluptatum-nihil-recusandae', 2, 'uploads/posts.jpg', 'Omnis velit porro aut porro optio. Ipsum cumque quisquam qui dolorem qui esse fugit. Nostrum adipisci animi quis facere non.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(4, 'Rerum corporis aut provident tempore est.', 'rerum-corporis-aut-provident-tempore-est', 4, 'uploads/posts.jpg', 'Dicta ratione molestiae enim ut. Quia non aut a animi aut. Libero ea veniam eaque rerum omnis doloremque odit. Cum ad ut dolor illo voluptatem. Voluptas voluptatem sed aliquam et molestiae nulla autem. Aut sit voluptatibus eligendi vero voluptatem.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(5, 'Repellat saepe maxime sint dolorum qui hic.', 'repellat-saepe-maxime-sint-dolorum-qui-hic', 5, 'uploads/posts.jpg', 'Quis dolore nisi voluptas. Quia consequatur et et voluptatem voluptate vel. Occaecati fuga in quis ut. Qui aliquam corrupti perspiciatis distinctio aut enim. Exercitationem amet ipsum quia nostrum in officiis aut. Deleniti sunt molestiae totam adipisci qui. Eum assumenda quia consectetur magni. Cum aut consectetur voluptatibus est voluptate. Voluptas iusto ad blanditiis et. Illum voluptatem deleniti similique quas fuga et assumenda. Molestiae debitis asperiores sed voluptas sit ex rerum. Exercitationem quo voluptatem nemo.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(6, 'Eos nemo qui recusandae iure neque quia.', 'eos-nemo-qui-recusandae-iure-neque-quia', 2, 'uploads/posts.jpg', 'Quibusdam porro aut voluptas quis. Dolore sit non sit. Alias possimus voluptas a repellendus. In itaque velit impedit. Et velit aut quidem labore non.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(7, 'Officiis repudiandae quas cumque eos ut odio sed.', 'officiis-repudiandae-quas-cumque-eos-ut-odio-sed', 2, 'uploads/posts.jpg', 'Nobis ipsa odit deserunt nam beatae. Et itaque qui aut. Et in voluptas est sint ut quae reiciendis. Sint debitis illo asperiores perspiciatis. Porro corporis voluptas numquam sit eius. Eos facere cupiditate corrupti commodi quis quidem explicabo amet. Odit aperiam et ea cupiditate nemo.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(8, 'Et dicta molestias consequatur sed.', 'et-dicta-molestias-consequatur-sed', 2, 'uploads/posts.jpg', 'Fuga rerum eaque non nesciunt odio quo. Quisquam maxime qui ut ad exercitationem et molestiae. Hic neque modi enim voluptatem accusamus ullam. Aut deserunt aut sint et nihil hic. Qui id enim illum voluptatem. Unde et quasi aspernatur voluptatibus tenetur est porro esse. Commodi illum ad soluta omnis quasi totam. Architecto odit assumenda reprehenderit veniam quo. Ipsam saepe error recusandae aut veniam.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(9, 'Aut nesciunt tenetur porro et in ut optio.', 'aut-nesciunt-tenetur-porro-et-in-ut-optio', 3, 'uploads/posts.jpg', 'Quos consequatur ducimus nihil. Quaerat dolore placeat aut nihil impedit necessitatibus in. Totam odit deserunt id et explicabo. Debitis dolorem necessitatibus libero et soluta quia voluptatum.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(10, 'Maxime voluptatem placeat illum enim quos.', 'maxime-voluptatem-placeat-illum-enim-quos', 3, 'uploads/posts.jpg', 'Tempore quam enim fuga quia. Sit possimus error quia aut et itaque iste. Itaque pariatur expedita consequatur at. Ducimus ea officiis aut. Officia laborum nisi quibusdam fugiat cum occaecati. Nobis odio deleniti itaque et temporibus. Et ex sed qui. Expedita omnis nobis accusamus. Ipsum amet qui explicabo numquam aut quas aut.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(11, 'Sapiente et maxime nobis saepe impedit incidunt.', 'sapiente-et-maxime-nobis-saepe-impedit-incidunt', 3, 'uploads/posts.jpg', 'Sequi sequi dolore blanditiis excepturi praesentium. Nulla ullam est tempore assumenda facilis quae consequatur. Est quam unde nesciunt aut. Culpa nemo fugit architecto nesciunt.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(12, 'Excepturi ea nesciunt ipsum atque ut ut ut.', 'excepturi-ea-nesciunt-ipsum-atque-ut-ut-ut', 3, 'uploads/posts.jpg', 'Est eos alias velit libero. Sint ipsam aspernatur dolore odio. Earum maxime quia necessitatibus. Enim asperiores rerum dolor possimus omnis. Qui aliquam et necessitatibus minus. Eveniet aliquam necessitatibus officiis ex id quaerat.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(13, 'Ducimus aspernatur aperiam aut dignissimos.', 'ducimus-aspernatur-aperiam-aut-dignissimos', 4, 'uploads/posts.jpg', 'Voluptates repudiandae commodi quas ipsa. Quos earum veritatis ipsa et consequatur et est.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(14, 'Sunt animi nemo ut rem magni odit.', 'sunt-animi-nemo-ut-rem-magni-odit', 5, 'uploads/posts.jpg', 'Iure dolore quidem et unde enim officia et. Nobis earum ipsa quis. Consequatur quae ratione nobis dignissimos deleniti fuga laborum nulla. Commodi ex accusantium consequuntur atque. Reiciendis velit rerum enim quo. Vero error itaque eos quaerat sed ullam. Quod est omnis voluptatem ipsam vero sed quis est.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(15, 'Culpa dolor molestias provident sed.', 'culpa-dolor-molestias-provident-sed', 4, 'uploads/posts.jpg', 'Non nam accusamus quia quidem dolorum eos ut. Et sequi a vel omnis impedit deserunt tenetur. Aspernatur explicabo autem dolores placeat consequatur rerum corporis. Corporis veniam est deleniti.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(16, 'Fuga suscipit ratione quas quam tempore autem.', 'fuga-suscipit-ratione-quas-quam-tempore-autem', 1, 'uploads/posts.jpg', 'Ullam ipsam quae reiciendis enim saepe perferendis corrupti. Voluptatem eius est ad esse reprehenderit laboriosam perferendis. Rerum dolores iure eligendi assumenda est incidunt. Eum ducimus debitis accusamus accusamus error. Inventore harum dolorem iure libero. Explicabo quis consequatur blanditiis omnis voluptates quia sint. Dolor itaque est et ratione nulla cupiditate reprehenderit. Dicta nam atque ducimus facilis consequatur ut nemo. Doloribus laborum iure voluptas nostrum. Exercitationem voluptatum assumenda distinctio quae. Non corrupti est iusto saepe voluptatem mollitia blanditiis.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(17, 'Fugiat eum explicabo officiis est.', 'fugiat-eum-explicabo-officiis-est', 1, 'uploads/posts.jpg', 'Voluptatibus aut nesciunt cum consequatur natus dignissimos. Accusamus vitae totam assumenda voluptate reiciendis quo. Illo et magni inventore exercitationem sint fuga aperiam. Voluptates exercitationem accusantium maiores id aut id.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(18, 'Dolorem totam officia ut qui repellat qui.', 'dolorem-totam-officia-ut-qui-repellat-qui', 4, 'uploads/posts.jpg', 'Quaerat aut unde et voluptatum. Consectetur sed vel rerum placeat temporibus unde perspiciatis. Nihil nobis nostrum blanditiis blanditiis qui sunt. At voluptatem doloremque eum sunt. Nihil consequuntur iste error ipsam quidem.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(19, 'Id id blanditiis quis accusamus quam non.', 'id-id-blanditiis-quis-accusamus-quam-non', 5, 'uploads/posts.jpg', 'Corrupti voluptatum molestiae commodi sed repellendus esse quo. Quia ut error sunt pariatur officiis vel tenetur. Dolore qui eligendi et sapiente eos quam odio. Reprehenderit officiis ea facere consectetur voluptatibus. Provident nihil enim explicabo.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(20, 'Assumenda harum in voluptatem repellat minus ad.', 'assumenda-harum-in-voluptatem-repellat-minus-ad', 3, 'uploads/posts.jpg', 'Sapiente est maiores illum aut nobis. Consequatur totam voluptatem eveniet sunt explicabo rerum facere. Esse aut odio perferendis minima placeat. Libero aspernatur perferendis voluptatibus natus. Et enim doloremque ea excepturi incidunt enim aliquam tenetur.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(21, 'Veniam eum hic enim alias.', 'veniam-eum-hic-enim-alias', 2, 'uploads/posts.jpg', 'Qui consequatur dicta et corrupti. Repellat ullam quasi quas eum. Autem consectetur vel inventore sed aut ut natus provident. Ipsam fuga sed vel earum accusamus cumque. Molestiae corporis est atque adipisci animi praesentium velit. Velit voluptate quo aspernatur reiciendis. Nemo vel et sed. Inventore quae eius eaque reprehenderit ad illum laudantium. Quae quod omnis consectetur optio amet quis.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(22, 'Non qui magnam enim ea aliquid voluptatum.', 'non-qui-magnam-enim-ea-aliquid-voluptatum', 5, 'uploads/posts.jpg', 'Qui amet sunt et tenetur tempore. Sint saepe voluptatem est illum. Et ullam est placeat et ea deserunt officia totam. Qui illum nihil ullam repudiandae commodi voluptatem. Vero dicta ut atque cum.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(23, 'Nihil et reiciendis nihil vero.', 'nihil-et-reiciendis-nihil-vero', 2, 'uploads/posts.jpg', 'Quae omnis excepturi non debitis. Minus dignissimos rem aut. Porro suscipit dolorem dolor officia illo quod illum. Sed sequi illo deserunt tempora nisi quia. Ut molestiae aut deserunt odit aut aperiam. Maxime rerum et eaque et similique. Ratione aut eum aperiam. Voluptas odio aliquid eligendi repellendus officia ex. Temporibus similique iste sed quia.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(24, 'Quo cumque perferendis et libero.', 'quo-cumque-perferendis-et-libero', 2, 'uploads/posts.jpg', 'Debitis numquam quia ut. Dolor hic et est expedita. Enim optio aut est. Possimus dolores quidem voluptate rerum accusantium rerum excepturi.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(25, 'Non corporis sunt dolorem ad eum et.', 'non-corporis-sunt-dolorem-ad-eum-et', 3, 'uploads/posts.jpg', 'Animi quae voluptatem et voluptas. Possimus dolores animi praesentium cum ullam sint. Voluptas culpa quisquam qui repellat omnis id aut.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(26, 'Fuga temporibus ut expedita.', 'fuga-temporibus-ut-expedita', 1, 'uploads/posts.jpg', 'Excepturi nisi a non est. Consequatur architecto quas delectus aliquid rerum. Laudantium quisquam enim tempore repudiandae facere laudantium dolore. Libero et modi sequi magni laboriosam. Consequatur quia ea dolorum officia sint sequi nam. Itaque quia recusandae totam.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(27, 'A quibusdam nisi aliquam totam beatae ut.', 'a-quibusdam-nisi-aliquam-totam-beatae-ut', 1, 'uploads/posts.jpg', 'Iste harum ad itaque voluptatem nulla non. Quidem maiores quidem et placeat sint odio aspernatur. Consectetur occaecati et amet sit. Inventore autem laboriosam nisi modi ullam et. Perferendis quaerat impedit omnis excepturi voluptatem sunt et. Rem et placeat eius illo commodi. Perferendis in exercitationem sunt qui rerum unde est.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(28, 'Et voluptatem sequi sequi illum quas voluptatem.', 'et-voluptatem-sequi-sequi-illum-quas-voluptatem', 5, 'uploads/posts.jpg', 'Beatae sunt magni est et. Ratione officiis quod esse eos quia numquam aut. Magnam sint libero provident qui. Nostrum minima repellat sed omnis eaque nemo.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(29, 'Consequatur aut mollitia nemo.', 'consequatur-aut-mollitia-nemo', 1, 'uploads/posts.jpg', 'Eum quasi autem impedit. Voluptatem a et iusto iste tempora. Aut fugit odio nostrum corporis et tenetur ut vitae.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(30, 'Amet in est accusantium consectetur.', 'amet-in-est-accusantium-consectetur', 3, 'uploads/posts.jpg', 'Iste occaecati voluptatibus veniam cum minus. Repellendus illum quia quidem maiores perferendis quia et. Facilis et sunt repellendus excepturi sit rerum sit suscipit. Repellat adipisci quia libero numquam. Eveniet id numquam quis libero modi et inventore sint. Atque quia eligendi possimus minus quidem deserunt dolorum. Rerum porro nisi officia iusto eum labore et. Officiis aut quisquam non provident dolore amet. Magni laborum corrupti quasi. Aut est sit nostrum aut est. Nostrum eum amet reiciendis rerum hic id minima. Unde illo molestiae tempore et. Voluptas et quisquam dolorem ut repellat earum.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(31, 'Alias laboriosam ea occaecati et velit.', 'alias-laboriosam-ea-occaecati-et-velit', 1, 'uploads/posts.jpg', 'Corporis provident fugit ipsam est dolorum mollitia ipsa. Non pariatur cumque temporibus perspiciatis rerum. Nihil tenetur iusto voluptatem ducimus assumenda eum quae. Fuga voluptas optio aut omnis sunt odio. Vero non quo laudantium eveniet nulla. At quia aut ut. Quaerat suscipit esse est quo doloremque illo.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(32, 'Id at in nihil repellat tempore.', 'id-at-in-nihil-repellat-tempore', 2, 'uploads/posts.jpg', 'Et consequuntur odit ad nam iusto aspernatur maxime. Sit nostrum nesciunt eum itaque ut commodi. Cupiditate iste eum qui blanditiis cumque dolores sit. Voluptates ut repellendus ipsa numquam dicta. Id dolore nam aut eveniet. Hic ex aliquid dolor ea commodi asperiores. Voluptatem aut aperiam placeat ipsam omnis illum. Debitis autem facilis reiciendis.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(33, 'Quis dolores non aliquam saepe sed.', 'quis-dolores-non-aliquam-saepe-sed', 5, 'uploads/posts.jpg', 'Aut sunt vero est magni. Molestiae quos et quo nihil. Temporibus natus omnis voluptatibus praesentium aut aut mollitia. Molestiae sint aut iste quasi. Omnis quis quo consequatur porro cum. Esse dignissimos et sint quos. Necessitatibus labore amet aut.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(34, 'Quidem commodi delectus nesciunt nam iusto autem.', 'quidem-commodi-delectus-nesciunt-nam-iusto-autem', 4, 'uploads/posts.jpg', 'Fugiat molestiae consequatur tempora beatae tempora optio non aut. Ex veritatis ut eos optio. Autem voluptas dolore quis exercitationem nam ducimus libero. Aut dolores necessitatibus voluptatem velit eligendi. Aspernatur dolores vel voluptate iure qui.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(35, 'Voluptatem ab quasi voluptas et corrupti non.', 'voluptatem-ab-quasi-voluptas-et-corrupti-non', 3, 'uploads/posts.jpg', 'Animi dolor neque itaque aut. Soluta vitae sequi impedit est rem velit. Aliquam quia id quasi ipsam molestiae nam. Et ex delectus exercitationem animi earum sit.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(36, 'Facere suscipit ipsam est qui molestiae.', 'facere-suscipit-ipsam-est-qui-molestiae', 5, 'uploads/posts.jpg', 'Quis non velit autem eaque sit at. Nihil animi quia expedita delectus ex praesentium. Ut suscipit culpa dolor dicta aspernatur eos autem aliquam. Earum earum deleniti veniam architecto enim optio.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(37, 'Ut labore et cumque ipsa possimus qui.', 'ut-labore-et-cumque-ipsa-possimus-qui', 4, 'uploads/posts.jpg', 'Nihil aut eum molestiae unde dolorum. Voluptatem sint omnis cupiditate et autem dolorum. Est vero accusantium sint quis. Voluptas ea ut provident. Optio recusandae dolores explicabo molestiae dolorum molestias non commodi.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(38, 'Dolorem eum enim nam.', 'dolorem-eum-enim-nam', 4, 'uploads/posts.jpg', 'Ut rerum qui nisi. Sed vel consequatur amet asperiores est nam. Dolorem eum est quibusdam.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(39, 'Dolores occaecati eum unde nam repellat nobis.', 'dolores-occaecati-eum-unde-nam-repellat-nobis', 5, 'uploads/posts.jpg', 'Similique molestiae ipsa porro enim. Non sunt quae harum doloribus sint.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(40, 'Animi ut quia nobis qui.', 'animi-ut-quia-nobis-qui', 3, 'uploads/posts.jpg', 'Distinctio beatae consequatur quis quia voluptate repellat. Quia praesentium quo dolores veniam rerum explicabo. Dolorum maiores inventore a culpa officia voluptates delectus. Molestiae totam officia sunt quis totam id voluptatem eos.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(41, 'Quia explicabo provident rerum omnis odit rem.', 'quia-explicabo-provident-rerum-omnis-odit-rem', 5, 'uploads/posts.jpg', 'Dolorem autem quo commodi vitae. Pariatur quibusdam dolorum odit et reprehenderit beatae illo. Impedit est iure et rerum sunt quisquam numquam. Corrupti ea ducimus alias et. Ut eos voluptas impedit animi ea.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(42, 'Itaque suscipit sit ut deserunt recusandae quia.', 'itaque-suscipit-sit-ut-deserunt-recusandae-quia', 3, 'uploads/posts.jpg', 'Eum consequatur quam impedit quod pariatur nihil est. Aspernatur aut officia aut iure voluptatum quisquam et nostrum. Sapiente reprehenderit dolor soluta tempora. Quidem quis in consequatur nisi aut consequatur natus aut. Dolor eum sit et numquam id. Et sunt sequi dolores et quod error quisquam. Unde eveniet nisi excepturi. Dolor et voluptas est.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(43, 'Possimus laboriosam delectus libero qui.', 'possimus-laboriosam-delectus-libero-qui', 4, 'uploads/posts.jpg', 'Qui quaerat et ducimus quo qui sint harum. Et aut error dolorem magnam non. Voluptates aut et dolorum id laboriosam. Aut rerum mollitia culpa voluptatibus ut ut. Eaque illo quo qui adipisci animi inventore. Rerum autem numquam quo quia quo voluptatem deserunt. Suscipit deserunt accusamus quas et. Sed voluptas illo rerum praesentium dolore alias.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(44, 'Fugiat voluptatem eum quae et.', 'fugiat-voluptatem-eum-quae-et', 5, 'uploads/posts.jpg', 'Ut nemo nemo amet ipsa consequatur corporis. Dolorem quam expedita soluta vitae consequatur.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(45, 'Beatae qui accusantium quam aut unde perferendis.', 'beatae-qui-accusantium-quam-aut-unde-perferendis', 2, 'uploads/posts.jpg', 'Amet voluptatem itaque velit non ipsa distinctio eius consectetur. Et asperiores et eveniet libero.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(46, 'Rerum quasi et rem laudantium.', 'rerum-quasi-et-rem-laudantium', 1, 'uploads/posts.jpg', 'Placeat qui debitis est eos minima accusantium. In corporis blanditiis dicta dolor sapiente ut consequatur. Possimus error quia id est. Ut et accusantium eos. Est sed saepe et eum omnis rerum eligendi.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(47, 'Ab quidem ut sit quaerat.', 'ab-quidem-ut-sit-quaerat', 2, 'uploads/posts.jpg', 'Qui suscipit eaque aut explicabo et expedita qui. Labore nihil ratione quidem sed omnis repellat eos. Ut dolorum id rerum ex et praesentium. Eos aperiam aliquid deleniti voluptate. Quaerat non debitis non molestiae dolores. Asperiores illum et dolorem voluptatem. Aliquam voluptates repellat nihil voluptas. Non deleniti illo sit saepe. Qui ut excepturi rerum. Quaerat esse reiciendis voluptates velit aliquam.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(48, 'Sunt deserunt corporis veniam adipisci.', 'sunt-deserunt-corporis-veniam-adipisci', 4, 'uploads/posts.jpg', 'Asperiores maiores ullam voluptatem ratione odio. Velit officia perspiciatis cumque atque. Omnis qui molestias et. Odio fuga consequuntur molestiae consectetur eaque velit voluptatem. Numquam aut aut nisi deleniti modi autem ut.', '1', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(49, 'Consequuntur illo deleniti sed est sed.', 'consequuntur-illo-deleniti-sed-est-sed', 3, 'uploads/posts.jpg', 'Quia voluptas ratione nesciunt ut enim tempore. Quia et distinctio dolor quia.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37'),
-(50, 'Nostrum molestiae voluptatibus mollitia minus.', 'nostrum-molestiae-voluptatibus-mollitia-minus', 1, 'uploads/posts.jpg', 'Sed et inventore odit qui vel unde. Aut deleniti dolor fugit vel omnis aut a. Sit ab quibusdam sit consequuntur dolor et blanditiis. Consequuntur necessitatibus doloribus ea quos dolorem eius molestiae. Nulla tempora neque animi aliquam quas sunt alias. Voluptatem molestias et aperiam fugit consequatur dolor doloremque voluptates. Aliquid asperiores ut necessitatibus nesciunt fuga. In velit voluptas vero itaque occaecati quod pariatur. Atque eius repellendus ea inventore sint iste. Quia ratione optio earum omnis eos. Nisi animi omnis dolorem repellat libero expedita. Fugiat et voluptas est excepturi.', '0', NULL, '2024-01-01 04:44:37', '2024-01-01 04:44:37');
+(1, 'New Update', 'new-update', 3, 'uploads/e0eSwKJ0gE44R6F2Uy46JBcULRmDwMhcKWlE3iR2.png', '<p>Lorem ipsum dolor sit amet consectetur adipiscing elit turpis, pretium phasellus conubia quisque nullam tristique mollis, litora odio enim quis sodales fusce mus. Euismod netus nullam donec litora nulla sociosqu hac preti</p>', '1', '2024-02-25 05:21:40', '2024-02-25 05:16:00', '2024-02-25 05:21:40'),
+(2, 'Search Algorithm in PHP', 'search-algorithm-in-php', 4, 'uploads/G0jvoI5Wpn6ehYSR54xgLJegimcgdaVKtS9xlv3M.png', '<p>In PHP, you can implement various search algorithms depending on your specific requirements and the data structures you\'re working with. Below, I\'ll provide examples of how to implement two common search algorithms: linear search and binary search.</p><p><strong>Linear Search:</strong></p><p>A linear search, also known as sequential search, checks each element in a list one by one until a match is found or the end of the list is reached. Here\'s a simple PHP implementation of linear search:</p>', '1', NULL, '2024-02-25 05:23:24', '2024-02-25 05:23:24'),
+(3, 'How to get traffic on our site', 'how-to-get-traffic-on-our-site', 4, 'uploads/h0sHZQuL4oTUAFaABO9l2sGPIFHwNLnh3gHkTbwR.png', '<p>Driving traffic to your website requires a combination of strategic planning, digital marketing techniques, and providing valuable content. Here are some effective strategies to help you increase traffic to your website:</p><p><strong>Search Engine Optimization (SEO):</strong></p><ul><li>Optimize your website for relevant keywords related to your products, services, and industry.</li><li>Create high-quality, informative content that answers common questions and addresses user needs.</li><li>Use descriptive meta titles and meta descriptions for each page to improve click-through rates on search engine results pages (SERPs).</li><li>Build quality backlinks from reputable websites to improve your website\'s authority and search engine rankings.</li></ul>', '1', NULL, '2024-02-25 05:24:02', '2024-02-25 05:24:02'),
+(4, 'What Are Canonical URLs: An In-Depth Guide for SEOs', 'what-are-canonical-urls-an-in-depth-guide-for-seos', 4, '', '<p>A canonical URL is the original or primary version of a webpage. If your site hosts multiple pages with similar or identical content, the canonical URL is the one you want search engines to index.</p>\r\n\r\n<p>While search engines ultimately determine which URL they consider canonical, you can influence this decision by adding the &ldquo;rel=canonical&rdquo; link element in your webpage&rsquo;s HTML code.</p>\r\n\r\n<p>Here&rsquo;s how Atlassian adds a canonical link tag for the Jira&nbsp;<a href=\"https://backlinko.com/landing-page-guide\" rel=\"noopener\" target=\"_blank\" title=\"Landing Pages: The Definitive Guide\">landing page</a>&nbsp;on their site:</p>\r\n\r\n<figure>&nbsp;</figure>\r\n<img alt=\"Atlassian – Canonical URL\" data-aspect-ratio=\"0.23857142857143\" decoding=\"async\" loading=\"lazy\" sizes=\"(max-width: 700px) 100vw, 700px\" src=\"https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url.png\" srcset=\"https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url.png 2500w, https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url-300x72.png 300w, https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url-1280x306.png 1280w, https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url-768x184.png 768w, https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url-1536x367.png 1536w, https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url-2048x490.png 2048w, https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url-480x115.png 480w, https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url-640x153.png 640w, https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url-960x230.png 960w, https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url-1440x344.png 1440w, https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url-1600x383.png 1600w, https://api.backlinko.com/app/uploads/2024/05/atlassian-canonical-url-1920x459.png 1920w\" title=\"Atlassian – Canonical URL\" />\r\n<p>Let&rsquo;s break that down:</p>\r\n\r\n<ul>\r\n	<li>The&nbsp;<strong>rel=&rdquo;canonical&rdquo;</strong>&nbsp;link element tells search engines that the link that follows is the preferred version of the page</li>\r\n	<li>The&nbsp;<strong>href</strong>&nbsp;attribute then specifies the URL considered to be the original page</li>\r\n</ul>\r\n\r\n<h2>How Do Canonical URLs Affect SEO?</h2>\r\n\r\n<p>Canonical URLs help address&nbsp;<a href=\"https://backlinko.com/hub/seo/duplicate-content\" rel=\"noopener\" target=\"_blank\" title=\"Duplicate Content and SEO\">duplicate content</a>&nbsp;issues on your website.</p>\r\n\r\n<p>When multiple URLs lead to pages with the same content, search engines may have difficulty selecting the correct page to display in search results.</p>\r\n\r\n<p>But when you set a canonical URL, you clearly indicate which page you want indexed and ranked. Which helps search engines make a decision.</p>\r\n\r\n<h2>How to Implement Canonical URLs</h2>\r\n\r\n<p>Even the largest websites can slip up when it com</p>', '1', NULL, '2024-05-07 11:52:29', '2024-05-07 11:52:29');
 
 -- --------------------------------------------------------
 
@@ -49004,31 +48821,46 @@ INSERT INTO `posts` (`id`, `title`, `slug`, `category_id`, `post_thumbnail`, `de
 -- Table structure for table `profiles`
 --
 
-DROP TABLE IF EXISTS `profiles`;
-CREATE TABLE IF NOT EXISTS `profiles` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `user_id` bigint UNSIGNED NOT NULL,
-  `address` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `gender` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `dob` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `experience` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `phone` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `bio` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cover_letter` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `resume` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `avatar` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+CREATE TABLE `profiles` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` bigint(20) UNSIGNED NOT NULL,
+  `address` varchar(255) NOT NULL,
+  `gender` varchar(255) DEFAULT NULL,
+  `dob` varchar(255) DEFAULT NULL,
+  `skills` text NOT NULL,
+  `bio` text NOT NULL,
+  `cover_letter` varchar(255) NOT NULL,
+  `resume` varchar(255) NOT NULL,
+  `avatar` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`),
-  KEY `profiles_user_id_foreign` (`user_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `zip` varchar(10) DEFAULT NULL,
+  `disability` varchar(150) DEFAULT NULL,
+  `transport_facility` varchar(50) DEFAULT NULL,
+  `physically_fit` varchar(50) DEFAULT NULL,
+  `state_id` bigint(20) DEFAULT NULL,
+  `city_id` bigint(20) DEFAULT NULL,
+  `profile_type` varchar(50) NOT NULL DEFAULT 'any'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `profiles`
 --
 
-INSERT INTO `profiles` (`id`, `user_id`, `address`, `gender`, `dob`, `experience`, `phone`, `bio`, `cover_letter`, `resume`, `avatar`, `created_at`, `updated_at`) VALUES
-(1, 52, '', 'male', '2024-01-01', '', '', '', '', '', '', '2024-01-01 04:48:43', '2024-01-01 04:48:43');
+INSERT INTO `profiles` (`id`, `user_id`, `address`, `gender`, `dob`, `skills`, `bio`, `cover_letter`, `resume`, `avatar`, `created_at`, `updated_at`, `zip`, `disability`, `transport_facility`, `physically_fit`, `state_id`, `city_id`, `profile_type`) VALUES
+(7, 29, 'Surya group of institutions Delhi', 'male', '2024-03-21', 'C++, Python, Java', 'Front end angular developer', 'uploads/cover_letter/1714113958.pdf', 'uploads/resume/1714113945.pdf', 'uploads/profile-photo/1714113933.png', '2024-03-26 17:44:37', '2024-05-01 14:56:14', '226301', 'no', '3', '3', 10, 706, 'any'),
+(11, 41, '', 'male', '2024-04-03', '', '', '', '', '', '2024-04-26 16:55:10', '2024-04-26 16:55:10', NULL, NULL, NULL, NULL, NULL, NULL, 'any'),
+(13, 50, '', NULL, NULL, '', '', '', '', '', '2024-04-27 22:56:32', '2024-04-27 22:56:32', NULL, NULL, NULL, NULL, NULL, NULL, 'any'),
+(15, 52, '', NULL, NULL, '', '', '', '', '', '2024-04-29 10:47:53', '2024-04-29 10:47:53', NULL, NULL, NULL, NULL, NULL, NULL, 'any'),
+(18, 59, '137 PARDEVANPVVH', 'female', '1989-02-04', 'PYTHON JAWA', 'THANKFULL TO GOD', '', '', '', '2024-05-03 11:14:44', '2024-05-03 12:47:48', '208007', 'NO', '1', '1', 38, 4861, 'any'),
+(19, 60, '', 'female', '1984-05-01', '', '', '', '', '', '2024-05-04 14:37:24', '2024-05-04 14:37:24', NULL, NULL, NULL, NULL, NULL, NULL, 'any'),
+(20, 61, '', 'male', '2024-05-14', '', '', '', '', '', '2024-05-04 18:25:42', '2024-05-04 18:25:42', NULL, NULL, NULL, NULL, NULL, NULL, 'any'),
+(21, 63, '', 'male', '2024-05-15', '', '', '', '', '', '2024-05-04 19:07:56', '2024-05-04 19:07:56', NULL, NULL, NULL, NULL, NULL, NULL, 'any'),
+(22, 68, '', NULL, NULL, '', '', '', '', '', '2024-05-06 10:33:06', '2024-05-06 10:33:06', NULL, NULL, NULL, NULL, NULL, NULL, 'any'),
+(23, 69, 'Bilaspur', NULL, '2024-05-09', 'php devloper', '', '', 'uploads/resume/1715058680.pdf', 'uploads/profile-photo/1715058638.jpg', '2024-05-07 10:38:51', '2024-05-07 10:41:20', '222001', 'no', '2', '2', 7, 613, 'skilled'),
+(24, 71, '', 'male', '2024-05-25', '', '', '', '', '', '2024-05-07 18:34:06', '2024-05-07 18:34:06', NULL, NULL, NULL, NULL, NULL, NULL, 'any'),
+(25, 72, 'Ward no. 13, chakarbhata', 'male', '2000-12-30', 'Salesmanship', 'Salesman in clothing field', '', '', '', '2024-05-08 17:22:17', '2024-05-13 12:10:51', '495220', 'No', '1', '3', 7, 613, 'skilled'),
+(26, 74, '', NULL, NULL, '', '', '', '', '', '2024-05-10 10:55:53', '2024-05-10 10:55:53', NULL, NULL, NULL, NULL, NULL, NULL, 'any');
 
 -- --------------------------------------------------------
 
@@ -49036,21 +48868,19 @@ INSERT INTO `profiles` (`id`, `user_id`, `address`, `gender`, `dob`, `experience
 -- Table structure for table `roles`
 --
 
-DROP TABLE IF EXISTS `roles`;
-CREATE TABLE IF NOT EXISTS `roles` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+CREATE TABLE `roles` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `roles`
 --
 
 INSERT INTO `roles` (`id`, `name`, `created_at`, `updated_at`) VALUES
-(1, 'admin', '2024-01-01 04:44:37', '2024-01-01 04:44:37');
+(1, 'admin', '2024-02-17 07:51:24', '2024-02-17 07:51:24');
 
 -- --------------------------------------------------------
 
@@ -49058,22 +48888,48 @@ INSERT INTO `roles` (`id`, `name`, `created_at`, `updated_at`) VALUES
 -- Table structure for table `role_user`
 --
 
-DROP TABLE IF EXISTS `role_user`;
-CREATE TABLE IF NOT EXISTS `role_user` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `user_id` int UNSIGNED NOT NULL,
-  `role_id` int UNSIGNED NOT NULL,
+CREATE TABLE `role_user` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `role_id` int(10) UNSIGNED NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `role_user`
 --
 
 INSERT INTO `role_user` (`id`, `user_id`, `role_id`, `created_at`, `updated_at`) VALUES
-(1, 51, 1, NULL, NULL);
+(1, 1, 1, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `settings`
+--
+
+CREATE TABLE `settings` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `value` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `settings`
+--
+
+INSERT INTO `settings` (`id`, `name`, `value`, `created_at`, `updated_at`) VALUES
+(1, 'site_name', 'Staff Rakho', '2024-02-17 07:51:24', '2024-02-17 07:51:24'),
+(2, 'about', 'Staff Rakho is a one stop destination', '2024-02-17 07:51:24', '2024-05-07 16:06:55'),
+(3, 'facebook', 'https://www.facebook.com/profile.php?id=100093998520684', '2024-02-17 07:51:24', '2024-02-17 07:51:24'),
+(4, 'instagram', 'https://instagram.com/staffrakho?igshid=MzRlODBiNWFlZA==', '2024-02-17 07:51:24', '2024-02-17 07:51:24'),
+(5, 'whatsapp', '6263588143 , 7000857454', '2024-02-17 07:51:24', '2024-02-17 07:51:24'),
+(6, 'youtube', 'https://youtube.com/@Staff-Rakho?si=po_g2pZJrA5dkKVZ', '2024-02-17 07:51:24', '2024-03-20 10:42:24'),
+(7, 'site_email', 'info@staffrakho.com', '2024-02-17 07:51:24', '2024-02-17 07:51:24'),
+(8, 'site_contact', '6263588143 , 7000857454', '2024-02-17 07:51:24', '2024-02-17 07:51:24');
 
 -- --------------------------------------------------------
 
@@ -49081,15 +48937,13 @@ INSERT INTO `role_user` (`id`, `user_id`, `role_id`, `created_at`, `updated_at`)
 -- Table structure for table `state`
 --
 
-DROP TABLE IF EXISTS `state`;
-CREATE TABLE IF NOT EXISTS `state` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `country_id` bigint NOT NULL,
-  `state_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+CREATE TABLE `state` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `country_id` bigint(20) NOT NULL,
+  `state_name` varchar(50) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4122 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `state`
@@ -53193,28 +53047,101 @@ INSERT INTO `state` (`id`, `country_id`, `state_name`, `created_at`, `updated_at
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `sub_categories`
+--
+
+CREATE TABLE `sub_categories` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `slug` varchar(255) NOT NULL,
+  `category_id` bigint(20) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `sub_categories`
+--
+
+INSERT INTO `sub_categories` (`id`, `name`, `slug`, `category_id`, `created_at`, `updated_at`) VALUES
+(1, 'Grocery Stores', 'retail-and-shops', 1, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(2, 'Clothing Stores', 'retail-and-shops', 1, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(3, 'Electronics Retailers', 'retail-and-shops', 1, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(4, 'Footwear Shops', 'retail-and-shops', 1, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(5, 'Hardware Stores', 'retail-and-shops', 1, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(6, 'Mobile Phone Shops', 'retail-and-shops', 1, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(7, 'Stationery Stores', 'retail-and-shops', 1, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(8, 'Toy Stores', 'retail-and-shops', 1, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(9, 'Jewelry Shops', 'retail-and-shops', 1, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(10, 'Furniture Stores', 'retail-and-shops', 1, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(11, 'Cosmetics Shops', 'retail-and-shops', 1, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(12, 'Bookstores', 'retail-and-shops', 1, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(13, 'Restaurants', 'food-and-hospitality', 2, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(14, 'Cafes', 'food-and-hospitality', 2, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(15, 'Hotels', 'food-and-hospitality', 2, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(16, 'Fast-Food Chains', 'food-and-hospitality', 2, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(17, 'Bakeries', 'food-and-hospitality', 2, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(18, 'Catering Services', 'food-and-hospitality', 2, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(19, 'Food Delivery Services', 'food-and-hospitality', 2, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(20, 'Event Venues', 'food-and-hospitality', 2, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(21, 'Sweet Shops', 'food-and-hospitality', 2, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(22, 'Ice Cream Parlors', 'food-and-hospitality', 2, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(23, 'Hospitals', 'professional-services', 3, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(24, 'Clinics', 'professional-services', 3, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(25, 'Doctors\' Practices', 'professional-services', 3, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(26, 'Dental Clinics', 'professional-services', 3, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(27, 'Law Firms', 'professional-services', 3, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(28, 'Accounting Firms', 'professional-services', 3, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(29, 'IT Companies', 'professional-services', 3, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(30, 'Marketing Agencies', 'professional-services', 3, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(31, 'Advertising Agencies', 'professional-services', 3, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(32, 'Consultancy Firms', 'professional-services', 3, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(33, 'Financial Services Providers', 'professional-services', 3, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(34, 'Schools', 'educational-institutions', 4, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(35, 'Colleges', 'educational-institutions', 4, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(36, 'Coaching Centers', 'educational-institutions', 4, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(37, 'Training Institutes', 'educational-institutions', 4, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(38, 'Universities', 'educational-institutions', 4, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(39, 'Libraries', 'educational-institutions', 4, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(40, 'Automobile Manufacturers', 'manufacturing-and-industry', 5, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(41, 'Textile Mills', 'manufacturing-and-industry', 5, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(42, 'Chemical Plants', 'manufacturing-and-industry', 5, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(43, 'Construction Companies', 'manufacturing-and-industry', 5, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(44, 'Mining Operations', 'manufacturing-and-industry', 5, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(45, 'Steel Mills', 'manufacturing-and-industry', 5, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(46, 'Electronics Manufacturing', 'manufacturing-and-industry', 5, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(47, 'Pharmaceutical Manufacturers', 'manufacturing-and-industry', 5, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(48, 'Renewable Energy', 'manufacturing-and-industry', 5, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(49, 'Transport Companies', 'transportation-and-logistics', 6, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(50, 'Freight Forwarders', 'transportation-and-logistics', 6, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(51, 'Warehousing Services', 'transportation-and-logistics', 6, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(52, 'Courier and Delivery Services', 'transportation-and-logistics', 6, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(53, 'Taxi Services', 'transportation-and-logistics', 6, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(54, 'Logistics Providers', 'transportation-and-logistics', 6, '2024-02-17 07:51:25', '2024-02-17 07:51:25'),
+(55, 'Shipping Companies', 'transportation-and-logistics', 6, '2024-02-17 07:51:25', '2024-02-17 07:51:25');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `testimonials`
 --
 
-DROP TABLE IF EXISTS `testimonials`;
-CREATE TABLE IF NOT EXISTS `testimonials` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `profession` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `content` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `video_id` int NOT NULL,
-  `status` int NOT NULL,
+CREATE TABLE `testimonials` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `content` varchar(255) NOT NULL,
+  `video_id` int(11) NOT NULL,
+  `status` int(11) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `user_id` bigint(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `testimonials`
 --
 
-INSERT INTO `testimonials` (`id`, `name`, `profession`, `content`, `video_id`, `status`, `created_at`, `updated_at`) VALUES
-(1, 'Alvis Murphy', 'Radiologic Technologist and Technician', 'Sunt neque dolorum excepturi dolor vero. Nesciunt sint autem libero. Autem delectus excepturi doloribus culpa et illo nihil. Sapiente nam sit molestias ut enim eum voluptates. Cum explicabo aut magnam inventore quos neque. Occaecati ut a unde aut. Enim a ', 28959265, 1, '2024-01-01 04:44:37', '2024-01-01 04:44:37');
+INSERT INTO `testimonials` (`id`, `content`, `video_id`, `status`, `created_at`, `updated_at`, `user_id`) VALUES
+(3, 'Staffrakho has been an absolute game-changer for our organization. Before integrating their platform into our HR processes, managing employee performance was a daunting task. With Staffrakho, not only do we have a streamlined system for performance evalua', 1, 1, '2024-05-07 11:11:32', '2024-05-07 11:11:32', 69);
 
 -- --------------------------------------------------------
 
@@ -53222,83 +53149,415 @@ INSERT INTO `testimonials` (`id`, `name`, `profession`, `content`, `video_id`, `
 -- Table structure for table `users`
 --
 
-DROP TABLE IF EXISTS `users`;
-CREATE TABLE IF NOT EXISTS `users` (
-  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `user_type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+CREATE TABLE `users` (
+  `id` bigint(20) UNSIGNED NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `user_type` varchar(255) NOT NULL,
+  `mobile` varchar(255) NOT NULL,
+  `email` varchar(191) DEFAULT NULL,
   `email_verified_at` timestamp NULL DEFAULT NULL,
-  `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `status` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `password` varchar(255) NOT NULL,
+  `status` varchar(255) NOT NULL,
+  `remember_token` varchar(100) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `mobile` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `photo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `users_email_unique` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=56 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `social_id` varchar(255) DEFAULT NULL,
+  `social_type` varchar(255) DEFAULT NULL,
+  `profile_completion_percent` int(11) NOT NULL DEFAULT 0,
+  `is_profile_completed` int(11) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id`, `name`, `user_type`, `email`, `email_verified_at`, `password`, `status`, `remember_token`, `created_at`, `updated_at`, `mobile`, `photo`) VALUES
-(1, 'Kasandra Abshire', 'seeker', 'beaulah06@example.com', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'jwPe7bi3V5', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(2, 'Mr. Lowell Ankunding I', 'seeker', 'nicolas.ericka@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'vHncezGXzxtGlcX7PdhLTESXC5IonOidH846JuUVHbhy3roKmSAu2XQtBOPR', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(3, 'Natasha Schroeder', 'seeker', 'beatty.velva@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'ndTqQ3p8vk', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(4, 'Wilhelm Schiller I', 'seeker', 'durward.volkman@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'V0C00SLBsQ', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(5, 'Dr. Jacey Mann', 'seeker', 'annetta.sipes@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'tJxZgf8TvD', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(6, 'Lawrence Stanton', 'seeker', 'nwuckert@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'Czht9wb7bt', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(7, 'Karley Kassulke', 'seeker', 'alba55@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'BOOaKQzncC', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(8, 'Era Borer', 'seeker', 'jaylen13@example.com', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', '0I2vv8Ngy4', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(9, 'Sherwood Trantow', 'seeker', 'janderson@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'oSNyHuthA4', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(10, 'Prof. Maverick Leuschke II', 'seeker', 'bschowalter@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'rfsmL1ZPxn', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(11, 'Prof. Juwan Conroy', 'seeker', 'kiel69@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'Kq4PlEJiow', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(12, 'Layla Schimmel', 'seeker', 'rhianna.schiller@example.com', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', '4WjCVKOxE0', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(13, 'Jamarcus Stracke I', 'seeker', 'orpha.hand@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'cEd6Hth4Zq', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(14, 'Trystan Oberbrunner', 'seeker', 'stiedemann.brenda@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', '0SjQKwh7rj', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(15, 'Rosario Thompson', 'seeker', 'gina81@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', '7wb284Vkqi', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(16, 'Beulah Davis', 'seeker', 'katelynn.roob@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'nJjJ5KPEPc', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(17, 'Isabell Howe', 'seeker', 'reinger.carolyne@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'vjj1m8AzgQ', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(18, 'Hipolito Beier', 'seeker', 'gusikowski.virgil@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', '3Jx1AGEjpJ', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(19, 'Providenci Torphy', 'seeker', 'ykuvalis@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'KEUo5WdGbu', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(20, 'Mrs. Nya Hand MD', 'seeker', 'ucrist@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'uoWLphjM3q', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(21, 'Laverna Harber', 'seeker', 'nannie.kling@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'dYnPruvTeD', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(22, 'Cierra Gulgowski', 'seeker', 'sonny.glover@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'qKUZxQ4dVN', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(23, 'Rafael Rolfson', 'seeker', 'ggulgowski@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'BV4AXKdkpX', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(24, 'Kody Kuhn', 'seeker', 'yundt.lenore@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'bOpKmakcZs', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(25, 'Janet Herman', 'seeker', 'anderson.mervin@example.com', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'LhVFuhgNZy', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(26, 'Rhianna McGlynn', 'seeker', 'hvolkman@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'lIG1ToGyAt', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(27, 'Sheridan Kirlin PhD', 'seeker', 'ara.pacocha@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'vWxYaMRCp2', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(28, 'Marcella Hodkiewicz Jr.', 'seeker', 'rbailey@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'OE4YjpKchS', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(29, 'Micah Hettinger', 'seeker', 'krystina.kreiger@example.com', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'JkBtxL4suy', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(30, 'Jarrett Toy', 'seeker', 'rboehm@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', '1F5RpF0yCM', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(31, 'Virgie Reilly', 'seeker', 'lrunolfsson@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'tVDykjWJrH', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(32, 'Kathleen Schaefer Jr.', 'seeker', 'bokon@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'ZELiVp3DL4', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(33, 'Fleta Morar', 'seeker', 'annabel72@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'vXBZ2NDJRt', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(34, 'Gregg Wintheiser', 'seeker', 'daphne02@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'kBwoMQ6RqB', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(35, 'Colten Kovacek', 'seeker', 'cassidy42@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'xhQEgjxpjP', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(36, 'Lula Emard', 'seeker', 'maggie61@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'JRwDMKycOs', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(37, 'Mrs. Ernestine Abernathy Jr.', 'seeker', 'cdoyle@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'bmpWckXhdP', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(38, 'Diana Berge', 'seeker', 'sanford.wallace@example.com', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'wFk1nzHnoZ', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(39, 'Ila Yost', 'seeker', 'kling.adolphus@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'Xi76njTYXY', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(40, 'Prof. Lowell Hyatt', 'seeker', 'nolan36@example.com', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'WQsAWJ8X3T', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(41, 'Leon Gibson Jr.', 'seeker', 'phackett@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'rqyk3LdI98', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(42, 'Mr. Erwin Goyette', 'seeker', 'enikolaus@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'nOChR4oo4j', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(43, 'Abraham Feeney', 'seeker', 'auer.lilliana@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'V9PgOT31l9', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(44, 'Jo Runolfsson', 'seeker', 'cathy.eichmann@example.com', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'wYbps7sDrz', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(45, 'Beatrice Stroman Sr.', 'seeker', 'lynch.ariel@example.com', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'FUzJxAga2Y', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(46, 'Dr. Deven Bernhard DVM', 'seeker', 'ken.cartwright@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'XeANJQfxc2', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(47, 'Prof. Ned Bergnaum', 'seeker', 'emmerich.ernie@example.com', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'LZeL3gJWsp', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(48, 'Providenci Ullrich', 'seeker', 'david56@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '1', 'GMBaGPLWG2', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(49, 'Miss Joanne McClure DVM', 'seeker', 'wunsch.tamara@example.net', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', '404BANnnSN', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(50, 'Ernest O\'Conner', 'seeker', 'olson.augusta@example.org', '2024-01-01 04:44:33', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', '0', 'dFvFZmjrGl', '2024-01-01 04:44:33', '2024-01-01 04:44:33', '', ''),
-(51, 'admin', 'admin', 'superadmin@pronero.in', '2024-01-01 04:44:37', '$2y$10$ss5CdV.TP29w/dnYUJqDA.HApPSmZO39ABIKrZi2SZXmpWbEKkJ9u', '1', 'MIy7b9GoxCl8zgXgvPy5UNTkUzo1cC4V7ZSb0OzyyjdQjnZJipCyl49OPcqN', '2024-01-01 04:44:37', '2024-01-01 05:00:12', '', ''),
-(52, 'spsoni', 'seeker', 'spsoni.se@gmail.com', '2024-01-01 04:51:05', '$2y$10$s5pqjxi3PyC62L5CEomFqORyYuFvYJp.X7/DUzyqoEKb99N1S1I0q', '1', NULL, '2024-01-01 04:48:43', '2024-01-01 04:51:05', '', ''),
-(54, 'spsoni', 'seeker', 'spsoni.pm@gmail.com', NULL, '$2y$10$b5NXceg3BvrCatUONmFOWOihY0UMpA1Fzcsqujfb8ALNVzZFDnlFa', '', NULL, '2024-01-06 04:04:42', '2024-01-06 04:04:42', '7828796979', ''),
-(55, '', 'employer', 'sp.soni@spitech.in', '2024-01-07 05:07:45', '$2y$10$HCpyBVwt1v/gzd/R6dkULuU0jxlm280L.Rjb7V08WSmMhqUuyjlIO', '1', NULL, '2024-01-07 04:58:42', '2024-01-07 05:07:45', '', '');
+INSERT INTO `users` (`id`, `name`, `user_type`, `mobile`, `email`, `email_verified_at`, `password`, `status`, `remember_token`, `created_at`, `updated_at`, `social_id`, `social_type`, `profile_completion_percent`, `is_profile_completed`) VALUES
+(1, 'admin', 'admin', '7828796979', 'superadmin@pronero.in', '2024-02-17 07:51:24', '$2y$10$3v8.E66RDkjNxd8WIFRUpun/GFy7fuQLWyDn2w7KRdSsoD6miAecm', '1', '085oPdfGxlMIsSEJhj8CbyLBSuPIPwpSMz3aaC37YyiapLdv4CcPwQd7j8Qg', '2024-02-17 07:51:24', '2024-02-17 07:51:24', NULL, NULL, 0, 0),
+(6, '', 'employer', '8400865509', 'howzerd@gmail.com', NULL, '$2y$10$zkhN.WksrgfgRf/Saf8yqebR3vB0UdjUZ0WGPEjT/J8nJOCoNa21K', '1', NULL, '2024-02-24 11:19:16', '2024-02-24 11:19:16', NULL, NULL, 0, 0),
+(12, '', 'employer', '1234567890', 'admin@gmail.com', NULL, '$2y$10$b74uT2Ogkkb9H3UMIx2N4O4iw26yGdIFjQDUAl5hzsqi.xCNH9bW6', '1', NULL, '2024-02-24 17:29:02', '2024-02-24 17:29:02', NULL, NULL, 0, 0),
+(13, '', 'employer', '4345678907', 'testingpr@mailinator.com', NULL, '$2y$10$rn9UxjrWwqsp9HFg2sFrzenMgindeJl5lCcQ9qI263z5DWKV8j3zu', '1', NULL, '2024-02-24 20:47:53', '2024-02-24 20:47:53', NULL, NULL, 0, 0),
+(14, '', 'employer', '9087890989', 'snehilwilldi@gmail.com', NULL, '$2y$10$t/AVargiFks/IO3vjfIql.uZjzgi2CFhBPB3P0SsT4IrObeTW2wu2', '1', '61sS592dIW6NhTzhkketU9oz3ti43xOIeJ0w5bkcRaAIkA3XUHQTRP8eZRXo', '2024-02-24 20:52:46', '2024-02-24 20:52:46', NULL, NULL, 0, 0),
+(16, 'Snehil maurya', 'employer', '9096754567', 'dfdfddffdfd@gmail.com', NULL, '$2y$10$k11y5.pxEgY/1DfWRWRKeOylgt1at9BOOzwYAqJdcHTchvM.ADidW', '1', NULL, '2024-02-26 06:55:14', '2024-02-26 06:55:14', NULL, NULL, 0, 0),
+(17, 'Snehil maurya', 'employer', '9323456789', 'red1@mailinator.com', '2024-02-26 07:04:20', '$2y$10$L7NYITMU7NkxQSijSNUcWOJIBpoAi7xROWL2Y2XUk/fb8xSLD1SAG', '1', NULL, '2024-02-26 07:03:35', '2024-02-26 07:04:20', NULL, NULL, 0, 0),
+(18, 'SP Soni', 'employer', '9098787678', 'red2@mailinator.com', '2024-02-27 12:07:09', '$2y$10$Jf8g0dIdG5qDtheIsYQMxu5uDslS5YMSzUCbq.b0R7nF.f27RcQcW', '1', NULL, '2024-02-27 12:05:01', '2024-02-27 12:42:34', NULL, NULL, 0, 0),
+(28, 'Suresh', 'employer', '7854585685', 'suresh1@mailinator.com', '2024-03-26 14:39:29', '$2y$10$Ec5BlWwUgSq62quZFnWRAuwRj29imIJpoMwwa9thBxVp77GMgMGxi', '1', NULL, '2024-03-26 14:38:57', '2024-05-06 17:57:34', NULL, NULL, 100, 1),
+(29, 'Mahesh', 'seeker', '9898585785', 'mahesh1@mailinator.com', NULL, '$2y$10$XbIdIgshiRFY0EjhhdmS1eCSCDxinvLz42uoM8pg7UEidIvxETpTC', '1', 'N9TRwP9zgRRlIRd6JDUi1ifRw5wT6YMXyy9QYrwAoxPtmDb8dfoRguX3HNs9', '2024-03-26 17:44:37', '2024-04-29 10:46:49', NULL, NULL, 100, 1),
+(41, 'Rakesh', 'seeker', '9856586585', NULL, NULL, '$2y$10$7PkwZszZNz2y4G2yFFpv7uJwiaxcligWjSWKDvZC/.QWHrm7j4ygK', '1', NULL, '2024-04-26 16:55:10', '2024-04-26 16:55:10', NULL, NULL, 0, 0),
+(46, 'SP Soni', 'employer', '', 'spitechsoft@gmail.com', NULL, '$2y$10$OMamXbdX6nujTw9pjW.pTuHvRhkVI9OKAgGuVEd1gfR5KcyiHXXES', '', 'h42065yGxls0adC63TpOltYxlt8pUkCQYaTYHvUKGNqZwlqpL5ZAg5RmCb8u', '2024-04-27 21:48:18', '2024-04-27 21:56:54', '105721706280753418882', 'google', 60, 0),
+(47, 'Sheetala Prasad', 'employer', '', 'spsoni.se@gmail.com', NULL, '$2y$10$clQbd/aJHCN8aLB6xxrx9eJO5CGRqW2LhmDLrdaDmM5IAjsERUwxW', '', 'HSlGaPYUXvMFErqdJAClHO5Lsnyr94948Hja0asw9VQyq0XqLTPhUD1RMbUm', '2024-04-27 21:57:39', '2024-04-27 21:57:39', '101586407635207031176', 'google', 0, 0),
+(48, 'Amrabati Soni', 'employer', '', 'amrabati.soni@gmail.com', NULL, '$2y$10$f4eAY2YHY2IctfjtnyQRA.tpJu4oEifI.KqN0p9ZE1LX4XEQVDT0O', '1', 'TC4p0xjY8JSktL0wD6iQVF86um43wG5NgSVQbnrazSuPEucFrNUzQF5YPw4S', '2024-04-27 21:58:03', '2024-04-30 20:13:16', '110368392073519712752', 'google', 0, 0),
+(50, 'Sheetala Prasad Soni', 'seeker', '', 'spsoni.acc@gmail.com', NULL, '$2y$10$BWV31xaN4WHH8MXUnKhUn.ddMIu2Q7cF7ffObzio9RKdMuj6EXNzm', '', 'G03PfFpCFFyJVLhIanS84nIBGurGoQFIC31Btt1AmAGAi4E2ZY6aB2X1EbfU', '2024-04-27 22:56:32', '2024-04-27 23:04:44', '117125074417965212902', 'google', 30, 0),
+(52, 'Howzer D', 'seeker', '', 'dhowzer6@gmail.com', NULL, '$2y$10$QGefATMm9RGjHc0GfGbHBedkn1LrIyK/lRopgbVjwX8J6YYdC.NES', '', 'CK0QV9RazxiFxFQvJAhF3D1P3m7CbSLWKsN9cOsXLA8GVvviUY1l6zsnY2KL', '2024-04-29 10:47:53', '2024-04-29 14:05:05', '108836817710271384300', 'google', 30, 0),
+(55, 'kishor wadhwani', 'employer', '7999857419', NULL, NULL, '$2y$10$uBCt2VWWcAvXkws/Vubms.Q5jGQamZkXW2euaYkYXidFuJ51zxwxW', '1', NULL, '2024-04-29 20:53:10', '2024-04-29 21:01:24', NULL, NULL, 60, 0),
+(56, 'Gobind Wadhwani', 'employer', '', 'gobindwadhwani66@gmail.com', NULL, '$2y$10$jHN/nq0YcQdxpBTXAasm6ur5b.ToSdo50p/i1IionCz3w6EFC74Am', '1', 'AZP2tSnqQNjHoSQplHoLi66GIvhjezxrozt4D6uzZAACaZavoBN2e0CngbZH', '2024-04-30 10:31:12', '2024-04-30 20:13:12', '111004292744319123317', 'google', 25, 0),
+(57, 'Bbhome Ckbt5', 'employer', '', 'bbhomeckbt5@gmail.com', NULL, '$2y$10$./yfR2.9zFWwyZgVqxloaOj2Vc4esjEu5DSlMwFV..qiLCD.Pb1y6', '0', '9svJW3bXwLsLCd84bexg8vg811jwPCcZ8Cv1b1ICqXgKlEl2GOY025K88HIS', '2024-04-30 20:14:28', '2024-04-30 20:15:41', '114734910513509914568', 'google', 25, 0),
+(58, 'Bbhome Ckbt4', 'employer', '', 'bbhomeckbt4@gmail.com', NULL, '$2y$10$qWLD7Ha4P8IVDm.0dWDzFuDi56m2XI6nXnSqG1Ozuu2ubHFZxL5wW', '', 'qbyQLeymzHmf7GDxbhrBlsJjZqAwWbyvmVCqjKy7dvVgMN29W1ZpoZFaBkU6', '2024-05-01 20:33:07', '2024-05-02 00:15:08', '109875287417315480641', 'google', 60, 0),
+(59, 'Neha Jaiswal', 'seeker', '', 'nehashish2008@gmail.com', NULL, '$2y$10$A09CfVhQsSZdtQHhoRndpODYy8LYquCw0mSgBbqjunuF8u5mJyCl6', '', 'z3Qrr56DhYIEddCnCYtnIUPOY6EoPSX5Po7j98bmF5AX7e6TK12FOvbgDR8v', '2024-05-03 11:14:44', '2024-05-04 15:06:16', '117022811210174650766', 'google', 50, 0),
+(60, 'Neha Jaiswal', 'seeker', '9935442114', NULL, NULL, '$2y$10$iSVXC28Y0f7TCSHIB2ENE.suHfUcqvhMtqFgk1d9YVaOluAlDo/cu', '1', NULL, '2024-05-04 14:37:24', '2024-05-04 14:56:06', NULL, NULL, 35, 0),
+(61, 'Bucky', 'seeker', '9658585685', 'bucky1@mailinator.com', NULL, '$2y$10$M2VL4qDDL9rizoXsuEp6.OuCvq2PcDkiJQgRAuYuUbfygMgzijGzK', '1', NULL, '2024-05-04 18:25:42', '2024-05-04 18:25:42', NULL, NULL, 0, 0),
+(62, 'Nimesh', 'employer', '9856586589', 'nimesh1@mailinator.com', NULL, '$2y$10$6N2ZxlmHAzGVKy7RbplfxOmJ2u16/X9vCUx3ODVV4QogN.JS6JXkS', '1', NULL, '2024-05-04 18:31:10', '2024-05-04 18:31:10', NULL, NULL, 0, 0),
+(63, 'John Cena', 'seeker', '9658565856', 'jhon1@mailinator.com', NULL, '$2y$10$RGzrx4VdNwnM6A2sx2.TL.X0rmis53Yp0pkbku1VuuEqiad03odDC', '1', NULL, '2024-05-04 19:07:56', '2024-05-04 19:07:56', NULL, NULL, 0, 0),
+(64, 'Staff Rakho', 'employer', '', 'staffrakho@gmail.com', NULL, '$2y$10$zkGr4lrTdj2zOEYzwNmYxuGMbGYYyEUBkzLN/6QvrUSi77q/kzlX.', '', 'rxOg91s9gd0J7Lkdnruqm8rfoddLzvJ0zctQ9S8IGIaWCYZ1wfL9x0HLUIaG', '2024-05-04 21:05:14', '2024-05-04 21:05:14', '116141103782548050690', 'google', 0, 0),
+(65, 'Gautam Wadhwani', 'employer', '', 'gtmwadhwani@gmail.com', NULL, '$2y$10$UCJoAdCyUtlzyLr/X1wED.pdMkb2nDH3SaR47HMb7S1GUQVFKBbXu', '', 'ci0zngSNZfZyItjPdwaaBHALQVEk1pl6TfrBFi32dVFpEHz6wgFMX9uiAgDH', '2024-05-05 00:26:26', '2024-05-05 00:26:26', '103159524105749911347', 'google', 0, 0),
+(66, 'Wadhwani Group', 'employer', '', 'wadhwanigroup143@gmail.com', NULL, '$2y$10$U80AUi9R9Ypuf7vU2xDlquizuRIfGDxI38RQwn8vsF6NOTwL7otAO', '', 'NhRRNvswKN0dmosfzT48p5Ze6kSIOUfZJuDiWVtWKyQidKutE6LW776Sy82j', '2024-05-06 01:10:03', '2024-05-06 01:13:35', '107297581077780659200', 'google', 100, 1),
+(68, 'Gtm Wadhwani', 'seeker', '', 'wadhwanigtm@gmail.com', NULL, '$2y$10$dVpnvP/AevuRGriKRhYzb.6i8OOjgUPXpJNWQbYS34D/VECTTmDKq', '', 'JQImu6yN5kVUu5uINC4k56n19eYRidC2wZTaTTiI6BDXd4v5Zp48dVBOeKhE', '2024-05-06 10:33:06', '2024-05-06 10:33:07', '116158413956318559425', 'google', 20, 0),
+(69, 'Sachin dubey', 'seeker', '', 'sachindubey7172@gmail.com', NULL, '$2y$10$CDLOmye/jFAEoQxvqSTTMOw5MHwMyFHwbZ/aShzk4LmAXvwn483Nq', '', 'S7rxVjnvzNKQKnX9lM6to0FS3TlVvv9gNAIHpvILF82z3RNhGsb8DAY1zaMN', '2024-05-07 10:38:51', '2024-05-07 10:42:13', '100909582097630292308', 'google', 100, 1),
+(70, 'Sachin Dubey', 'employer', '', 'sachindubey3636@gmail.com', NULL, '$2y$10$IOnHjb.jUkD5/.Q8OfY/P.AL6zaL.j0qQWo.BeSF9dIOJzAVzkRPy', '', '5KXAqsuli8LDhBN1Jnrx8cDsnz0hqoxTOBzlnbh97jWd4FAC6acmYMifqB85', '2024-05-07 10:43:48', '2024-05-07 10:45:34', '116661757151467549364', 'google', 100, 1),
+(71, 'Jeet', 'seeker', '8458548548', 'jeet1@mailinator.com', NULL, '$2y$10$qLTFMYWbrP0ezf0wpdMfJO3MUC/vtFlfd0.4kPTHQHKXY9./oN9F.', '1', NULL, '2024-05-07 18:34:06', '2024-05-07 18:34:26', NULL, NULL, 30, 0),
+(72, 'Gautam Wadhwani', 'seeker', '', 'staffrakhoquery@gmail.com', NULL, '$2y$10$rwhnm3fKHlSlW/qgjLX9neGcrN1ATgW061sn.MMIhqKygEYw1SK6S', '', 'QP1jskYd2dSAMJsBDIL68NOA0EkXL6oflUFQBbusog0oK8sq7Y8fzdx81SM7', '2024-05-08 17:22:17', '2024-05-13 12:10:51', '106534418671157349904', 'google', 50, 0),
+(73, 'Rohan wadhwani', 'employer', '7000857454', 'gopal.wwani5@gmail.com', NULL, '$2y$10$3cMYvQQhdBxG8cGI//OiWOCXFzX9L8DfBU9pyeJt2QnWUdJv2mgje', '1', NULL, '2024-05-09 18:56:43', '2024-05-09 18:57:25', NULL, NULL, 40, 0),
+(74, 'Testjob Seeker1', 'seeker', '', 'testjobseekerid1@gmail.com', NULL, '$2y$10$kQ9C6Y7xQE5zvk86IqidDusKGPCt74FEzTQAMCCUh67c8J0A97i1m', '', 'GpN2OvKtxgCeBdZEu3VrbsjtrxlBB208dWFlmDgD0ommK3FFCQv2FoSmxwt5', '2024-05-10 10:55:53', '2024-05-10 10:55:53', '103895609848786982289', 'google', 20, 0);
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `cache`
+--
+ALTER TABLE `cache`
+  ADD PRIMARY KEY (`key`);
+
+--
+-- Indexes for table `cache_locks`
+--
+ALTER TABLE `cache_locks`
+  ADD PRIMARY KEY (`key`);
+
+--
+-- Indexes for table `categories`
+--
+ALTER TABLE `categories`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `chat`
+--
+ALTER TABLE `chat`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `city`
+--
+ALTER TABLE `city`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `cms`
+--
+ALTER TABLE `cms`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `companies`
+--
+ALTER TABLE `companies`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `companies_user_id_foreign` (`user_id`);
+
+--
+-- Indexes for table `conversation`
+--
+ALTER TABLE `conversation`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `country`
+--
+ALTER TABLE `country`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_country_name` (`country_name`);
+
+--
+-- Indexes for table `email_template`
+--
+ALTER TABLE `email_template`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `failed_jobs`
+--
+ALTER TABLE `failed_jobs`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `failed_jobs_uuid_unique` (`uuid`);
+
+--
+-- Indexes for table `family`
+--
+ALTER TABLE `family`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `favorites`
+--
+ALTER TABLE `favorites`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `favorites_user_id_foreign` (`user_id`);
+
+--
+-- Indexes for table `jobs`
+--
+ALTER TABLE `jobs`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `job_experience`
+--
+ALTER TABLE `job_experience`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `job_user`
+--
+ALTER TABLE `job_user`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `job_user_user_id_foreign` (`user_id`);
+
+--
+-- Indexes for table `messages`
+--
+ALTER TABLE `messages`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `migrations`
+--
+ALTER TABLE `migrations`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  ADD KEY `password_resets_email_index` (`email`);
+
+--
+-- Indexes for table `password_reset_tokens`
+--
+ALTER TABLE `password_reset_tokens`
+  ADD PRIMARY KEY (`email`);
+
+--
+-- Indexes for table `personal_access_tokens`
+--
+ALTER TABLE `personal_access_tokens`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `personal_access_tokens_token_unique` (`token`);
+
+--
+-- Indexes for table `posts`
+--
+ALTER TABLE `posts`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `profiles`
+--
+ALTER TABLE `profiles`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `profiles_user_id_foreign` (`user_id`);
+
+--
+-- Indexes for table `roles`
+--
+ALTER TABLE `roles`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `role_user`
+--
+ALTER TABLE `role_user`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `settings`
+--
+ALTER TABLE `settings`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `state`
+--
+ALTER TABLE `state`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `sub_categories`
+--
+ALTER TABLE `sub_categories`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `testimonials`
+--
+ALTER TABLE `testimonials`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `categories`
+--
+ALTER TABLE `categories`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `chat`
+--
+ALTER TABLE `chat`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `city`
+--
+ALTER TABLE `city`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48357;
+
+--
+-- AUTO_INCREMENT for table `cms`
+--
+ALTER TABLE `cms`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `companies`
+--
+ALTER TABLE `companies`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=39;
+
+--
+-- AUTO_INCREMENT for table `conversation`
+--
+ALTER TABLE `conversation`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `country`
+--
+ALTER TABLE `country`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=247;
+
+--
+-- AUTO_INCREMENT for table `email_template`
+--
+ALTER TABLE `email_template`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `failed_jobs`
+--
+ALTER TABLE `failed_jobs`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `family`
+--
+ALTER TABLE `family`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `favorites`
+--
+ALTER TABLE `favorites`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `jobs`
+--
+ALTER TABLE `jobs`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+--
+-- AUTO_INCREMENT for table `job_experience`
+--
+ALTER TABLE `job_experience`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `job_user`
+--
+ALTER TABLE `job_user`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+
+--
+-- AUTO_INCREMENT for table `messages`
+--
+ALTER TABLE `messages`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `migrations`
+--
+ALTER TABLE `migrations`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=46;
+
+--
+-- AUTO_INCREMENT for table `personal_access_tokens`
+--
+ALTER TABLE `personal_access_tokens`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `posts`
+--
+ALTER TABLE `posts`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `profiles`
+--
+ALTER TABLE `profiles`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+
+--
+-- AUTO_INCREMENT for table `roles`
+--
+ALTER TABLE `roles`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `role_user`
+--
+ALTER TABLE `role_user`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `settings`
+--
+ALTER TABLE `settings`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `state`
+--
+ALTER TABLE `state`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4122;
+
+--
+-- AUTO_INCREMENT for table `sub_categories`
+--
+ALTER TABLE `sub_categories`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
+
+--
+-- AUTO_INCREMENT for table `testimonials`
+--
+ALTER TABLE `testimonials`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=75;
 
 --
 -- Constraints for dumped tables
