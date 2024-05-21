@@ -18,7 +18,16 @@
 
 -   docker-compose up -d
 -   docker-compose exec php bash
--   
+-   docker-compose exec app composer install
 
 ## Techstack
 - Fontend : Bootstrap(4.1.3) [https://getbootstrap.com/docs/4.1/getting-started/introduction/]
+
+# Docker Setup
+- docker-compose up -d --build
+- docker-compose exec app composer install
+- docker-compose exec app php artisan key:generate
+- docker-compose exec app chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
+- docker-compose exec app chmod -R 775 /var/www/storage /var/www/bootstrap/cache
+- docker cp sql/database.sql laravel_db:/database.sql
+- docker-compose exec db bash -c 'mysql -u laravel -p secret laravel < /database.sql'
