@@ -8,14 +8,14 @@
                         <a class="nav-link active" id="tab-site-setting" data-toggle="tab"
                             href="#site-setting">{{ __('message.site_settings') }}</a>
                     </li>
-                    <li class="nav-item">
+                    {{-- <li class="nav-item">
                         <a class="nav-link" id="profile-tab" data-toggle="tab" href="#user-setting" role="tab"
                             aria-controls="profile" aria-selected="false">{{ __('message.user_settings') }}</a>
-                    </li>
+                    </li> --}}
                 </ul>
                 <div class="tab-content">
                     @include('admin.settings.site')
-                    @include('admin.settings.user')
+                    {{-- @include('admin.settings.user') --}}
                 </div>
             </div>
         </div>

@@ -68,7 +68,7 @@
                         {{ Str::ucfirst(Auth::user()->name) }}
                     </a>
                 </li>
-                <li><a href="">
+                <li><a href="{{ route('dashboard.settings') }}">
                         <i class="material-icons mr-2">
                             supervisor_account
                         </i>
