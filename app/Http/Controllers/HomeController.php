@@ -202,11 +202,7 @@ class HomeController extends FrontendController
     public function notifications(Request $request, Message $message)
     {
         $data = $this->commonData($request);
-        if (isEmployer()) {
-            $data['notifications'] = $message->employerMessages();
-        } else {
-            $data['notifications'] = $message->jobseekerMessages();
-        }
+        $data['notifications'] = $message->notifications();
         $message->markMessageRead();
         return view('frontend.notifications', $data);
     }

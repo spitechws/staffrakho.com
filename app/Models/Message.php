@@ -24,29 +24,22 @@ class Message extends MessageBase
         return $matchingRecords;
     }
 
-
-    public function employerMessages()
+    public function notifications()
     {
-        $newMessageCount = self::whereIn('group', ['employer', 'both'])->where('read', 0)->count();
-        $messages = self::whereIn('group', ['employer', 'both'])->orderBy('id', 'desc')
+        $Where = ['job_seeker', 'both'];
+        if (isEmployer()) {
+            $Where = ['employer', 'both'];
+        }
+        $newMessageCount = self::whereIn('group', $Where)->where('read', 0)->count();
+        $messages = self::whereIn('group', $Where)->orderBy('id', 'desc')
             ->take(10)
             ->get();
-        return [
+        $data = [
             'new_message_count' => $newMessageCount,
             'messages' => $messages
         ];
-    }
-
-    public function jobseekerMessages()
-    {
-        $newMessageCount = self::whereIn('group', ['job_seeker', 'both'])->where('read', 0)->count();
-        $messages = self::whereIn('group', ['job_seeker', 'both'])->orderBy('id', 'desc')
-            ->take(10)
-            ->get();
-        return [
-            'new_message_count' => $newMessageCount,
-            'messages' => $messages
-        ];
+       // debug($data);
+        return $data;
     }
 
     public function markMessageRead()
