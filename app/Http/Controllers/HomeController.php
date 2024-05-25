@@ -66,8 +66,10 @@ class HomeController extends FrontendController
      */
     public function companyProfile(Request $request, User $user, $id)
     {
+        $model = $user->employerDetails(['id' => $id]);
+       // debug($model);
         $data = $this->commonData($request);
-        $data['model'] = $user->employerDetails(['id' => $id]);
+        $data['model'] = $model;
         return view('frontend.company.profile', $data);
     }
 

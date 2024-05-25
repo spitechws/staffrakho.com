@@ -43,6 +43,17 @@
                                 <p><strong>{{ __('message.contact_no') }}</strong>&nbsp;:&nbsp;{{ $model->contact_no }}
                                 </p>
                             @endif
+                            @if ($model->opening_days)
+                                <p><strong>{{ __('message.opening_days') }}</strong>&nbsp;:&nbsp;
+                                    {{ implode(',', unserialize($model->opening_days)) }}
+                                </p>
+                            @endif
+                            @if ($model->floor)
+                                <p><strong>{{ __('message.floor') }}</strong>&nbsp;:&nbsp;{{ FLOOR[$model->floor] }}</p>
+                            @endif
+                            @if ($model->from_time)
+                                <p><strong>{{ __('message.opening_hours') }}</strong>&nbsp;:&nbsp;{{ $model->from_time }}-{{ $model->to_time }}</p>
+                            @endif
                         </div>
                     </div>
                 </div>
