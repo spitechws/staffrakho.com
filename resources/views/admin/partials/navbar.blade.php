@@ -37,7 +37,7 @@
                                     {{ Str::ucfirst(Auth::user()->name) }}
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-right">
-                                    <a href="" class="dropdown-item">
+                                    <a href="{{ route('dashboard.settings') }}" class="dropdown-item">
                                         <i class="material-icons">
                                             person_pin
                                         </i>

@@ -67,7 +67,7 @@ abstract class FrontendController extends Controller
         $data['stateWithJobs'] = State::get();
         $data['citiesWithJobs'] = [];
         $message = new Message();
-        $data['notifications'] = $message->jobseekerMessages();
+        $data['notifications'] = $message->notifications();
         $data['aSkill'] = [];
         return $data;
     }

@@ -66,8 +66,10 @@ class HomeController extends FrontendController
      */
     public function companyProfile(Request $request, User $user, $id)
     {
+        $model = $user->employerDetails(['id' => $id]);
+       // debug($model);
         $data = $this->commonData($request);
-        $data['model'] = $user->employerDetails(['id' => $id]);
+        $data['model'] = $model;
         return view('frontend.company.profile', $data);
     }
 
@@ -86,12 +88,17 @@ class HomeController extends FrontendController
      */
     public function jobDetails(Request $request, Job $jobModel, $job_slug, $id)
     {
-        $data = $this->commonData($request);
-        $data['job_slug'] = $job_slug;
         $job = Job::with(['company'])->find($id);
-        $data['jobRecommendation'] = $jobModel->jobRecommendations($job);
-        $data['job'] = $job;
-        return view('frontend.jobs.show', $data);
+        if(isset($job->company)){
+            $data = $this->commonData($request);
+            $data['job_slug'] = $job_slug;       
+            $data['jobRecommendation'] = $jobModel->jobRecommendations($job);
+            $data['job'] = $job;
+            return view('frontend.jobs.show', $data);
+        }else{
+            return redirect()->back()->with('error','Job is not active or details are not complete');
+        }
+       
     }
 
     /**
@@ -202,11 +209,7 @@ class HomeController extends FrontendController
     public function notifications(Request $request, Message $message)
     {
         $data = $this->commonData($request);
-        if (isEmployer()) {
-            $data['notifications'] = $message->employerMessages();
-        } else {
-            $data['notifications'] = $message->jobseekerMessages();
-        }
+        $data['notifications'] = $message->notifications();
         $message->markMessageRead();
         return view('frontend.notifications', $data);
     }
