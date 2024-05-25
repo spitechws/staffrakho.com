@@ -86,12 +86,17 @@ class HomeController extends FrontendController
      */
     public function jobDetails(Request $request, Job $jobModel, $job_slug, $id)
     {
-        $data = $this->commonData($request);
-        $data['job_slug'] = $job_slug;
         $job = Job::with(['company'])->find($id);
-        $data['jobRecommendation'] = $jobModel->jobRecommendations($job);
-        $data['job'] = $job;
-        return view('frontend.jobs.show', $data);
+        if(isset($job->company)){
+            $data = $this->commonData($request);
+            $data['job_slug'] = $job_slug;       
+            $data['jobRecommendation'] = $jobModel->jobRecommendations($job);
+            $data['job'] = $job;
+            return view('frontend.jobs.show', $data);
+        }else{
+            return redirect()->back()->with('error','Job is not active or details are not complete');
+        }
+       
     }
 
     /**
