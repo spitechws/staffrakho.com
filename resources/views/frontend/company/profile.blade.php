@@ -51,9 +51,42 @@
                             @if ($model->floor)
                                 <p><strong>{{ __('message.floor') }}</strong>&nbsp;:&nbsp;{{ FLOOR[$model->floor] }}</p>
                             @endif
-                            @if ($model->from_time)
-                                <p><strong>{{ __('message.opening_hours') }}</strong>&nbsp;:&nbsp;{{ $model->from_time }}-{{ $model->to_time }}</p>
+                            @if ($model->boys_from_time)
+                                <p><strong>{{ __('message.working_hours_boys') }}</strong>&nbsp;:&nbsp;{{ getTime($model->boys_from_time) }}-{{ $model->boys_to_time }}
+                                </p>
                             @endif
+                            @if ($model->girls_from_time)
+                                <p><strong>{{ __('message.working_hours_girls') }}</strong>&nbsp;:&nbsp;{{ getTime($model->girls_from_time) }}-{{ $model->girls_to_time }}
+                                </p>
+                            @endif
+                            @if ($model->company_look)
+                                <p><strong>{{ __('message.company_look') }}</strong>&nbsp;:&nbsp;{{ COMPANY_LOOK[$model->company_look] }}
+                                </p>
+                            @endif
+                            <div>
+                                <h4 class="mb-3">{{ __('message.exterior_photos') }}</h4>
+                                @if ($model->photo1)
+                                    <div class="col-md-4 col-12">{{ showImage($model->photo1,['width'=>'100%']) }}</div>
+                                @endif
+                                @if ($model->photo2)
+                                    <div class="col-md-4 col-12">{{ showImage($model->photo2,['width'=>'100%']) }}</div>
+                                @endif
+                                @if ($model->photo3)
+                                    <div class="col-md-4 col-12">{{ showImage($model->photo3,['width'=>'100%']) }}</div>
+                                @endif
+                            </div>
+                            <div>
+                                <h4 class="mb-3 mt-3">{{ __('message.exterior_photos') }}</h4>
+                                @if ($model->photo4)
+                                    <div class="col-md-4 col-12">{{ showImage($model->photo4,['width'=>'100%']) }}</div>
+                                @endif
+                                @if ($model->photo5)
+                                    <div class="col-md-4 col-12">{{ showImage($model->photo5,['width'=>'100%']) }}</div>
+                                @endif
+                                @if ($model->photo6)
+                                    <div class="col-md-4 col-12">{{ showImage($model->photo6,['width'=>'100%']) }}</div>
+                                @endif
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -113,10 +146,4 @@
             </div>
         </div>
     @endif
-
-
-
-
-
-
 @endsection

@@ -16,44 +16,66 @@
             <div class="card">
                 <div class="card-header">
                     <div class="row">
-                        <div class="col-md-6 col-12">
-                            {{ showImage($model->user->photo, ['class' => 'profile-photo']) }}
+                        <div class="col-md-2 col-12">
+                            {{ showImage($model->avatar, ['class' => 'profile-photo']) }}
                         </div>
-                        <div class="col-md-6 col-12 text-end">
-                            @if ($model->profile && $model->resume)
-                                <a href="{{ download($model->resume) }}" class="btn btn-primary">
-                                    <span class="fa fa-download"></span>{{ __('message.resume_download') }}</a>
-                            @endif
+                        <div class="col-md-9 col-12 text-end">
+                            <h4>{{ $model->user->name }}</h4>
+                            <p> Mobile : {{ $model->user->mobile }}, Email : {{ $model->user->email }}</p>
                         </div>
                     </div>
                 </div>
                 <div class="card-body">
                     <table class="table table-bordered text-left">
                         <tr>
-                            <th width="20%">{{ __('message.name') }}</th>
-                            <td width="80%">{{ $model->user->name }}</td>
+                            <th width="30%">{{ __('message.resume') }}</th>
+                            <td width="*"><a href="{{ download($model->resume) }}">{{ __('message.download') }}</a>
+                            </td>
                         </tr>
-                        @if (isset($model->user->mobile))
-                            <tr>
-                                <th width="20%">{{ __('message.mobile') }}</th>
-                                <td width="80%">{{ $model->user->mobile }}</td>
-                            </tr>
-                        @endif
-                        @if (isset($model->user->email))
-                            <tr>
-                                <th width="20%">{{ __('message.email') }}</th>
-                                <td width="80%">{{ $model->user->email }}</td>
-                            </tr>
-                        @endif
-                        @if (isset($model->city_id))
-                            <tr>
-                                <th width="20%">{{ __('message.address') }}</th>
-                                <td width="80%">
-                                    {{ $model->address }},{{ __('message.zip') }}-{{ $model->zip }}<br />
-                                    {{ $model->city->city_name }},{{ $model->city->state->state_name }}
-                                </td>
-                            </tr>
-                        @endif
+                        <tr>
+                            <th width="30%">{{ __('message.about') }}</th>
+                            <td width="*">{{ $model->bio }}</td>
+                        </tr>
+                        <tr>
+                            <th width="30%">{{ __('message.gender') }}</th>
+                            <td width="*">
+                                {{ ucwords($model->gender) }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="30%">{{ __('message.dob') }}</th>
+                            <td width="*">{{ date('d/M/Y',strtotime($model->dob)) }}</td>
+                        </tr>
+                        <tr>
+                            <th width="30%">{{ __('message.address') }}</th>
+                            <td width="*">
+                                {{ address($model, true) }}
+                            </td>
+                        </tr>
+                      
+                        <tr>
+                            <th width="30%">{{ __('message.skills') }}</th>
+                            <td width="*">{{ $model->skills }}</td>
+                        </tr>
+            
+                        <tr>
+                            <th width="30%">{{ __('message.transport_facility') }}</th>
+                            <td width="*">
+                                {{ $model->transport_facility ? TRANSPORT_FACILITY[$model->transport_facility] : '' }}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th width="30%">{{ __('message.physically_fit') }}</th>
+                            <td width="*">{{ $model->physically_fit ? PHYSICALLY_FIT[$model->physically_fit] : '' }}</td>
+                        </tr>
+                        <tr>
+                            <th width="30%">{{ __('message.profile_type') }}</th>
+                            <td width="*">{{ PROFILE_TYPE[$model->profile_type] }}</td>
+                        </tr>            
+                        <tr>
+                            <th width="30%">{{ __('message.disability') }}</th>
+                            <td width="*">{{ $model->disability }}</td>
+                        </tr>
                     </table>
                 </div>
             </div>

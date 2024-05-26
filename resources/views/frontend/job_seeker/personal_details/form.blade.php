@@ -23,8 +23,12 @@
         {!! SPS\Form::label(__('message.gender'), 'gender', true) !!}
         @php
             $value = SPS\Form::value('gender', $model);
-            echo SPS\Form::radio('gender', 'male', __('message.male'), $value, ['id' => 'male']);
-            echo SPS\Form::radio('gender', 'female', __('message.female'), $value, ['id' => 'female']);
+            $aOption = [
+                'male' => 'Male',
+                'female' => 'Female',
+            ];
+            $extra = ['class' => 'form-control form-select'];
+            echo SPS\Form::select('gender', $aOption, $value, $extra);
         @endphp
     </div>
 
@@ -32,7 +36,7 @@
         <div class="col-md-6 col-12">
             <label for="state_id">{{ __('message.state') }}:<span class="required">*</span></label>
             @php
-                $aOptions = [];
+                $aOptions = ['' => 'Select'];
                 foreach ($aState as $item) {
                     $aOptions[$item->id] = $item->state_name;
                 }
@@ -81,7 +85,7 @@
     </div>
 
     <div class="form-group">
-        {!! SPS\Form::label(__('message.skills'), 'skills',true) !!}
+        {!! SPS\Form::label(__('message.skills'), 'skills', true) !!}
         @php
             $value = SPS\Form::value('skills', $model);
             echo SPS\Form::input('skills', $value, ['validate' => 'Required']);
