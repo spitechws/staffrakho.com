@@ -6,7 +6,7 @@
         <div class="container text-center">
             <h1 class="mb-0" style="color: #fff;font-size: 2.5rem;">{{ __('message.jobs_by') }} :
                 {{ $category->name }}</h1>
-            <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> <a
+            <p class="mb-0 unit-6"><a href="/">{{__('message.home')}}</a> <span class="sep"> <a
                         href="{{ route('search') }}">{{ __('message.jobs') }}</a>
                 </span> <span><span class="sep m-0"> ></span> {{ __('message.category') }}</span></p>
         </div>
@@ -54,7 +54,7 @@
                                                 <td><i class="far px-2 fa-clock"></i>
                                                     {{ $job->created_at->diffForHumans() }}</td>
 
-                                                <td><a href="{{ route('job.show', [$job->slug, $job->id]) }}"><button
+                                                <td><a href="{{ route('job_details', [$job->slug, $job->id]) }}"><button
                                                             class="btn btn-success btn-sm">Apply</button></a></td>
                                             </tr>
                                         @endforeach

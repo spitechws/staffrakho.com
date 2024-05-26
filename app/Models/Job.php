@@ -128,7 +128,7 @@ class Job extends JobBase
         if (!empty($category_id)) {
             $sql .= " AND j.category_id=" . $category_id;
         }
-        if (!empty($category_id)) {
+        if (!empty($sub_category_id)) {
             $sql .= " AND j.sub_category_id=" . $sub_category_id;
         }
         return DB::select($sql);
@@ -142,5 +142,11 @@ class Job extends JobBase
             Favorite::where('job_id', $model->id)->delete();
             $model->delete();
         }
+    }
+
+    // Jobs applied by job seeker
+    public function appliedJobs($jobSeekerId)
+    {
+        return Applications::with(['job'])->where(['user_id' => $jobSeekerId])->get();
     }
 }

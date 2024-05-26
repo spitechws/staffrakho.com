@@ -174,30 +174,11 @@ class JobSeekerController extends FrontendController
     }
 
 
-    public function savedJobs(Request $request)
+    public function savedJobs(Request $request,Job $job)
     {
         $data = $this->commonData($request);
-        $data['jobs'] = Auth::user()->favorites;
-        return view('frontend.home',  $data);
+        $data['aJobs'] = $job->appliedJobs(user()->id);
+        return view('frontend.job_seeker.applied_jobs',  $data);
     }
 
-    /**
-     * Save Job in favorite table
-     */
-    public function saveJob($id)
-    {
-        $jobId = Job::find($id);
-        $jobId->favorites()->attach(auth()->user()->id);
-        return redirect()->back();
-    }
-
-    /**
-     * Un Save Job in favorite table
-     */
-    public function unSaveJob($id)
-    {
-        $jobId = Job::find($id);
-        $jobId->favorites()->detach(auth()->user()->id);
-        return redirect()->back();
-    }
 }

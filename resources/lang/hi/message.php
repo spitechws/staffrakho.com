@@ -217,7 +217,6 @@ return [
     'employer' => 'नियोक्ता',
     'job_seeker' => 'नौकरी खोजने वाला',
     'google_login' => 'गूगल से लॉगिन करें',
-    'saved_jobs' => 'सुरक्षित नौकरियाँ',
     'update_your_profile' => 'अपने प्रालेख का अद्यतन करें',
     'phone_number' => 'फ़ोन नंबर',
     'experience' => 'अनुभव',
@@ -313,7 +312,6 @@ return [
     'jobs_by' => 'नौकरी जैसे',
     'recommended_jobs' => 'अनुशंसित नौकरी',
     'matched_jobs' => 'मिलान नौकरियां ',
-    'saved_jobs' => 'सेव की गयीं नौकरियां ',
     'view_job' => 'नौकरियां दिखाएँ ',
     'date' => 'तारीख ',
     'post' => 'पोस्ट ',
@@ -342,4 +340,6 @@ return [
     'cover_letter_update' => 'कवर पत्र अपडेट',
     'resume_update' => 'रिज्यूमे अपडेट',
     'profile_photo' => 'प्रोफाइल फोटो अपलोड करें',
+    'applied_date'=>'आवेदन की तिथि',
+    'messages'=>'संदेश',
 ];

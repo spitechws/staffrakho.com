@@ -23,7 +23,7 @@
                         <div class="card">
                             @foreach ($jobs as $job)
                                 <div class="card-header">{{ __('message.job_title') }}: <a
-                                        href="{{ route('job.show', [$job->slug, $job->id]) }}">{{ $job->title }}</a>
+                                        href="{{ route('job_details', [$job->slug, $job->id]) }}">{{ $job->title }}</a>
                                 </div>
 
                                 @php
