@@ -72,7 +72,7 @@
                                             </td>
                                             <td width="20%">
                                                 &nbsp;<a class="btn btn-success btn-sm"
-                                                    href="{{ route('job.show', [$job->slug, $job->id]) }}">{{__('message.view')}}</a>
+                                                    href="{{ route('job_details', [$job->slug, $job->id]) }}">{{__('message.view')}}</a>
                                                 &nbsp;<a href="{{ route('job.manage', [$job->id]) }}"
                                                     class="btn btn-secondary btn-sm">{{__('message.edit')}}</a>
                                                 &nbsp;<button class="btn btn-sm btn-danger" data-toggle="modal"

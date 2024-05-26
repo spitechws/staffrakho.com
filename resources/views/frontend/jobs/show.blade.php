@@ -5,15 +5,11 @@
 
 <div class="unit-5 overlay" style="background-image: url({{ asset('external/images/hero_2.jpg') }});">
     <div class="container text-center">
-        <h1 class="mb-0" style="    color: #fff;
-    font-size: 1.5rem;">{{ $job->title }}</h1>
-        <p class="mb-0 unit-6"><a href="/">Home</a> <span class="sep"> <a href="{{ route('search') }}">Jobs</a>
-            </span> <span><span class="sep m-0"> ></span> Job details</span></p>
+        <h1 class="mb-0 page-title">{{ $job->title }}</h1>
+        <p class="mb-0 unit-6"><a href="/">{{__('message.home')}}</a> <span class="sep"> <a href="{{ route('search') }}">Jobs</a>
+            </span> <span><span class="sep m-0"> ></span> {{__('message.job_details')}}</span></p>
     </div>
 </div>
-
-
-
 
 <div class="site-section bg-light">
     <div class="container">
@@ -58,7 +54,7 @@
         </div>
         <div class="row">
 
-            <div class="col-md-12 col-lg-8 mb-5">P
+            <div class="col-md-12 col-lg-8 mb-5">
                 <div class="p-5 bg-white">
                     <div class="mb-4 mb-md-4 mr-5">
                         <div class="job-post-item-header d-flex align-items-center">
@@ -206,7 +202,7 @@
                         </p>
                         <p class="mb-0">{{ $recommendJob->roles }}</p>
 
-                        <a href="{{ route('job.show', [$recommendJob->slug, $recommendJob->id]) }}"><button class="btn btn-success btn-sm mt-4">Apply this Job</button></a>
+                        <a href="{{ route('job_details', [$recommendJob->slug, $recommendJob->id]) }}"><button class="btn btn-success btn-sm mt-4">Apply this Job</button></a>
                     </div>
                     @endforeach
 

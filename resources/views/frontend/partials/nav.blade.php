@@ -71,11 +71,7 @@
                                                         @if (isEmployer())
                                                             <a href="{{ route('employer.dashboard') }}">
                                                                 {{ __('message.dashboard') }}
-                                                            </a>
-                                                        @else
-                                                            <a href="{{ route('seeker.dashboard') }}">
-                                                                {{ __('message.dashboard') }}
-                                                            </a>
+                                                            </a>                                                       
                                                         @endif
                                                     </li>
                                                     @if (isEmployer())
@@ -107,8 +103,8 @@
                                                         <li><a href="{{ route('user.profile') }}">
                                                                 {{ __('message.profile') }}
                                                             </a></li>
-                                                        <li><a href="{{ route('user.saved_jobs') }}">
-                                                                {{ __('message.saved_jobs') }}
+                                                        <li><a href="{{ route('applied_jobs') }}">
+                                                                {{ __('message.applied_jobs') }}
                                                             </a></li>
                                                     @endif
                                                     <li><a class="text-danger"

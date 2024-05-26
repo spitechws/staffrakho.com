@@ -14,7 +14,7 @@ Route::middleware(['checkUserSession'])->group(function () {
         Route::controller(HomeController::class)->group(function () {
             Route::get('/home', 'index')->name('home');
             Route::get('/login_redirect', 'loginRedirect')->name('login_redirect');
-            Route::get('/job/{job_slug}/{id}', 'jobDetails')->name('job.show');
+            Route::get('/job/{job_slug}/{id}', 'jobDetails')->name('job_details');
             Route::get('/company/{id}/{company}', 'companyProfile')->name('companyProfile');
             Route::get('/companies', 'company')->name('company');
             Route::get('/search', 'search')->name('search');
@@ -68,7 +68,7 @@ Route::middleware(['checkUserSession'])->group(function () {
             Route::get('/user/job_experience/add/{id}', 'jobExperienceAdd')->name('user.job_experience.add');
             Route::post('/user/job_experience/add/{id}', 'jobExperienceStore')->name('user.job_experience.store');
 
-            Route::get('/user/saved-jobs', 'savedJobs')->name('user.saved_jobs');
+            Route::get('/applied_jobs', 'savedJobs')->name('applied_jobs');
             Route::get('/user/profile', 'profile')->name('user.profile');
             // Save job or unsave job
             Route::post('/save/{id}', [JobSeekerController::class, 'saveJob']);
