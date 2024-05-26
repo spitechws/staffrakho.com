@@ -63,4 +63,20 @@ class Controller extends BaseController
         $result[STATUS]=empty($result[MESSAGE])?true:false; 
         return $result;    
     }
+
+    public function validateMobileOrEmail($value,$field)
+    {
+        $result = [STATUS => true, MESSAGE => ''];
+        // Regular expression for validating a mobile number (10 digits)
+        $mobilePattern = '/^[0-9]{10}$/';
+        
+        // Check if the value is a valid email or mobile number
+        $check=filter_var($value, FILTER_VALIDATE_EMAIL) || preg_match($mobilePattern, $value);
+        if(!$check){
+            $result[MESSAGE] = 'Please enter either valid email or valid mobile number for field : '.$field;
+        }
+
+        $result[STATUS]=empty($result[MESSAGE])?true:false; 
+        return $result; 
+    }
 }

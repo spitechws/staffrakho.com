@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Password;
 
 class AuthController extends ApiController
 {
@@ -136,7 +137,7 @@ class AuthController extends ApiController
             }
 
             $user = User::create([
-                'name' => $request->name,            
+                'name' => $request->name,
                 'mobile' => $request->mobile,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
@@ -164,6 +165,33 @@ class AuthController extends ApiController
         try {
             $request->user()->currentAccessToken()->delete();
             return $this->successResponse(null, 'User logout successfully');
+        } catch (Throwable $ex) {
+            return $this->errorResponse($ex->getMessage());
+        }
+    }
+
+    public function forgotPassword(Request $request): JsonResponse
+    {
+        try {
+            $request->validate([
+                'username' => 'required',
+            ]);
+            $result = $this->validateMobileOrEmail($request->username,'username');
+            if (!$result[STATUS]) {
+                return $this->errorResponse($result[MESSAGE]);
+            }
+
+            $user = User::where(['mobile' => $request->username])->orWhere(['email'=>$request->username])->first();
+            if (!empty($user->id)) {
+                if (!empty($user->email)) {
+                    Password::sendResetLink(['email' => $user->email]);
+                    return $this->successResponse(null, 'Password reset link sent to your email id');
+                } else {
+                    return $this->errorResponse('Email id is required to reset the password');
+                }
+            } else {
+                return $this->errorResponse('This mobile number:' . $request->mobile . ' not registered with us');
+            }
         } catch (Throwable $ex) {
             return $this->errorResponse($ex->getMessage());
         }
