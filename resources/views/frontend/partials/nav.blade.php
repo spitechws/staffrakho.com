@@ -62,7 +62,7 @@
                                             <li class="has-children">
 
                                                 <a href="#">
-                                                    {{ Auth::user()->name }}
+                                                    {{ nameInitials(Auth::user()->name) }}
                                                 </a>
 
                                                 <ul class="dropdown arrow-top">

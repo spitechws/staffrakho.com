@@ -124,10 +124,19 @@ function isCompanyOwner($company_id)
     }
 }
 
-function getTime($time)
-{
-    return date("h:i A", strtotime($time));
+function nameInitials($name) {
+    $words = explode(" ", $name);
+    $initials = "";
+
+    foreach ($words as $word) {
+        if (!empty($word)) {
+            $initials .= strtoupper($word[0]);
+        }
+    }
+
+    return $initials;
 }
+
 
 function address($model, $fullAddress = false)
 {
@@ -252,6 +261,16 @@ function uploadedFileUrl($uploads_file_url)
     }
 
     return $url;
+}
+
+function getTime($timeString)
+{
+
+    if(empty($timeString)){
+        return '-';
+    }
+    $date = DateTime::createFromFormat('H:i', $timeString);
+    return $date->format('h:i A');
 }
 
 function debug($arg)

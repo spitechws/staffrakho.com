@@ -17,14 +17,14 @@
                     <input type="file" accept="application/pdf" name="resume" onchange="submitForm('form1')">
                 </div>
 
-                <div class="col-md-4 text-left">
+                {{-- <div class="col-md-4 text-left">
                     <label for="cover_letter">{{ __('message.cover_letter_update') }}
                         @if (!empty($model->resume))
                             <a href="{{ download($model->cover_letter) }}">{{ __('message.download') }}</a>
                         @endif
                     </label>
                     <input type="file" name="cover_letter" accept="application/pdf" onchange="submitForm('form1')">
-                </div>
+                </div> --}}
             </div>
         </form>
     </div>

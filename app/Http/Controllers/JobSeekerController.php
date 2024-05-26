@@ -48,6 +48,7 @@ class JobSeekerController extends FrontendController
         }
         return view('frontend.job_seeker.personal_details.form', $data);
     }
+    
     /**
      * Store a newly created resource in storage.
      */

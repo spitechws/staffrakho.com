@@ -20,7 +20,7 @@
                     @if (!empty($notifications['messages']))
                         <h2 class="h3">{{ __('message.notifications') }}</h2>
                         @foreach ($notifications['messages'] as $row)
-                            <div class="card">
+                            <div class="card mb-2">
                                 <div class="card-header">{{ $row->summary }}</div>
                                 <div class="card-body">
                                     <div class="text-right notification-date">Date : {{date('d/m/Y h:i A',strtotime($row->created_at))}}</div>
