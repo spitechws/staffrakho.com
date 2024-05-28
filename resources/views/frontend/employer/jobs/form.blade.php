@@ -188,7 +188,7 @@
                                                     class="required">*</span></label>
                                             @php
                                                 $value = SPS\Form::value('state_id', $model);
-                                                $aOptions = [];
+                                                $aOptions = [''=>'Select'];
                                                 foreach ($aState as $item) {
                                                     $aOptions[$item->id] = $item->state_name;
                                                 }
