@@ -20,17 +20,19 @@
                     </li>
                     <li>
                         <a class="{{ request()->routeIs('adminEditCat') || request()->routeIs('adminCategory') ? 'active' : '' }}"
-                            href="{{ route('adminCategory') }}">
+                            href="{{ route('adminCategory') }} ">
                             <i class="material-icons">format_align_center</i>Job Category
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('adminSubCategory') }}">
+                        <a class="{{ request()->routeIs('adminSubCategory') ? 'active' : '' }}"
+                            href="{{ route('adminSubCategory') }}">
                             <i class="material-icons">format_align_center</i>Sub Category
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('adminMessage') }}">
+                        <a class="{{ request()->routeIs('adminMessage') ? 'active' : '' }}"
+                            href="{{ route('adminMessage') }}">
                             <i class="material-icons">comment</i>Send Message
                         </a>
                     </li>

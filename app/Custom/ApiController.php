@@ -14,13 +14,15 @@ abstract class ApiController extends Controller
         array|object|null $data,
         $message = null,
         $statusCode = Response::HTTP_OK
-    ): JsonResponse
-    {
-        return new JsonResponse([
+    ): JsonResponse {
+        $result = [
             'success' => true,
-            'message' => $message,
-            'data' => $data,
-        ], $statusCode);
+            'message' => $message
+        ];
+        if (!empty($data)) {
+            $result['data'] = $data;
+        }
+        return new JsonResponse($result, $statusCode);
     }
 
     protected function errorResponse($message = null, $statusCode = Response::HTTP_BAD_REQUEST): JsonResponse

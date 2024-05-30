@@ -88,7 +88,7 @@
                     <div class="col-md-7">
                         @php
                             $value = SPS\Form::value('status', $model);
-                            echo SPS\Form::select('status', STATUS, $value);
+                            echo SPS\Form::select('status', STATUS_, $value);
                             echo SPS\Form::error($errors, 'status');
                         @endphp
                     </div>

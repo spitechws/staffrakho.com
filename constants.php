@@ -41,6 +41,8 @@ const ROUTE_TOGGLE = '/toggle/{id}';
 const STATUS_UPDATED_SUCCESSFULLY = 'Status Updated Successfully!';
 
 #Validation
+const VALIDATE_DATE = 'required|date';
+const VALIDATE_NAME = 'required';
 const REQUIRED_MIN4 = 'required|min:4';
 const VALIDATE_MOBILE = 'required|digits:10';
 const VALIDATE_EMAIL = 'required|string|email|max:255';
@@ -67,7 +69,7 @@ const RELATIONS_ARRAY = [
     '6' => 'Other',
 ];
 
-const STATUS = [
+const STATUS_ARRAY = [
     '0' => 'InActive',
     '1' => 'Active'
 ];
@@ -166,3 +168,7 @@ const GENDER_ARRAY = [
     'female' => 'Female',
     'any' => 'Any',
 ];
+
+
+const STATUS='status';
+const MESSAGE='message';

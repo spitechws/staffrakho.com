@@ -96,30 +96,14 @@ class WebController extends FrontendController
                 'password' => VALIDATE_PASSWORD . '|confirmed',
             ]);
 
-            //checking non empty unique email id
-            $email = request('email');
-            if (!empty($email)) {
-                $exist = User::where(['email' => $email])->first();
-                if ($exist) {
-                    return redirect()->back()->withInput()->with(
-                        'error',
-                        'This email id is already registered, try login or register with another email id'
-                    );
-                }
+            //validate new user mobile and email
+            $result = $this->valiateNewUser($request->all());
+            if (!$result[STATUS]) {
+                return redirect()->back()->withInput()->with(
+                    'error',
+                    $result[MESSAGE]
+                );
             }
-
-            //checking non empty unique mobile number
-            $mobile = request('mobile');
-            if (!empty($mobile)) {
-                $exist = User::where(['mobile' => $mobile])->first();
-                if ($exist) {
-                    return redirect()->back()->withInput()->with(
-                        'error',
-                        'This mobile number is already registered, try login or register with another mobile number'
-                    );
-                }
-            }
-
 
             $user = User::create([
                 'name' => request('name'),
@@ -129,13 +113,13 @@ class WebController extends FrontendController
                 'user_type' => request('user_type'),
                 'status' => '1',
             ]);
-    
+
             Profile::create([
                 'user_id' => $user->id,
                 'gender' => request('gender'),
                 'dob' => request('dob'),
             ]);
-    
+
             return redirect()->back()->with(
                 'message',
                 'Account created successfully'
@@ -157,38 +141,28 @@ class WebController extends FrontendController
             $request->validate([
                 'name' => 'required',
                 'mobile' => VALIDATE_MOBILE,
-                'cname' => 'required|unique:companies,cname|max:50',
-                'password' => ['required', 'string', 'min:8', 'confirmed'],
-            ], [
-                'cname.required' => 'The Company name field is required.',
-                'cname.unique' => 'The Company name has already been taken.',
-                'cname.max' => 'The Company name must not be greater than :max characters.',
+                'cname' => 'required',
+                'password' => VALIDATE_PASSWORD . '|confirmed',
             ]);
 
-            //checking non empty unique email id
-            $email = request('email');
-            if (!empty($email)) {
-                $exist = User::where(['email' => $email])->first();
-                if ($exist) {
-                    return redirect()->back()->withInput()->with(
-                        'error',
-                        'This email id is already registered, try login or register with another email id'
-                    );
-                }
+            //validate new user mobile and email
+            $result = $this->valiateNewUser($request->all());
+            if (!$result[STATUS]) {
+                return redirect()->back()->withInput()->with(
+                    'error',
+                    $result[MESSAGE]
+                );
             }
 
-            //checking non empty unique mobile number
-            $mobile = request('mobile');
-            if (!empty($mobile)) {
-                $exist = User::where(['mobile' => $mobile])->first();
-                if ($exist) {
-                    return redirect()->back()->withInput()->with(
-                        'error',
-                        'This mobile number is already registered, try login or register with another mobile number'
-                    );
-                }
+            //validate new company
+            $result = $this->valiateNewUser($request->all());
+            if (!$result[STATUS]) {
+                return redirect()->back()->withInput()->with(
+                    'error',
+                    $result[MESSAGE]
+                );
             }
-            
+
             $user = User::create([
                 'name' => request('name'),
                 'email' => request('email'),
