@@ -6,10 +6,10 @@ use App\Custom\ApiController;
 use App\Models\Message;
 use Illuminate\Http\Request;
 
-class UserController extends ApiController
+class JobSeekerController extends ApiController
 { 
 
-    public function user(Request $request)
+    public function profile(Request $request)
     {
         $this->user = $request->user();
         return $this->successResponse($this->user, 'User details');

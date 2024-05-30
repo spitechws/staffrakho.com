@@ -1,8 +1,9 @@
 <?php
 
 use App\Http\Controllers\API\AuthController;
-use App\Http\Controllers\API\UserController;
+use App\Http\Controllers\API\JobSeekerController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\API\HomeController;
 
 
 Route::post('/employer-register', [AuthController::class, 'employerRegister']);
@@ -12,7 +13,16 @@ Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
 Route::post('/social-login', [AuthController::class, 'soscialLogin']);
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::get('/user', [UserController::class, 'user']);
-    Route::get('/user/notifications', [UserController::class, 'notifications']);
-    Route::post('/logout', [AuthController::class, 'logout']);
+
+    //Job Seeker
+    Route::prefix('job-seeker')->controller(JobSeekerController::class)->group(function () {
+        Route::get('/profile', 'profile');
+        Route::get('/user/notifications', 'notifications');
+        Route::post('/logout', [AuthController::class, 'logout']);
+    });
+
+    //Home Controller
+    Route::controller(HomeController::class)->group(function () {
+        Route::get('/jobs', 'jobs');
+    });
 });
