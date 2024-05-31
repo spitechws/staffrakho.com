@@ -127,11 +127,11 @@ class HomeController extends FrontendController
     }
 
 
-    public function employeeProfile(Request $request, $user_id)
+    public function employeeProfile(Request $request,Profile $profile, $user_id)
     {
         $data = $this->commonData($request);
-        $model = Profile::where(['user_id' => $user_id])->first();
-       // debug($model);
+        $model = $profile->employeeProfile($user_id);
+        //debug($model);
         if (empty($model->id)) {
             return redirect()->route('employee.search')->with('error', 'Profile not exist');
         }

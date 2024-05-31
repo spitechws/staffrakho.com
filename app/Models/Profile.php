@@ -25,4 +25,12 @@ class Profile extends ProfileBase
             return [];
         }
     }
+
+    public function employeeProfile($userId){
+        $aWhere = ['user_id'=>$userId];
+        $model = self::where($aWhere)->first();
+        $model->family = Family::where($aWhere)->get();
+        $model->jobExperience = JobExperience::with(['category'])->where($aWhere)->get();
+        return $model;
+    }
 }

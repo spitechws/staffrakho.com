@@ -24,5 +24,6 @@ Route::middleware('auth:sanctum')->group(function () {
     //Home Controller
     Route::controller(HomeController::class)->group(function () {
         Route::get('/jobs', 'jobs');
+        Route::get('/job/{id}', 'jobDetails');
     });
 });

@@ -11,10 +11,15 @@ class HomeController extends ApiController
 { 
 
     public function jobs(Request $request)
-    {
-        //$this->user = $request->user();
+    {        
         $jobs = Job::get();
         return $this->successResponse($jobs, 'Jobs List');
+    }
+
+    public function jobDetails(Request $request,$id)
+    {      
+        $job = Job::find($id);
+        return $this->successResponse($job, 'Job Details');
     }
     
 }

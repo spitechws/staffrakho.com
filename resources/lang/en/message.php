@@ -341,4 +341,7 @@ return [
     'profile_photo'=>'Profile Photo Upload',
     'applied_date'=>'Applied Date',
     'messages'=>'Messages',
+    'family_backgrounds'=>'Family Backgrounds',
+    'living_with'=>'Living With',
+    'work_experience'=>'Work Experience',
 ];
