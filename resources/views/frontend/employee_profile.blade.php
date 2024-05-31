@@ -33,7 +33,13 @@
                     <table class="table table-bordered text-left">
                         <tr>
                             <th width="30%">{{ __('message.resume') }}</th>
-                            <td width="*"><a href="{{ download($model->resume) }}">{{ __('message.download') }}</a>
+                            <td width="*">
+                                @if (!empty($model->resume))
+                                    <a href="{{ download($model->resume) }}">{{ __('message.download') }}</a>
+                                @else
+                                    Resume Not Uploaded By Job Seeker
+                                @endif
+
                             </td>
                         </tr>
                         <tr>
