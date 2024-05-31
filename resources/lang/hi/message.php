@@ -342,4 +342,7 @@ return [
     'profile_photo' => 'प्रोफाइल फोटो अपलोड करें',
     'applied_date'=>'आवेदन की तिथि',
     'messages'=>'संदेश',
+    'family_backgrounds'=>'Family Backgrounds',
+    'living_with'=>'Living With',
+    'work_experience'=>'Work Experience',
 ];

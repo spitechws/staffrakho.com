@@ -127,11 +127,11 @@ class HomeController extends FrontendController
     }
 
 
-    public function employeeProfile(Request $request, $user_id)
+    public function employeeProfile(Request $request,Profile $profile, $user_id)
     {
         $data = $this->commonData($request);
-        $model = Profile::where(['user_id' => $user_id])->first();
-       // debug($model);
+        $model = $profile->employeeProfile($user_id);
+        //debug($model);
         if (empty($model->id)) {
             return redirect()->route('employee.search')->with('error', 'Profile not exist');
         }
@@ -213,5 +213,13 @@ class HomeController extends FrontendController
         $data['notifications'] = $message->notifications();
         $message->markMessageRead();
         return view('frontend.notifications', $data);
+    }
+
+    public function messages(Request $request, Job $job)
+    {
+        $data = $this->commonData($request);
+        $data['jobs'] = $job->search($request);
+        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+        return view('frontend.messages', $data);
     }
 }

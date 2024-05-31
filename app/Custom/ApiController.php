@@ -17,11 +17,9 @@ abstract class ApiController extends Controller
     ): JsonResponse {
         $result = [
             'success' => true,
-            'message' => $message
+            'message' => $message,
+            'data' => $data
         ];
-        if (!empty($data)) {
-            $result['data'] = $data;
-        }
         return new JsonResponse($result, $statusCode);
     }
 
