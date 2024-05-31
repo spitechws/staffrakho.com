@@ -19,15 +19,14 @@ Route::middleware(['checkUserSession'])->group(function () {
             Route::get('/companies', 'company')->name('company');
             Route::get('/search', 'search')->name('search');
             Route::get('/employee-search', 'employeeSearch')->name('employee.search');
-
             Route::post('/job-apply/{id}', 'apply')->name('apply');
-
             Route::get('/employee/profile/{user_d}', 'employeeProfile')->name('employeeProfile');
             Route::get('/post/{d}', 'post')->name('postDetails');
             Route::get('/category/{id}/{slug}', 'category')->name('category.index');
             Route::get('/delete_my_account', 'accountDelete')->name('user.delete_my_account');
             Route::post('/job/share-job', 'shareJob')->name('share_job');
             Route::get('/notifications', 'notifications')->name('notifications');
+            Route::get('/messages', 'messages')->name('messages');
         });
 
         //Employer

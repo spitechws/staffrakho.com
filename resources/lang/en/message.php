@@ -344,4 +344,5 @@ return [
     'family_backgrounds'=>'Family Backgrounds',
     'living_with'=>'Living With',
     'work_experience'=>'Work Experience',
+    'all_messages'=>'All Messages',
 ];

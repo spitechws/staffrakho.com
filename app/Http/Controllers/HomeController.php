@@ -214,4 +214,12 @@ class HomeController extends FrontendController
         $message->markMessageRead();
         return view('frontend.notifications', $data);
     }
+
+    public function messages(Request $request, Job $job)
+    {
+        $data = $this->commonData($request);
+        $data['jobs'] = $job->search($request);
+        $data['categories'] = Category::has('jobs')->where('status', 1)->get();
+        return view('frontend.messages', $data);
+    }
 }
