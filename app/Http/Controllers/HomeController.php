@@ -29,7 +29,7 @@ class HomeController extends FrontendController
     {
         $data = $this->commonData($request);
         $data['posts'] = Post::where('status', STATUS_ACTIVE)->get();
-        $data['testimonial'] = Testimonial::where('status', 1)->get()->first();
+        $data['testimonial'] = Testimonial::where('status', 1)->get();
         if (isAdmin()) {
             return redirect()->to(RouteServiceProvider::ADMIN_HOME);
         } elseif (isEmployer()) {
@@ -91,14 +91,14 @@ class HomeController extends FrontendController
         $job = $jobModel->jobDetails($id);
         if(isset($job->company)){
             $data = $this->commonData($request);
-            $data['job_slug'] = $job_slug;       
+            $data['job_slug'] = $job_slug;
             $data['jobRecommendation'] = $jobModel->jobRecommendations($job);
             $data['job'] = $job;
             return view('frontend.jobs.show', $data);
         }else{
             return redirect()->back()->with('error','Job is not active or details are not complete');
         }
-       
+
     }
 
     /**
