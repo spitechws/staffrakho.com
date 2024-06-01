@@ -10,6 +10,17 @@ use Illuminate\Http\Request;
 class Job extends JobBase
 {
 
+    public function jobDetails($id)
+    {
+        $model = Job::with(['company'])->find($id);
+        //check for already applied
+        if (isJobSeeker() && !empty($model->id)) {
+            $applied = Applications::where(['job_id' => $model->id])->first();
+            $model->alreadyApplied = empty($applied->id);
+        }
+        return $model;
+    }
+
     public static function jobApplicationsCount($job_id = null)
     {
         if (!empty($job_id)) {

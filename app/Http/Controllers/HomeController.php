@@ -88,7 +88,7 @@ class HomeController extends FrontendController
      */
     public function jobDetails(Request $request, Job $jobModel, $job_slug, $id)
     {
-        $job = Job::with(['company'])->find($id);
+        $job = $jobModel->jobDetails($id);
         if(isset($job->company)){
             $data = $this->commonData($request);
             $data['job_slug'] = $job_slug;       

@@ -71,10 +71,7 @@ abstract class JobBase extends Model
         return 'slug';
     }
 
-    public function checkApplication()
-    {
-        return DB::table('job_user')->where('user_id', auth()->user()->id)->where('job_id', $this->id)->exists();
-    }
+    
 
 
     public function city()
