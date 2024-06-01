@@ -63,7 +63,7 @@
                                             <td>
                                                 @if ($job->status == '0')
                                                     <a class="badge badge-lg badge-danger text-white"
-                                                        href="{{ route('job.toggle', [$job->id]) }}">Draft</a>
+                                                        href="{{ route('job.toggle', [$job->id]) }}">Inactive</a>
                                                 @else
                                                     <a class="badge badge-lg badge-success text-white"
                                                         href="{{ route('job.toggle', [$job->id]) }}">Active</a>

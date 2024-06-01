@@ -345,4 +345,8 @@ return [
     'family_backgrounds'=>'Family Backgrounds',
     'living_with'=>'Living With',
     'work_experience'=>'Work Experience',
+    'all_messages'=>'All Messages',
+    'office_address'=>'Office Address',
+    'roles_and_responsibilities'=>'Roles and Responsibilities',
+    'job_details'=>'Job Details',
 ];

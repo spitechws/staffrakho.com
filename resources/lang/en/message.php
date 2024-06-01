@@ -347,4 +347,5 @@ return [
     'all_messages'=>'All Messages',
     'office_address'=>'Office Address',
     'roles_and_responsibilities'=>'Roles and Responsibilities',
+    'job_details'=>'Job Details',
 ];
