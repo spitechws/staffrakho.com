@@ -58,7 +58,7 @@ abstract class JobBase extends Model
 
     public function company()
     {
-        return $this->belongsTo(Company::class);
+        return $this->belongsTo(Company::class,'company_id','id')->withDefault(['name'=>'']);
     }
 
     public function users()
@@ -69,12 +69,7 @@ abstract class JobBase extends Model
     public function getRouteKeyName()
     {
         return 'slug';
-    }
-
-    public function checkApplication()
-    {
-        return DB::table('job_user')->where('user_id', auth()->user()->id)->where('job_id', $this->id)->exists();
-    }
+    }   
 
 
     public function city()

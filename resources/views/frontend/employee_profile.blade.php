@@ -20,11 +20,11 @@
                         <div class="col-md-2 col-12">
                             {{ showImage($model->avatar, ['class' => 'profile-photo']) }}
                         </div>
-                        <div class="col-md-7 col-12 text-end">
+                        <div class="col-md-7 col-12 text-end mt-md-3">
                             <h4>{{ $model->user->name }}</h4>
                             <p> Mobile : {{ $model->user->mobile }}, Email : {{ $model->user->email }}</p>
                         </div>
-                        <div class="col-md-2 col-12">
+                        <div class="col-md-2 col-12 d-flex justify-content-center align-items-center">
                             <a class="btn btn-primary" href="{{ route('messages') }}">Send Message</a>
                         </div>
                     </div>

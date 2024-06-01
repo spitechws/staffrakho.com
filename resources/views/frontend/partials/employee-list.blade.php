@@ -1,7 +1,7 @@
 @foreach ($aProfile as $row)
     <div class="row rounded border mb-3">
         <div class="col-md-1 pt-3 pb-3">
-            {{ showImage($row->user->photo) }}
+            {{ showImage($row->avatar) }}
         </div>
         <div class="col-md-8 pl-5 d-flex align-items-center ">
             <div class="d-flex justify-content-start flex-column"><span

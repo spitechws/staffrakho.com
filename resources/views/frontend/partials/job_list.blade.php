@@ -3,7 +3,7 @@
             <a href="{{ route('job_details', [$job->slug, $job->id]) }}"
                 class="job-item d-block d-md-flex align-items-center border-bottom {{ $job->type }}">
                 <div class="company-logo blank-logo text-center text-md-left pl-3 d-flex align-items-center justify-content-center">
-                    {{ showImage($job->company_logo, ['class' => 'img-fluid mx-auto']) }}
+                    {{ showImage($job->company->logo, ['class' => 'img-fluid mx-auto']) }}
                 </div>
                 <div class="job-details h-100">
                     <div class="p-3 align-self-center">
