@@ -80,9 +80,9 @@ class AuthController extends ApiController
             $request->validate([
                 'name' => VALIDATE_NAME,
                 'mobile' => VALIDATE_MOBILE,
-                'password' => VALIDATE_PASSWORD . '|confirmed',
+                'password' => VALIDATE_PASSWORD,
                 'dob' => VALIDATE_DATE,
-                'gender' => Rule::in(GENDER_ARRAY)
+                'gender' => Rule::in(array_keys(GENDER_ARRAY))
             ]);
 
             //validate new user mobile and email
