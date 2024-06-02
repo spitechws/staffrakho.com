@@ -81,7 +81,6 @@ class AuthController extends ApiController
                 'name' => VALIDATE_NAME,
                 'mobile' => VALIDATE_MOBILE,
                 'password' => VALIDATE_PASSWORD,
-                'dob' => VALIDATE_DATE,
                 'gender' => Rule::in(array_keys(GENDER_ARRAY))
             ]);
 
