@@ -120,7 +120,7 @@ class AuthController extends ApiController
                 'name' => VALIDATE_NAME,
                 'cname' => 'required',
                 'mobile' => VALIDATE_MOBILE,
-                'password' => VALIDATE_PASSWORD . '|confirmed',
+                'password' => VALIDATE_PASSWORD,
             ]);
 
             //validate new user mobile and email
