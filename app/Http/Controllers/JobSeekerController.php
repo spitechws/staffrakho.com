@@ -48,7 +48,7 @@ class JobSeekerController extends FrontendController
         }
         return view('frontend.job_seeker.personal_details.form', $data);
     }
-    
+
     /**
      * Store a newly created resource in storage.
      */
@@ -97,7 +97,7 @@ class JobSeekerController extends FrontendController
             $model->user_id = auth()->user()->id;
             $msg = 'Job Experience addedd successfully.';
         } else {
-            $msg = 'Job Experience updaed successfully.';
+            $msg = 'Job Experience updated successfully.';
         }
         $model->category_id = request('category_id');
         $model->sub_category_id = request('sub_category_id');
@@ -129,7 +129,7 @@ class JobSeekerController extends FrontendController
             $model->user_id = $user_id;
             $msg = 'Family member addedd successfully.';
         } else {
-            $msg = 'Family member updaed successfully.';
+            $msg = 'Family member updated successfully.';
         }
         $model->name = request('name');
         $model->relation = request('relation');
