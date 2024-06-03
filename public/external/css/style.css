@@ -1723,6 +1723,17 @@ a:hover {
 .search-container input::placeholder {
     font-size: 14px;
 }
+
+.img-container {
+    overflow: hidden;
+    height: 100%;
+}
+
+.img-fluid {
+    width: 100%;
+    height: auto;
+}
+
 @media (max-width: 768px) {
     .sidebar {
         width: 100%;
