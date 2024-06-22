@@ -4,15 +4,16 @@ namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
 use App\Models\Message;
+use App\Services\ApiService;
 use Illuminate\Http\Request;
 
 class JobSeekerController extends ApiController
 { 
 
-    public function profile(Request $request)
+    public function profile(Request $request,ApiService $apiService)
     {
-        $this->user = $request->user();
-        return $this->successResponse($this->user, 'User details');
+        $model = $apiService->jobSeekerProfile($request->user()->id);
+        return $this->successResponse($model, 'User details');
     }
 
     public function notifications(Request $request, Message $message)

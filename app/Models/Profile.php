@@ -28,7 +28,7 @@ class Profile extends ProfileBase
 
     public function employeeProfile($userId){
         $aWhere = ['user_id'=>$userId];
-        $model = self::where($aWhere)->first();
+        $model = Profile::with(['user'])->select(Profile::selectable)->where($aWhere)->first();
         $model->family = Family::where($aWhere)->get();
         $model->jobExperience = JobExperience::with(['category'])->where($aWhere)->get();
         return $model;

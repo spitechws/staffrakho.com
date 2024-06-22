@@ -10,7 +10,7 @@ class JobExperienceBase extends Model
 {  
 
     protected $table = 'job_experience';
-
+    protected $hidden = ['created_at', 'updated_at'];
 
     protected $fillable = [
         'category_id',

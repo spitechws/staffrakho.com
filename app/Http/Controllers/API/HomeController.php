@@ -4,7 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
 use App\Models\Job;
-use App\Models\Message;
+use App\Services\ApiService;
 use Illuminate\Http\Request;
 
 class HomeController extends ApiController
@@ -16,9 +16,9 @@ class HomeController extends ApiController
         return $this->successResponse($jobs, 'Jobs List');
     }
 
-    public function jobDetails(Request $request,$id)
+    public function jobDetails(Request $request,ApiService $apiService,$id)
     {      
-        $job = Job::find($id);
+        $job = $apiService->jobDetails($id);
         return $this->successResponse($job, 'Job Details');
     }
     

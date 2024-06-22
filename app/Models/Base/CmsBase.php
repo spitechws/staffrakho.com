@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 abstract class CmsBase extends Model
 {
     protected $table = 'cms';
-
+    protected $hidden = ['created_at', 'updated_at'];
     protected $fillable = [
         'page_title',
         'slug',

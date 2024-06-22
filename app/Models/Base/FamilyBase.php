@@ -12,7 +12,7 @@ class FamilyBase extends Model
     protected $guarded = [];
 
     protected $table = 'family';
-
+    protected $hidden = ['created_at', 'updated_at'];
 
     protected $fillable = [
         'name',

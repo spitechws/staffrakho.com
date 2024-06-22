@@ -12,7 +12,7 @@ class CompanyBase extends Model
     use HasFactory;
 
     protected $table = 'companies';
-
+    protected $hidden = ['created_at', 'updated_at'];
     protected $fillable = [
         'cname',
         'user_id',
