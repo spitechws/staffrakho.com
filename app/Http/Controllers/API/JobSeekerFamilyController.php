@@ -32,7 +32,7 @@ class JobSeekerFamilyController extends ApiController
             $model->relation = $request->relation;
             $model->living_with_you = $request->living_with_you;
             if ($model->save()) {
-                return $this->sendSuccess("Family details added successfully");
+                return $this->sendSuccess("Family details added successfully",$model);
             }
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
@@ -42,7 +42,7 @@ class JobSeekerFamilyController extends ApiController
     public function show(Request $request, $id)
     {
         try {
-            $model = Family::where(['user_id' => $request->user()->id, 'id' => $id]);
+            $model = Family::where(['user_id' => $request->user()->id, 'id' => $id])->first();
             if (!empty($model->id)) {
                 return $this->sendSuccess('Family details', $model);
             } else {
@@ -69,7 +69,7 @@ class JobSeekerFamilyController extends ApiController
                 $model->relation = $request->relation;
                 $model->living_with_you = $request->living_with_you;
                 if ($model->save()) {
-                    return $this->sendSuccess("Family details updated successfully");
+                    return $this->sendSuccess("Family details updated successfully",$model);
                 }
             } else {
                 return $this->sendError('Family details not found');

@@ -19,12 +19,14 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Job Seeker
     Route::prefix('jobseeker')->group(function () {
-        Route::patch('/photo', [JobSeekerController::class, 'photoUpdate']);
-        Route::patch('/resume', [JobSeekerController::class, 'resumeUpdate']);
+        Route::post('/photo', [JobSeekerController::class, 'photoUpdate']);
+        Route::post('/resume', [JobSeekerController::class, 'resumeUpdate']);
         Route::patch('/personal-details', [JobSeekerController::class, 'personalDetailsUpdate']);
 
         Route::get('/profile', [JobSeekerController::class, 'profile']);
-        Route::get('/user/notifications',  [JobSeekerController::class, 'notifications']);  
+        Route::get('/user/notifications',  [JobSeekerController::class, 'notifications']);
+        Route::get('/applied-jobs', [JobSeekerController::class, 'appliedJobs']);
+        Route::post('/apply-job', [JobSeekerController::class, 'applyJob']);  
 
         Route::resource('work-experience', JobExperienceController::class);
         Route::resource('family', JobSeekerFamilyController::class);
