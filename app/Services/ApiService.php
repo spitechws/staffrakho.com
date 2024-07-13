@@ -25,5 +25,7 @@ class ApiService extends Model
         $model->jobExperience = JobExperience::list($aWhere);
         return $model;
     }
+
+   
     
 }

@@ -51,6 +51,9 @@ const REQUIRED_MIN4 = 'required|min:4';
 const VALIDATE_MOBILE = 'required|digits:10';
 const VALIDATE_EMAIL = 'required|string|email|max:255';
 const VALIDATE_PASSWORD = 'required|min:8';
+const VALIDATE_DATE_FORMAT = 'required|date_format:Y-m-d';
+const VALIDATE_ZIP = 'required|digits:6';
+const VALIDATE_ID = 'required|numeric|min:1';
 
 #Other
 const DEFAULT_LANG = 'en';

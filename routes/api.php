@@ -19,12 +19,16 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Job Seeker
     Route::prefix('jobseeker')->group(function () {
+        Route::patch('/photo', [JobSeekerController::class, 'photoUpdate']);
+        Route::patch('/resume', [JobSeekerController::class, 'resumeUpdate']);
+        Route::patch('/personal-details', [JobSeekerController::class, 'personalDetailsUpdate']);
+
         Route::get('/profile', [JobSeekerController::class, 'profile']);
-        Route::get('/user/notifications',  [JobSeekerController::class, 'notifications']);
-        Route::post('/logout', [AuthController::class, 'logout']);
+        Route::get('/user/notifications',  [JobSeekerController::class, 'notifications']);  
 
         Route::resource('work-experience', JobExperienceController::class);
         Route::resource('family', JobSeekerFamilyController::class);
+        Route::post('/logout', [AuthController::class, 'logout']);
     });
 
 
@@ -34,10 +38,12 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/job/{id}', 'jobDetails');
     });
 
-     //Data Controller
-     Route::prefix('data')->controller(DataController::class)->group(function () {
+    //Data Controller
+    Route::prefix('data')->controller(DataController::class)->group(function () {
         Route::get('/family-relation', 'familyRelation');
         Route::get('/category', 'category');
         Route::get('/sub-category', 'subCategory');
+        Route::get('/state', 'state');
+        Route::get('/city', 'city');
     });
 });
