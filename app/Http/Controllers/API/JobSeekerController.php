@@ -7,6 +7,7 @@ use App\Mail\ApplyJob;
 use App\Models\Job;
 use App\Models\Message;
 use App\Models\Profile;
+use App\Models\User;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -21,6 +22,16 @@ class JobSeekerController extends ApiController
         $model = $apiService->jobSeekerProfile($request->user()->id);
         return $this->sendSuccess('User details', $model);
     }
+
+    public function profileDelete(Request $request, User $user)
+    {
+        $userId = $request->user()->id;
+        $model = User::find($userId);
+        $model->tokens()->delete();
+        $user->deleteUser($userId);
+        return $this->sendSuccess('Account deleted successfully');
+    }
+
 
     public function notifications(Request $request, Message $message)
     {

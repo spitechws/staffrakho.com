@@ -27,6 +27,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/user/notifications',  [JobSeekerController::class, 'notifications']);
         Route::get('/applied-jobs', [JobSeekerController::class, 'appliedJobs']);
         Route::post('/apply-job', [JobSeekerController::class, 'applyJob']);  
+        Route::delete('/profile', [JobSeekerController::class, 'profileDelete']);
 
         Route::resource('work-experience', JobExperienceController::class);
         Route::resource('family', JobSeekerFamilyController::class);
