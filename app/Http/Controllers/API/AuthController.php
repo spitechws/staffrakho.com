@@ -15,7 +15,6 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Password;
 
 class AuthController extends ApiController
 {
@@ -38,7 +37,7 @@ class AuthController extends ApiController
             if (Auth::attempt($credentials)) {
                 $user = User::find(Auth::user()->id);
                 $user->token = $user->createToken('api-token')->plainTextToken;
-                return $this->sendSuccess($user, 'User login successfully');
+                return $this->sendSuccess('User login successfully',$user);
             }
             return $this->sendError('Invalid credentials', Response::HTTP_UNAUTHORIZED);
         } catch (Throwable $ex) {
@@ -69,7 +68,7 @@ class AuthController extends ApiController
             $user->social_type = $request->social_type;
             $user->save();
             $user->token = $user->createToken('api-token')->plainTextToken;
-            return $this->sendSuccess($user, 'User login successfully');
+            return $this->sendSuccess('User login successfully',$user);
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
@@ -108,7 +107,7 @@ class AuthController extends ApiController
             }
 
             $user->token = $user->createToken('api-token')->plainTextToken;
-            return $this->sendSuccess($user, 'User registered successfully');
+            return $this->sendSuccess('User registered successfully',$user);
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
@@ -154,7 +153,7 @@ class AuthController extends ApiController
             }
 
             $user->token = $user->createToken('api-token')->plainTextToken;
-            return $this->sendSuccess($user, 'Employer registered successfully');
+            return $this->sendSuccess('Employer registered successfully',$user);
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
@@ -164,7 +163,7 @@ class AuthController extends ApiController
     {
         try {
             $request->user()->currentAccessToken()->delete();
-            return $this->sendSuccess(null, 'User logout successfully');
+            return $this->sendSuccess('User logout successfully');
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
