@@ -400,3 +400,16 @@ function getStubString(string $data, int $limit)
         return trim($data);
     }
 }
+
+function arrayToObjects($array)
+{
+    $salaryObjects = [];
+    foreach ($array as $id => $name) {
+        $salaryObject = [
+            'id' => $id,
+            'name' => $name
+        ];
+        $salaryObjects[] = $salaryObject;
+    }
+    return $salaryObjects;
+}

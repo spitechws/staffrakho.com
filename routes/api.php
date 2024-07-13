@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\API\AuthController;
+use App\Http\Controllers\API\DataController;
 use App\Http\Controllers\API\JobSeekerController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\HomeController;
@@ -31,5 +32,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::controller(HomeController::class)->group(function () {
         Route::get('/jobs', 'jobs');
         Route::get('/job/{id}', 'jobDetails');
+    });
+
+     //Data Controller
+     Route::prefix('data')->controller(DataController::class)->group(function () {
+        Route::get('/family-relation', 'familyRelation');
+        Route::get('/category', 'category');
+        Route::get('/sub-category', 'subCategory');
     });
 });
