@@ -5,6 +5,7 @@ use App\Http\Controllers\API\JobSeekerController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\HomeController;
 use App\Http\Controllers\Api\JobExperienceController;
+use App\Http\Controllers\Api\JobSeekerFamilyController;
 
 Route::post('/employer-register', [AuthController::class, 'employerRegister']);
 Route::post('/register', [AuthController::class, 'register']);
@@ -16,12 +17,13 @@ Route::post('/social-login', [AuthController::class, 'soscialLogin']);
 Route::middleware('auth:sanctum')->group(function () {
 
     //Job Seeker
-    Route::prefix('job-seeker')->group(function () {
+    Route::prefix('jobseeker')->group(function () {
         Route::get('/profile', [JobSeekerController::class, 'profile']);
         Route::get('/user/notifications',  [JobSeekerController::class, 'notifications']);
         Route::post('/logout', [AuthController::class, 'logout']);
 
         Route::resource('work-experience', JobExperienceController::class);
+        Route::resource('family', JobSeekerFamilyController::class);
     });
 
 
