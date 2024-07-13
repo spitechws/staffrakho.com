@@ -13,13 +13,13 @@ class HomeController extends ApiController
     public function jobs(Request $request)
     {        
         $jobs = Job::get();
-        return $this->successResponse($jobs, 'Jobs List');
+        return $this->sendSuccess($jobs, 'Jobs List');
     }
 
     public function jobDetails(Request $request,ApiService $apiService,$id)
     {      
         $job = $apiService->jobDetails($id);
-        return $this->successResponse($job, 'Job Details');
+        return $this->sendSuccess($job, 'Job Details');
     }
     
 }

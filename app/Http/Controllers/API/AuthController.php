@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
 use App\Models\Company;
+use App\Models\Otp;
 use App\Models\Profile;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -37,11 +38,11 @@ class AuthController extends ApiController
             if (Auth::attempt($credentials)) {
                 $user = User::find(Auth::user()->id);
                 $user->token = $user->createToken('api-token')->plainTextToken;
-                return $this->successResponse($user, 'User login successfully');
+                return $this->sendSuccess($user, 'User login successfully');
             }
-            return $this->errorResponse('Invalid credentials', Response::HTTP_UNAUTHORIZED);
+            return $this->sendError('Invalid credentials', Response::HTTP_UNAUTHORIZED);
         } catch (Throwable $ex) {
-            return $this->errorResponse($ex->getMessage());
+            return $this->sendError($ex->getMessage());
         }
     }
 
@@ -68,9 +69,9 @@ class AuthController extends ApiController
             $user->social_type = $request->social_type;
             $user->save();
             $user->token = $user->createToken('api-token')->plainTextToken;
-            return $this->successResponse($user, 'User login successfully');
+            return $this->sendSuccess($user, 'User login successfully');
         } catch (Throwable $ex) {
-            return $this->errorResponse($ex->getMessage());
+            return $this->sendError($ex->getMessage());
         }
     }
 
@@ -87,7 +88,7 @@ class AuthController extends ApiController
             //validate new user mobile and email
             $result = $this->valiateNewUser($request->all());
             if (!$result[STATUS]) {
-                return $this->errorResponse($result[MESSAGE]);
+                return $this->sendError($result[MESSAGE]);
             }
 
             $user = User::create([
@@ -107,9 +108,9 @@ class AuthController extends ApiController
             }
 
             $user->token = $user->createToken('api-token')->plainTextToken;
-            return $this->successResponse($user, 'User registered successfully');
+            return $this->sendSuccess($user, 'User registered successfully');
         } catch (Throwable $ex) {
-            return $this->errorResponse($ex->getMessage());
+            return $this->sendError($ex->getMessage());
         }
     }
 
@@ -126,13 +127,13 @@ class AuthController extends ApiController
             //validate new user mobile and email
             $result = $this->valiateNewUser($request->all());
             if (!$result[STATUS]) {
-                return $this->errorResponse($result[MESSAGE]);
+                return $this->sendError($result[MESSAGE]);
             }
 
             //validate new company
             $result = $this->valiateNewCompany($request->all());
             if (!$result[STATUS]) {
-                return $this->errorResponse($result[MESSAGE]);
+                return $this->sendError($result[MESSAGE]);
             }
 
             $user = User::create([
@@ -153,9 +154,9 @@ class AuthController extends ApiController
             }
 
             $user->token = $user->createToken('api-token')->plainTextToken;
-            return $this->successResponse($user, 'Employer registered successfully');
+            return $this->sendSuccess($user, 'Employer registered successfully');
         } catch (Throwable $ex) {
-            return $this->errorResponse($ex->getMessage());
+            return $this->sendError($ex->getMessage());
         }
     }
 
@@ -163,16 +164,15 @@ class AuthController extends ApiController
     {
         try {
             $request->user()->currentAccessToken()->delete();
-            return $this->successResponse(null, 'User logout successfully');
+            return $this->sendSuccess(null, 'User logout successfully');
         } catch (Throwable $ex) {
-            return $this->errorResponse($ex->getMessage());
+            return $this->sendError($ex->getMessage());
         }
     }
 
     public function forgotPassword(Request $request): JsonResponse
     {
         try {
-
             $request->validate([
                 'username' => 'required',
                 'user_type' => 'required|' . Rule::in(API_USER_TYPE)
@@ -180,27 +180,61 @@ class AuthController extends ApiController
 
             $result = $this->validateMobileOrEmail($request->username, 'username');
             if (!$result[STATUS]) {
-                return $this->errorResponse($result[MESSAGE]);
+                return $this->sendError($result[MESSAGE]);
             }
 
-            $user = User::where('user_type', $request->user_type)
-                ->where(function ($query) use ($request) {
-                    $query->where('mobile', $request->username)
-                        ->orWhere('email', $request->username);
-                })
-                ->first();
-            if (!empty($user->id)) {
-                if (!empty($user->email)) {
-                    Password::sendResetLink(['email' => $user->email]);
-                    return $this->successResponse(null, 'Password reset link sent to your email id');
-                } else {
-                    return $this->errorResponse('Email id is required to reset the password');
-                }
+            $model = $this->getApiUser($request);
+            if (!empty($model->id)) {
+                $otp = Otp::generateOTP($model->user_type, $model->mobile);
+                $msg = $this->sendEmailorOTP($request->username, $otp);
+                return $this->sendSuccess($msg);
             } else {
-                return $this->errorResponse('This mobile number:' . $request->mobile . ' not registered with us');
+                if (preg_match(REGX_MOBILE, $request->username)) {
+                    return $this->sendError('This mobile number:' . $request->username . ' not registered with us');
+                } else if (filter_var($request->username, FILTER_VALIDATE_EMAIL)) {
+                    return $this->sendError('This email id :' . $request->username . ' not registered with us');
+                }
             }
         } catch (Throwable $ex) {
-            return $this->errorResponse($ex->getMessage());
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
+    public function resetPassword(Request $request): JsonResponse
+    {
+        try {
+            $request->validate([
+                'otp' => 'required',
+                'username' => 'required',
+                'user_type' => 'required|' . Rule::in(API_USER_TYPE),
+                'password' => VALIDATE_PASSWORD . '|confirmed',
+                'password_confirmation' => 'required'
+            ]);
+
+            $result = $this->validateMobileOrEmail($request->username, 'username');
+            if (!$result[STATUS]) {
+                return $this->sendError($result[MESSAGE]);
+            }
+
+            $model = $this->getApiUser($request);
+            if (!empty($model->id)) {
+                if (Otp::verifyOTP($request->username, $request->otp, $model->user_type)) {
+                    Otp::removeOTP($request->username, $model->user_type);
+                    $model->password = Hash::make($request->password);
+                    $model->save();
+                    return $this->sendSuccess('Password updated successfully');
+                } else {
+                    return $this->sendError(MESSAGE_OTP_EXPIRED);
+                }               
+            } else {
+                if (preg_match(REGX_MOBILE, $request->username)) {
+                    return $this->sendError('This mobile number:' . $request->username . ' not registered with us');
+                } else if (filter_var($request->username, FILTER_VALIDATE_EMAIL)) {
+                    return $this->sendError('This email id :' . $request->username . ' not registered with us');
+                }
+            }
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
         }
     }
 }

@@ -37,8 +37,12 @@ const ROUTE_TOGGLE = '/toggle/{id}';
 
 
 
+const REGX_MOBILE = '/^[0-9]{10}$/';
+
 #Message
 const STATUS_UPDATED_SUCCESSFULLY = 'Status Updated Successfully!';
+const MESSAGE_OTP_EXPIRED = 'Either OTP expired or invalid';
+
 
 #Validation
 const VALIDATE_DATE = 'required|date';

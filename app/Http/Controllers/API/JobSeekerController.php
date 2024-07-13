@@ -13,13 +13,13 @@ class JobSeekerController extends ApiController
     public function profile(Request $request,ApiService $apiService)
     {
         $model = $apiService->jobSeekerProfile($request->user()->id);
-        return $this->successResponse($model, 'User details');
+        return $this->sendSuccess($model, 'User details');
     }
 
     public function notifications(Request $request, Message $message)
     {
         $this->user = $request->user();
         $data = $message->getUsersMessage($this->user->id);
-        return $this->successResponse($data, 'Notifications');
+        return $this->sendSuccess($data, 'Notifications');
     }
 }
