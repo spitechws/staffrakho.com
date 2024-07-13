@@ -172,15 +172,23 @@ class AuthController extends ApiController
     public function forgotPassword(Request $request): JsonResponse
     {
         try {
+
             $request->validate([
                 'username' => 'required',
+                'user_type' => 'required|' . Rule::in(API_USER_TYPE)
             ]);
-            $result = $this->validateMobileOrEmail($request->username,'username');
+
+            $result = $this->validateMobileOrEmail($request->username, 'username');
             if (!$result[STATUS]) {
                 return $this->errorResponse($result[MESSAGE]);
             }
 
-            $user = User::where(['mobile' => $request->username])->orWhere(['email'=>$request->username])->first();
+            $user = User::where('user_type', $request->user_type)
+                ->where(function ($query) use ($request) {
+                    $query->where('mobile', $request->username)
+                        ->orWhere('email', $request->username);
+                })
+                ->first();
             if (!empty($user->id)) {
                 if (!empty($user->email)) {
                     Password::sendResetLink(['email' => $user->email]);

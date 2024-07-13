@@ -46,7 +46,7 @@ const VALIDATE_NAME = 'required';
 const REQUIRED_MIN4 = 'required|min:4';
 const VALIDATE_MOBILE = 'required|digits:10';
 const VALIDATE_EMAIL = 'required|string|email|max:255';
-const VALIDATE_PASSWORD = 'required|min:8|regex:/[A-Z]/|regex:/[a-z]/|regex:/[0-9]/|regex:/[@$!%*#?&]/';
+const VALIDATE_PASSWORD = 'required|min:8';
 
 #Other
 const DEFAULT_LANG = 'en';
@@ -57,6 +57,10 @@ const USER_ROLE = 'user_role';
 const USER_TYPE_ADMIN = 'admin';
 const USER_TYPE_EMPLOYER = 'employer';
 const USER_TYPE_SEEKER = 'seeker';
+const API_USER_TYPE = [
+    USER_TYPE_EMPLOYER,
+    USER_TYPE_SEEKER
+];
 const DATE_FORMAT = 'd/M/Y';
 const DATETIME_FORMAT = 'd/M/Y h:i:s a';
 
