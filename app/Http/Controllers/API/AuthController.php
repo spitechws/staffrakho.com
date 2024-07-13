@@ -25,7 +25,7 @@ class AuthController extends ApiController
             $request->validate([
                 'username' => 'required',
                 'password' => VALIDATE_PASSWORD,
-                'user_type' => Rule::in([USER_TYPE_SEEKER, USER_TYPE_EMPLOYER])
+                'user_type' => Rule::in(API_USER_TYPE)
             ]);
 
             $field = filter_var($request->username, FILTER_VALIDATE_EMAIL) ? 'email' : 'mobile';
