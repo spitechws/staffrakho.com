@@ -26,7 +26,7 @@ abstract class ApiController extends Controller
         return new JsonResponse($result, $statusCode);
     }
 
-    protected function sendError($message, $statusCode = Response::HTTP_BAD_REQUEST): JsonResponse
+    protected function sendError($message, $statusCode = Response::HTTP_OK): JsonResponse
     {
         return new JsonResponse([
             'success' => false,
@@ -34,7 +34,7 @@ abstract class ApiController extends Controller
         ], $statusCode);
     }
 
-    protected function sendEmailorOTP($mobile_email, $otp, $name = "Test")
+    protected function sendEmailorOTP($mobile_email, $otp)
     {
         $message = '';
         if (filter_var($mobile_email, FILTER_VALIDATE_EMAIL)) {
