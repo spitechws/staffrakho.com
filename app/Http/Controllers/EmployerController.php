@@ -227,7 +227,7 @@ class EmployerController extends FrontendController
     public function applicant(Request $request, Job $job)
     {
         $data = $this->commonData($request);
-        $data['jobs'] = $job->getMyJobCandidates();
+        $data['jobs'] = $job->getMyJobCandidates(['user_id'=>Auth::user()->id]);
         return view('frontend.employer.applicants', $data);
     }
 

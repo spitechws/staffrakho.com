@@ -41,6 +41,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::resource('job', EmployerJobController::class);      
 
         Route::get('/applicants', [EmployerController::class, 'applicants']);
+        Route::get('/applicants/{id}', [EmployerController::class, 'applicantView']);
         Route::get('/profile', [EmployerController::class, 'profile']);
         Route::patch('/profile', [EmployerController::class, 'profileUpdate']);
         Route::post('/logo', [EmployerController::class, 'logoUpdate']);
@@ -54,6 +55,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::controller(HomeController::class)->group(function () {
         Route::get('/jobs', 'jobs');
         Route::get('/job/{id}', 'jobDetails');
+        Route::get('/resume-download/{job_seeker_id}', 'resumeDownload');
     });
 
     //Data Controller
@@ -63,5 +65,12 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/sub-category', 'subCategory');
         Route::get('/state', 'state');
         Route::get('/city', 'city');
+        Route::get('/salary-range', 'salaryRange');
+        Route::get('/profile-type', 'profileType');
+        Route::get('/gender', 'gender');
+        Route::get('/experience', 'experience');
+        Route::get('/company-look', 'companyLook');
+        Route::get('/working-days', 'workingDays');
+        Route::get('/job-type', 'jobType');
     });
 });

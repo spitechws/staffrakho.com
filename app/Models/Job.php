@@ -38,9 +38,9 @@ class Job extends JobBase
         }
     }
 
-    public static function getMyJobCandidates()
+    public static function getMyJobCandidates($aWhere=[])
     {
-        $jobs = Job::where('user_id', Auth::user()->id)->get();
+        $jobs = Job::where($aWhere)->get();
         foreach ($jobs as $key => $value) {
             $jobs[$key]->candidates = Applications::where('job_id', $value->id)->get();
         }

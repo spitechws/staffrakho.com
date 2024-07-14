@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
 use App\Models\Job;
+use App\Models\User;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
 
@@ -13,13 +14,31 @@ class HomeController extends ApiController
     public function jobs(Request $request)
     {        
         $jobs = Job::get();
-        return $this->sendSuccess($jobs, 'Jobs List');
+        return $this->sendSuccess('Jobs List',$jobs );
     }
 
     public function jobDetails(Request $request,ApiService $apiService,$id)
     {      
         $job = $apiService->jobDetails($id);
-        return $this->sendSuccess($job, 'Job Details');
+        return $this->sendSuccess('Job Details',$job);
     }
+
+    public function resumeDownload(Request $request,$job_seeker_id)
+    {        
+        $jobSeeker = User::where(['user_type'=>USER_TYPE_SEEKER,'id'=>$job_seeker_id])->first();
+        
+        if(empty($jobSeeker->profile)){
+            return $this->sendError('Jobseeker not found');
+        }      
+
+        $filePath = public_path($jobSeeker->profile->resume);
+        if (!file_exists($filePath)) {
+            return $this->sendError('Jobseeker resume not found');
+        }
+      
+        return response()->download($filePath);
+    }
+
+    
     
 }

@@ -4,7 +4,9 @@ namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
 use App\Models\Company;
+use App\Models\Job;
 use App\Models\User;
+use App\Services\ApiService;
 use Illuminate\Http\Request;
 use Throwable;
 
@@ -15,6 +17,22 @@ class EmployerController extends ApiController
     {
         $model = $user->employerDetails(['user_id'=>$request->user()->id]);
         return $this->sendSuccess('Profile', $model);
+    }
+
+    public function applicants(Request $request, Job $job)
+    {
+        $model =  $job->getMyJobCandidates(['user_id'=>$request->user()->id]);
+        return $this->sendSuccess('Applicants', $model);
+    }
+
+    public function applicantView(Request $request, ApiService $apiService, $id)
+    {
+        $jobseeker = User::where(['user_type'=>USER_TYPE_SEEKER,'id'=> $id])->first();
+        if(empty($jobseeker->id)){
+            return $this->sendError('Profile not found');
+        }
+        $model = $apiService->jobSeekerProfile($id);
+        return $this->sendSuccess('Applicant Details', $model);
     }
 
     public function logoUpdate(Request $request)
