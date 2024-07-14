@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\DataController;
+use App\Http\Controllers\API\EmployerController;
+use App\Http\Controllers\Api\EmployerJobController;
 use App\Http\Controllers\API\JobSeekerController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\HomeController;
@@ -32,6 +34,19 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::resource('work-experience', JobExperienceController::class);
         Route::resource('family', JobSeekerFamilyController::class);
         Route::post('/logout', [AuthController::class, 'logout']);
+    });
+
+    //Employer
+    Route::prefix('employer')->group(function () {
+        Route::resource('job', EmployerJobController::class);      
+
+        Route::get('/applicants', [EmployerController::class, 'applicants']);
+        Route::get('/profile', [EmployerController::class, 'profile']);
+        Route::patch('/profile', [EmployerController::class, 'profileUpdate']);
+        Route::post('/logo', [EmployerController::class, 'logoUpdate']);
+        Route::post('/banner', [EmployerController::class, 'bannerUpdate']);
+        Route::post('/interior-photo', [EmployerController::class, 'interiorPhotoUpdate']);
+        Route::post('/exterior-photo', [EmployerController::class, 'exteriorPhotoUpdate']);
     });
 
 

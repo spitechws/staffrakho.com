@@ -114,6 +114,7 @@ class EmployerController extends FrontendController
                 $model->contact_no = $request->input('contact_no');
                 $model->company_look = $request->input('company_look');
                 $model->save();
+                updateProfileCompleteness();
                 return redirect()->back()->with('success', 'Company details updated successfully.');
             } catch (Throwable $e) {
                 return redirect()->back()->with('error', $e->getMessage())->withInput();

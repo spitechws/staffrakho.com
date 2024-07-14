@@ -56,6 +56,7 @@ const VALIDATE_ZIP = 'required|digits:6';
 const VALIDATE_ID = 'required|numeric|min:1';
 const VALIDATE_PHOTO = 'required|image|mimes:jpeg,png,jpg,gif|max:5120'; // 5 MB max size (5120 KB)
 const VALIDATE_RESUME = 'required|mimes:pdf|max:5120'; // PDF format, 5 MB max size (5120 KB)
+const VALIDATE_NULLABLE_PHOTO = 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120';
 
 #Other
 const DEFAULT_LANG = 'en';
