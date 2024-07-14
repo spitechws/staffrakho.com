@@ -17,6 +17,16 @@ class HomeController extends ApiController
         return $this->sendSuccess('Jobs List',$jobs );
     }
 
+    public function deleteAccount(Request $request, User $user)
+    {
+        $userId = $request->user()->id;
+        $model = User::find($userId);
+        $model->tokens()->delete();
+        $user->deleteUser($userId);
+        return $this->sendSuccess('Account deleted successfully');
+    }
+
+
     public function jobDetails(Request $request,ApiService $apiService,$id)
     {      
         $job = $apiService->jobDetails($id);

@@ -21,17 +21,7 @@ class JobSeekerController extends ApiController
     {
         $model = $apiService->jobSeekerProfile($request->user()->id);
         return $this->sendSuccess('User details', $model);
-    }
-
-    public function profileDelete(Request $request, User $user)
-    {
-        $userId = $request->user()->id;
-        $model = User::find($userId);
-        $model->tokens()->delete();
-        $user->deleteUser($userId);
-        return $this->sendSuccess('Account deleted successfully');
-    }
-
+    }    
 
     public function notifications(Request $request, Message $message)
     {

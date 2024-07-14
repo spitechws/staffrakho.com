@@ -28,8 +28,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/profile', [JobSeekerController::class, 'profile']);
         Route::get('/user/notifications',  [JobSeekerController::class, 'notifications']);
         Route::get('/applied-jobs', [JobSeekerController::class, 'appliedJobs']);
-        Route::post('/apply-job', [JobSeekerController::class, 'applyJob']);  
-        Route::delete('/profile', [JobSeekerController::class, 'profileDelete']);
+        Route::post('/apply-job', [JobSeekerController::class, 'applyJob']);
 
         Route::resource('work-experience', JobExperienceController::class);
         Route::resource('family', JobSeekerFamilyController::class);
@@ -57,6 +56,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/jobs', 'jobs');
         Route::get('/job/{id}', 'jobDetails');
         Route::get('/resume-download/{job_seeker_id}', 'resumeDownload');
+        Route::delete('/delete-account', 'deleteAccount');
     });
 
     //Data Controller
