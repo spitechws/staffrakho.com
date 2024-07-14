@@ -40,6 +40,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('employer')->group(function () {
         Route::resource('job', EmployerJobController::class);      
 
+        Route::get('/dashboard', [EmployerController::class, 'dashboard']);
         Route::get('/applicants', [EmployerController::class, 'applicants']);
         Route::get('/applicants/{id}', [EmployerController::class, 'applicantView']);
         Route::get('/profile', [EmployerController::class, 'profile']);
@@ -72,5 +73,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/company-look', 'companyLook');
         Route::get('/working-days', 'workingDays');
         Route::get('/job-type', 'jobType');
+        Route::get('/floor', 'floor');
+        Route::get('/business-type', 'businessType');
     });
 });

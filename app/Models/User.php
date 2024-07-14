@@ -9,10 +9,10 @@ use stdClass;
 
 class User extends UserBase
 {
-    public function counts()
+    public function counts(array $aWhere)
     {
         $count = new stdClass;
-        $user = self::where(['id' => Auth::user()->id])->first();
+        $user = self::where($aWhere)->first();
         if (isEmployer()) {
             $count->myJobs = Job::where('user_id', $user->id)->count();
             $count->applications = Job::jobApplicationsCount();

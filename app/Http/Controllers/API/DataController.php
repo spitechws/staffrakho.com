@@ -60,6 +60,18 @@ class DataController extends ApiController
         return $this->sendSuccess('Job Types', $model);
     }
 
+    public function businessType(Request $request)
+    {
+        $model = arrayToObjects(BUSINESS_TYPES);
+        return $this->sendSuccess('Business Types', $model);
+    }
+
+    public function floor(Request $request)
+    {
+        $model = arrayToObjects(FLOOR);
+        return $this->sendSuccess('Floor List', $model);
+    }
+
     public function category(Request $request)
     {
         $model = Category::where('status', 1)->get();

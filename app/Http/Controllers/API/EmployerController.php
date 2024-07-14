@@ -8,27 +8,94 @@ use App\Models\Job;
 use App\Models\User;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Throwable;
 
 class EmployerController extends ApiController
 {
 
+    public function dashboard(Request $request, User $user)
+    {
+        $model = $user->counts(['id' => $request->user()->id]);
+        return $this->sendSuccess('Dashboard Counts', $model);
+    }
+
     public function profile(Request $request, User $user)
     {
-        $model = $user->employerDetails(['user_id'=>$request->user()->id]);
+        $model = $user->employerDetails(['user_id' => $request->user()->id]);
         return $this->sendSuccess('Profile', $model);
+    }
+
+    public function profileUpdate(Request $request)
+    {
+        try {
+
+            $model = Company::where('user_id', $request->user()->id)->first();
+            if(empty($model->id)){
+                return $this->sendError('Company not found');
+            }
+            
+
+            $request->validate([
+                'cname' => 'required',
+                'address' => 'required',
+                'city_id' => VALIDATE_ID,
+                'zip' => VALIDATE_ZIP,
+                'business_type' => Rule::in(array_keys(BUSINESS_TYPES)),
+                'state_id' => VALIDATE_ID,
+                'floor' => Rule::in(array_keys(FLOOR)),
+                'from_time' => 'required',
+                'to_time' => 'required',
+                'boys_from_time' => 'required',
+                'boys_to_time' => 'required',
+                'girls_from_time' => 'required',
+                'girls_to_time' => 'required',
+                'contact_no' => 'required',
+                'company_look' => Rule::in(array_keys(COMPANY_LOOK)),
+            ]);
+
+           
+            //check company name
+            $company = Company::where(['cname'=>$request->cname,['id','!=',$model->id]])->first();
+            if(!empty($company->id)){
+                return $this->sendError('This company name is already exist, try with other name');
+            }
+
+            $model->address = $request->input('address');
+            $model->description = $request->input('description');
+            $model->city_id = $request->input('city_id');
+            $model->zip = $request->input('zip');
+            $model->business_type = $request->input('business_type');
+            $model->state_id = $request->input('state_id');
+            $model->opening_days = serialize($request->input('opening_days'));
+            $model->floor = $request->input('floor');
+            $model->from_time = $request->input('from_time');
+            $model->to_time = $request->input('to_time');
+            $model->boys_from_time = $request->input('boys_from_time');
+            $model->boys_to_time = $request->input('boys_to_time');
+            $model->girls_from_time = $request->input('girls_from_time');
+            $model->girls_to_time = $request->input('girls_to_time');
+            $model->contact_no = $request->input('contact_no');
+            $model->company_look = $request->input('company_look');
+            $model->save();
+            if ($model->save()) {
+                return $this->sendSuccess("Company profile updated successfully");
+            }
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
     }
 
     public function applicants(Request $request, Job $job)
     {
-        $model =  $job->getMyJobCandidates(['user_id'=>$request->user()->id]);
+        $model =  $job->getMyJobCandidates(['user_id' => $request->user()->id]);
         return $this->sendSuccess('Applicants', $model);
     }
 
     public function applicantView(Request $request, ApiService $apiService, $id)
     {
-        $jobseeker = User::where(['user_type'=>USER_TYPE_SEEKER,'id'=> $id])->first();
-        if(empty($jobseeker->id)){
+        $jobseeker = User::where(['user_type' => USER_TYPE_SEEKER, 'id' => $id])->first();
+        if (empty($jobseeker->id)) {
             return $this->sendError('Profile not found');
         }
         $model = $apiService->jobSeekerProfile($id);
@@ -134,5 +201,4 @@ class EmployerController extends ApiController
             return $this->sendError($ex->getMessage());
         }
     }
-    
 }

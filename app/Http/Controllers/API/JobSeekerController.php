@@ -58,7 +58,7 @@ class JobSeekerController extends ApiController
                 'profile_type' => 'required|' . Rule::in(array_keys(PROFILE_TYPE)),
             ]);
 
-            $result = Profile::where('user_id', auth()->user()->id)->update([
+            $result = Profile::where('user_id',$request->user()->id)->update([
                 'address' => request('address'),
                 'skills' => request('skills'),
                 'bio' => request('bio'),

@@ -21,7 +21,7 @@ class EmployerController extends FrontendController
     public function index(Request $request, User $user)
     {
         $data = $this->commonData($request);
-        $data['count'] = $user->counts();
+        $data['count'] = $user->counts(['id'=>Auth::user()->id]);
         $data['title'] = 'Dashboard';
         return view('frontend.employer.index', $data);
     }
