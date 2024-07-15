@@ -35,3 +35,4 @@ storage/framework/cache/*
 public/uploads
 
 docker/db_data
+.htaccess
