@@ -3,18 +3,20 @@
 namespace App\Http\Controllers\Api;
 
 use App\Custom\ApiController;
+use App\Models\Category;
 use App\Models\Job;
 use App\Models\User;
 use App\Services\ApiService;
+use Exception;
 use Illuminate\Http\Request;
 
 class HomeController extends ApiController
-{ 
+{
 
     public function jobs(Request $request)
-    {        
+    {
         $jobs = Job::get();
-        return $this->sendSuccess('Jobs List',$jobs );
+        return $this->sendSuccess('Jobs List', $jobs);
     }
 
     public function deleteAccount(Request $request, User $user)
@@ -27,28 +29,29 @@ class HomeController extends ApiController
     }
 
 
-    public function jobDetails(Request $request,ApiService $apiService,$id)
-    {      
+    public function jobDetails(Request $request, ApiService $apiService, $id)
+    {
         $job = $apiService->jobDetails($id);
-        return $this->sendSuccess('Job Details',$job);
+        return $this->sendSuccess('Job Details', $job);
     }
 
-    public function resumeDownload(Request $request,$job_seeker_id)
-    {        
-        $jobSeeker = User::where(['user_type'=>USER_TYPE_SEEKER,'id'=>$job_seeker_id])->first();
-        
-        if(empty($jobSeeker->profile)){
-            return $this->sendError('Jobseeker not found');
-        }      
+    public function resumeDownload(Request $request, $job_seeker_id)
+    {
+        try {
+            $jobSeeker = User::where(['user_type' => USER_TYPE_SEEKER, 'id' => $job_seeker_id])->first();
 
-        $filePath = public_path($jobSeeker->profile->resume);
-        if (!file_exists($filePath)) {
-            return $this->sendError('Jobseeker resume not found');
+            if (empty($jobSeeker->profile)) {
+                return $this->sendError('Jobseeker not found');
+            }
+
+            $filePath = public_path($jobSeeker->profile->resume);
+            if (!file_exists($filePath)) {
+                return $this->sendError('Jobseeker resume not found');
+            }
+
+            return response()->download($filePath);
+        } catch (Exception $ex) {
+            return $this->sendError($ex->getMessage());
         }
-      
-        return response()->download($filePath);
     }
-
-    
-    
 }
