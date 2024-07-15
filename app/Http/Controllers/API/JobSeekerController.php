@@ -7,7 +7,6 @@ use App\Mail\ApplyJob;
 use App\Models\Job;
 use App\Models\Message;
 use App\Models\Profile;
-use App\Models\User;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
