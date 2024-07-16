@@ -8,9 +8,36 @@ use App\Models\City;
 use App\Models\State;
 use App\Models\SubCategory;
 use Illuminate\Http\Request;
+use stdClass;
 
 class DataController extends ApiController
 {
+
+
+    public function all(Request $request, State $state)
+    {
+        $temp = new stdClass();
+        $temp->relations = arrayToObjects(RELATIONS_ARRAY);
+        $temp->salaryRange = arrayToObjects(SALARY_RANGE);
+        $temp->profileType = arrayToObjects(PROFILE_TYPE);
+        $temp->gender = arrayToObjects(GENDER_ARRAY);
+        $temp->experiences = arrayToObjects(EXPERIENCE_ARRAY);
+        $temp->companyLook = arrayToObjects(COMPANY_LOOK);
+        $temp->transportFacility = arrayToObjects(TRANSPORT_FACILITY);
+        $temp->workingDays = arrayToObjects(WORKING_DAYS);
+        $temp->jobType = arrayToObjects(JOB_TYPE);
+        $temp->businessType = arrayToObjects(BUSINESS_TYPES);
+        $temp->floors = arrayToObjects(FLOOR);
+        $temp->category = Category::where('status', 1)->get();
+        $temp->category = $state->indianStates();
+        return $this->sendSuccess('All Data', $temp);
+    }
+
+    public function transportFacility(Request $request)
+    {
+        $model = arrayToObjects(TRANSPORT_FACILITY);
+        return $this->sendSuccess('Transport Facility List', $model);
+    }
 
     public function familyRelation(Request $request)
     {
