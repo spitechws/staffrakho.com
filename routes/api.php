@@ -1,14 +1,14 @@
 <?php
 
-use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\DataController;
-use App\Http\Controllers\Api\EmployerController;
-use App\Http\Controllers\Api\EmployerJobController;
-use App\Http\Controllers\Api\JobSeekerController;
+use App\Http\Controllers\API\AuthController;
+use App\Http\Controllers\API\DataController;
+use App\Http\Controllers\API\EmployerController;
+use App\Http\Controllers\API\EmployerJobController;
+use App\Http\Controllers\API\JobSeekerController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\HomeController;
-use App\Http\Controllers\Api\JobExperienceController;
-use App\Http\Controllers\Api\JobSeekerFamilyController;
+use App\Http\Controllers\API\HomeController;
+use App\Http\Controllers\API\JobExperienceController;
+use App\Http\Controllers\API\JobSeekerFamilyController;
 
 Route::post('/employer-register', [AuthController::class, 'employerRegister']);
 Route::post('/register', [AuthController::class, 'register']);
