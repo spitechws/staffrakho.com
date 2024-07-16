@@ -18,6 +18,7 @@ class JobExperience extends JobExperienceBase
         $temp->to_date = $model->to_date;
         $temp->reason_for_change = $model->reason_for_change;
         $temp->role = $model->role;
+        $temp->shop_name=$model->shop_name;
         return $temp;
     }
 
