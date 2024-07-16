@@ -63,6 +63,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('data')->controller(DataController::class)->group(function () {
         Route::get('/all', 'all');
         Route::get('/transport-facility', 'transportFacility');
+        Route::get('/physical-fit', 'physicalFit');        
         Route::get('/family-relation', 'familyRelation');
         Route::get('/category', 'category');
         Route::get('/sub-category', 'subCategory');

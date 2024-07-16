@@ -27,10 +27,17 @@ class DataController extends ApiController
         $temp->workingDays = arrayToObjects(WORKING_DAYS);
         $temp->jobType = arrayToObjects(JOB_TYPE);
         $temp->businessType = arrayToObjects(BUSINESS_TYPES);
+        $temp->physicalFit = arrayToObjects(PHYSICALLY_FIT);
         $temp->floors = arrayToObjects(FLOOR);
         $temp->category = Category::where('status', 1)->get();
-        $temp->category = $state->indianStates();
+        $temp->states = $state->indianStates();
         return $this->sendSuccess('All Data', $temp);
+    }
+
+    public function physicalFit(Request $request)
+    {
+        $model = arrayToObjects(PHYSICALLY_FIT);
+        return $this->sendSuccess('Physical FIT List', $model);
     }
 
     public function transportFacility(Request $request)
