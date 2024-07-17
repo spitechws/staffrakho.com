@@ -39,7 +39,7 @@ class AuthController extends ApiController
                 $user->token = $user->createToken('api-token')->plainTextToken;
                 return $this->sendSuccess('User login successfully',$user);
             }
-            return $this->sendError('Invalid credentials', Response::HTTP_UNAUTHORIZED);
+            return $this->sendError('Invalid credentials');
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
