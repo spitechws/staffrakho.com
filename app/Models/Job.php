@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 class Job extends JobBase
 {
 
-   
+
     public static function jobApplicationsCount($job_id = null)
     {
         if (!empty($job_id)) {
@@ -92,7 +92,7 @@ class Job extends JobBase
         return $model;
     }
 
-    
+
     public function search(Request $request, $jobSeekerId = 0)
     {
         $id = $request->get('id');
@@ -108,14 +108,18 @@ class Job extends JobBase
         $business_type = $request->get('business_type');
         $company_look = $request->get('company_look');
 
-        $sql = "SELECT j.*,c.logo as company_logo,c.cname as company_name,cat.name as category_name,scat.name as sub_category_name,sta.state_name,cit.city_name ";
+      
+        $jobsSelect = 'j.id,j.user_id,j.description,j.category_id,j.sub_category_id,j.position,j.roles,j.address,';
+        $jobsSelect .= 'j.type,j.number_of_vacancy,j.gender,j.status,j.last_date,j.state_id,j.city_id,j.profile_type';
+
+        $sql = "SELECT  $jobsSelect,c.logo as company_logo,c.cname as company_name,cat.name as category_name,scat.name as sub_category_name,sta.state_name,cit.city_name ";
         $sql .= " FROM jobs as j ";
         $sql .= " INNER JOIN companies as c on j.company_id=c.id ";
         $sql .= " INNER JOIN categories as cat on j.category_id=cat.id ";
         $sql .= " INNER JOIN state as sta on j.state_id=sta.id ";
         $sql .= " INNER JOIN city as cit on j.state_id=cit.id ";
         $sql .= " INNER JOIN sub_categories as scat on j.sub_category_id=scat.id ";
-        $sql .= " where j.status=1";
+        $sql .= " where j.status = 1";
 
         if (!empty($id)) {
             $sql .= " AND j.id='" . $id . "'";
