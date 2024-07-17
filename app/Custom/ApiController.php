@@ -13,17 +13,31 @@ abstract class ApiController extends Controller
 {
     protected $user;
 
-    protected function sendSuccess(        
+    protected function sendSuccess(
         $message,
-        $data=[],
+        $data = [],
         $statusCode = Response::HTTP_OK
     ): JsonResponse {
+        $data = $this->convertNullToEmptyString($data);
         $result = [
             'success' => true,
             'message' => $message,
             'data' => $data
         ];
         return new JsonResponse($result, $statusCode);
+    }
+
+    protected function convertNullToEmptyString($data)
+    {
+        if (is_array($data)) {
+            foreach ($data as $key => $value) {
+                $data[$key] = $this->convertNullToEmptyString($value);
+            }
+        } elseif ($data === null) {
+            $data = '';
+        }
+
+        return $data;
     }
 
     protected function sendError($message, $statusCode = Response::HTTP_OK): JsonResponse
@@ -43,7 +57,7 @@ abstract class ApiController extends Controller
             if (App::environment('prod')) {
                 SmsApi::getClient()->sendOTP($mobile_email, $otp);
             }
-            $message = 'OTP successfully sent to your mobile number :' . $mobile_email;           
+            $message = 'OTP successfully sent to your mobile number :' . $mobile_email;
         }
         if (!App::environment('prod')) {
             $message .= ' OTP = ' . $otp;
@@ -51,12 +65,13 @@ abstract class ApiController extends Controller
         return $message;
     }
 
-    protected function getApiUser(Request $request){
-       return User::where('user_type', $request->user_type)
-        ->where(function ($query) use ($request) {
-            $query->where('mobile', $request->username)
-                ->orWhere('email', $request->username);
-        })
-        ->first();
+    protected function getApiUser(Request $request)
+    {
+        return User::where('user_type', $request->user_type)
+            ->where(function ($query) use ($request) {
+                $query->where('mobile', $request->username)
+                    ->orWhere('email', $request->username);
+            })
+            ->first();
     }
 }
