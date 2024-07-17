@@ -110,11 +110,11 @@ class Job extends JobBase
 
         $sql = "SELECT j.*,c.logo as company_logo,c.cname as company_name,cat.name as category_name,scat.name as sub_category_name,sta.state_name,cit.city_name ";
         $sql .= " FROM jobs as j ";
-        $sql .= " LEFT JOIN companies as c on j.company_id=c.id ";
-        $sql .= " LEFT JOIN categories as cat on j.category_id=cat.id ";
-        $sql .= " LEFT JOIN state as sta on j.state_id=sta.id ";
-        $sql .= " LEFT JOIN city as cit on j.state_id=cit.id ";
-        $sql .= " LEFT JOIN sub_categories as scat on j.sub_category_id=scat.id ";
+        $sql .= " INNER JOIN companies as c on j.company_id=c.id ";
+        $sql .= " INNER JOIN categories as cat on j.category_id=cat.id ";
+        $sql .= " INNER JOIN state as sta on j.state_id=sta.id ";
+        $sql .= " INNER JOIN city as cit on j.state_id=cit.id ";
+        $sql .= " INNER JOIN sub_categories as scat on j.sub_category_id=scat.id ";
         $sql .= " where j.status=1";
 
         if (!empty($id)) {
