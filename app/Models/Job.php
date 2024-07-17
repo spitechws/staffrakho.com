@@ -10,17 +10,7 @@ use Illuminate\Http\Request;
 class Job extends JobBase
 {
 
-    public function jobDetails($id)
-    {
-        $model = Job::with(['company'])->find($id);
-        //check for already applied
-        if (isJobSeeker() && !empty($model->id)) {
-            $applied = Applications::where(['job_id' => $model->id])->first();
-            $model->alreadyApplied = empty($applied->id);
-        }
-        return $model;
-    }
-
+   
     public static function jobApplicationsCount($job_id = null)
     {
         if (!empty($job_id)) {
@@ -91,9 +81,21 @@ class Job extends JobBase
         return $unique->values()->first();
     }
 
-    public function search(Request $request)
+    public function jobDetails($id)
     {
+        $model = Job::with(['company'])->find($id);
+        //check for already applied
+        if (isJobSeeker() && !empty($model->id)) {
+            $applied = Applications::where(['job_id' => $model->id])->first();
+            $model->alreadyApplied = empty($applied->id);
+        }
+        return $model;
+    }
 
+    
+    public function search(Request $request, $jobSeekerId = 0)
+    {
+        $id = $request->get('id');
         $profile_type = $request->get('profile_type');
         $category_id = $request->get('category_id');
         $state_id = $request->get('state_id');
@@ -106,12 +108,18 @@ class Job extends JobBase
         $business_type = $request->get('business_type');
         $company_look = $request->get('company_look');
 
-        $sql = "SELECT j.*,c.logo as company_logo,cat.name as category_name ";
+        $sql = "SELECT j.*,c.logo as company_logo,c.cname as company_name,cat.name as category_name,scat.name as sub_category_name,sta.state_name,cit.city_name ";
         $sql .= " FROM jobs as j ";
         $sql .= " LEFT JOIN companies as c on j.company_id=c.id ";
         $sql .= " LEFT JOIN categories as cat on j.category_id=cat.id ";
-        $sql .= " where j.status=1 ";
+        $sql .= " LEFT JOIN state as sta on j.state_id=sta.id ";
+        $sql .= " LEFT JOIN city as cit on j.state_id=cit.id ";
+        $sql .= " LEFT JOIN sub_categories as scat on j.sub_category_id=scat.id ";
+        $sql .= " where j.status=1";
 
+        if (!empty($id)) {
+            $sql .= " AND j.id='" . $id . "'";
+        }
         if (!empty($zip)) {
             $sql .= " AND c.zip='" . $zip . "'";
         }
@@ -145,7 +153,16 @@ class Job extends JobBase
         if (!empty($sub_category_id)) {
             $sql .= " AND j.sub_category_id=" . $sub_category_id;
         }
-        return DB::select($sql);
+        $jobs = DB::select($sql);
+        foreach ($jobs as $key => $value) {
+            $applied = Applications::where(['job_id' => $value->id, 'user_id' => $jobSeekerId])->first();
+            if (!empty($applied->id)) {
+                $value->already_applied = 1;
+            } else {
+                $value->already_applied = 0;
+            }
+        }
+        return $jobs;
     }
 
     public function deleteJob($jobId)

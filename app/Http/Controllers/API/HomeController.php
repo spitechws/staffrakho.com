@@ -21,8 +21,15 @@ class HomeController extends ApiController
 
     public function jobs(Request $request, Job $job)
     {
-        $jobs = $job->search($request);
+        $jobs = $job->search($request,$request->user()->id);
         return $this->sendSuccess('Jobs List', $jobs);
+    }
+
+    public function jobDetails(Request $request, Job $job, $id)
+    {
+        $request->request->add(['id'=>$id]);
+        $jobs = $job->search($request,$request->user()->id);
+        return $this->sendSuccess('Job Details', isset($jobs[0])?$jobs[0]:null);
     }
 
     public function deleteAccount(Request $request, User $user)
@@ -35,11 +42,7 @@ class HomeController extends ApiController
     }
 
 
-    public function jobDetails(Request $request, ApiService $apiService, $id)
-    {
-        $job = $apiService->jobDetails($id);
-        return $this->sendSuccess('Job Details', $job);
-    }
+  
 
     public function resumeDownload(Request $request, $job_seeker_id)
     {
