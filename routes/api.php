@@ -53,6 +53,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Home Controller
     Route::controller(HomeController::class)->group(function () {
+        Route::get('/popular-categories', 'popularCategories');
         Route::get('/jobs', 'jobs');
         Route::get('/job/{id}', 'jobDetails');
         Route::get('/resume-download/{job_seeker_id}', 'resumeDownload');

@@ -13,6 +13,12 @@ use Illuminate\Http\Request;
 class HomeController extends ApiController
 {
 
+    public function popularCategories(Request $request,Category $category)
+    {      
+        $data = $category->popularCategories();
+        return $this->sendSuccess('Popular Categories List', $data);
+    }
+
     public function jobs(Request $request)
     {
         $jobs = Job::get();
