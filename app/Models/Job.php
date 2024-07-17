@@ -93,6 +93,33 @@ class Job extends JobBase
     }
 
 
+    public function recentJobs($jobSeekerId = 0)
+    {
+        $jobsSelect = 'j.id,j.user_id,j.description,j.category_id,j.sub_category_id,j.position,j.roles,j.address,';
+        $jobsSelect .= 'j.type,j.number_of_vacancy,j.gender,j.status,j.last_date,j.state_id,j.city_id,j.profile_type';
+
+        $sql = "SELECT  $jobsSelect,c.logo as company_logo,c.cname as company_name,cat.name as category_name,scat.name as sub_category_name,sta.state_name,cit.city_name ";
+        $sql .= " FROM jobs as j ";
+        $sql .= " INNER JOIN companies as c on j.company_id=c.id ";
+        $sql .= " INNER JOIN categories as cat on j.category_id=cat.id ";
+        $sql .= " INNER JOIN state as sta on j.state_id=sta.id ";
+        $sql .= " INNER JOIN city as cit on j.state_id=cit.id ";
+        $sql .= " INNER JOIN sub_categories as scat on j.sub_category_id=scat.id ";
+        $sql .= " where j.status = 1 order by id desc limit 10";
+
+        $jobs = DB::select($sql);
+        foreach ($jobs as $key => $value) {
+            $applied = Applications::where(['job_id' => $value->id, 'user_id' => $jobSeekerId])->first();
+            if (!empty($applied->id)) {
+                $value->already_applied = 1;
+            } else {
+                $value->already_applied = 0;
+            }
+        }
+        return $jobs;
+    }
+
+
     public function search(Request $request, $jobSeekerId = 0)
     {
         $id = $request->get('id');
@@ -108,7 +135,7 @@ class Job extends JobBase
         $business_type = $request->get('business_type');
         $company_look = $request->get('company_look');
 
-      
+
         $jobsSelect = 'j.id,j.user_id,j.description,j.category_id,j.sub_category_id,j.position,j.roles,j.address,';
         $jobsSelect .= 'j.type,j.number_of_vacancy,j.gender,j.status,j.last_date,j.state_id,j.city_id,j.profile_type';
 

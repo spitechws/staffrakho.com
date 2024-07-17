@@ -25,6 +25,12 @@ class HomeController extends ApiController
         return $this->sendSuccess('Jobs List', $jobs);
     }
 
+    public function recentJobs(Request $request, Job $job)
+    {
+        $jobs = $job->recentJobs($request->user()->id);
+        return $this->sendSuccess('Recent Jobs List', $jobs);
+    }
+
     public function jobDetails(Request $request, Job $job, $id)
     {
         $request->request->add(['id'=>$id]);
