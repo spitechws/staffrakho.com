@@ -13,15 +13,15 @@ use Illuminate\Http\Request;
 class HomeController extends ApiController
 {
 
-    public function popularCategories(Request $request,Category $category)
-    {      
+    public function popularCategories(Request $request, Category $category)
+    {
         $data = $category->popularCategories();
         return $this->sendSuccess('Popular Categories List', $data);
     }
 
-    public function jobs(Request $request)
+    public function jobs(Request $request, Job $job)
     {
-        $jobs = Job::get();
+        $jobs = $job->search($request);
         return $this->sendSuccess('Jobs List', $jobs);
     }
 

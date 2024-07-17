@@ -38,7 +38,7 @@ class Job extends JobBase
         }
     }
 
-    public static function getMyJobCandidates($aWhere=[])
+    public static function getMyJobCandidates($aWhere = [])
     {
         $jobs = Job::where($aWhere)->get();
         foreach ($jobs as $key => $value) {
@@ -106,8 +106,11 @@ class Job extends JobBase
         $business_type = $request->get('business_type');
         $company_look = $request->get('company_look');
 
-        $sql = "SELECT j.*,c.logo as company_logo FROM companies as c ";
-        $sql .= "LEFT JOIN jobs as j on c.id=j.company_id where j.status=1 ";
+        $sql = "SELECT j.*,c.logo as company_logo,cat.name as category_name ";
+        $sql .= " FROM jobs as j ";
+        $sql .= " LEFT JOIN companies as c on j.company_id=c.id ";
+        $sql .= " LEFT JOIN categories as cat on j.category_id=cat.id ";
+        $sql .= " where j.status=1 ";
 
         if (!empty($zip)) {
             $sql .= " AND c.zip='" . $zip . "'";
