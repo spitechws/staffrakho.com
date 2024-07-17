@@ -33,7 +33,7 @@ abstract class ApiController extends Controller
             foreach ($data as $key => $value) {
                 $data[$key] = $this->convertNullToEmptyString($value);
             }
-        } elseif ($data === null) {
+        } elseif ($data == null) {
             $data = '';
         }
 
