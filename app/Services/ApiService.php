@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Applications;
 use App\Models\Family;
 use App\Models\Job;
 use App\Models\JobExperience;
@@ -13,12 +14,19 @@ use stdClass;
 class ApiService extends Model
 {
 
+    public function jobSeekerDashboard($userId)
+    {
+        $temp = new stdClass();
+        $temp->appliedJobs = Applications::where(['user_id'=>$userId])->count();
+        return $temp;
+    }
+
     public function jobDetails($id)
     {
         $data = Job::with('company')->find($id);
         return $data;
     }
-   
+
     public function jobSeekerProfile($userId)
     {
         $aWhere = ['user_id' => $userId];
@@ -39,16 +47,16 @@ class ApiService extends Model
         $data->dob = $profile->dob ?? '';
         $data->bio = $profile->bio ?? '';
         $data->skills = $profile->skills ?? '';
-        $data->cover_letter = $profile->cover_letter ?? '';       
+        $data->cover_letter = $profile->cover_letter ?? '';
         $data->avatar = $profile->avatar ?? '';
         $data->resume = $profile->resume ?? '';
-        $data->zip = $profile->zip ?? '';      
+        $data->zip = $profile->zip ?? '';
         $data->city_name = $profile->city->city_name ?? '';
         $data->state_name = $profile->state->state_name ?? '';
         $data->disability = $profile->disability ?? '';
-        $data->transport_facility = $profile->transport_facility ?TRANSPORT_FACILITY[$profile->transport_facility]:'';
-        $data->physically_fit = $profile->physically_fit ?PHYSICALLY_FIT[$profile->physically_fit]:'';
-        $data->profile_type = $profile->profile_type ?PROFILE_TYPE[$profile->profile_type]:'';
+        $data->transport_facility = $profile->transport_facility ? TRANSPORT_FACILITY[$profile->transport_facility] : '';
+        $data->physically_fit = $profile->physically_fit ? PHYSICALLY_FIT[$profile->physically_fit] : '';
+        $data->profile_type = $profile->profile_type ? PROFILE_TYPE[$profile->profile_type] : '';
         //family
         $data->family = $family ?? [];
         //work experience

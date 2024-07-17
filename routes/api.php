@@ -21,6 +21,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Job Seeker
     Route::prefix('jobseeker')->group(function () {
+        Route::get('/dashboard', [JobSeekerController::class, 'dashboard']);
         Route::post('/photo', [JobSeekerController::class, 'photoUpdate']);
         Route::post('/resume', [JobSeekerController::class, 'resumeUpdate']);
         Route::patch('/personal-details', [JobSeekerController::class, 'personalDetailsUpdate']);

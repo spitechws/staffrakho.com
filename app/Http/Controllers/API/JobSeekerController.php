@@ -16,6 +16,13 @@ use Throwable;
 class JobSeekerController extends ApiController
 {
 
+    public function dashboard(Request $request, ApiService $apiService)
+    {
+        $data = $apiService->jobSeekerDashboard($request->user()->id);
+        return $this->sendSuccess('Dashboard', $data);
+    }    
+
+
     public function profile(Request $request, ApiService $apiService)
     {
         $model = $apiService->jobSeekerProfile($request->user()->id);
