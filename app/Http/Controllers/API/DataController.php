@@ -37,13 +37,9 @@ class DataController extends ApiController
 
     public function cms(Request $request)
     {
-        $data = Cms::select(['page_title', 'page_name', 'page_content', 'image', 'id'])->where('device', 'mobile')->get();
-        // Initialize an empty associative array
-        $result = [];
-
-        // Iterate through each item in the data array
-        foreach ($data as $item) {
-            // Extract page_name and create an object with other data
+        $data = Cms::select(['page_title', 'page_name', 'page_content', 'image', 'id'])->where('device', 'mobile')->get();       
+        $result = [];     
+        foreach ($data as $item) {      
             $pageName = $item['page_name'];
             $pageData = (object) [
                 'page_title' => $item['page_title'],
@@ -51,8 +47,6 @@ class DataController extends ApiController
                 'image' => $item['image'],
                 'id' => $item['id']
             ];
-
-            // Assign the object to the key in the result array
             $result[$pageName] = $pageData;
         }
         return $this->sendSuccess('CMS Data', $result);
