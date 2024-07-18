@@ -12,7 +12,7 @@
             </ol>
         </nav>
         <div class="create-item">
-            <a href="/dashboard/post" class="theme-primary-btn btn btn-primary"><i
+            <a href="/dashboard/cms" class="theme-primary-btn btn btn-primary"><i
                     class="material-icons">arrow_back</i>&nbsp;Back</a>
 
         </div>
