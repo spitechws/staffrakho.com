@@ -37,7 +37,7 @@ class DataController extends ApiController
 
     public function cms(Request $request)
     {
-        $model = Cms::where('device', 'mobile')->get();
+        $model = Cms::seelct(['page_title','page_name','page_content','image','id'])->where('device', 'mobile')->get();
         return $this->sendSuccess('CMS Data', $model);
     }
 
