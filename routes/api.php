@@ -65,6 +65,7 @@ Route::middleware('auth:sanctum')->group(function () {
     //Data Controller
     Route::prefix('data')->controller(DataController::class)->group(function () {
         Route::get('/all', 'all');
+        Route::get('/cms', 'cms');
         Route::get('/transport-facility', 'transportFacility');
         Route::get('/physical-fit', 'physicalFit');        
         Route::get('/family-relation', 'familyRelation');

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CandidateController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CmsController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EmployerController;
 use App\Http\Controllers\Admin\JobController;
@@ -70,6 +71,13 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
         Route::post('/trash/permanant', [PostController::class, 'deletePermanantly'])->name('adminPostDelPermanent');
         Route::get(ROUTE_TOGGLE, [PostController::class, 'postToggle'])->name('adminPostToggle');
         Route::get('/{id}/{slug}', [PostController::class, 'readPost'])->name('adminPostRead');
+    });
+
+    Route::prefix('cms')->controller(CmsController::class)->group(function () {
+        Route::get('/', 'index')->name('adminCMS');
+        Route::get('/manage/{id}', 'manage')->name('adminCMSCreate');
+        Route::post('/manage/{id}', 'manage')->name('adminCMSStore');    
+        Route::post('/delete', [CmsController::class, 'delete'])->name('adminCMSDelete');       
     });
 
     Route::prefix('testimonial')->controller(TestimonialController::class)->group(function () {

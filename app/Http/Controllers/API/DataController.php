@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Custom\ApiController;
 use App\Models\Category;
 use App\Models\City;
+use App\Models\Cms;
 use App\Models\State;
 use App\Models\SubCategory;
 use Illuminate\Http\Request;
@@ -32,6 +33,12 @@ class DataController extends ApiController
         $temp->category = Category::where('status', 1)->get();
         $temp->states = $state->indianStates();
         return $this->sendSuccess('All Data', $temp);
+    }
+
+    public function cms(Request $request)
+    {
+        $model = Cms::where('device', 'mobile')->get();
+        return $this->sendSuccess('CMS Data', $model);
     }
 
     public function physicalFit(Request $request)

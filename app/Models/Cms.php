@@ -7,4 +7,5 @@ use App\Models\Base\CmsBase;
 
 class Cms extends CmsBase
 {
+    
 }

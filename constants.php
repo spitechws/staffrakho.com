@@ -28,6 +28,7 @@ const COOKIE_ACTIVE_LANG = 'active_lang';
 const ROUTE_CATEGORY = '/dashboard/category';
 const ROUTE_JOBS = '/dashboard/job';
 const ROUTE_POST = '/dashboard/post';
+const ROUTE_CMS = '/dashboard/cms';
 const ROUTE_CANDIDATE = '/dashboard/candidate';
 const ROUTE_TESTIMONIALS = '/dashboard/testimonial';
 const ROUTE_EMPLOYER = '/dashboard/employer';
@@ -173,6 +174,11 @@ const MESSAGE_DISPLAY_PAGE = [
     'profile' => 'Profile',
 ];
 
+const CMS_DEVICE = [
+    'web' => 'Web',
+    'mobile' => 'Mobile',
+];
+
 
 const MSG_PROFILE_NOT_COMPLETED = 'Please complete your profile first';
 const DATA_MISSING = 'Data missing, Try again';
@@ -184,5 +190,5 @@ const GENDER_ARRAY = [
 ];
 
 
-const STATUS='status';
-const MESSAGE='message';
+const STATUS = 'status';
+const MESSAGE = 'message';
