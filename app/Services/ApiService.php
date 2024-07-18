@@ -16,9 +16,12 @@ class ApiService extends Model
 
     public function jobSeekerDashboard($userId)
     {
+        $data = [];
         $temp = new stdClass();
-        $temp->appliedJobs = Applications::where(['user_id'=>$userId])->count();
-        return $temp;
+        $temp->label = "Applied Jobs";
+        $temp->count = Applications::where(['user_id' => $userId])->count();
+        $data[] = $temp;
+        return $data;
     }
 
     public function jobDetails($id)
