@@ -37,8 +37,25 @@ class DataController extends ApiController
 
     public function cms(Request $request)
     {
-        $model = Cms::select(['page_title','page_name','page_content','image','id'])->where('device', 'mobile')->get();
-        return $this->sendSuccess('CMS Data', $model);
+        $data = Cms::select(['page_title', 'page_name', 'page_content', 'image', 'id'])->where('device', 'mobile')->get();
+        // Initialize an empty associative array
+        $result = [];
+
+        // Iterate through each item in the data array
+        foreach ($data as $item) {
+            // Extract page_name and create an object with other data
+            $pageName = $item['page_name'];
+            $pageData = (object) [
+                'page_title' => $item['page_title'],
+                'page_content' => $item['page_content'],
+                'image' => $item['image'],
+                'id' => $item['id']
+            ];
+
+            // Assign the object to the key in the result array
+            $result[$pageName] = $pageData;
+        }
+        return $this->sendSuccess('CMS Data', $result);
     }
 
     public function physicalFit(Request $request)
