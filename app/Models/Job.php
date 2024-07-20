@@ -136,8 +136,7 @@ class Job extends JobBase
         $company_look = $request->get('company_look');
 
 
-        $jobsSelect = 'j.id,j.user_id,j.description,j.category_id,j.sub_category_id,j.position,j.roles,j.address,';
-        $jobsSelect .= 'j.type,j.number_of_vacancy,j.gender,j.status,j.last_date,j.state_id,j.city_id,j.profile_type';
+        $jobsSelect = 'j.*';
 
         $sql = "SELECT  $jobsSelect,c.logo as company_logo,c.cname as company_name,cat.name as category_name,scat.name as sub_category_name,sta.state_name,cit.city_name ";
         $sql .= " FROM jobs as j ";
