@@ -202,24 +202,6 @@ class EmployerController extends ApiController
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
-    }
-
-     /**
-     * Search candidate profiles
-     */
-    public function searchProfiles(Request $request, Profile $profile)
-    {
-        $model = $profile->searchProfiles($request);
-        return $this->sendSuccess('Profile', $model);
-    }
-
-     /**
-     * Search candidate profiles
-     */
-    public function recentProfiles(Request $request, Profile $profile)
-    {
-        $model = $profile->recentProfiles($request);
-        return $this->sendSuccess('Profile', $model);
-    }
+    }    
 
 }

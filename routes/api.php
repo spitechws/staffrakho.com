@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\HomeController;
 use App\Http\Controllers\API\JobExperienceController;
 use App\Http\Controllers\API\JobSeekerFamilyController;
+use App\Http\Controllers\API\ProfileController;
 
 Route::post('/employer-register', [AuthController::class, 'employerRegister']);
 Route::post('/register', [AuthController::class, 'register']);
@@ -38,10 +39,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Employer
     Route::prefix('employer')->group(function () {
-        Route::resource('job', EmployerJobController::class);     
-      
+        Route::resource('job', EmployerJobController::class);
 
-        Route::get('/dashboard', [EmployerController::class, 'dashboard']);      
+        Route::get('/dashboard', [EmployerController::class, 'dashboard']);
         Route::get('/applicants', [EmployerController::class, 'applicants']);
         Route::get('/applicants/{id}', [EmployerController::class, 'applicantView']);
         Route::get('/profile', [EmployerController::class, 'profile']);
@@ -50,10 +50,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/banner', [EmployerController::class, 'bannerUpdate']);
         Route::post('/interior-photo', [EmployerController::class, 'interiorPhotoUpdate']);
         Route::post('/exterior-photo', [EmployerController::class, 'exteriorPhotoUpdate']);
+    });
 
-        //employee profile search
-        Route::get('/recent-profiles', [EmployerController::class, 'recentProfiles']);
-        Route::get('/search-profiles', [EmployerController::class, 'searchProfiles']);
+
+    //Profile Controller
+    Route::prefix('profile')->group(function () {
+        Route::get('/', [ProfileController::class, 'index']);
+        Route::get('/{job_seeker_id}', [ProfileController::class, 'details']);
+        Route::get('/recent-profiles', [ProfileController::class, 'recentProfiles']);
     });
 
 
@@ -72,7 +76,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/all', 'all');
         Route::get('/cms', 'cms');
         Route::get('/transport-facility', 'transportFacility');
-        Route::get('/physical-fit', 'physicalFit');        
+        Route::get('/physical-fit', 'physicalFit');
         Route::get('/family-relation', 'familyRelation');
         Route::get('/category', 'category');
         Route::get('/sub-category', 'subCategory');

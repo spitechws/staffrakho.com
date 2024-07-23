@@ -16,15 +16,18 @@ abstract class ApiController extends Controller
     protected function sendSuccess(
         $message,
         $data = [],
-        $statusCode = Response::HTTP_OK
+        $pagination = []
     ): JsonResponse {
         $data = $this->convertNullToEmptyString($data);
         $result = [
             'success' => true,
             'message' => $message,
-            'data' => $data
+            'data' => $data,
         ];
-        return new JsonResponse($result, $statusCode);
+        if (is_array($data)) {
+            $result['pagination'] = $pagination;
+        }
+        return new JsonResponse($result, Response::HTTP_OK);
     }
 
     protected function convertNullToEmptyString($data)

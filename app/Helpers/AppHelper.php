@@ -413,3 +413,17 @@ function arrayToObjects($array)
     }
     return $salaryObjects;
 }
+
+function getPagination($request, $total)
+{
+    $pageSize = (int)$request->get('page_size', 10);
+    $currentPage = (int)$request->get('current_page', 1);
+    $offset = ($currentPage - 1) * $pageSize;
+    return [
+        'current_page' => $currentPage,
+        'page_size' => $pageSize,
+        'total' => $total,
+        'total_pages' => $total > $pageSize ? ceil($total / $pageSize) : 1,
+        'offset' => $offset
+    ];
+}

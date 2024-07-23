@@ -28,8 +28,9 @@ class Profile extends ProfileBase
         }
     }
 
-    public function employeeProfile($userId){
-        $aWhere = ['user_id'=>$userId];
+    public function employeeProfile($userId)
+    {
+        $aWhere = ['user_id' => $userId];
         $model = Profile::with(['user'])->select(Profile::selectable)->where($aWhere)->first();
         $model->family = Family::where($aWhere)->get();
         $model->jobExperience = JobExperience::with(['category'])->where($aWhere)->get();
@@ -39,30 +40,39 @@ class Profile extends ProfileBase
     public function searchProfiles(Request $request)
     {
         $id = $request->get('id');
+        $query = User::select('users.name','users.mobile','users.email', 'profiles.*')
+            ->join('profiles', 'users.id', '=', 'profiles.user_id')
+            ->where('users.status', 1);
 
-        $sql = "SELECT  *  ";
-        $sql .= " FROM profile as p ";
-        $sql .= " where j.status = 1";
-       
+        $total = $query->count();
         if (!empty($id)) {
-            $sql .= " AND j.id=" . $id;
+            $query->where('profiles.id', $id);
         }
-        $data = DB::select($sql);       
-        return $data;
+
+        // Paginate the results      
+        $pagination = getPagination($request, $total);
+        $jobs = $query->offset($pagination['offset'])->limit($pagination['page_size'])->get();
+
+        return ['pagination' => $pagination, 'jobs' => $jobs];
     }
+
 
     public function recentProfiles(Request $request)
     {
-        $id = $request->get('id');
+        $query = User::select('users.name','users.mobile','users.email', 'profiles.*')
+            ->join('profiles', 'users.id', '=', 'profiles.user_id')
+            ->where('users.status', 1)
+            ->orderBy('profiles.updated_at', 'desc')
+            ->take(10);
+        return $query->get();
+    }
 
-        $sql = "SELECT  *  ";
-        $sql .= " FROM profile as p ";
-        $sql .= " where j.status = 1";
-       
-        if (!empty($id)) {
-            $sql .= " AND j.id=" . $id;
-        }
-        $data = DB::select($sql);       
-        return $data;
+    public function details($jobSeekerId)
+    {
+        $query = User::select('users.name','users.mobile','users.email', 'profiles.*')
+            ->join('profiles', 'users.id', '=', 'profiles.user_id')
+            ->where('users.status', 1)
+            ->where('users.user_id', $jobSeekerId);
+        return $query->first();
     }
 }
