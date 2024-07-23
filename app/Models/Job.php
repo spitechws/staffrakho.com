@@ -11,7 +11,7 @@ class Job extends JobBase
 {
 
 
-    public static function jobApplicationsCount($job_id = null)
+    public static function employerApplicationsCount($user_id,$job_id = null)
     {
         if (!empty($job_id)) {
             //Count single job applications

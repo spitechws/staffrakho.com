@@ -14,9 +14,9 @@ use Throwable;
 class EmployerController extends ApiController
 {
 
-    public function dashboard(Request $request, User $user)
+    public function dashboard(Request $request, ApiService $apiService)
     {
-        $model = $user->counts(['id' => $request->user()->id]);
+        $model = $apiService->employerDashboard(['id' => $request->user()->id]);
         return $this->sendSuccess('Dashboard Counts', $model);
     }
 

@@ -15,7 +15,7 @@ class User extends UserBase
         $user = self::where($aWhere)->first();
         if (isEmployer()) {
             $count->myJobs = Job::where('user_id', $user->id)->count();
-            $count->applications = Job::jobApplicationsCount();
+            $count->applications = Job::employerApplicationsCount(Auth::user()->id);
         }
         return $count;
     }

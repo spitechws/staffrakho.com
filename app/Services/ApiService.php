@@ -24,6 +24,22 @@ class ApiService extends Model
         return $data;
     }
 
+
+    public function employerDashboard($userId)
+    {
+        $data = [];
+             
+        $data[] =[
+            'label'=>"Jobs",
+            'count'=>(int)Job::where(['user_id' => $userId])->count()
+        ];
+        $data[] =[
+            'label'=>"Applications",
+            'count'=>(int)Job::employerApplicationsCount($userId)
+        ];        
+        return $data;
+    }
+
     public function jobDetails($id)
     {
         $data = Job::with('company')->find($id);
