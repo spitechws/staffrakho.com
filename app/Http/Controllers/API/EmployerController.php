@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Custom\ApiController;
 use App\Models\Company;
 use App\Models\Job;
+use App\Models\Profile;
 use App\Models\User;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
@@ -24,7 +25,8 @@ class EmployerController extends ApiController
     {
         $model = $user->employerDetails(['user_id' => $request->user()->id]);
         return $this->sendSuccess('Profile', $model);
-    }
+    } 
+
 
     public function profileUpdate(Request $request)
     {
@@ -201,4 +203,23 @@ class EmployerController extends ApiController
             return $this->sendError($ex->getMessage());
         }
     }
+
+     /**
+     * Search candidate profiles
+     */
+    public function searchProfiles(Request $request, Profile $profile)
+    {
+        $model = $profile->searchProfiles($request);
+        return $this->sendSuccess('Profile', $model);
+    }
+
+     /**
+     * Search candidate profiles
+     */
+    public function recentProfiles(Request $request, Profile $profile)
+    {
+        $model = $profile->recentProfiles($request);
+        return $this->sendSuccess('Profile', $model);
+    }
+
 }

@@ -41,8 +41,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::resource('job', EmployerJobController::class);     
       
 
-        Route::get('/dashboard', [EmployerController::class, 'dashboard']);
-        Route::get('/recent-profiles', [EmployerController::class, 'searchEmployee']);
+        Route::get('/dashboard', [EmployerController::class, 'dashboard']);      
         Route::get('/applicants', [EmployerController::class, 'applicants']);
         Route::get('/applicants/{id}', [EmployerController::class, 'applicantView']);
         Route::get('/profile', [EmployerController::class, 'profile']);
@@ -51,6 +50,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/banner', [EmployerController::class, 'bannerUpdate']);
         Route::post('/interior-photo', [EmployerController::class, 'interiorPhotoUpdate']);
         Route::post('/exterior-photo', [EmployerController::class, 'exteriorPhotoUpdate']);
+
+        //employee profile search
+        Route::get('/recent-profiles', [EmployerController::class, 'recentProfiles']);
+        Route::get('/search-profiles', [EmployerController::class, 'searchProfiles']);
     });
 
 
