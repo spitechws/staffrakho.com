@@ -134,53 +134,60 @@ class Job extends JobBase
         $business_type = $request->get('business_type');
         $company_look = $request->get('company_look');
 
-        $jobsSelect = 'j.*';
-        $sql = "SELECT  $jobsSelect,c.logo as company_logo,c.cname as company_name,cat.name as category_name,scat.name as sub_category_name,sta.state_name,cit.city_name ";
-        $sql .= " FROM jobs as j ";
-        $sql .= " INNER JOIN companies as c on j.company_id=c.id ";
-        $sql .= " INNER JOIN categories as cat on j.category_id=cat.id ";
-        $sql .= " INNER JOIN state as sta on j.state_id=sta.id ";
-        $sql .= " INNER JOIN city as cit on j.state_id=cit.id ";
-        $sql .= " INNER JOIN sub_categories as scat on j.sub_category_id=scat.id ";
-        $sql .= " where j.status = 1";
+        // Start building the query
+        $query = DB::table('jobs as j')
+            ->select('j.*', 'c.logo as company_logo', 'c.cname as company_name', 'cat.name as category_name', 'scat.name as sub_category_name', 'sta.state_name', 'cit.city_name')
+            ->join('companies as c', 'j.company_id', '=', 'c.id')
+            ->join('categories as cat', 'j.category_id', '=', 'cat.id')
+            ->join('state as sta', 'j.state_id', '=', 'sta.id')
+            ->join('city as cit', 'j.city_id', '=', 'cit.id')
+            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
+            ->where('j.status', 1);
 
+        $total = $query->count();
+
+        // Add conditions based on input parameters
         if (!empty($id)) {
-            $sql .= " AND j.id='" . $id . "'";
+            $query->where('j.id', $id);
         }
         if (!empty($zip)) {
-            $sql .= " AND c.zip='" . $zip . "'";
+            $query->where('c.zip', $zip);
         }
         if (!empty($business_type)) {
-            $sql .= " AND c.business_type='" . $business_type . "'";
+            $query->where('c.business_type', $business_type);
         }
-        if (!empty($zip)) {
-            $sql .= " AND c.company_look='" . $company_look . "'";
+        if (!empty($company_look)) { // Corrected from $zip to $company_look
+            $query->where('c.company_look', $company_look);
         }
         if (!empty($type)) {
-            $sql .= " AND j.type='" . $type . "'";
+            $query->where('j.type', $type);
         }
         if (!empty($gender)) {
-            $sql .= " AND j.gender='" . $gender . "'";
+            $query->where('j.gender', $gender);
         }
         if (!empty($salary)) {
-            $sql .= " AND j.salary=" . $salary;
+            $query->where('j.salary', $salary);
         }
         if (!empty($profile_type)) {
-            $sql .= " AND j.profile_type='" . $profile_type . "'";
+            $query->where('j.profile_type', $profile_type);
         }
         if (!empty($city_id)) {
-            $sql .= " AND j.city_id=" . $city_id;
+            $query->where('j.city_id', $city_id);
         }
         if (!empty($state_id)) {
-            $sql .= " AND j.state_id=" . $state_id;
+            $query->where('j.state_id', $state_id);
         }
         if (!empty($category_id)) {
-            $sql .= " AND j.category_id=" . $category_id;
+            $query->where('j.category_id', $category_id);
         }
         if (!empty($sub_category_id)) {
-            $sql .= " AND j.sub_category_id=" . $sub_category_id;
+            $query->where('j.sub_category_id', $sub_category_id);
         }
-        $jobs = DB::select($sql);
+
+      
+        // Paginate the results      
+        $pagination = getPagination($request, $total);
+        $jobs = $query->offset($pagination['offset'])->limit($pagination['page_size'])->get();
         foreach ($jobs as $job) {
             $applied = Applications::where(['job_id' => $job->id, 'user_id' => $jobSeekerId])->first();
             if (!empty($applied->id)) {
@@ -190,7 +197,7 @@ class Job extends JobBase
             }
             $this->prepareJobDetails($job);
         }
-        return $jobs;
+        return ['data'=>$jobs,'pagination'=>$pagination];
     }
 
     public function deleteJob($jobId)
@@ -229,8 +236,8 @@ class Job extends JobBase
 
     private function prepareJobDetails(&$job)
     {
-        $job->type_label = JOB_TYPE[$job->type]??"";
-        $job->profile_type_label = JOB_TYPE[$job->profile_type]??"";
+        $job->type_label = JOB_TYPE[$job->type] ?? "";
+        $job->profile_type_label = PROFILE_TYPE[$job->profile_type] ?? "";
         return $job;
     }
 }

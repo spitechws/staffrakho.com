@@ -53,7 +53,7 @@ class Profile extends ProfileBase
         $pagination = getPagination($request, $total);
         $jobs = $query->offset($pagination['offset'])->limit($pagination['page_size'])->get();
 
-        return ['pagination' => $pagination, 'jobs' => $jobs];
+        return ['pagination' => $pagination, 'data' => $jobs];
     }
 
 
