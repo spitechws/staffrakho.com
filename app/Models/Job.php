@@ -151,7 +151,7 @@ class Job extends JobBase
 
         // Start building the query
         $query = DB::table('jobs as j')
-            ->select('j.*', 'c.logo as company_logo', 'c.cname as company_name', 'cat.name as category_name', 'scat.name as sub_category_name', 'sta.state_name', 'cit.city_name')
+            ->select('j.*', 'c.logo as company_logo', 'c.cname as company_name','c.company_look','c.business_type', 'cat.name as category_name', 'scat.name as sub_category_name', 'sta.state_name', 'cit.city_name')
             ->join('companies as c', 'j.company_id', '=', 'c.id')
             ->join('categories as cat', 'j.category_id', '=', 'cat.id')
             ->join('state as sta', 'j.state_id', '=', 'sta.id')
@@ -159,7 +159,7 @@ class Job extends JobBase
             ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
             ->where('j.status', 1);
 
-        $total = $query->count();
+       
 
         // Add conditions based on input parameters
         if (!empty($id)) {
@@ -198,7 +198,7 @@ class Job extends JobBase
         if (!empty($sub_category_id)) {
             $query->where('j.sub_category_id', $sub_category_id);
         }
-
+        $total = $query->count();
 
         // Paginate the results      
         $pagination = getPagination($request, $total);
@@ -253,6 +253,9 @@ class Job extends JobBase
         }
         $job->type_label = JOB_TYPE[$job->type] ?? "";
         $job->profile_type_label = PROFILE_TYPE[$job->profile_type] ?? "";
+        $job->company_look_label = COMPANY_LOOK[$job->company_look] ?? "";
+        $job->business_type_label = BUSINESS_TYPES[$job->business_type] ?? "";
+        $job->gender_label = GENDER_ARRAY[$job->gender] ?? "";
         return $job;
     }
 }
