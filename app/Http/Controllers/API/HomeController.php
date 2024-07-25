@@ -20,22 +20,20 @@ class HomeController extends ApiController
 
     public function jobs(Request $request, Job $job)
     {
-        $jobs = $job->search($request,$request->user()->id);
-      
-        return $this->sendSuccess('Jobs List', $jobs['data'],$jobs['pagination']);
+        $data = $job->search($request, $request->user()->id);
+        return $this->sendSuccess('Jobs List', $data['data'], $data['pagination']);
     }
 
     public function recentJobs(Request $request, Job $job)
     {
-        $jobs = $job->recentJobs($request->user()->id);
-        return $this->sendSuccess('Recent Jobs List', $jobs);
+        $data = $job->recentJobs($request->user()->id);
+        return $this->sendSuccess('Recent Jobs List', $data);
     }
 
     public function jobDetails(Request $request, Job $job, $id)
     {
-        $request->request->add(['id'=>$id]);
-        $jobs = $job->search($request,$request->user()->id);
-        return $this->sendSuccess('Job Details', isset($jobs[0])?$jobs[0]:null);
+        $data = $job->details($request->user()->id,['j.id' => $id]);
+        return $this->sendSuccess('Job Details', $data);
     }
 
     public function deleteAccount(Request $request, User $user)
@@ -48,7 +46,7 @@ class HomeController extends ApiController
     }
 
 
-  
+
 
     public function resumeDownload(Request $request, $job_seeker_id)
     {

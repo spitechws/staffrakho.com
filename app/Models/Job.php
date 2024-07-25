@@ -108,15 +108,30 @@ class Job extends JobBase
 
         $jobs = DB::select($sql);
         foreach ($jobs as $job) {
-            $applied = Applications::where(['job_id' => $job->id, 'user_id' => $jobSeekerId])->first();
-            if (!empty($applied->id)) {
-                $job->already_applied = 1;
-            } else {
-                $job->already_applied = 0;
-            }
-            $this->prepareJobDetails($job);
+           
+            $this->prepareJobDetails($job, $jobSeekerId);
         }
         return $jobs;
+    }
+
+    public function details($jobSeekerId,$aWhere = [])
+    {
+        $query = DB::table('jobs as j')
+            ->select('j.*', 'c.logo as company_logo', 'c.cname as company_name', 'cat.name as category_name', 'scat.name as sub_category_name', 'sta.state_name', 'cit.city_name')
+            ->join('companies as c', 'j.company_id', '=', 'c.id')
+            ->join('categories as cat', 'j.category_id', '=', 'cat.id')
+            ->join('state as sta', 'j.state_id', '=', 'sta.id')
+            ->join('city as cit', 'j.city_id', '=', 'cit.id')
+            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
+            ->where('j.status', 1);
+        if (!empty($aWhere)) {
+            $query->where($aWhere);
+        }
+        $job = $query->first();
+        if (!empty($job)) {
+            $this->prepareJobDetails($job, $jobSeekerId);
+        }
+        return $job;
     }
 
     public function search(Request $request, $jobSeekerId = 0)
@@ -184,20 +199,14 @@ class Job extends JobBase
             $query->where('j.sub_category_id', $sub_category_id);
         }
 
-      
+
         // Paginate the results      
         $pagination = getPagination($request, $total);
         $jobs = $query->offset($pagination['offset'])->limit($pagination['page_size'])->get();
-        foreach ($jobs as $job) {
-            $applied = Applications::where(['job_id' => $job->id, 'user_id' => $jobSeekerId])->first();
-            if (!empty($applied->id)) {
-                $job->already_applied = 1;
-            } else {
-                $job->already_applied = 0;
-            }
-            $this->prepareJobDetails($job);
+        foreach ($jobs as $job) {         
+            $this->prepareJobDetails($job, $jobSeekerId);
         }
-        return ['data'=>$jobs,'pagination'=>$pagination];
+        return ['data' => $jobs, 'pagination' => $pagination];
     }
 
     public function deleteJob($jobId)
@@ -229,13 +238,19 @@ class Job extends JobBase
         }
         $jobs =  DB::select($sql);
         foreach ($jobs as $job) {
-            $this->prepareJobDetails($job);
+            $this->prepareJobDetails($job, $jobSeekerId);
         }
         return $jobs;
     }
 
-    private function prepareJobDetails(&$job)
+    private function prepareJobDetails(&$job, $jobSeekerId)
     {
+        $applied = Applications::where(['job_id' => $job->id, 'user_id' => $jobSeekerId])->first();
+        if (!empty($applied->id)) {
+            $job->already_applied = 1;
+        } else {
+            $job->already_applied = 0;
+        }
         $job->type_label = JOB_TYPE[$job->type] ?? "";
         $job->profile_type_label = PROFILE_TYPE[$job->profile_type] ?? "";
         return $job;
