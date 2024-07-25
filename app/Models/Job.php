@@ -229,7 +229,8 @@ class Job extends JobBase
 
     private function prepareJobDetails(&$job)
     {
-        $job->type_label = JOB_TYPE[$job->type];
+        $job->type_label = JOB_TYPE[$job->type]??"";
+        $job->profile_type_label = JOB_TYPE[$job->profile_type]??"";
         return $job;
     }
 }
