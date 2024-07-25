@@ -6,7 +6,6 @@ use App\Custom\ApiController;
 use App\Models\Category;
 use App\Models\Job;
 use App\Models\User;
-use App\Services\ApiService;
 use Exception;
 use Illuminate\Http\Request;
 

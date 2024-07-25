@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 use Illuminate\Support\Str;
 
@@ -53,8 +52,7 @@ class AuthController extends ApiController
                 'name' => 'required',
                 'email' => VALIDATE_EMAIL,
                 'social_id' => 'required',
-                'social_type' => 'required',
-                'user_type' => Rule::in([USER_TYPE_SEEKER, USER_TYPE_EMPLOYER])
+                'social_type' => 'required'
             ]);
 
             $user = User::where('email', $request->email)->first();
@@ -66,6 +64,7 @@ class AuthController extends ApiController
             $user->email = $request->email;
             $user->social_id = $request->social_id;
             $user->social_type = $request->social_type;
+            $user->user_type = USER_TYPE_SEEKER;
             $user->save();
             $user->token = $user->createToken('api-token')->plainTextToken;
             return $this->sendSuccess('User login successfully',$user);
