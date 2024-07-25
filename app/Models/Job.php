@@ -107,13 +107,14 @@ class Job extends JobBase
         $sql .= " where j.status = 1 order by id desc limit 10";
 
         $jobs = DB::select($sql);
-        foreach ($jobs as $key => $value) {
-            $applied = Applications::where(['job_id' => $value->id, 'user_id' => $jobSeekerId])->first();
+        foreach ($jobs as $job) {
+            $applied = Applications::where(['job_id' => $job->id, 'user_id' => $jobSeekerId])->first();
             if (!empty($applied->id)) {
-                $value->already_applied = 1;
+                $job->already_applied = 1;
             } else {
-                $value->already_applied = 0;
+                $job->already_applied = 0;
             }
+            $this->prepareJobDetails($job);
         }
         return $jobs;
     }
@@ -180,13 +181,14 @@ class Job extends JobBase
             $sql .= " AND j.sub_category_id=" . $sub_category_id;
         }
         $jobs = DB::select($sql);
-        foreach ($jobs as $key => $value) {
-            $applied = Applications::where(['job_id' => $value->id, 'user_id' => $jobSeekerId])->first();
+        foreach ($jobs as $job) {
+            $applied = Applications::where(['job_id' => $job->id, 'user_id' => $jobSeekerId])->first();
             if (!empty($applied->id)) {
-                $value->already_applied = 1;
+                $job->already_applied = 1;
             } else {
-                $value->already_applied = 0;
+                $job->already_applied = 0;
             }
+            $this->prepareJobDetails($job);
         }
         return $jobs;
     }
@@ -216,8 +218,18 @@ class Job extends JobBase
         $sql .= " where j.status = 1";
 
         if (!empty($id)) {
-            $sql .= " AND ju.user_id=".$jobSeekerId;
+            $sql .= " AND ju.user_id=" . $jobSeekerId;
         }
-        return DB::select($sql);
+        $jobs =  DB::select($sql);
+        foreach ($jobs as $job) {
+            $this->prepareJobDetails($job);
+        }
+        return $jobs;
+    }
+
+    private function prepareJobDetails(&$job)
+    {
+        $job->type_label = JOB_TYPE[$job->type];
+        return $job;
     }
 }

@@ -152,9 +152,9 @@ const COMPANY_LOOK = [
 ];
 
 const JOB_TYPE = [
-    'fulltime' => 'FULL Time',
-    'partime' => 'Part Time',
-    'remote' => 'Work From Home',
+    '1' => 'Full-Time',
+    '2' => 'Part-Time',
+    '3' => 'Work From Home',
 ];
 
 const PROFILE_TYPE = [
