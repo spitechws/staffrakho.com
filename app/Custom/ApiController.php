@@ -16,7 +16,7 @@ abstract class ApiController extends Controller
     protected function sendSuccess(
         $message,
         $data = null,
-        $pagination = []
+        $pagination = null
     ): JsonResponse {
         // debug($pagination);
         $result = [
