@@ -64,6 +64,7 @@ class EmployerController extends ApiController
                 return $this->sendError('This company name is already exist, try with other name');
             }
 
+            $model->cname = $request->input('cname');
             $model->address = $request->input('address');
             $model->description = $request->input('description');
             $model->city_id = $request->input('city_id');
