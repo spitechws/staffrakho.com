@@ -288,6 +288,8 @@ class Job extends JobBase
     private function prepareJobDetails(&$job)
     {
         $job->type_label = JOB_TYPE[$job->type] ?? "";
+        $job->experience_label = EXPERIENCE_ARRAY[$job->experience]??"";
+        $job->salary_label = SALARY_RANGE[$job->salary]??"";
         $job->profile_type_label = PROFILE_TYPE[$job->profile_type] ?? "";
         $job->company_look_label = COMPANY_LOOK[$job->company_look] ?? "";
         $job->business_type_label = BUSINESS_TYPES[$job->business_type] ?? "";
