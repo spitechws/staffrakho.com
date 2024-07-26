@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
+use App\Models\Applications;
 use App\Models\Company;
 use App\Models\Job;
 use App\Models\Profile;
@@ -25,7 +26,7 @@ class EmployerController extends ApiController
     {
         $model = $apiService->employerDetails($request->user()->id);
         return $this->sendSuccess('Profile', $model);
-    } 
+    }
 
 
     public function profileUpdate(Request $request)
@@ -33,10 +34,10 @@ class EmployerController extends ApiController
         try {
 
             $model = Company::where('user_id', $request->user()->id)->first();
-            if(empty($model->id)){
+            if (empty($model->id)) {
                 return $this->sendError('Company not found');
             }
-            
+
 
             $request->validate([
                 'cname' => 'required',
@@ -56,10 +57,10 @@ class EmployerController extends ApiController
                 'company_look' => Rule::in(array_keys(COMPANY_LOOK)),
             ]);
 
-           
+
             //check company name
-            $company = Company::where(['cname'=>$request->cname,['id','!=',$model->id]])->first();
-            if(!empty($company->id)){
+            $company = Company::where(['cname' => $request->cname, ['id', '!=', $model->id]])->first();
+            if (!empty($company->id)) {
                 return $this->sendError('This company name is already exist, try with other name');
             }
 
@@ -88,10 +89,14 @@ class EmployerController extends ApiController
         }
     }
 
-    public function applicants(Request $request, Job $job)
+    public function applicants(Request $request, ApiService $apiService, $job_id)
     {
-        $model =  $job->getMyJobCandidates(['user_id' => $request->user()->id]);
-        return $this->sendSuccess('Applicants', $model);
+        $job = Job::where(['id' => $job_id, 'user_id' => $request->user()->id])->first();
+        if(empty($job->id)){
+            return $this->sendError('Job not exist');
+        }
+        $data =  $apiService->jobApplications($job->id);
+        return $this->sendSuccess('Applicants', $data);
     }
 
     public function applicantView(Request $request, ApiService $apiService, $id)
@@ -202,6 +207,5 @@ class EmployerController extends ApiController
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
-    }    
-
+    }
 }

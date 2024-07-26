@@ -26,6 +26,17 @@ class ApiService extends Model
         return $data;
     }
 
+    public function jobApplications($jobId)
+    {
+        $data = [];
+        $users = Applications::where(['user_id' => $jobId])->get();
+        foreach ($users as $user) {
+            $data[] = $this->jobSeekerProfile($user->id);
+        }
+        return $data;
+    }
+
+
 
     public function employerDashboard($userId)
     {
@@ -55,9 +66,9 @@ class ApiService extends Model
             ->orderBy('updated_at', 'desc')
             ->take(10);
         $users = $query->get();
-        $data=[];
-        foreach($users as $user){
-            $data[]=$this->jobSeekerProfile($user->id);
+        $data = [];
+        foreach ($users as $user) {
+            $data[] = $this->jobSeekerProfile($user->id);
         }
         return $data;
     }
@@ -65,7 +76,7 @@ class ApiService extends Model
     public function searchProfiles(Request $request)
     {
         $id = $request->get('id');
-        $query = User::select('users.name','users.mobile','users.email', 'profiles.*')
+        $query = User::select('users.name', 'users.mobile', 'users.email', 'profiles.*')
             ->join('profiles', 'users.id', '=', 'profiles.user_id')
             ->where('users.status', 1);
 
