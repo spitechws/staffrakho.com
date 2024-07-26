@@ -159,6 +159,7 @@ class ApiService extends Model
         $data->state_name = $company->state->state_name;
         $data->opening_days = $company->opening_days;
         $data->floor = $company->floor;
+        $data->floor_label=FLOOR[$company->floor]??'';
         $data->from_time = $company->from_time;
         $data->to_time = $company->to_time;
         $data->boys_from_time = $company->boys_from_time;
@@ -167,6 +168,7 @@ class ApiService extends Model
         $data->girls_to_time = $company->girls_to_time;
         $data->contact_no = $company->contact_no;
         $data->company_look = $company->company_look;
+        $data->company_look_label=COMPANY_LOOK[$company->company_look]??'';
         $data->photo1 = $company->photo1;
         $data->photo2 = $company->photo2;
         $data->photo3 = $company->photo3;
