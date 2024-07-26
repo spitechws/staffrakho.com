@@ -29,9 +29,9 @@ class ApiService extends Model
     public function jobApplications($jobId)
     {
         $data = [];
-        $users = Applications::where(['user_id' => $jobId])->get();
+        $users = Applications::where(['job_id' => $jobId])->get();
         foreach ($users as $user) {
-            $data[] = $this->jobSeekerProfile($user->id);
+            $data[] = $this->jobSeekerProfile($user->user_id);
         }
         return $data;
     }
