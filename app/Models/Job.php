@@ -237,9 +237,10 @@ class Job extends JobBase
             ->leftJoin('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
             ->where('j.user_id', $employerId)
             ->orderBy('j.id', 'desc');
-           // debug($query->toSql());
+        // debug($query->toSql());
         $jobs = $query->get();
         foreach ($jobs as $job) {
+            $job->applicant_count = Applications::where(['job_id' => $job->id])->count();
             $this->prepareJobDetails($job);
         }
         return $jobs;
