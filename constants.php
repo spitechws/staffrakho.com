@@ -192,3 +192,8 @@ const GENDER_ARRAY = [
 
 const STATUS = 'status';
 const MESSAGE = 'message';
+const JOB_SELECT_FIELDS = [
+    'j.*', 'c.logo as company_logo', 'c.cname as company_name',
+    'c.company_look', 'c.business_type', 'cat.name as category_name',
+    'scat.name as sub_category_name', 'sta.state_name', 'cit.city_name'
+];

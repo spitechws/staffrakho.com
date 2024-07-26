@@ -94,30 +94,27 @@ class Job extends JobBase
 
     public function recentJobs($jobSeekerId = 0)
     {
-        $jobsSelect = 'j.id,j.user_id,j.description,j.category_id,j.sub_category_id,j.position,j.roles,j.address,';
-        $jobsSelect .= 'j.type,j.number_of_vacancy,j.gender,j.status,j.last_date,j.state_id,j.city_id,j.profile_type';
+        $query = DB::table('jobs as j')
+            ->select(JOB_SELECT_FIELDS)
+            ->join('companies as c', 'j.company_id', '=', 'c.id')
+            ->join('categories as cat', 'j.category_id', '=', 'cat.id')
+            ->join('state as sta', 'j.state_id', '=', 'sta.id')
+            ->join('city as cit', 'j.city_id', '=', 'cit.id')
+            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
+            ->where('j.status', 1)
+            ->orderBy('j.id', 'desc');
 
-        $sql = "SELECT  $jobsSelect,c.logo as company_logo,c.cname as company_name,cat.name as category_name,scat.name as sub_category_name,sta.state_name,cit.city_name ";
-        $sql .= " FROM jobs as j ";
-        $sql .= " INNER JOIN companies as c on j.company_id=c.id ";
-        $sql .= " INNER JOIN categories as cat on j.category_id=cat.id ";
-        $sql .= " INNER JOIN state as sta on j.state_id=sta.id ";
-        $sql .= " INNER JOIN city as cit on j.state_id=cit.id ";
-        $sql .= " INNER JOIN sub_categories as scat on j.sub_category_id=scat.id ";
-        $sql .= " where j.status = 1 order by id desc limit 10";
-
-        $jobs = DB::select($sql);
+        $jobs = $query->get()->take(10);
         foreach ($jobs as $job) {
-           
             $this->prepareJobDetails($job, $jobSeekerId);
         }
         return $jobs;
     }
 
-    public function details($jobSeekerId,$aWhere = [])
+    public function details($jobSeekerId, $aWhere = [])
     {
         $query = DB::table('jobs as j')
-            ->select('j.*', 'c.logo as company_logo', 'c.cname as company_name', 'cat.name as category_name', 'scat.name as sub_category_name', 'sta.state_name', 'cit.city_name')
+            ->select(JOB_SELECT_FIELDS)
             ->join('companies as c', 'j.company_id', '=', 'c.id')
             ->join('categories as cat', 'j.category_id', '=', 'cat.id')
             ->join('state as sta', 'j.state_id', '=', 'sta.id')
@@ -151,15 +148,16 @@ class Job extends JobBase
 
         // Start building the query
         $query = DB::table('jobs as j')
-            ->select('j.*', 'c.logo as company_logo', 'c.cname as company_name','c.company_look','c.business_type', 'cat.name as category_name', 'scat.name as sub_category_name', 'sta.state_name', 'cit.city_name')
+            ->select(JOB_SELECT_FIELDS)
             ->join('companies as c', 'j.company_id', '=', 'c.id')
             ->join('categories as cat', 'j.category_id', '=', 'cat.id')
             ->join('state as sta', 'j.state_id', '=', 'sta.id')
             ->join('city as cit', 'j.city_id', '=', 'cit.id')
             ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
-            ->where('j.status', 1);
+            ->where('j.status', 1)
+            ->orderBy('j.id', 'desc');
 
-       
+
 
         // Add conditions based on input parameters
         if (!empty($id)) {
@@ -203,7 +201,7 @@ class Job extends JobBase
         // Paginate the results      
         $pagination = getPagination($request, $total);
         $jobs = $query->offset($pagination['offset'])->limit($pagination['page_size'])->get();
-        foreach ($jobs as $job) {         
+        foreach ($jobs as $job) {
             $this->prepareJobDetails($job, $jobSeekerId);
         }
         return ['data' => $jobs, 'pagination' => $pagination];
@@ -222,21 +220,20 @@ class Job extends JobBase
     // Jobs applied by job seeker
     public function appliedJobs($jobSeekerId)
     {
-        $jobsSelect = 'j.*';
-        $sql = "SELECT  $jobsSelect,c.logo as company_logo,c.cname as company_name,cat.name as category_name,scat.name as sub_category_name,sta.state_name,cit.city_name ";
-        $sql .= " FROM job_user as ju ";
-        $sql .= " INNER JOIN jobs as j on ju.job_id=j.id ";
-        $sql .= " INNER JOIN companies as c on j.company_id=c.id ";
-        $sql .= " INNER JOIN categories as cat on j.category_id=cat.id ";
-        $sql .= " INNER JOIN state as sta on j.state_id=sta.id ";
-        $sql .= " INNER JOIN city as cit on j.state_id=cit.id ";
-        $sql .= " INNER JOIN sub_categories as scat on j.sub_category_id=scat.id ";
-        $sql .= " where j.status = 1";
 
-        if (!empty($id)) {
-            $sql .= " AND ju.user_id=" . $jobSeekerId;
-        }
-        $jobs =  DB::select($sql);
+        $query = DB::table('job_user as ju')
+            ->select(JOB_SELECT_FIELDS)
+            ->join('jobs as j', 'ju.job_id', '=', 'j.id')
+            ->join('companies as c', 'j.company_id', '=', 'c.id')
+            ->join('categories as cat', 'j.category_id', '=', 'cat.id')
+            ->join('state as sta', 'j.state_id', '=', 'sta.id')
+            ->join('city as cit', 'j.city_id', '=', 'cit.id')
+            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
+            ->where('j.status', 1)
+            ->where('ju.user_id', $jobSeekerId)
+            ->orderBy('ju.id', 'desc');
+      
+        $jobs =  $query->get();
         foreach ($jobs as $job) {
             $this->prepareJobDetails($job, $jobSeekerId);
         }
