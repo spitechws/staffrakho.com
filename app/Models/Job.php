@@ -230,11 +230,11 @@ class Job extends JobBase
         // Start building the query
         $query = DB::table('jobs as j')
             ->select(JOB_SELECT_FIELDS)
-            ->join('companies as c', 'j.company_id', '=', 'c.id')
-            ->join('categories as cat', 'j.category_id', '=', 'cat.id')
-            ->join('state as sta', 'j.state_id', '=', 'sta.id')
-            ->join('city as cit', 'j.city_id', '=', 'cit.id')
-            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
+            ->leftJoin('companies as c', 'j.company_id', '=', 'c.id')
+            ->leftJoin('categories as cat', 'j.category_id', '=', 'cat.id')
+            ->leftJoin('state as sta', 'j.state_id', '=', 'sta.id')
+            ->leftJoin('city as cit', 'j.city_id', '=', 'cit.id')
+            ->leftJoin('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
             ->where('j.user_id', $employerId)
             ->orderBy('j.id', 'desc');
            // debug($query->toSql());
