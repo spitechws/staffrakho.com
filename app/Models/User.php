@@ -20,51 +20,9 @@ class User extends UserBase
         return $count;
     }
 
-    public function employerDetails($userId)
+    public function employerDetails($aWhere)
     {
-        $aWhere = ['user_id' => $userId];
-        $user = User::where(['user_type' => USER_TYPE_EMPLOYER])->first();
-        $company = Company::with(['state','city'])->where($aWhere)->first();
-
-        $data = new stdClass();
-
-        //user
-        $data->id = $user->id;
-        $data->name = $user->name;
-        $data->mobile = $user->mobile;
-        $data->email = $user->email;
-        $data->user_type = $user->user_type;
-        $data->profile_completion_percent = $user->profile_completion_percent;
-
-        //company
-        $data->company_name = $company->cname;
-        $data->address = $company->address;
-        $data->logo = $company->logo;
-        $data->banner = $company->banner;
-        $data->description = $company->description;
-        $data->city_id = $company->city_id;
-        $data->city_name = $company->city->city_name;
-        $data->zip = $company->zip;
-        $data->business_type = BUSINESS_TYPES[$company->business_type]??'';
-        $data->state_id = $company->state_id;
-        $data->state_name = $company->state->state_name;
-        $data->opening_days = $company->opening_days;
-        $data->floor = $company->floor;
-        $data->from_time = $company->from_time;
-        $data->to_time = $company->to_time;
-        $data->boys_from_time = $company->boys_from_time;
-        $data->boys_to_time = $company->boys_to_time;
-        $data->girls_from_time = $company->girls_from_time;
-        $data->girls_to_time = $company->girls_to_time;
-        $data->contact_no = $company->contact_no;
-        $data->company_look = $company->company_look;
-        $data->photo1 = $company->photo1;
-        $data->photo2 = $company->photo2;
-        $data->photo3 = $company->photo3;
-        $data->photo4 = $company->photo4;
-        $data->photo5 = $company->photo5;
-        $data->photo6 = $company->photo6;
-        return $data;
+        return Company::where($aWhere)->first();
     }
 
     public function seekerDetails($userId)

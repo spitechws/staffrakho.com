@@ -21,9 +21,9 @@ class EmployerController extends ApiController
         return $this->sendSuccess('Dashboard Counts', $model);
     }
 
-    public function profile(Request $request, User $user)
+    public function profile(Request $request, ApiService $apiService)
     {
-        $model = $user->employerDetails($request->user()->id);
+        $model = $apiService->employerDetails($request->user()->id);
         return $this->sendSuccess('Profile', $model);
     } 
 
