@@ -5,7 +5,6 @@ namespace App\Http\Controllers\API;
 use App\Custom\ApiController;
 use App\Models\Company;
 use App\Models\Job;
-use App\Models\JobExperience;
 use Illuminate\Http\Request;
 use Throwable;
 use Illuminate\Support\Str;
@@ -14,9 +13,9 @@ use Illuminate\Validation\Rule;
 class EmployerJobController extends ApiController
 {
 
-    public function index(Request $request)
-    {
-        $data = Job::where(['user_id' => $request->user()->id])->get();
+    public function index(Request $request,Job $job)
+    {       
+        $data = $job->employerJobs($request,$request->user()->id);
         return $this->sendSuccess('Job list', $data);
     }
 
