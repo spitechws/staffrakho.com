@@ -11,6 +11,7 @@ use App\Models\Profile;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use stdClass;
+use Illuminate\Http\Request;
 
 class ApiService extends Model
 {
@@ -29,15 +30,15 @@ class ApiService extends Model
     public function employerDashboard($userId)
     {
         $data = [];
-             
-        $data[] =[
-            'label'=>"Jobs",
-            'count'=>(int)Job::where(['user_id' => $userId])->count()
+
+        $data[] = [
+            'label' => "Jobs",
+            'count' => (int)Job::where(['user_id' => $userId])->count()
         ];
-        $data[] =[
-            'label'=>"Applications",
-            'count'=>(int)Job::employerApplicationsCount($userId)
-        ];        
+        $data[] = [
+            'label' => "Applications",
+            'count' => (int)Job::employerApplicationsCount($userId)
+        ];
         return $data;
     }
 
@@ -45,6 +46,39 @@ class ApiService extends Model
     {
         $data = Job::with('company')->find($id);
         return $data;
+    }
+
+    public function recentProfiles(Request $request)
+    {
+        $query = User::where('status', 1)
+            ->where('user_type', USER_TYPE_SEEKER)
+            ->orderBy('updated_at', 'desc')
+            ->take(10);
+        $users = $query->get();
+        $data=[];
+        foreach($users as $user){
+            $data[]=$this->jobSeekerProfile($user->id);
+        }
+        return $data;
+    }
+
+    public function searchProfiles(Request $request)
+    {
+        $id = $request->get('id');
+        $query = User::select('users.name','users.mobile','users.email', 'profiles.*')
+            ->join('profiles', 'users.id', '=', 'profiles.user_id')
+            ->where('users.status', 1);
+
+        $total = $query->count();
+        if (!empty($id)) {
+            $query->where('profiles.id', $id);
+        }
+
+        // Paginate the results      
+        $pagination = getPagination($request, $total);
+        $jobs = $query->offset($pagination['offset'])->limit($pagination['page_size'])->get();
+
+        return ['pagination' => $pagination, 'data' => $jobs];
     }
 
     public function jobSeekerProfile($userId)
@@ -62,9 +96,9 @@ class ApiService extends Model
         $data->mobile = $user->mobile;
         $data->email = $user->email;
         //profile
-        $data->address = $profile->address ?? '';
-        $data->gender = $profile->gender ?? '';
-        $data->dob = $profile->dob ?? '';
+        $data->address = $profile?->address ?? '';
+        $data->gender = $profile?->gender ?? '';
+        $data->dob = $profile?->dob ?? '';
         $data->bio = $profile->bio ?? '';
         $data->skills = $profile->skills ?? '';
         $data->cover_letter = $profile->cover_letter ?? '';
@@ -74,9 +108,9 @@ class ApiService extends Model
         $data->city_name = $profile->city->city_name ?? '';
         $data->state_name = $profile->state->state_name ?? '';
         $data->disability = $profile->disability ?? '';
-        $data->transport_facility = $profile->transport_facility ? TRANSPORT_FACILITY[$profile->transport_facility] : '';
-        $data->physically_fit = $profile->physically_fit ? PHYSICALLY_FIT[$profile->physically_fit] : '';
-        $data->profile_type = $profile->profile_type ? PROFILE_TYPE[$profile->profile_type] : '';
+        $data->transport_facility = $profile?->transport_facility ? TRANSPORT_FACILITY[$profile->transport_facility] : '';
+        $data->physically_fit = $profile?->physically_fit ? PHYSICALLY_FIT[$profile->physically_fit] : '';
+        $data->profile_type = $profile?->profile_type ? PROFILE_TYPE[$profile->profile_type] : '';
         //family
         $data->family = $family ?? [];
         //work experience
@@ -88,7 +122,7 @@ class ApiService extends Model
     {
         $aWhere = ['user_id' => $userId];
         $user = User::where(['user_type' => USER_TYPE_EMPLOYER])->first();
-        $company = Company::with(['state','city'])->where($aWhere)->first();
+        $company = Company::with(['state', 'city'])->where($aWhere)->first();
 
         $data = new stdClass();
 
@@ -109,7 +143,7 @@ class ApiService extends Model
         $data->city_id = $company->city_id;
         $data->city_name = $company->city->city_name;
         $data->zip = $company->zip;
-        $data->business_type = BUSINESS_TYPES[$company->business_type]??'';
+        $data->business_type = BUSINESS_TYPES[$company->business_type] ?? '';
         $data->state_id = $company->state_id;
         $data->state_name = $company->state->state_name;
         $data->opening_days = $company->opening_days;

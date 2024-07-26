@@ -37,24 +37,7 @@ class Profile extends ProfileBase
         return $model;
     }
 
-    public function searchProfiles(Request $request)
-    {
-        $id = $request->get('id');
-        $query = User::select('users.name','users.mobile','users.email', 'profiles.*')
-            ->join('profiles', 'users.id', '=', 'profiles.user_id')
-            ->where('users.status', 1);
-
-        $total = $query->count();
-        if (!empty($id)) {
-            $query->where('profiles.id', $id);
-        }
-
-        // Paginate the results      
-        $pagination = getPagination($request, $total);
-        $jobs = $query->offset($pagination['offset'])->limit($pagination['page_size'])->get();
-
-        return ['pagination' => $pagination, 'data' => $jobs];
-    }
+ 
 
 
     public function recentProfiles(Request $request)

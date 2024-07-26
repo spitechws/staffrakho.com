@@ -54,8 +54,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Profile Controller
     Route::prefix('profile')->group(function () {
-        Route::get('/', [ProfileController::class, 'index']);
-        Route::get('/{job_seeker_id}', [ProfileController::class, 'details']);
+        Route::get('/search', [ProfileController::class, 'index']);
+        Route::get('/view/{job_seeker_id}', [ProfileController::class, 'details']);
         Route::get('/recent-profiles', [ProfileController::class, 'recentProfiles']);
     });
 

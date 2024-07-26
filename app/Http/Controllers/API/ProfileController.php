@@ -4,29 +4,30 @@ namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
 use App\Models\Profile;
+use App\Services\ApiService;
 use Illuminate\Http\Request;
 
 class ProfileController extends ApiController
 {
 
-    public function index(Request $request, Profile $profile)
+    public function index(Request $request, ApiService $apiService)
     {
-        $data = $profile->searchProfiles($request);
-        return $this->sendSuccess('Jobseeker Profiles', $data['jobs'],$data['pagination']);
+        $data = $apiService->searchProfiles($request);     
+        return $this->sendSuccess('Jobseeker Profiles', $data['data'],$data['pagination']);
     }
 
-    public function details(Request $request, Profile $profile,$job_seeker_id)
+    public function details(ApiService $apiService,$job_seeker_id)
     {
-        $data = $profile->searchProfiles($request,$job_seeker_id);
-        return $this->sendSuccess('Jobseeker Profiles', $data['jobs'],$data['pagination']);
+        $data = $apiService->jobSeekerProfile($job_seeker_id);
+        return $this->sendSuccess('Jobseeker Profiles', $data);
     }
 
      /**
      * Search candidate profiles
      */
-    public function recentProfiles(Request $request, Profile $profile)
+    public function recentProfiles(Request $request, ApiService $apiService)
     {
-        $model = $profile->recentProfiles($request);
+        $model = $apiService->recentProfiles($request);
         return $this->sendSuccess('Jobseeker Recent Profiles', $model);
     }
     
