@@ -23,7 +23,7 @@ class EmployerController extends ApiController
 
     public function profile(Request $request, User $user)
     {
-        $model = $user->employerDetails(['user_id' => $request->user()->id]);
+        $model = $user->employerDetails($request->user()->id);
         return $this->sendSuccess('Profile', $model);
     } 
 
