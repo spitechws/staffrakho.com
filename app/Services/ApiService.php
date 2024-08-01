@@ -158,8 +158,7 @@ class ApiService extends Model
         $data->state_id = $company->state_id;
         $data->state_name = $company->state->state_name;
         $data->opening_days = unserialize($company->opening_days);
-        $data->floor = $company->floor;
-        $data->floor_label=FLOOR[$company->floor]??'';
+        $data->floor = $company->floor;      
         $data->from_time = $company->from_time;
         $data->to_time = $company->to_time;
         $data->boys_from_time = $company->boys_from_time;
