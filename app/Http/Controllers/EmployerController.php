@@ -95,8 +95,7 @@ class EmployerController extends FrontendController
                     'girls_to_time' => 'required',
                     'contact_no' => 'required',
                     'company_look' => 'required',
-                ]);
-
+                ]);               
                 $model->address = $request->input('address');
                 $model->description = $request->input('description');
                 $model->city_id = $request->input('city_id');

@@ -157,7 +157,7 @@ class ApiService extends Model
         $data->business_type = BUSINESS_TYPES[$company->business_type] ?? '';
         $data->state_id = $company->state_id;
         $data->state_name = $company->state->state_name;
-        $data->opening_days = $company->opening_days;
+        $data->opening_days = unserialize($company->opening_days);
         $data->floor = $company->floor;
         $data->floor_label=FLOOR[$company->floor]??'';
         $data->from_time = $company->from_time;

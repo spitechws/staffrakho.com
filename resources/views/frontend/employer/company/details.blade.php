@@ -91,7 +91,7 @@
                 @endphp
                 <div>
                     @php
-                        $opening_days = unserialize($model->opening_days);
+                        $opening_days = is_array($model->opening_days)?unserialize($model->opening_days):[];
                     @endphp
                     @foreach (WORKING_DAYS as $value)
                         @php
