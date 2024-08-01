@@ -57,7 +57,6 @@ class EmployerController extends ApiController
                 'company_look' => Rule::in(array_keys(COMPANY_LOOK)),
             ]);
 
-
             //check company name
             $company = Company::where(['cname' => $request->cname, ['id', '!=', $model->id]])->first();
             if (!empty($company->id)) {
