@@ -28,8 +28,7 @@ class DataController extends ApiController
         $temp->workingDays = arrayToObjects(WORKING_DAYS);
         $temp->jobType = arrayToObjects(JOB_TYPE);
         $temp->businessType = arrayToObjects(BUSINESS_TYPES);
-        $temp->physicalFit = arrayToObjects(PHYSICALLY_FIT);
-        $temp->floors = arrayToObjects(FLOOR);
+        $temp->physicalFit = arrayToObjects(PHYSICALLY_FIT);     
         $temp->category = Category::where('status', 1)->get();
         $temp->states = $state->indianStates();
         return $this->sendSuccess('All Data', $temp);
@@ -118,11 +117,6 @@ class DataController extends ApiController
         return $this->sendSuccess('Business Types', $model);
     }
 
-    public function floor(Request $request)
-    {
-        $model = arrayToObjects(FLOOR);
-        return $this->sendSuccess('Floor List', $model);
-    }
 
     public function category(Request $request)
     {
