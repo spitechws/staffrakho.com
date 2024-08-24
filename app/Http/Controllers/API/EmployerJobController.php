@@ -41,7 +41,9 @@ class EmployerJobController extends ApiController
                 'state_id' => VALIDATE_ID,
                 'city_id' => VALIDATE_ID,
                 'profile_type' => Rule::in(array_keys(PROFILE_TYPE)),
-                'salary'=>Rule::in(array_keys(SALARY_RANGE))
+                'salary'=>Rule::in(array_keys(SALARY_RANGE)),
+                'required_education' => VALIDATE_ID,
+                'required_skills' => 'required',
             ]);
 
             $model = new Job();
@@ -65,6 +67,17 @@ class EmployerJobController extends ApiController
             $model->state_id = request('state_id');
             $model->city_id = request('city_id');
             $model->profile_type = request('profile_type');
+            $model->pin_code = request('pin_code');
+            $model->required_education = request('required_education');
+            $model->required_skills = request('required_skills');
+            $model->preferred_call_time = request('preferred_call_time');
+            $model->phone = request('phone');
+            $model->email = request('email');
+            $model->whatsapp = request('whatsapp');
+            $model->direct_apply = request('direct_apply');
+            $model->call_apply = request('call_apply');
+            $model->message_apply = request('message_apply');
+            $model->whatsapp_apply = request('whatsapp_apply');
             if ($model->save()) {
                 updateProfileCompleteness();
                 return $this->sendSuccess("Job posted successfully", $model);
