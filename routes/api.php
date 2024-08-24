@@ -69,26 +69,28 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/delete-account', 'deleteAccount');
     });
 
-    //Data Controller
-    Route::prefix('data')->controller(DataController::class)->group(function () {
-        Route::get('/all', 'all');
-        Route::get('/education', 'education');
-        Route::get('/cms', 'cms');
-        Route::get('/transport-facility', 'transportFacility');
-        Route::get('/physical-fit', 'physicalFit');
-        Route::get('/family-relation', 'familyRelation');
-        Route::get('/category', 'category');
-        Route::get('/sub-category', 'subCategory');
-        Route::get('/state', 'state');
-        Route::get('/city', 'city');
-        Route::get('/salary-range', 'salaryRange');
-        Route::get('/profile-type', 'profileType');
-        Route::get('/gender', 'gender');
-        Route::get('/experience', 'experience');
-        Route::get('/company-look', 'companyLook');
-        Route::get('/working-days', 'workingDays');
-        Route::get('/job-type', 'jobType');
-        Route::get('/floor', 'floor');
-        Route::get('/business-type', 'businessType');
-    });
+    
+});
+
+//Data Controller
+Route::prefix('data')->controller(DataController::class)->group(function () {
+    Route::get('/all', 'all');
+    Route::get('/education', 'education');
+    Route::get('/cms', 'cms');
+    Route::get('/transport-facility', 'transportFacility');
+    Route::get('/physical-fit', 'physicalFit');
+    Route::get('/family-relation', 'familyRelation');
+    Route::get('/category', 'category');
+    Route::get('/sub-category', 'subCategory');
+    Route::get('/state', 'state');
+    Route::get('/city', 'city');
+    Route::get('/salary-range', 'salaryRange');
+    Route::get('/profile-type', 'profileType');
+    Route::get('/gender', 'gender');
+    Route::get('/experience', 'experience');
+    Route::get('/company-look', 'companyLook');
+    Route::get('/working-days', 'workingDays');
+    Route::get('/job-type', 'jobType');
+    Route::get('/floor', 'floor');
+    Route::get('/business-type', 'businessType');
 });
