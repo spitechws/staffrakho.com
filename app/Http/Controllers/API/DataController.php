@@ -31,7 +31,14 @@ class DataController extends ApiController
         $temp->physicalFit = arrayToObjects(PHYSICALLY_FIT);     
         $temp->category = Category::where('status', 1)->get();
         $temp->states = $state->indianStates();
+        $temp->education = arrayToObjects(EDUCATION_ARRAY);
         return $this->sendSuccess('All Data', $temp);
+    }
+
+    public function education(Request $request)
+    {
+        $model = arrayToObjects(EDUCATION_ARRAY);
+        return $this->sendSuccess('Education List', $model);
     }
 
     public function cms(Request $request)
