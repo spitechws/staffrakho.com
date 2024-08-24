@@ -136,7 +136,7 @@ class ApiService extends Model
     public function employerDetails($userId)
     {
         $aWhere = ['user_id' => $userId];
-        $user = User::where(['user_type' => USER_TYPE_EMPLOYER])->first();
+        $user = User::where(['user_type' => USER_TYPE_EMPLOYER,'id'=>$userId])->first();
         $company = Company::with(['state', 'city'])->where($aWhere)->first();
 
         $data = new stdClass();
