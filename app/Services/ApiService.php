@@ -43,13 +43,17 @@ class ApiService extends Model
         $data = [];
 
         $data[] = [
+            'key' => "job_posted",
             'label' => "Jobs Posted",
             'count' => (int)Job::where(['user_id' => $userId])->count()
         ];
+
         $data[] = [
+            'key' => "application_received",
             'label' => "Applications Received",
             'count' => (int)Job::employerApplicationsCount($userId)
         ];
+
         return $data;
     }
 
@@ -158,7 +162,7 @@ class ApiService extends Model
         $data->state_id = $company->state_id;
         $data->state_name = $company->state->state_name;
         $data->opening_days = unserialize($company->opening_days);
-        $data->floor = $company->floor;      
+        $data->floor = $company->floor;
         $data->from_time = $company->from_time;
         $data->to_time = $company->to_time;
         $data->boys_from_time = $company->boys_from_time;
@@ -167,7 +171,7 @@ class ApiService extends Model
         $data->girls_to_time = $company->girls_to_time;
         $data->contact_no = $company->contact_no;
         $data->company_look = $company->company_look;
-        $data->company_look_label=COMPANY_LOOK[$company->company_look]??'';
+        $data->company_look_label = COMPANY_LOOK[$company->company_look] ?? '';
         $data->photo1 = $company->photo1;
         $data->photo2 = $company->photo2;
         $data->photo3 = $company->photo3;
