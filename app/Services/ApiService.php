@@ -43,11 +43,11 @@ class ApiService extends Model
         $data = [];
 
         $data[] = [
-            'label' => "Jobs",
+            'label' => "Jobs Posted",
             'count' => (int)Job::where(['user_id' => $userId])->count()
         ];
         $data[] = [
-            'label' => "Applications",
+            'label' => "Applications Received",
             'count' => (int)Job::employerApplicationsCount($userId)
         ];
         return $data;
