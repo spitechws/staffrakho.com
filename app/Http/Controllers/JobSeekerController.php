@@ -55,7 +55,9 @@ class JobSeekerController extends FrontendController
     public function profileUpdate(Request $request)
     {
 
+       //dd($request->all());
         Profile::where('user_id', auth()->user()->id)->update([
+            'role' => request('role'),
             'address' => request('address'),
             'skills' => request('skills'),
             'bio' => request('bio'),
@@ -69,6 +71,11 @@ class JobSeekerController extends FrontendController
             'gender' => request('gender'),
             'profile_type' => request('profile_type'),
         ]);
+
+        User::where('id', auth()->user()->id)->update([
+            'name' => request('name')
+        ]);
+        
 
         return redirect()->back()->with('success', 'Profile Info Updated Successfully.');
     }

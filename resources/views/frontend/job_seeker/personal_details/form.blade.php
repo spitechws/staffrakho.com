@@ -19,6 +19,25 @@
         </div>
     </div>
 
+    <div class="row mb-3">
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.role'), 'role', true) !!}
+            @php
+                $value = SPS\Form::value('role', $model);
+                echo SPS\Form::input('role', $value);
+                echo SPS\Form::error($errors, 'role');
+            @endphp
+        </div>
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.dob'), 'dob', true) !!}
+            @php
+                $value = SPS\Form::value('dob', $model);
+                echo SPS\Form::input('dob', $value, ['type' => 'date', 'validate' => 'Required']);
+                echo SPS\Form::error($errors, 'dob');
+            @endphp
+        </div>
+    </div>
+
     <div class="form-group">
         {!! SPS\Form::label(__('message.gender'), 'gender', true) !!}
         @php

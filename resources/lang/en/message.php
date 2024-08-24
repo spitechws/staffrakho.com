@@ -33,7 +33,7 @@ return [
     'no_of_vacancy' => 'No of vacancy',
     'salary' => 'Salary/year',
     'status' => 'Status',
-    'role' => 'Roles & Responsibilities',
+    'role' => 'Role',
     'job_apply_last_date' => 'Last date for apply',
     'fulltime' => 'Fulltime',
     'partime' => 'Partime',

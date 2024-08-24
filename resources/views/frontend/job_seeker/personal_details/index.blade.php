@@ -24,6 +24,10 @@
                 <td width="*">{{ SPS\Form::value('name', $model) }}</td>
             </tr>
             <tr>
+                <th width="30%">{{ __('message.role') }}</th>
+                <td width="*">{{ $model->role }}</td>
+            </tr>
+            <tr>
                 <th width="30%">{{ __('message.gender') }}</th>
                 <td width="*">{{ ucwords(SPS\Form::value('gender', $model)) }}</td>
             </tr>
@@ -45,10 +49,7 @@
                         echo implode(',', $address);
                     @endphp
             </tr>
-            <tr>
-                <th width="30%">{{ __('message.about') }}</th>
-                <td width="*">{{ $model->bio }}</td>
-            </tr>
+          
             <tr>
                 <th width="30%">{{ __('message.skills') }}</th>
                 <td width="*">{{ $model->skills }}</td>
@@ -75,6 +76,13 @@
                 <th width="30%">{{ __('message.disability') }}</th>
                 <td width="*">{{ $model->disability }}</td>
             </tr>
+
+            <tr>
+                <th width="30%">{{ __('message.about') }}</th>
+                <td width="*">{{ $model->bio }}</td>
+            </tr>
+
+
 
         </table>
     </div>

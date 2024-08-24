@@ -29,6 +29,7 @@ class User extends UserBase
     {
         $model = self::with(['profile'])->where(['id' => $userId])->first();
         if ($model->profile) {
+            $model->role = $model->profile->role;
             $model->address = $model->profile->address;
             $model->gender = $model->profile->gender;
             $model->dob = $model->profile->dob;
