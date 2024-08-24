@@ -287,7 +287,7 @@ class Job extends JobBase
 
     private function prepareJobDetails(&$job)
     {
-        $job->created_at = date('d/M/Y', strtotime($job->created_at));
+        $job->created_at = convertDate($job->created_at);
         $job->type_label = JOB_TYPE[$job->type] ?? "";
         $job->experience_label = EXPERIENCE_ARRAY[$job->experience] ?? "";
         $job->salary_label = SALARY_RANGE[$job->salary] ?? "";

@@ -17,8 +17,8 @@ class ProfileBase extends Model
     protected $table = 'profiles';
     protected $hidden = ['created_at', 'updated_at'];
 
-
     protected $fillable = [
+        'role',
         'address',
         'user_id',
         'gender',
@@ -35,26 +35,7 @@ class ProfileBase extends Model
         'transport_facility',
         'physically_fit',
         'profile_type'
-    ];
-
-    const selectable = [
-        'address',
-        'user_id',
-        'gender',
-        'dob',
-        'bio',
-        'skills',
-        'cover_letter',
-        'avatar',
-        'resume',
-        'zip',
-        'city_id',
-        'state_id',
-        'disability',
-        'transport_facility',
-        'physically_fit',
-        'profile_type'
-    ];
+    ];   
 
     public function rules()
     {

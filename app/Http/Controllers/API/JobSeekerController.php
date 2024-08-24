@@ -55,6 +55,7 @@ class JobSeekerController extends ApiController
             ]);
 
             $result = Profile::where('user_id',$request->user()->id)->update([
+                'role' => request('role'),
                 'address' => request('address'),
                 'skills' => request('skills'),
                 'bio' => request('bio'),

@@ -31,18 +31,18 @@ class Profile extends ProfileBase
     public function employeeProfile($userId)
     {
         $aWhere = ['user_id' => $userId];
-        $model = Profile::with(['user'])->select(Profile::selectable)->where($aWhere)->first();
+        $model = Profile::with(['user'])->where($aWhere)->first();
         $model->family = Family::where($aWhere)->get();
         $model->jobExperience = JobExperience::with(['category'])->where($aWhere)->get();
         return $model;
     }
 
- 
+
 
 
     public function recentProfiles(Request $request)
     {
-        $query = User::select('users.name','users.mobile','users.email', 'profiles.*')
+        $query = User::select('users.name', 'users.mobile', 'users.email', 'profiles.*')
             ->join('profiles', 'users.id', '=', 'profiles.user_id')
             ->where('users.status', 1)
             ->orderBy('profiles.updated_at', 'desc')
@@ -52,7 +52,7 @@ class Profile extends ProfileBase
 
     public function details($jobSeekerId)
     {
-        $query = User::select('users.name','users.mobile','users.email', 'profiles.*')
+        $query = User::select('users.name', 'users.mobile', 'users.email', 'profiles.*')
             ->join('profiles', 'users.id', '=', 'profiles.user_id')
             ->where('users.status', 1)
             ->where('users.user_id', $jobSeekerId);

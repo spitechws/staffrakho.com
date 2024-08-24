@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
-use App\Models\Profile;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
 

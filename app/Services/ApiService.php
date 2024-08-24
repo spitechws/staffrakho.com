@@ -110,10 +110,12 @@ class ApiService extends Model
         $data->name = $user->name;
         $data->mobile = $user->mobile;
         $data->email = $user->email;
+
         //profile
+        $data->role = $profile?->role ?? '';
         $data->address = $profile?->address ?? '';
         $data->gender = $profile?->gender ?? '';
-        $data->dob = $profile?->dob ?? '';
+        $data->dob = $profile?->dob ? convertDate($profile?->dob) : '';
         $data->bio = $profile->bio ?? '';
         $data->skills = $profile->skills ?? '';
         $data->cover_letter = $profile->cover_letter ?? '';
@@ -126,6 +128,7 @@ class ApiService extends Model
         $data->transport_facility = $profile?->transport_facility ? TRANSPORT_FACILITY[$profile->transport_facility] : '';
         $data->physically_fit = $profile?->physically_fit ? PHYSICALLY_FIT[$profile->physically_fit] : '';
         $data->profile_type = $profile?->profile_type ? PROFILE_TYPE[$profile->profile_type] : '';
+        $data->gender_label = $profile?->gender ? GENDER_ARRAY[$profile->gender] : '';
         //family
         $data->family = $family ?? [];
         //work experience
@@ -136,7 +139,7 @@ class ApiService extends Model
     public function employerDetails($userId)
     {
         $aWhere = ['user_id' => $userId];
-        $user = User::where(['user_type' => USER_TYPE_EMPLOYER,'id'=>$userId])->first();
+        $user = User::where(['user_type' => USER_TYPE_EMPLOYER, 'id' => $userId])->first();
         $company = Company::with(['state', 'city'])->where($aWhere)->first();
 
         $data = new stdClass();
@@ -161,7 +164,7 @@ class ApiService extends Model
         $data->business_type = BUSINESS_TYPES[$company->business_type] ?? '';
         $data->state_id = $company->state_id;
         $data->state_name = $company->state->state_name;
-        $data->opening_days = !empty($company->opening_days)?unserialize($company->opening_days):[];
+        $data->opening_days = !empty($company->opening_days) ? unserialize($company->opening_days) : [];
         $data->floor = $company->floor;
         $data->from_time = $company->from_time;
         $data->to_time = $company->to_time;
