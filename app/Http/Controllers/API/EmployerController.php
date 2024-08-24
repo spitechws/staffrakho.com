@@ -18,7 +18,7 @@ class EmployerController extends ApiController
 
     public function dashboard(Request $request, ApiService $apiService)
     {
-        $model = $apiService->employerDashboard(['id' => $request->user()->id]);
+        $model = $apiService->dashboard($request->user()->id, USER_TYPE_EMPLOYER);
         return $this->sendSuccess('Dashboard Counts', $model);
     }
 
@@ -92,7 +92,7 @@ class EmployerController extends ApiController
     public function applicants(Request $request, ApiService $apiService, $job_id)
     {
         $job = Job::where(['id' => $job_id, 'user_id' => $request->user()->id])->first();
-        if(empty($job->id)){
+        if (empty($job->id)) {
             return $this->sendError('Job not exist');
         }
         $data =  $apiService->jobApplications($job->id);

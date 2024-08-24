@@ -18,16 +18,16 @@ class JobSeekerController extends ApiController
 
     public function dashboard(Request $request, ApiService $apiService)
     {
-        $data = $apiService->jobSeekerDashboard($request->user()->id);
+        $data = $apiService->dashboard($request->user()->id, USER_TYPE_SEEKER);
         return $this->sendSuccess('Dashboard', $data);
-    }    
+    }
 
 
     public function profile(Request $request, ApiService $apiService)
     {
         $model = $apiService->jobSeekerProfile($request->user()->id);
         return $this->sendSuccess('User details', $model);
-    }    
+    }
 
     public function notifications(Request $request, Message $message)
     {
@@ -54,7 +54,7 @@ class JobSeekerController extends ApiController
                 'profile_type' => 'required|' . Rule::in(array_keys(PROFILE_TYPE)),
             ]);
 
-            $result = Profile::where('user_id',$request->user()->id)->update([
+            $result = Profile::where('user_id', $request->user()->id)->update([
                 'role' => request('role'),
                 'address' => request('address'),
                 'skills' => request('skills'),

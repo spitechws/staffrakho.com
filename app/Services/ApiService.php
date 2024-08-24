@@ -16,13 +16,29 @@ use Illuminate\Http\Request;
 class ApiService extends Model
 {
 
-    public function jobSeekerDashboard($userId)
+    public function dashboard($userId,$role)
     {
         $data = [];
-        $temp = new stdClass();
-        $temp->label = "Applied Jobs";
-        $temp->count = Applications::where(['user_id' => $userId])->count();
-        $data[] = $temp;
+
+        if($role==USER_TYPE_SEEKER){
+            $data[] = [
+                'key' => "applied_jobs",
+                'label' => "Applied Jobs",
+                'count' => (int)Applications::where(['user_id' => $userId])->count()
+            ];
+        }elseif($role==USER_TYPE_EMPLOYER){
+            $data[] = [
+                'key' => "job_posted",
+                'label' => "Jobs Posted",
+                'count' => (int)Job::where(['user_id' => $userId])->count()
+            ];
+    
+            $data[] = [
+                'key' => "application_received",
+                'label' => "Applications Received",
+                'count' => (int)Job::employerApplicationsCount($userId)
+            ];
+        }
         return $data;
     }
 
@@ -38,24 +54,7 @@ class ApiService extends Model
 
 
 
-    public function employerDashboard($userId)
-    {
-        $data = [];
-
-        $data[] = [
-            'key' => "job_posted",
-            'label' => "Jobs Posted",
-            'count' => (int)Job::where(['user_id' => $userId])->count()
-        ];
-
-        $data[] = [
-            'key' => "application_received",
-            'label' => "Applications Received",
-            'count' => (int)Job::employerApplicationsCount($userId)
-        ];
-
-        return $data;
-    }
+    
 
     public function jobDetails($id)
     {
