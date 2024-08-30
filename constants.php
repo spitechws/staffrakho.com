@@ -193,6 +193,7 @@ const CMS_DEVICE = [
 
 const MSG_PROFILE_NOT_COMPLETED = 'Please complete your profile first';
 const DATA_MISSING = 'Data missing, Try again';
+const ERROR_LOG_SUBMITTED = 'Error log submitted successfully';
 
 const GENDER_ARRAY = [
     'male' => 'Male',

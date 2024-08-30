@@ -6,15 +6,36 @@ use App\Custom\ApiController;
 use App\Models\Category;
 use App\Models\City;
 use App\Models\Cms;
+use App\Models\ErrorLog;
 use App\Models\State;
 use App\Models\SubCategory;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use stdClass;
 
 class DataController extends ApiController
 {
 
 
+    public function errorLog(Request $request, ErrorLog $model)
+    {
+        $inputs = parent::getParams($request);
+        $validator = Validator::make($inputs,$model->rules());
+
+        if ($validator->fails()) {
+            return $this->sendError($validator->errors());
+        }
+
+        $inputs = (object)$inputs;
+        $model->project = $inputs->project;
+        $model->file = $inputs->file;
+        $model->line = $inputs->line;
+        $model->error = $inputs->error;
+        $model->error_type = $inputs->error_type;
+        $model->save();
+        return $this->sendSuccess(ERROR_LOG_SUBMITTED, $model);
+    }
+    
     public function all(Request $request, State $state)
     {
         $temp = new stdClass();
