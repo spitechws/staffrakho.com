@@ -158,6 +158,10 @@ class Job extends JobBase
         $business_type = $request->get('business_type');
         $company_look = $request->get('company_look');
 
+        //sorting
+        $sort_field = $request->get('sort_field','j.id');
+        $sort_order = $request->get('sort_order','desc');
+
         // Start building the query
         $query = DB::table('jobs as j')
             ->select(JOB_SELECT_FIELDS)
@@ -167,7 +171,7 @@ class Job extends JobBase
             ->join('city as cit', 'j.city_id', '=', 'cit.id')
             ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
             ->where('j.status', 1)
-            ->orderBy('j.id', 'desc');
+            ->orderBy($sort_field, $sort_order);
 
 
 
