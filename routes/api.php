@@ -40,7 +40,7 @@ Route::middleware('auth:sanctum')->group(function () {
     //Employer
     Route::prefix('employer')->group(function () {
         Route::resource('job', EmployerJobController::class);
-        Route::get('/job-status-update', [EmployerJobController::class, 'jobStatusUpdate']);
+        Route::get('/job-status-update/{id}', [EmployerJobController::class, 'jobStatusUpdate']);
         Route::get('/dashboard', [EmployerController::class, 'dashboard']);
         Route::get('/applicants/{job_id}', [EmployerController::class, 'applicants']);
         Route::get('/profile', [EmployerController::class, 'profile']);
