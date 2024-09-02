@@ -28,6 +28,8 @@ class EmployerController extends ApiController
         return $this->sendSuccess('Profile', $model);
     }
 
+  
+
 
     public function profileUpdate(Request $request)
     {

@@ -13,9 +13,9 @@ use Illuminate\Validation\Rule;
 class EmployerJobController extends ApiController
 {
 
-    public function index(Request $request,Job $job)
-    {       
-        $data = $job->employerJobs($request,$request->user()->id);
+    public function index(Request $request, Job $job)
+    {
+        $data = $job->employerJobs($request, $request->user()->id);
         return $this->sendSuccess('Job list', $data);
     }
 
@@ -41,7 +41,7 @@ class EmployerJobController extends ApiController
                 'state_id' => VALIDATE_ID,
                 'city_id' => VALIDATE_ID,
                 'profile_type' => Rule::in(array_keys(PROFILE_TYPE)),
-                'salary'=>Rule::in(array_keys(SALARY_RANGE)),
+                'salary' => Rule::in(array_keys(SALARY_RANGE)),
                 'required_education' => VALIDATE_ID,
                 'required_skills' => 'required',
             ]);
@@ -122,7 +122,7 @@ class EmployerJobController extends ApiController
                     'state_id' => VALIDATE_ID,
                     'city_id' => VALIDATE_ID,
                     'profile_type' => Rule::in(array_keys(PROFILE_TYPE)),
-                    'salary'=>Rule::in(array_keys(SALARY_RANGE))
+                    'salary' => Rule::in(array_keys(SALARY_RANGE))
                 ]);
 
                 $model->title = request('title');
@@ -145,6 +145,23 @@ class EmployerJobController extends ApiController
                 $model->profile_type = request('profile_type');
                 if ($model->save()) {
                     return $this->sendSuccess("Job updated successfully", $model);
+                }
+            } else {
+                return $this->sendError('Job not found');
+            }
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
+    public function jobStatusUpdate(Request $request, $id)
+    {
+        try {
+            $model = Job::where(['user_id' => $request->user()->id, 'id' => $id])->first();
+            if (!empty($model->id)) {
+                $model->status = $model->status == 1 ? 0 : 1;
+                if ($model->save()) {
+                    return $this->sendSuccess("Job status updated successfully", $model);
                 }
             } else {
                 return $this->sendError('Job not found');
