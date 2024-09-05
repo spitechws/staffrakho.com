@@ -3,25 +3,28 @@
 namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
+use App\Models\ShortlistedProfile;
+use App\Models\VisitedProfile;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
+use Throwable;
 
 class ProfileController extends ApiController
 {
 
     public function index(Request $request, ApiService $apiService)
     {
-        $data = $apiService->searchProfiles($request);     
-        return $this->sendSuccess('Jobseeker Profiles', $data['data'],$data['pagination']);
+        $data = $apiService->searchProfiles($request);
+        return $this->sendSuccess('Jobseeker Profiles', $data['data'], $data['pagination']);
     }
 
-    public function details(ApiService $apiService,$job_seeker_id)
+    public function details(ApiService $apiService, $job_seeker_id)
     {
         $data = $apiService->jobSeekerProfile($job_seeker_id);
         return $this->sendSuccess('Jobseeker Profiles', $data);
     }
 
-     /**
+    /**
      * Search candidate profiles
      */
     public function recentProfiles(Request $request, ApiService $apiService)
@@ -42,10 +45,20 @@ class ProfileController extends ApiController
         return $this->sendSuccess('Shortlisted Profiles', $model);
     }
 
-    public function shortlistedProfileAdd(Request $request, ApiService $apiService)
+    public function shortlistedProfileAdd(Request $request)
     {
-        $model = $apiService->recentProfiles($request);
-        return $this->sendSuccess('Shortlisted Profiles', $model);
+        try {
+            $request->validate([
+                'jobseeker_id' => VALIDATE_ID,
+            ]);
+            $model = new ShortlistedProfile();
+            $model->employer_id = $request->user()->id;
+            $model->jobseeker_id = $request->jobseeker_id;
+            $model->save();
+            return $this->sendSuccess('Profile shortlisted successfully', $model);
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
     }
 
     public function shortlistedProfileDelete(Request $request, ApiService $apiService)
@@ -60,10 +73,20 @@ class ProfileController extends ApiController
         return $this->sendSuccess('Visited Profiles', $model);
     }
 
-    public function visitedProfileAdd(Request $request, ApiService $apiService)
+    public function visitedProfileAdd(Request $request)
     {
-        $model = $apiService->recentProfiles($request);
-        return $this->sendSuccess('Visited Profiles', $model);
+        try {
+            $request->validate([
+                'jobseeker_id' => VALIDATE_ID,
+            ]);
+            $model = new VisitedProfile();
+            $model->employer_id = $request->user()->id;
+            $model->jobseeker_id = $request->jobseeker_id;
+            $model->save();
+            return $this->sendSuccess('Profile added to visited successfully', $model);
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
     }
 
     public function visitedProfileDelete(Request $request, ApiService $apiService)
@@ -71,6 +94,4 @@ class ProfileController extends ApiController
         $model = $apiService->recentProfiles($request);
         return $this->sendSuccess('Visited Profiles', $model);
     }
-    
-
 }
