@@ -61,10 +61,14 @@ class ProfileController extends ApiController
         }
     }
 
-    public function shortlistedProfileDelete(Request $request, ApiService $apiService)
+    public function shortlistedProfileDelete(Request $request, $id)
     {
-        $model = $apiService->recentProfiles($request);
-        return $this->sendSuccess('Shortlisted Profiles', $model);
+        $aWhere = [
+            'id' => $id,
+            'employer_id' => $request->user()->id
+        ];
+        VisitedProfile::where($aWhere)->delete();
+        return $this->sendSuccess('Shortlisted profile deleted successfully');
     }
 
     public function visitedProfiles(Request $request, ApiService $apiService)
@@ -83,15 +87,19 @@ class ProfileController extends ApiController
             $model->employer_id = $request->user()->id;
             $model->jobseeker_id = $request->jobseeker_id;
             $model->save();
-            return $this->sendSuccess('Profile added to visited successfully', $model);
+            return $this->sendSuccess('Profile added to visited profile successfully', $model);
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
     }
 
-    public function visitedProfileDelete(Request $request, ApiService $apiService)
+    public function visitedProfileDelete(Request $request, $id)
     {
-        $model = $apiService->recentProfiles($request);
-        return $this->sendSuccess('Visited Profiles', $model);
+        $aWhere = [
+            'id' => $id,
+            'employer_id' => $request->user()->id
+        ];
+        VisitedProfile::where($aWhere)->delete();
+        return $this->sendSuccess('Visited profile deleted successfully');
     }
 }
