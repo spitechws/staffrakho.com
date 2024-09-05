@@ -29,6 +29,48 @@ class ProfileController extends ApiController
         $model = $apiService->recentProfiles($request);
         return $this->sendSuccess('Jobseeker Recent Profiles', $model);
     }
+
+    public function newProfiles(Request $request, ApiService $apiService)
+    {
+        $model = $apiService->recentProfiles($request);
+        return $this->sendSuccess('New Profiles', $model);
+    }
+
+    public function shortlistedProfiles(Request $request, ApiService $apiService)
+    {
+        $model = $apiService->recentProfiles($request);
+        return $this->sendSuccess('Shortlisted Profiles', $model);
+    }
+
+    public function shortlistedProfileAdd(Request $request, ApiService $apiService)
+    {
+        $model = $apiService->recentProfiles($request);
+        return $this->sendSuccess('Shortlisted Profiles', $model);
+    }
+
+    public function shortlistedProfileDelete(Request $request, ApiService $apiService)
+    {
+        $model = $apiService->recentProfiles($request);
+        return $this->sendSuccess('Shortlisted Profiles', $model);
+    }
+
+    public function visitedProfiles(Request $request, ApiService $apiService)
+    {
+        $model = $apiService->recentProfiles($request);
+        return $this->sendSuccess('Visited Profiles', $model);
+    }
+
+    public function visitedProfileAdd(Request $request, ApiService $apiService)
+    {
+        $model = $apiService->recentProfiles($request);
+        return $this->sendSuccess('Visited Profiles', $model);
+    }
+
+    public function visitedProfileDelete(Request $request, ApiService $apiService)
+    {
+        $model = $apiService->recentProfiles($request);
+        return $this->sendSuccess('Visited Profiles', $model);
+    }
     
 
 }

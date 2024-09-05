@@ -49,6 +49,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/banner', [EmployerController::class, 'bannerUpdate']);
         Route::post('/interior-photo', [EmployerController::class, 'interiorPhotoUpdate']);
         Route::post('/exterior-photo', [EmployerController::class, 'exteriorPhotoUpdate']);
+
+  
     });
 
 
@@ -56,7 +58,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('profile')->group(function () {
         Route::get('/search', [ProfileController::class, 'index']);
         Route::get('/view/{job_seeker_id}', [ProfileController::class, 'details']);
-        Route::get('/recent-profiles', [ProfileController::class, 'recentProfiles']);
+        Route::get('/recent-profiles', [ProfileController::class, 'recentProfiles']);       
+        Route::get('/new-profiles', [ProfileController::class, 'newProfiles']);
+        
+        Route::get('/shortlisted-profiles', [ProfileController::class, 'shortlistedProfiles']);
+        Route::post('/shortlisted-profiles', [EmployerController::class, 'shortlistedProfileAdd']);
+        Route::delete('/shortlisted-profiles', [EmployerController::class, 'shortlistedProfileDelete']);
+
+        Route::get('/visited-profiles', [ProfileController::class, 'visitedProfiles']);
+        Route::post('/visited-profiles', [EmployerController::class, 'visitedProfileAdd']);
+        Route::delete('/visited-profiles', [EmployerController::class, 'visitedProfileDelete']);
     });
 
 
