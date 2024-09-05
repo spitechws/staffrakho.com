@@ -107,7 +107,7 @@ class EmployerController extends ApiController
         if (empty($jobseeker->id)) {
             return $this->sendError('Profile not found');
         }
-        $model = $apiService->jobSeekerProfile($id);
+        $model = $apiService->jobSeekerProfile($id,$request->user()->id);
         return $this->sendSuccess('Applicant Details', $model);
     }
 

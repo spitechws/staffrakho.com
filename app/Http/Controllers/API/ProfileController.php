@@ -18,9 +18,9 @@ class ProfileController extends ApiController
         return $this->sendSuccess('Jobseeker Profiles', $data['data'], $data['pagination']);
     }
 
-    public function details(ApiService $apiService, $job_seeker_id)
+    public function details(Request $request, ApiService $apiService, $job_seeker_id)
     {
-        $data = $apiService->jobSeekerProfile($job_seeker_id);
+        $data = $apiService->jobSeekerProfile($job_seeker_id, $request->user()->id);
         return $this->sendSuccess('Jobseeker Profiles', $data);
     }
 

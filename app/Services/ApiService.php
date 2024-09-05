@@ -8,6 +8,7 @@ use App\Models\Family;
 use App\Models\Job;
 use App\Models\JobExperience;
 use App\Models\Profile;
+use App\Models\ShortlistedProfile;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use stdClass;
@@ -16,23 +17,23 @@ use Illuminate\Http\Request;
 class ApiService extends Model
 {
 
-    public function dashboard($userId,$role)
+    public function dashboard($userId, $role)
     {
         $data = [];
 
-        if($role==USER_TYPE_SEEKER){
+        if ($role == USER_TYPE_SEEKER) {
             $data[] = [
                 'key' => "applied_jobs",
                 'label' => "Applied Jobs",
                 'count' => (int)Applications::where(['user_id' => $userId])->count()
             ];
-        }elseif($role==USER_TYPE_EMPLOYER){
+        } elseif ($role == USER_TYPE_EMPLOYER) {
             $data[] = [
                 'key' => "job_posted",
                 'label' => "Jobs Posted",
                 'count' => (int)Job::where(['user_id' => $userId])->count()
             ];
-    
+
             $data[] = [
                 'key' => "application_received",
                 'label' => "Applications Received",
@@ -65,14 +66,14 @@ class ApiService extends Model
         $data = [];
         $users = Applications::where(['job_id' => $jobId])->get();
         foreach ($users as $user) {
-            $data[] = $this->jobSeekerProfile($user->user_id);
+            $data[] = $this->jobSeekerProfile($user->user_id, 0);
         }
         return $data;
     }
 
 
 
-    
+
 
     public function jobDetails($id)
     {
@@ -89,7 +90,7 @@ class ApiService extends Model
         $users = $query->get();
         $data = [];
         foreach ($users as $user) {
-            $data[] = $this->jobSeekerProfile($user->id);
+            $data[] = $this->jobSeekerProfile($user->id, $request->user()->id);
         }
         return $data;
     }
@@ -113,7 +114,7 @@ class ApiService extends Model
         return ['pagination' => $pagination, 'data' => $jobs];
     }
 
-    public function jobSeekerProfile($userId)
+    public function jobSeekerProfile($userId, $employerId)
     {
         $aWhere = ['user_id' => $userId];
         $user = User::find($userId);
@@ -127,6 +128,10 @@ class ApiService extends Model
         $data->name = $user->name;
         $data->mobile = $user->mobile;
         $data->email = $user->email;
+
+        //shortlisted
+        $shortlisted = ShortlistedProfile::where(['jobseeker_id' => $userId, 'employer_id' => $employerId])->count();
+        $data->is_shortlisted = $shortlisted > 0 ? 1 : 0;
 
         //profile
         $data->role = $profile?->role ?? '';
