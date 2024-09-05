@@ -10,6 +10,7 @@ use App\Models\JobExperience;
 use App\Models\Profile;
 use App\Models\ShortlistedProfile;
 use App\Models\User;
+use App\Models\VisitedProfile;
 use Illuminate\Database\Eloquent\Model;
 use stdClass;
 use Illuminate\Http\Request;
@@ -98,6 +99,20 @@ class ApiService extends Model
     public function shortlistedProfiles(Request $request)
     {
         $users = ShortlistedProfile::with(['jobseeker'])->where('employer_id', $request->user()->id)
+            ->orderBy('updated_at', 'desc')
+            ->get();
+        $data = [];
+        foreach ($users as $row) {
+            if (!empty($row->jobseeker)) {
+                $data[] = $this->jobSeekerProfile($row->jobseeker_id, $request->user()->id);
+            }
+        }
+        return $data;
+    }
+
+    public function visitedProfiles(Request $request)
+    {
+        $users = VisitedProfile::with(['jobseeker'])->where('employer_id', $request->user()->id)
             ->orderBy('updated_at', 'desc')
             ->get();
         $data = [];

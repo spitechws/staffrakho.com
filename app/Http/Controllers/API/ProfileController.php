@@ -78,7 +78,7 @@ class ProfileController extends ApiController
 
     public function visitedProfiles(Request $request, ApiService $apiService)
     {
-        $model = $apiService->recentProfiles($request);
+        $model = $apiService->visitedProfiles($request);
         return $this->sendSuccess('Visited Profiles', $model);
     }
 
