@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Applications;
+use App\Models\Base\UserBase;
 use App\Models\Company;
 use App\Models\Family;
 use App\Models\Job;
@@ -41,22 +42,26 @@ class ApiService extends Model
                 'count' => (int)Job::employerApplicationsCount($userId)
             ];
 
+            $total = (int)User::where(['user_type' => USER_TYPE_SEEKER])->count();
+            $visited = (int)VisitedProfile::where(['employer_id' => $userId])->count();
+            $shortlisted = (int)ShortlistedProfile::where(['employer_id' => $userId])->count();
+
             $data[] = [
                 'key' => "visited_profiles",
                 'label' => "Visited Profiles",
-                'count' => 0
-            ];
-
-            $data[] = [
-                'key' => "new_profiles",
-                'label' => "New Profiles",
-                'count' => 0
+                'count' => $visited
             ];
 
             $data[] = [
                 'key' => "shortlisted_profiles",
                 'label' => "Shortlisted Profiles",
-                'count' => 0
+                'count' => $shortlisted
+            ];
+
+            $data[] = [
+                'key' => "new_profiles",
+                'label' => "New Profiles",
+                'count' => ($total - $visited)
             ];
         }
         return $data;
