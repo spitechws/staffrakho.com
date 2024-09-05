@@ -65,11 +65,11 @@ Route::middleware('auth:sanctum')->group(function () {
         
         Route::get('/shortlisted-profiles', [ProfileController::class, 'shortlistedProfiles']);
         Route::post('/shortlisted-profiles', [ProfileController::class, 'shortlistedProfileAdd']);
-        Route::delete('/shortlisted-profiles', [ProfileController::class, 'shortlistedProfileDelete']);
+        Route::delete('/shortlisted-profiles/{id}', [ProfileController::class, 'shortlistedProfileDelete']);
 
         Route::get('/visited-profiles', [ProfileController::class, 'visitedProfiles']);
         Route::post('/visited-profiles', [ProfileController::class, 'visitedProfileAdd']);
-        Route::delete('/visited-profiles', [ProfileController::class, 'visitedProfileDelete']);
+        Route::delete('/visited-profiles/{id}', [ProfileController::class, 'visitedProfileDelete']);
     });
 
 
