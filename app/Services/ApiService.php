@@ -38,6 +38,24 @@ class ApiService extends Model
                 'label' => "Applications Received",
                 'count' => (int)Job::employerApplicationsCount($userId)
             ];
+
+            $data[] = [
+                'key' => "visited_profiles",
+                'label' => "Visited Profiles",
+                'count' => 0
+            ];
+
+            $data[] = [
+                'key' => "new_profiles",
+                'label' => "New Profiles",
+                'count' => 0
+            ];
+
+            $data[] = [
+                'key' => "shortlisted_profiles",
+                'label' => "Shortlisted Profiles",
+                'count' => 0
+            ];
         }
         return $data;
     }
