@@ -148,7 +148,7 @@ class ApiService extends Model
         return ['pagination' => $pagination, 'data' => $jobs];
     }
 
-    public function jobSeekerProfile($userId, $employerId)
+    public function jobSeekerProfile($userId, $employerId=0)
     {
         $aWhere = ['user_id' => $userId];
         $user = User::find($userId);
