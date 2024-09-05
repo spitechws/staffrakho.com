@@ -3,6 +3,7 @@
 namespace App\Models\Base;
 
 use App\Custom\BaseModel;
+use App\Models\User;
 
 abstract class ShortlistedProfileBase extends BaseModel
 {
@@ -38,5 +39,9 @@ abstract class ShortlistedProfileBase extends BaseModel
         }
         $data = self::where($aWhere)->orderBy('id', 'desc')->paginate(config('global.page_limit'));
         return $data;
+    }
+
+    public function jobseeker(){
+        return $this->belongsTo(User::class,'jobseeker_id','id');
     }
 }

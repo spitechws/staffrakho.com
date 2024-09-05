@@ -95,6 +95,20 @@ class ApiService extends Model
         return $data;
     }
 
+    public function shortlistedProfiles(Request $request)
+    {
+        $users = ShortlistedProfile::with(['jobseeker'])->where('employer_id', $request->user()->id)
+            ->orderBy('updated_at', 'desc')
+            ->get();
+        $data = [];
+        foreach ($users as $row) {
+            if (!empty($row->jobseeker)) {
+                $data[] = $this->jobSeekerProfile($row->jobseeker_id, $request->user()->id);
+            }
+        }
+        return $data;
+    }
+
     public function searchProfiles(Request $request)
     {
         $id = $request->get('id');

@@ -41,7 +41,7 @@ class ProfileController extends ApiController
 
     public function shortlistedProfiles(Request $request, ApiService $apiService)
     {
-        $model = $apiService->recentProfiles($request);
+        $model = $apiService->shortlistedProfiles($request);
         return $this->sendSuccess('Shortlisted Profiles', $model);
     }
 
@@ -67,8 +67,13 @@ class ProfileController extends ApiController
             'id' => $id,
             'employer_id' => $request->user()->id
         ];
-        VisitedProfile::where($aWhere)->delete();
-        return $this->sendSuccess('Shortlisted profile deleted successfully');
+        $model = ShortlistedProfile::where($aWhere)->first();
+        if (!empty($model->id)) {
+            $model->delete();
+            return $this->sendSuccess('Shortlisted profile deleted successfully');
+        } else {
+            return $this->sendSuccess('Profile not found');
+        }
     }
 
     public function visitedProfiles(Request $request, ApiService $apiService)
