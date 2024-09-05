@@ -64,7 +64,7 @@ class ProfileController extends ApiController
     public function shortlistedProfileDelete(Request $request, $id)
     {
         $aWhere = [
-            'id' => $id,
+            'jobseeker_id' => $id,
             'employer_id' => $request->user()->id
         ];
         $model = ShortlistedProfile::where($aWhere)->first();
@@ -101,10 +101,16 @@ class ProfileController extends ApiController
     public function visitedProfileDelete(Request $request, $id)
     {
         $aWhere = [
-            'id' => $id,
+            'jobseeker_id' => $id,
             'employer_id' => $request->user()->id
         ];
-        VisitedProfile::where($aWhere)->delete();
-        return $this->sendSuccess('Visited profile deleted successfully');
+        $model = VisitedProfile::where($aWhere)->first();
+        if (!empty($model->id)) {
+            $model->delete();
+            return $this->sendSuccess('Visited profile deleted successfully');
+        } else {
+            return $this->sendSuccess('Profile not found');
+        }
+
     }
 }
