@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\HomeController;
 use App\Http\Controllers\API\JobExperienceController;
 use App\Http\Controllers\API\JobSeekerFamilyController;
+use App\Http\Controllers\API\MessageController;
 use App\Http\Controllers\API\ProfileController;
 
 Route::post('/employer-register', [AuthController::class, 'employerRegister']);
@@ -22,11 +23,11 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Message
     Route::prefix('message')->group(function () {        
-        Route::get('/channel', [JobSeekerController::class, 'channel']);
-        Route::post('/channel', [JobSeekerController::class, 'channelAdd']);
+        Route::get('/channel', [MessageController::class, 'channel']);
+        Route::post('/channel', [MessageController::class, 'channelAdd']);
 
-        Route::get('/message', [JobSeekerController::class, 'message']);
-        Route::post('/message', [JobSeekerController::class, 'messageAdd']);
+        Route::get('/message', [MessageController::class, 'message']);
+        Route::post('/message', [MessageController::class, 'messageAdd']);
     });
 
 
