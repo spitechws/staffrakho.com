@@ -3,6 +3,7 @@
 namespace App\Models\Base;
 
 use App\Custom\BaseModel;
+use App\Models\User;
 
 abstract class MessageChannelBase extends BaseModel
 {
@@ -38,5 +39,13 @@ abstract class MessageChannelBase extends BaseModel
         }
         $data = self::where($aWhere)->orderBy('id', 'desc')->paginate(config('global.page_limit'));
         return $data;
+    }
+
+    public function fromUser(){
+        return $this->belongsTo(User::class,'from_id','id');
+    }
+
+    public function toUser(){
+        return $this->belongsTo(User::class,'to_id','id');
     }
 }

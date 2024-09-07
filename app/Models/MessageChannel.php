@@ -1,14 +1,22 @@
 <?php
 
     namespace App\Models;    
-    use App\Models\Base\MessageChannelBase;    
-    
+    use App\Models\Base\MessageChannelBase;
+use stdClass;
+
     class MessageChannel extends MessageChannelBase
     {
 
-        public function getChannelList($user_id){
-            $model = self::where('from_id',$user_id)->orWhere('to_id',$user_id)->get();
-            return $model;
+        public function getChannelList($user_id){     
+            $data = [];       
+            $model = self::with(['fromUser','toUser'])->where('from_id',$user_id)->orWhere('to_id',$user_id)->get();
+            foreach($model as $row){
+                $temp = new stdClass();
+                $temp->from_name = $row->fromUser ? $row->fromUser->name : null;
+                $temp->to_name = $row->toUser ? $row->toUser->name : null;
+                $data[]=$temp;
+            }
+            return $data;
         }
 
         public function channelExist($from_id,$to_id){
