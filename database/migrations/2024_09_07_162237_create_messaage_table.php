@@ -22,7 +22,7 @@ return new class extends Migration
             $table->timestamps();
             $table->foreign('from_id')->references('id')->on('users')->onDelete('cascade');
             $table->foreign('to_id')->references('id')->on('users')->onDelete('cascade');
-            $table->foreign('to_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('channel_id')->references('id')->on('message_channel')->onDelete('cascade');
         });
     }
 
