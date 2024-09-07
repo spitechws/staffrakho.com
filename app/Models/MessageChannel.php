@@ -12,6 +12,7 @@ use stdClass;
             $model = self::with(['fromUser','toUser'])->where('from_id',$user_id)->orWhere('to_id',$user_id)->get();
             foreach($model as $row){
                 $temp = new stdClass();
+                $temp->id = $row->id;
                 $temp->from_name = $row->fromUser ? $row->fromUser->name : null;
                 $temp->to_name = $row->toUser ? $row->toUser->name : null;
                 $data[]=$temp;
