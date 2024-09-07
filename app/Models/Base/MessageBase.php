@@ -1,26 +1,51 @@
 <?php
-
 namespace App\Models\Base;
+use App\Custom\BaseModel;
 
+abstract class MessageBase extends BaseModel
+{    
+    protected $table = 'message';
+protected $fillable = [
+'channel_id',
+'from_id',
+'to_id',
+'message',
+'read_status',
+'attachment',
+];
 
-use Illuminate\Database\Eloquent\Model;
+protected $hidden = [
+        "created_at",
+        "updated_at"
+        ];
 
-abstract class MessageBase extends Model
-{
+public function rules()
+	{
+		return [
+'channel_id' => 'required',
+'from_id' => 'required',
+'to_id' => 'required',
+'message' => 'required',
+'read_status' => 'required',
+'attachment' => 'max:191',
+];
+}
 
-    protected $table = 'messages';
+    public function search($request)
+    {
+$channel_id = $request->get('channel_id');
+$from_id = $request->get('from_id');
+$to_id = $request->get('to_id');
+$aWhere = [];
+if(!empty($channel_id)){
+$aWhere[]=['channel_id', 'LIKE', '%'.$channel_id.'%'];
+}if(!empty($from_id)){
+$aWhere[]=['from_id', '=', $from_id];
+}if(!empty($to_id)){
+$aWhere[]=['to_id', '=', $to_id];
+}
+$data = self::where($aWhere)->orderBy('id', 'desc')->paginate(config('global.page_limit'));
+        return $data;
+    }
 
-    protected $fillable = [
-        'message',
-        'group',
-        'image',
-        'video',
-        'page_display',
-        'read',
-        'summary',
-        'created_at',
-        'updated_at'
-    ];
-
-    
 }

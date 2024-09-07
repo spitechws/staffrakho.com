@@ -20,6 +20,16 @@ Route::post('/social-login', [AuthController::class, 'soscialLogin']);
 
 Route::middleware('auth:sanctum')->group(function () {
 
+    //Message
+    Route::prefix('message')->group(function () {        
+        Route::get('/channel', [JobSeekerController::class, 'channel']);
+        Route::post('/channel', [JobSeekerController::class, 'channelAdd']);
+
+        Route::get('/message', [JobSeekerController::class, 'message']);
+        Route::post('/message', [JobSeekerController::class, 'messageAdd']);
+    });
+
+
     //Job Seeker
     Route::prefix('jobseeker')->group(function () {
         Route::get('/dashboard', [JobSeekerController::class, 'dashboard']);
@@ -49,8 +59,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/banner', [EmployerController::class, 'bannerUpdate']);
         Route::post('/interior-photo', [EmployerController::class, 'interiorPhotoUpdate']);
         Route::post('/exterior-photo', [EmployerController::class, 'exteriorPhotoUpdate']);
-
-  
     });
 
 
@@ -59,10 +67,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/search', [ProfileController::class, 'index']);
         Route::get('/view/{job_seeker_id}', [ProfileController::class, 'details']);
 
-        Route::get('/recent-profiles', [ProfileController::class, 'recentProfiles']);   
+        Route::get('/recent-profiles', [ProfileController::class, 'recentProfiles']);
 
         Route::get('/new-profiles', [ProfileController::class, 'newProfiles']);
-        
+
         Route::get('/shortlisted-profiles', [ProfileController::class, 'shortlistedProfiles']);
         Route::post('/shortlisted-profiles', [ProfileController::class, 'shortlistedProfileAdd']);
         Route::delete('/shortlisted-profiles/{id}', [ProfileController::class, 'shortlistedProfileDelete']);
@@ -82,8 +90,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/resume-download/{job_seeker_id}', 'resumeDownload');
         Route::delete('/delete-account', 'deleteAccount');
     });
-
-    
 });
 
 //Data Controller
