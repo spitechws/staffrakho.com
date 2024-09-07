@@ -5,9 +5,8 @@ namespace App\Http\Controllers\API;
 use App\Custom\ApiController;
 use App\Models\Message;
 use App\Models\MessageChannel;
-use App\Services\ApiService;
-use Google\ApiCore\ApiException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Throwable;
 
 class MessageController extends ApiController
@@ -19,27 +18,40 @@ class MessageController extends ApiController
         return $this->sendSuccess('channel list', $model);
     }
 
-    public function message(Request $request, ApiService $apiService)
+    public function message(Request $request, Message $message, $channel_id)
     {
-        $model = $apiService->jobSeekerProfile($request->user()->id);
-        return $this->sendSuccess('channel list', $model);
+        $model = $message->getMessageList($channel_id);
+        return $this->sendSuccess('message list', $model);
     }
 
-    public function messageAdd(Request $request)
+    public function messageAdd(Request $request, $channel_id)
     {
         try {
 
             $request->validate([
-                'to_id' => 'required',
-                'message' => 'required',
-                'channel_id' => 'required',
+                'message' => 'required'
             ]);
 
+            $from_id = $request->user()->id;
+
+            // Retrieve records using Eloquent
+            $channel = MessageChannel::where('id', $channel_id)
+                ->where(function ($query) use ($from_id) {
+                    $query->where('from_id', $from_id)
+                        ->orWhere('to_id', $from_id);
+                })
+                ->first();
+
+            // Check if no results found
+            if (empty($channel->id)) {
+                return $this->sendError("Channel not exist");
+            }
+
             $model = new Message();
-            $model->from_id = $request->user()->id;
-            $model->to_id = $request->to_id;
+            $model->from_id = $from_id;
+            $model->to_id = $channel->to_id;
             $model->message = $request->message;
-            $model->channel_id = $request->channel_id;
+            $model->channel_id = $channel->id;
             if ($request->has('attachment')) {
                 $file = $request->file('attachment');
                 $model->attachment = uploadMedia($file, 'message');

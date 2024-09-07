@@ -26,8 +26,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/channel', [MessageController::class, 'channel']);
         Route::post('/channel', [MessageController::class, 'channelAdd']);
 
-        Route::get('/message', [MessageController::class, 'message']);
-        Route::post('/message', [MessageController::class, 'messageAdd']);
+        Route::get('/message/{channel_id}', [MessageController::class, 'message']);
+        Route::post('/message/{channel_id}', [MessageController::class, 'messageAdd']);
     });
 
 
