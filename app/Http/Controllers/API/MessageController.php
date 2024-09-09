@@ -47,7 +47,7 @@ class MessageController extends ApiController
 
             // Check if no results found
             if (empty($channel->id)) {
-                return $this->sendError("Channel not exist");
+                return $this->sendError("Channel is invalid or you not belongs to this channel");
             }
 
             $model = new Message();
@@ -72,7 +72,7 @@ class MessageController extends ApiController
         try {
 
             $request->validate([
-                'to_id' => 'required'
+                'to_id' => VALIDATE_ID
             ]);
 
             $from_id = $request->user()->id;
