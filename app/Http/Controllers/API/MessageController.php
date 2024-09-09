@@ -5,6 +5,9 @@ namespace App\Http\Controllers\API;
 use App\Custom\ApiController;
 use App\Models\Message;
 use App\Models\MessageChannel;
+use App\Models\User;
+use Google\ApiCore\ApiException;
+use GPBMetadata\Google\Protobuf\Api;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -74,6 +77,11 @@ class MessageController extends ApiController
 
             $from_id = $request->user()->id;
             $to_id = $request->to_id;
+
+            $toUser = User::where(['id' => $to_id])->whereIn('user_type', [USER_TYPE_SEEKER, USER_TYPE_EMPLOYER])->first();
+            if (empty($toUser->id)) {
+                throw new ApiException("To User Id not exist");
+            }
 
             $model = $messageChannel->channelExist($from_id, $to_id);
             if (empty($model)) {
