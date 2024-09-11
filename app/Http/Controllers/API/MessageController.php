@@ -8,6 +8,7 @@ use App\Models\MessageChannel;
 use App\Models\User;
 use Google\ApiCore\ApiException;
 use GPBMetadata\Google\Protobuf\Api;
+use Illuminate\Broadcasting\Channel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Throwable;
@@ -91,6 +92,60 @@ class MessageController extends ApiController
                 $model->save();
             }
             return $this->sendSuccess("Channel details", $model);
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
+    public function channelDelete(Request $request, $channel_id)
+    {
+        try {
+            $from_id = $request->user()->id;
+            $channel = MessageChannel::where(['from_id' => $from_id, 'id' => $channel_id])->first();
+            if (empty($channel->id)) {
+                throw new ApiException('Channel not exist');
+            }
+            //delete all message of channel
+            Message::where('channel_id', $channel->id)->delete();
+
+            //Delete channel
+            $channel->delete();
+            return $this->sendSuccess("Chanel deleted successfully");
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
+
+    //Delete particular message
+    public function messageDelete(Request $request, $message_id)
+    {
+        try {
+            $from_id = $request->user()->id;
+            $message = Message::where(['from_id' => $from_id, 'id' => $message_id])->first();
+            if(empty($message->id)){
+                throw new ApiException("Message not exist");
+            }
+            //Delete message
+            $message->delete();
+            return $this->sendSuccess("Message deleted successfully");
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
+    //Delete all messages of particular channel
+    public function clearChat(Request $request, $channel_id)
+    {
+        try {
+            $from_id = $request->user()->id;
+            $channel = MessageChannel::where(['from_id' => $from_id, 'id' => $channel_id])->first();
+            if (empty($channel->id)) {
+                throw new ApiException('Channel not exist');
+            }
+
+            Message::where(['id' => $channel_id])->delete();
+            return $this->sendSuccess("All messages deleted successfully");
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }

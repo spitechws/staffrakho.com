@@ -25,9 +25,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('message')->group(function () {        
         Route::get('/channel', [MessageController::class, 'channel']);
         Route::post('/channel', [MessageController::class, 'channelAdd']);
+        Route::delete('/channel/{channel_id}', [MessageController::class, 'channelDelete']);
 
         Route::get('/message/{channel_id}', [MessageController::class, 'message']);
         Route::post('/message/{channel_id}', [MessageController::class, 'messageAdd']);
+        Route::delete('/message/{message_id}', [MessageController::class, 'messageDelete']);
+        Route::delete('/clear_chat/{channel_id}', [MessageController::class, 'clearChat']);
     });
 
 
