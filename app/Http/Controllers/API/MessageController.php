@@ -6,11 +6,7 @@ use App\Custom\ApiController;
 use App\Models\Message;
 use App\Models\MessageChannel;
 use App\Models\User;
-use Google\ApiCore\ApiException;
-use GPBMetadata\Google\Protobuf\Api;
-use Illuminate\Broadcasting\Channel;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Throwable;
 
 class MessageController extends ApiController
@@ -81,7 +77,7 @@ class MessageController extends ApiController
 
             $toUser = User::where(['id' => $to_id])->whereIn('user_type', [USER_TYPE_SEEKER, USER_TYPE_EMPLOYER])->first();
             if (empty($toUser->id)) {
-                throw new ApiException("To User Id not exist");
+                $this->sendError("To User Id not exist");
             }
 
             $model = $messageChannel->channelExist($from_id, $to_id);
@@ -103,7 +99,7 @@ class MessageController extends ApiController
             $from_id = $request->user()->id;
             $channel = MessageChannel::where(['from_id' => $from_id, 'id' => $channel_id])->first();
             if (empty($channel->id)) {
-                throw new ApiException('Channel not exist');
+                $this->sendError('Channel not exist');
             }
             //delete all message of channel
             Message::where('channel_id', $channel->id)->delete();
@@ -124,7 +120,7 @@ class MessageController extends ApiController
             $from_id = $request->user()->id;
             $message = Message::where(['from_id' => $from_id, 'id' => $message_id])->first();
             if(empty($message->id)){
-                throw new ApiException("Message not exist");
+                $this->sendError("Message not exist");
             }
             //Delete message
             $message->delete();
@@ -141,7 +137,7 @@ class MessageController extends ApiController
             $from_id = $request->user()->id;
             $channel = MessageChannel::where(['from_id' => $from_id, 'id' => $channel_id])->first();
             if (empty($channel->id)) {
-                throw new ApiException('Channel not exist');
+                $this->sendError('Channel not exist');
             }
 
             Message::where(['id' => $channel_id])->delete();
