@@ -89,9 +89,8 @@ class ApiService extends Model
 
     public function recentProfiles(Request $request)
     {
-        $query = User::where('status', 1)
-            ->where('user_type', USER_TYPE_SEEKER)
-            ->orderBy('updated_at', 'desc')
+        $query = User::where('user_type', USER_TYPE_SEEKER)
+            ->orderBy('id', 'desc')
             ->take(10);
         $users = $query->get();
         $data = [];
