@@ -140,7 +140,7 @@ class MessageController extends ApiController
                 $this->sendError('Channel not exist');
             }
 
-            Message::where(['id' => $channel_id])->delete();
+            Message::where(['channel_id' => $channel_id])->delete();
             return $this->sendSuccess("All messages deleted successfully");
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
