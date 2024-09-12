@@ -157,6 +157,7 @@ class Job extends JobBase
         $zip = $request->get('zip');
         $business_type = $request->get('business_type');
         $company_look = $request->get('company_look');
+        $type = $request->get('type');
 
         //sorting
         $sort_field = $request->get('sort_field','j.id');
@@ -178,6 +179,9 @@ class Job extends JobBase
         // Add conditions based on input parameters
         if (!empty($id)) {
             $query->where('j.id', $id);
+        }
+        if (!empty($type)) {
+            $query->where('j.type', $type);
         }
         if (!empty($zip)) {
             $query->where('c.zip', $zip);
