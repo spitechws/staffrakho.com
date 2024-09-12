@@ -91,6 +91,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/jobs', 'jobs');
         Route::get('/recent-jobs', 'recentJobs');
         Route::get('/job/{id}', 'jobDetails');
+        Route::get('/company/{company_id}', 'companyProfile');
         Route::get('/resume-download/{job_seeker_id}', 'resumeDownload');
         Route::delete('/delete-account', 'deleteAccount');
     });

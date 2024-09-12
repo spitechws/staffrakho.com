@@ -18,6 +18,16 @@ class HomeController extends ApiController
         return $this->sendSuccess('Popular Categories List', $data);
     }
 
+    public function companyProfile(Request $request, User $user, $company_id)
+    {
+        $model = $user->employerDetails(['id' => $company_id]);
+        if(empty($model->id)){
+            return $this->sendError('Company not found');
+        }
+        return $this->sendSuccess('Company profile', $model);
+    }
+    
+
     public function jobs(Request $request, Job $job)
     {
         $data = $job->search($request, $request->user()->id);
