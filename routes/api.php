@@ -56,7 +56,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::resource('job', EmployerJobController::class);
         Route::patch('/job-status-update/{id}', [EmployerJobController::class, 'jobStatusUpdate']);
         Route::get('/dashboard', [EmployerController::class, 'dashboard']);
-        Route::get('/applicants/{job_id}', [EmployerController::class, 'applicants']);
+        Route::get('/applicants', [EmployerController::class, 'applicants']);
         Route::get('/profile', [EmployerController::class, 'profile']);
         Route::patch('/profile', [EmployerController::class, 'profileUpdate']);
         Route::post('/logo', [EmployerController::class, 'logoUpdate']);

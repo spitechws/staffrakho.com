@@ -68,19 +68,15 @@ class ApiService extends Model
         return $data;
     }
 
-    public function jobApplications($jobId = 0, $employerId = 0)
+    public function jobApplications($employerId = 0)
     {
         $data = [];
-        if (!empty($jobId)) {
-            $users = Applications::where(['job_id' => $jobId])->get();
-        } else {
-            $users = DB::table('jobs as j')
-                ->leftJoin('job_user as ju', 'j.id', '=', 'ju.job_id')
-                ->leftJoin('users as u', 'u.id', '=', 'ju.user_id')
-                ->where('j.user_id', $employerId)
-                ->select('j.user_id')
-                ->get();
-        }
+        $users = DB::table('jobs as j')
+            ->leftJoin('job_user as ju', 'j.id', '=', 'ju.job_id')
+            ->leftJoin('users as u', 'u.id', '=', 'ju.user_id')
+            ->where('j.user_id', $employerId)
+            ->select('j.user_id')
+            ->get();
         foreach ($users as $user) {
             $data[] = $this->jobSeekerProfile($user->user_id, 0);
         }

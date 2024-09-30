@@ -92,14 +92,8 @@ class EmployerController extends ApiController
     }
 
     public function applicants(Request $request, ApiService $apiService, $job_id = 0)
-    {
-        if (!empty($job_id)) {
-            $job = Job::where(['id' => $job_id, 'user_id' => $request->user()->id])->first();
-            if (empty($job->id)) {
-                return $this->sendError('Job not exist');
-            }
-        }
-        $data =  $apiService->jobApplications($job_id, $request->user()->id);
+    {       
+        $data =  $apiService->jobApplications($request->user()->id);
         return $this->sendSuccess('Applicants', $data);
     }
 
