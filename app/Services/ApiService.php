@@ -77,7 +77,7 @@ class ApiService extends Model
             $data = DB::table('jobs as j')
                 ->leftJoin('job_user as ju', 'j.id', '=', 'ju.job_id')
                 ->leftJoin('users as u', 'u.id', '=', 'ju.user_id')
-                ->where('j.employer_id', $employerId)
+                ->where('j.user_id', $employerId)
                 ->select('u.id')
                 ->get();
         }
