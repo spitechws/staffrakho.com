@@ -65,8 +65,7 @@ abstract class FrontendController extends Controller
         $data['aSubCategory'] = SubCategory::where('category_id', $request->get('category_id'))->get();
         $data['stateWithJobs'] = State::get();
         $data['citiesWithJobs'] = [];
-        $message = new Message();
-        $data['notifications'] = $message->notifications();
+        $data['notifications'] = [];
         $data['aSkill'] = [];
         return $data;
     }
