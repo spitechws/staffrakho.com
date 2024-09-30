@@ -77,8 +77,10 @@ class ApiService extends Model
             ->where('j.user_id', $employerId)
             ->select(['j.user_id','j.title'])
             ->get();
-        foreach ($users as $user) {
-            $data[] = $this->jobSeekerProfile($user->user_id, 0);
+        foreach ($users as $row) {
+            $temp = $this->jobSeekerProfile($row->user_id, 0);
+            $temp->job_title = $row->title;
+            $data[] = $temp;
         }
         return $data;
     }
