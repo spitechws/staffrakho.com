@@ -74,7 +74,7 @@ class ApiService extends Model
         if (!empty($jobId)) {
             $users = Applications::where(['job_id' => $jobId])->get();
         } else {
-            $data = DB::table('jobs as j')
+            $users = DB::table('jobs as j')
                 ->leftJoin('job_user as ju', 'j.id', '=', 'ju.job_id')
                 ->leftJoin('users as u', 'u.id', '=', 'ju.user_id')
                 ->where('j.user_id', $employerId)
