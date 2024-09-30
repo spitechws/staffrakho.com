@@ -28,7 +28,7 @@ class EmployerController extends ApiController
         return $this->sendSuccess('Profile', $model);
     }
 
-  
+
 
 
     public function profileUpdate(Request $request)
@@ -91,13 +91,15 @@ class EmployerController extends ApiController
         }
     }
 
-    public function applicants(Request $request, ApiService $apiService, $job_id)
+    public function applicants(Request $request, ApiService $apiService, $job_id = 0)
     {
-        $job = Job::where(['id' => $job_id, 'user_id' => $request->user()->id])->first();
-        if (empty($job->id)) {
-            return $this->sendError('Job not exist');
+        if (!empty($job_id)) {
+            $job = Job::where(['id' => $job_id, 'user_id' => $request->user()->id])->first();
+            if (empty($job->id)) {
+                return $this->sendError('Job not exist');
+            }
         }
-        $data =  $apiService->jobApplications($job->id);
+        $data =  $apiService->jobApplications($job_id, $request->user()->id);
         return $this->sendSuccess('Applicants', $data);
     }
 
@@ -107,7 +109,7 @@ class EmployerController extends ApiController
         if (empty($jobseeker->id)) {
             return $this->sendError('Profile not found');
         }
-        $model = $apiService->jobSeekerProfile($id,$request->user()->id);
+        $model = $apiService->jobSeekerProfile($id, $request->user()->id);
         return $this->sendSuccess('Applicant Details', $model);
     }
 

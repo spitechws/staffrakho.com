@@ -15,6 +15,7 @@ use App\Models\VisitedProfile;
 use Illuminate\Database\Eloquent\Model;
 use stdClass;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ApiService extends Model
 {
@@ -67,12 +68,21 @@ class ApiService extends Model
         return $data;
     }
 
-    public function jobApplications($jobId)
+    public function jobApplications($jobId = 0, $employerId = 0)
     {
         $data = [];
-        $users = Applications::where(['job_id' => $jobId])->get();
+        if (!empty($jobId)) {
+            $users = Applications::where(['job_id' => $jobId])->get();
+        } else {
+            $data = DB::table('jobs as j')
+                ->leftJoin('job_user as ju', 'j.id', '=', 'ju.job_id')
+                ->leftJoin('users as u', 'u.id', '=', 'ju.user_id')
+                ->where('j.employer_id', $employerId)
+                ->select('u.id')
+                ->get();
+        }
         foreach ($users as $user) {
-            $data[] = $this->jobSeekerProfile($user->user_id, 0);
+            $data[] = $this->jobSeekerProfile($user->id, 0);
         }
         return $data;
     }
@@ -147,7 +157,7 @@ class ApiService extends Model
         return ['pagination' => $pagination, 'data' => $jobs];
     }
 
-    public function jobSeekerProfile($userId, $employerId=0)
+    public function jobSeekerProfile($userId, $employerId = 0)
     {
         $aWhere = ['user_id' => $userId];
         $user = User::find($userId);
