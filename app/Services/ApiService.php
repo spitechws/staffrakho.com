@@ -78,11 +78,11 @@ class ApiService extends Model
                 ->leftJoin('job_user as ju', 'j.id', '=', 'ju.job_id')
                 ->leftJoin('users as u', 'u.id', '=', 'ju.user_id')
                 ->where('j.user_id', $employerId)
-                ->select('u.id')
+                ->select('j.user_id')
                 ->get();
         }
         foreach ($users as $user) {
-            $data[] = $this->jobSeekerProfile($user->id, 0);
+            $data[] = $this->jobSeekerProfile($user->user_id, 0);
         }
         return $data;
     }
