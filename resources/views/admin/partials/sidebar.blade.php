@@ -25,7 +25,7 @@
                         </a>
                     </li>
                     <li>
-                        <a class="{{ request()->routeIs('adminEditCat') || request()->routeIs('adminCategory') ? 'active' : '' }}"
+                        <a class="{{ request()->routeIs('adminCategoryCreate') || request()->routeIs('adminCategory') ? 'active' : '' }}"
                             href="{{ route('adminCategory') }} ">
                             <i class="material-icons">format_align_center</i>Job Category
                         </a>

@@ -19,11 +19,10 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
 
     Route::prefix('category')->controller(CategoryController::class)->group(function () {
         Route::get('/', 'index')->name('adminCategory');
-        Route::get('/create', 'categoryCreate')->name('adminCatCreate');
-        Route::post('/create', 'categoryStore')->name('adminCatStore');
-        Route::get(ROUTE_TOGGLE, 'categoryToggle')->name('adminCatToggle');
-        Route::get(ROUTE_EDIT, 'editCategory')->name('adminEditCat');
-        Route::post(ROUTE_EDIT, 'updateCategory')->name('adminCatUpdate');
+        Route::get('/manage/{id}', 'manage')->name('adminCategoryCreate');
+        Route::post('/manage/{id}', 'manage')->name('adminCategoryStore');  
+
+        Route::get(ROUTE_TOGGLE, 'categoryToggle')->name('adminCatToggle');   
         Route::post(ROUTE_DELETE, 'destroyCategory')->name('adminCatDelete');
         Route::get('/sub-category', 'subCategory')->name('adminSubCategory');
         Route::get('/sub-category/manage/{id}', 'subCategoryManage')->name('adminSubCategoryCreate');

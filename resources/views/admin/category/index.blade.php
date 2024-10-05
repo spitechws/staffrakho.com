@@ -7,12 +7,12 @@
                 <li class="breadcrumb-item">
                     <a href="{{ route('dashboard') }}"><i class="material-icons">home</i>Home</a>
                 </li>
-                <li class="breadcrumb-item active" aria-current="page">{{ __('message.category') }}</li>
+                <li class="breadcrumb-item active" aria-current="page">Category</li>
             </ol>
         </nav>
         <div class="create-item">
-            <a href={{ route('adminCatCreate') }} class="theme-primary-btn btn btn-primary">
-                <i class="material-icons">add</i>&nbsp;{{ __('message.create_new_category') }}</a>
+            <a href={{ route('adminCategoryCreate',[0]) }} class="theme-primary-btn btn btn-primary">
+                <i class="material-icons">add</i>&nbsp;Create New Category</a>
         </div>
     </div>
     <!--  Header BreadCrumb -->
@@ -26,53 +26,55 @@
                         <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>{{ __('message.sl') }}</th>
-                                    <th>{{ __('message.category_name') }}</th>
-                                    <th>{{ __('message.created_date') }}</th>
-                                    <th>{{ __('message.status') }}</th>
-                                    <th>{{ __('message.action') }}</th>
+                                    <th>SN</th>
+                                    <th>Category</th>
+                                    <th>Image</th>
+                                    <th>Created Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php $i = 0; ?>
-                                @foreach ($categories as $category)
+                                <?php $i = 1; ?>
+                                @foreach ($categories as $row)
                                     <tr>
                                         <td>{{ $i++ }}</td>
-                                        <td>{{ $category->name }}</td>
+                                        <td>{{ $row->name }}</td>
+                                        <td>{{ showImage($row->image) }}</td>
                                         <td>
                                             <span class="badge badge-secondary">
-                                                {{ $category->created_at->diffForHumans() }}
+                                                {{ $row->created_at->diffForHumans() }}
                                             </span>
                                         </td>
                                         <td>
-                                            @if ($category->status == '0')
+                                            @if ($row->status == '0')
                                                 <a class="badge badge-lg badge-danger text-white"
-                                                    href="{{ route('adminCatToggle', [$category->id]) }}">{{ __('Deactive') }}</a>
+                                                    href="{{ route('adminCatToggle', [$row->id]) }}">{{ __('Deactive') }}</a>
                                             @else
                                                 <a class="badge badge-lg badge-success text-white"
-                                                    href="{{ route('adminCatToggle', [$category->id]) }}">{{ __('Active') }}</a>
+                                                    href="{{ route('adminCatToggle', [$row->id]) }}">{{ __('Active') }}</a>
                                             @endif
                                         </td>
                                         <td>
                                             <a class="btn btn-sm btn-info"
-                                                href="{{ route('adminEditCat', [$category->id]) }}">
+                                                href="{{ route('adminCategoryCreate', [$row->id]) }}">
                                                 <i class="material-icons">edit</i>
                                             </a>
                                             <button class="btn btn-sm btn-danger" data-toggle="modal"
-                                                data-target="#categoryDelete-{{ $category->id }}" type="button">
+                                                data-target="#categoryDelete-{{ $row->id }}" type="button">
                                                 <i class="material-icons">delete</i></button>
 
                                             <!-- Delete modal -->
-                                            <div class="modal fade" id="categoryDelete-{{ $category->id }}"
+                                            <div class="modal fade" id="categoryDelete-{{ $row->id }}"
                                                 data-backdrop="static" data-keyboard="false" tabindex="-1"
-                                                aria-labelledby="staticBackdropLabel-{{ $category->id }}"
+                                                aria-labelledby="staticBackdropLabel-{{ $row->id }}"
                                                 aria-hidden="true">
                                                 <div class="modal-dialog modal-dialog-centered">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
                                                             <h5 class="modal-title text-center"
-                                                                id="staticBackdropLabel-{{ $category->id }}">Name:
-                                                                {{ $category->name }}
+                                                                id="staticBackdropLabel-{{ $row->id }}">Name:
+                                                                {{ $row->name }}
                                                             </h5>
                                                             <button type="button" class="close" data-dismiss="modal"
                                                                 aria-label="Close">
@@ -82,12 +84,12 @@
                                                         <div class="modal-body text-center">
                                                             <h4> Do you want delete Category?</h4>
                                                         </div>
-                                                        <form action="{{ route('adminCatDelete', [$category->id]) }}"
+                                                        <form action="{{ route('adminCatDelete', [$row->id]) }}"
                                                             method="POST">
                                                             @csrf
                                                             <div class="modal-footer">
                                                                 <input type="hidden" name="id"
-                                                                    value="{{ $category->id }}">
+                                                                    value="{{ $row->id }}">
                                                                 <button type="button" class="btn btn-secondary"
                                                                     data-dismiss="modal">{{ __('message.cancel') }}</button>
                                                                 <button type="submit"

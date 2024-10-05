@@ -16,37 +16,37 @@ class CategoryController extends AdminController
     {
         $data['categories'] = Category::latest()->get();
         return view('admin.category.index', $data);
-    }
+    }    
 
-    // Category create
-    public function categoryCreate()
+    public function manage(Request $request, $id = 0)
     {
-        return view('admin.category.create');
-    }
+        $model = Category::find($id);
+        if ($request->method() == 'POST') {
 
-    // Edit Category
-    public function editCategory($id)
-    {
-        $data['category'] = Category::findOrFail($id);
-        return view('admin.category.edit', $data);
-    }
+            $msg = 'Category updated Successfully!';
+            if (empty($model->id)) {
+                $model = new Category();
+                $msg = 'Category created Successfully!';
+            }
 
-    //update_category
-    public function updateCategory(Request $request, $id)
-    {
+            $this->validate($request, [
+                'name' => 'required',
+                'image' => 'mimes:jpeg,jpg,png|max:1024',
+            ]);
 
-        $this->validate($request, [
-            'name' => REQUIRED_MIN4,
-        ]);
+            if ($request->hasFile('image')) {
+                $file = $request->file('image');
+                $model->image = uploadMedia($file, 'category', $model->image ?? '');
+            }
 
-        Category::where('id', $id)->update([
-            'name' => $request->get('name'),
-            'slug' => Str::slug($request->get('name'))
-        ]);
-
-        return redirect(ROUTE_CATEGORY)->with('success', 'Category updated Successfully!');
-    }
-
+            $model->name = $request->get('name');
+            $model->save();
+            return redirect(ROUTE_CATEGORY)->with('success', $msg);
+        }
+        $data['model'] = $model;
+        return view('admin.category.form', $data);
+    }  
+    
     /**
      *  Delete the single Category
      */
@@ -64,25 +64,7 @@ class CategoryController extends AdminController
         $categoryToggle->save();
 
         return redirect(ROUTE_CATEGORY)->with('success', STATUS_UPDATED_SUCCESSFULLY);
-    }
-
-    /**
-     * Store a category
-     */
-    public function categoryStore(Request $request)
-    {
-        $this->validate($request, [
-            'name' => 'required|min:4|unique:categories',
-
-        ]);
-
-        Category::create([
-            'name' => $request->get('name'),
-            'slug' => Str::slug($request->get('name'))
-        ]);
-
-        return redirect(ROUTE_CATEGORY)->with('success', 'Category created Successfully!');
-    }
+    }   
 
     // Get all Category
     public function subCategory()
@@ -106,6 +88,10 @@ class CategoryController extends AdminController
             $model->name = $request->name;
             $model->slug = Str::slug($request->name);
             $model->category_id = $request->category_id;
+            if ($request->hasFile('image')) {
+                $file = $request->file('image');
+                $model->image = uploadMedia($file, 'category', $model->image ?? '');
+            }
             $model->save();
             return redirect()->route('adminSubCategory')->with('success', $msg);
         }
