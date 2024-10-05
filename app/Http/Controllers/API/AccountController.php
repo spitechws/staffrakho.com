@@ -16,26 +16,25 @@ class AccountController extends ApiController
     {
         try {
             $userId = $request->user()->id;
+            $model = User::find($userId);
             $request->validate([
-                'mobile' => VALIDATE_MOBILE,
-                'user_type' => Rule::in(USER_TYPE_SEEKER, USER_TYPE_EMPLOYER)
+                'mobile' => VALIDATE_MOBILE
             ]);
 
             $aWhere = [
-                'user_type' => $request->user_type,
+                'user_type' => $model->user_type,
                 'mobile' => $request->mobile,
             ];
-            $user = User::where($aWhere)->first();
-            if (!empty($user->id) && $userId != $user->id) {
+            $exist = User::where($aWhere)->first();
+            if (!empty($exist->id) && $userId != $exist->id) {
                 return $this->sendError('This mobile number is already registered with another user');
             }
 
-            //send OTP
-            $model = User::find($userId);
+            //send OTP           
             if ($model->mobile == $request->mobile) {
                 return $this->sendError("This is your current mobile number, so please add new mobile number");
             }
-            $otp = Otp::generateOTP($request->user_type, $request->mobile);
+            $otp = Otp::generateOTP($model->user_type, $request->mobile);
             $msg = $this->sendEmailorOTP($request->mobile, $otp);
             return $this->sendSuccess($msg);
         } catch (Throwable $ex) {
@@ -49,13 +48,12 @@ class AccountController extends ApiController
             $userId = $request->user()->id;
             $request->validate([
                 'otp' => VALIDATE_OTP,
-                'mobile' => VALIDATE_MOBILE,
-                'user_type' => Rule::in(USER_TYPE_SEEKER, USER_TYPE_EMPLOYER)
+                'mobile' => VALIDATE_MOBILE
             ]);
 
             $model = User::find($userId);
             if (!empty($model->id)) {
-                if (Otp::verifyOTP($request->mobile, $request->otp, $request->user_type)) {
+                if (Otp::verifyOTP($request->mobile, $request->otp, $model->user_type)) {
                     Otp::removeOTP($request->mobile, $model->user_type);
                     $model->mobile = $request->mobile;
                     $model->save();
@@ -75,26 +73,25 @@ class AccountController extends ApiController
     {
         try {
             $userId = $request->user()->id;
+            $model = User::find($userId);
             $request->validate([
-                'email' => VALIDATE_EMAIL,
-                'user_type' => Rule::in(USER_TYPE_SEEKER, USER_TYPE_EMPLOYER)
+                'email' => VALIDATE_EMAIL
             ]);
 
             $aWhere = [
-                'user_type' => $request->user_type,
+                'user_type' => $model->user_type,
                 'email' => $request->email,
             ];
-            $user = User::where($aWhere)->first();
-            if (!empty($user->id) && $userId != $user->id) {
+            $exist = User::where($aWhere)->first();
+            if (!empty($exist->id) && $userId != $exist->id) {
                 return $this->sendError('This email id is already registered with another user');
             }
 
             //send OTP
-            $model = User::find($userId);
             if ($model->email == $request->email) {
                 return $this->sendError("This is your current email id, so please add new email id");
             }
-            $otp = Otp::generateOTP($request->user_type, $request->email);
+            $otp = Otp::generateOTP($model->user_type, $request->email);
             $msg = $this->sendEmailorOTP($request->email, $otp);
             return $this->sendSuccess($msg);
         } catch (Throwable $ex) {
@@ -108,14 +105,13 @@ class AccountController extends ApiController
             $userId = $request->user()->id;
             $request->validate([
                 'otp' => VALIDATE_OTP,
-                'email' => VALIDATE_EMAIL,
-                'user_type' => Rule::in(USER_TYPE_SEEKER, USER_TYPE_EMPLOYER)
+                'email' => VALIDATE_EMAIL
             ]);
 
             $model = User::find($userId);
             if (!empty($model->id)) {
-                if (Otp::verifyOTP($request->email, $request->otp, $request->user_type)) {
-                    Otp::removeOTP($request->email, $request->user_type);
+                if (Otp::verifyOTP($request->email, $request->otp, $model->user_type)) {
+                    Otp::removeOTP($request->email, $model->user_type);
                     $model->email = $request->email;
                     $model->save();
                     return $this->sendSuccess('Email id updated successfully');
