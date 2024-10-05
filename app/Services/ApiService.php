@@ -172,6 +172,7 @@ class ApiService extends Model
         $data->is_shortlisted = $shortlisted > 0 ? 1 : 0;
 
         //profile
+        $data->age_range = $profile->age_range;
         $data->role = $profile?->role ?? '';
         $data->address = $profile?->address ?? '';
         $data->gender = $profile?->gender ?? '';
@@ -189,6 +190,11 @@ class ApiService extends Model
         $data->physically_fit = $profile?->physically_fit ? PHYSICALLY_FIT[$profile->physically_fit] : '';
         $data->profile_type = $profile?->profile_type ? PROFILE_TYPE[$profile->profile_type] : '';
         $data->gender_label = $profile?->gender ? GENDER_ARRAY[$profile->gender] : '';
+        $data->sub_district = $profile?->sub_district;
+        $data->disability_details = $profile?->disability_details ?? '';
+        $data->age_range_label = $profile?->age_range ? GENDER_ARRAY[$profile->age_range] : '';
+        $data->village = $profile?->village;
+
         //family
         $data->family = $family ?? [];
         //work experience

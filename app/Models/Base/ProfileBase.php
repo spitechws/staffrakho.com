@@ -31,11 +31,15 @@ class ProfileBase extends Model
         'zip',
         'city_id',
         'state_id',
+        'sub_district',
+        'disability_details',
+        'age_range',
+        'village',
         'disability',
         'transport_facility',
         'physically_fit',
         'profile_type'
-    ];   
+    ];
 
     public function rules()
     {
@@ -47,17 +51,16 @@ class ProfileBase extends Model
 
     public function city()
     {
-        return $this->belongsTo(City::class,'city_id','id');
+        return $this->belongsTo(City::class, 'city_id', 'id');
     }
 
     public function state()
     {
-        return $this->belongsTo(State::class,'state_id','id');
+        return $this->belongsTo(State::class, 'state_id', 'id');
     }
 
     public function user()
     {
-        return $this->belongsTo(User::class,'user_id','id');
+        return $this->belongsTo(User::class, 'user_id', 'id');
     }
-    
 }
