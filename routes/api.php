@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\API\AccountController;
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\DataController;
 use App\Http\Controllers\API\EmployerController;
@@ -19,10 +20,12 @@ Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
 Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 Route::post('/social-login', [AuthController::class, 'soscialLogin']);
 
+
+
 Route::middleware('auth:sanctum')->group(function () {
 
     //Message
-    Route::prefix('message')->group(function () {        
+    Route::prefix('message')->group(function () {
         Route::get('/channel', [MessageController::class, 'channel']);
         Route::post('/channel', [MessageController::class, 'channelAdd']);
         Route::delete('/channel/{channel_id}', [MessageController::class, 'channelDelete']);
@@ -48,7 +51,16 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::resource('work-experience', JobExperienceController::class);
         Route::resource('family', JobSeekerFamilyController::class);
-        Route::post('/logout', [AuthController::class, 'logout']);
+        Route::post('/logout', [AuthController::class, 'logout']);        
+    });
+
+     //Job Seeker
+     Route::prefix('account')->group(function () {       
+        //account settings
+        Route::post('/mobile-update-request', [AccountController::class, 'mobileUpdateRequest']);
+        Route::patch('/mobile-update', [AccountController::class, 'mobileUpdate']);
+        Route::post('/email-update-request', [AccountController::class, 'emailUpdateRequest']);
+        Route::patch('/email-update', [AccountController::class, 'emailUpdate']);
     });
 
     //Employer

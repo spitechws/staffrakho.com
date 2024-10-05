@@ -43,6 +43,9 @@ class HomeController extends ApiController
     public function jobDetails(Request $request, Job $job, $id)
     {
         $data = $job->details($request->user()->id,['j.id' => $id]);
+        if(empty($data)){
+            return $this->sendError('Job not exist');
+        }
         return $this->sendSuccess('Job Details', $data);
     }
 

@@ -50,6 +50,7 @@ const VALIDATE_DATE = 'required|date';
 const VALIDATE_NAME = 'required';
 const REQUIRED_MIN4 = 'required|min:4';
 const VALIDATE_MOBILE = 'required|digits:10';
+const VALIDATE_OTP = 'required|digits:6';
 const VALIDATE_EMAIL = 'required|string|email|max:255';
 const VALIDATE_PASSWORD = 'required|min:8';
 const VALIDATE_DATE_FORMAT = 'required|date_format:Y-m-d';

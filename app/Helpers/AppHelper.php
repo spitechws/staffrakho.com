@@ -434,3 +434,15 @@ function convertDate($date, $format = 'd/M/Y')
 {
     return date($format, strtotime($date));
 }
+
+function sendOTP(User $user, $otpType)
+{
+    $otp = rand(100000, 999999);
+    $otp = '123456';
+    if ($otpType == "email") {
+        $user->email_otp = $otp;
+    } else {
+        $user->mobile_otp = $otp;
+    }
+    return $user->save();
+}

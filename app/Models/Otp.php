@@ -20,7 +20,7 @@ class Otp extends OtpBase
         return $otp;
     }
 
-    static function verifyOTP($mobileEmail, $otp, $module = 'jobseeker')
+    static function verifyOTP($mobileEmail, $otp, $module = 'seeker')
     {
         $model = self::where(['mobile_email' => $mobileEmail, 'otp' => $otp, 'module' => $module])->first();
         return !empty($model->id);

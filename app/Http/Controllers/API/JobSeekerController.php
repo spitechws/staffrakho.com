@@ -3,14 +3,17 @@
 namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
+use App\Http\Middleware\Employer;
 use App\Mail\ApplyJob;
 use App\Models\Job;
 use App\Models\Message;
 use App\Models\Profile;
+use App\Models\User;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Throwable;
 
 class JobSeekerController extends ApiController
@@ -148,4 +151,6 @@ class JobSeekerController extends ApiController
             return $this->sendError($ex->getMessage());
         }
     }
+
+    
 }

@@ -235,4 +235,6 @@ class AuthController extends ApiController
             return $this->sendError($ex->getMessage());
         }
     }
+
+    
 }
