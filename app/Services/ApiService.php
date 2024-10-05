@@ -86,9 +86,6 @@ class ApiService extends Model
     }
 
 
-
-
-
     public function jobDetails($id)
     {
         $data = Job::with('company')->find($id);

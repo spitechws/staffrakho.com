@@ -53,7 +53,21 @@ class DataController extends ApiController
         $temp->category = Category::where('status', 1)->get();
         $temp->states = $state->indianStates();
         $temp->education = arrayToObjects(EDUCATION_ARRAY);
+        $temp->age_range = arrayToObjects(AGE_RANGE);
+        $temp->ready_for_short_terms_job = arrayToObjects(YES_NO_ARRAY);
         return $this->sendSuccess('All Data', $temp);
+    }
+
+    public function ageRange(Request $request)
+    {
+        $model = arrayToObjects(AGE_RANGE);
+        return $this->sendSuccess('Age Range', $model);
+    }
+
+    public function readyForShortTermsJob(Request $request)
+    {
+        $model = arrayToObjects(YES_NO_ARRAY);
+        return $this->sendSuccess('Ready for short tems jobs', $model);
     }
 
     public function education(Request $request)

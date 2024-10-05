@@ -104,6 +104,15 @@ const EDUCATION_ARRAY = [
     6 => 'PHD'
 ];
 
+const AGE_RANGE = [
+    0 => '14-20 years',
+    1 => '20-25 years',
+    2 => '25-35 years',
+    3 => '35-45 years',
+    4 => '45-55 years',
+    5 => '55 plus years',
+];
+
 const SALARY_RANGE = [
     0 => 'Negotiable',
     1 => '2000-5000',
@@ -133,10 +142,9 @@ const TRANSPORT_FACILITY = [
 ];
 
 const PHYSICALLY_FIT = [
-    '1' => 'Ultra-Thin',
-    '2' => 'Fit',
-    '3' => 'Medium',
-    '4' => 'Fatty',
+    '1' => 'Slim',
+    '2' => 'Average',
+    '3' => 'Fit'
 ];
 
 const FLOOR = [
