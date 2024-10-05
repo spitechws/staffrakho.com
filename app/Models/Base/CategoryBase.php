@@ -20,6 +20,7 @@ abstract class CategoryBase extends Model
         'name',
         'slug',
         'status',
+        'image'
     ];
 
     public function rules()
