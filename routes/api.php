@@ -51,7 +51,18 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::resource('work-experience', JobExperienceController::class);
         Route::resource('family', JobSeekerFamilyController::class);
-        Route::post('/logout', [AuthController::class, 'logout']);        
+        Route::post('/logout', [AuthController::class, 'logout']); 
+        
+        //visited jobs
+        Route::get('/visited-jobs', [JobSeekerController::class, 'visitedJobs']);
+        Route::post('/visited-job', [JobSeekerController::class, 'visitedJobAdd']);
+        Route::delete('/visited-job/{id}', [JobSeekerController::class, 'visitedJobDelete']);
+
+
+        //favorite jobs
+        Route::get('/favorite-jobs', [JobSeekerController::class, 'favoriteJobs']);
+        Route::post('/favorite-job', [JobSeekerController::class, 'favoriteJobAdd']);
+        Route::delete('/favorite-job/{id}', [JobSeekerController::class, 'favoriteJobDelete']);
     });
 
      //Job Seeker
