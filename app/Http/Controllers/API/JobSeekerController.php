@@ -9,6 +9,7 @@ use App\Models\Job;
 use App\Models\Message;
 use App\Models\Profile;
 use App\Models\User;
+use App\Models\VisitedJobs;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -159,24 +160,23 @@ class JobSeekerController extends ApiController
         return $this->sendSuccess('Visited jobs List', $model);
     }
 
-    public function visitedJob(Request $request,)
+    public function visitedJobAdd(Request $request)
     {
         try {
+            $userId = $request->user()->id;
             $request->validate([
                 'job_id' => VALIDATE_ID
             ]);
             $job = Job::find($request->job_id);
             if (!empty($job->id)) {
-                $job->users()->attach($request->user()->id);
-                if (!empty(user()->email)) {
-                    $data = [
-                        'name' => user()->name,
-                        'job_title' => $job->title,
-                        'job_url' => url("/job/$job->slug/$job->id")
-                    ];
-                    Mail::to(user()->email)->send(new ApplyJob($data));
+                $exist = VisitedJobs::where(['jobseeker_id' => $userId, 'job_id' => $job->id])->first();
+                if (empty($exist)) {
+                    $model = new VisitedJobs();
+                    $model->jobseeker_id = $userId;
+                    $model->job_id = $job->id;
+                    $model->save();
                 }
-                return $this->sendSuccess('Job applied successfully.');
+                return $this->sendSuccess('Visited Job added successfully.');
             } else {
                 return $this->sendError('Job not exist');
             }
@@ -185,5 +185,13 @@ class JobSeekerController extends ApiController
         }
     }
 
-    
+    public function visitedJobDelete(Request $request,$id)
+    {
+        try {            
+            VisitedJobs::find($id)->delete();
+            return $this->sendSuccess('Visited Job deleted successfully.');
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
 }
