@@ -42,10 +42,15 @@
                             @if ($model->contact_no)
                                 <p><strong>{{ __('message.contact_no') }}</strong>&nbsp;:&nbsp;{{ $model->contact_no }}
                                 </p>
-                            @endif
+                            @endif                           
                             @if ($model->opening_days)
                                 <p><strong>{{ __('message.opening_days') }}</strong>&nbsp;:&nbsp;
-                                    {{ implode(',', unserialize($model->opening_days)) }}
+                                    @php
+                                        $opening_days = is_array($model->opening_days)
+                                            ? unserialize($model->opening_days)
+                                            : [];
+                                        echo implode(',', $opening_days);
+                                    @endphp
                                 </p>
                             @endif
                             @if ($model->floor)
@@ -63,29 +68,56 @@
                                 <p><strong>{{ __('message.company_look') }}</strong>&nbsp;:&nbsp;{{ COMPANY_LOOK[$model->company_look] }}
                                 </p>
                             @endif
-                            <div>
-                                <h4 class="mb-3">{{ __('message.exterior_photos') }}</h4>
-                                @if ($model->photo1)
-                                    <div class="col-md-4 col-12">{{ showImage($model->photo1,['width'=>'100%']) }}</div>
-                                @endif
-                                @if ($model->photo2)
-                                    <div class="col-md-4 col-12">{{ showImage($model->photo2,['width'=>'100%']) }}</div>
-                                @endif
-                                @if ($model->photo3)
-                                    <div class="col-md-4 col-12">{{ showImage($model->photo3,['width'=>'100%']) }}</div>
-                                @endif
-                            </div>
-                            <div>
+                            <div class="container">
+                                <h4 class="mb-3">{{ __('message.interior_photos') }}</h4>
+                                <div class="row">
+                                    @if ($model->photo1)
+                                        <div class="col-md-4 col-12 mb-3">
+                                            <div class="img-container">
+                                                {{ showImage($model->photo1, ['class' => 'img-fluid']) }}
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if ($model->photo2)
+                                        <div class="col-md-4 col-12 mb-3">
+                                            <div class="img-container">
+                                                {{ showImage($model->photo2, ['class' => 'img-fluid']) }}
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if ($model->photo3)
+                                        <div class="col-md-4 col-12 mb-3">
+                                            <div class="img-container">
+                                                {{ showImage($model->photo3, ['class' => 'img-fluid']) }}
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
+
                                 <h4 class="mb-3 mt-3">{{ __('message.exterior_photos') }}</h4>
-                                @if ($model->photo4)
-                                    <div class="col-md-4 col-12">{{ showImage($model->photo4,['width'=>'100%']) }}</div>
-                                @endif
-                                @if ($model->photo5)
-                                    <div class="col-md-4 col-12">{{ showImage($model->photo5,['width'=>'100%']) }}</div>
-                                @endif
-                                @if ($model->photo6)
-                                    <div class="col-md-4 col-12">{{ showImage($model->photo6,['width'=>'100%']) }}</div>
-                                @endif
+                                <div class="row">
+                                    @if ($model->photo4)
+                                        <div class="col-md-4 col-12 mb-3">
+                                            <div class="img-container">
+                                                {{ showImage($model->photo4, ['class' => 'img-fluid']) }}
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if ($model->photo5)
+                                        <div class="col-md-4 col-12 mb-3">
+                                            <div class="img-container">
+                                                {{ showImage($model->photo5, ['class' => 'img-fluid']) }}
+                                            </div>
+                                        </div>
+                                    @endif
+                                    @if ($model->photo6)
+                                        <div class="col-md-4 col-12 mb-3">
+                                            <div class="img-container">
+                                                {{ showImage($model->photo6, ['class' => 'img-fluid']) }}
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -109,9 +141,11 @@
                                                         <h3>{{ $job->title }}</h3>
                                                         <div class="d-block d-lg-flex">
                                                             <div class="mr-3"><span class="icon-suitcase mr-1"></span>
-                                                                {{ Str::limit($job->position, 20) }}</div>
+                                                                {{ Str::limit($job->position, 20) }}
+                                                            </div>
                                                             <div class="mr-3"><span class="icon-room mr-1"></span>
-                                                                {{ Str::limit($job->address, 20) }}</div>
+                                                                {{ Str::limit($job->address, 20) }}
+                                                            </div>
                                                             <div><span class="icon-inr mr-1"></span> {{ $job->salary }}
                                                             </div>
                                                         </div>
@@ -121,16 +155,16 @@
                                                     <div class="p-3">
                                                         <span
                                                             class=" p-2 rounded border
-                        
+
                         @if ($job->type == 'fulltime') text-info  border-info
                         @elseif($job->type == 'freelance')
                         text-warning   border-warning
                         @elseif($job->type == 'partime')
                         text-danger   border-danger
-                        
+
                         @elseif($job->type == 'remote')
                         text-dark   border-dark @endif
-                        
+
                         ">{{ Str::ucfirst($job->type) }}</span>
                                                     </div>
                                                 </div>

@@ -4,6 +4,7 @@ namespace App\Models\Base;
 
 use App\Models\City;
 use App\Models\Job;
+use App\Models\State;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -12,7 +13,7 @@ class CompanyBase extends Model
     use HasFactory;
 
     protected $table = 'companies';
-
+    protected $hidden = ['created_at', 'updated_at'];
     protected $fillable = [
         'cname',
         'user_id',
@@ -47,6 +48,12 @@ class CompanyBase extends Model
     {
         return $this->belongsTo(City::class, 'city_id', 'id')->withDefault(['city_name' => '']);
     }
+
+    public function state()
+    {
+        return $this->belongsTo(State::class, 'state_id', 'id')->withDefault(['state_name' => '']);
+    }
+
 
     public function jobs()
     {

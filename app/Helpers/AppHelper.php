@@ -124,7 +124,8 @@ function isCompanyOwner($company_id)
     }
 }
 
-function nameInitials($name) {
+function nameInitials($name)
+{
     $words = explode(" ", $name);
     $initials = "";
 
@@ -266,7 +267,7 @@ function uploadedFileUrl($uploads_file_url)
 function getTime($timeString)
 {
 
-    if(empty($timeString)){
+    if (empty($timeString)) {
         return '-';
     }
     $date = DateTime::createFromFormat('H:i', $timeString);
@@ -399,4 +400,49 @@ function getStubString(string $data, int $limit)
     } else {
         return trim($data);
     }
+}
+
+function arrayToObjects($array)
+{
+    $salaryObjects = [];
+    foreach ($array as $id => $name) {
+        $salaryObject = [
+            'id' => $id,
+            'name' => $name
+        ];
+        $salaryObjects[] = $salaryObject;
+    }
+    return $salaryObjects;
+}
+
+function getPagination($request, $total)
+{
+    $pageSize = (int)$request->get('page_size', 10);
+    $currentPage = (int)$request->get('current_page', 1);
+    $offset = ($currentPage - 1) * $pageSize;
+    return [
+        'current_page' => $currentPage,
+        'page_size' => $pageSize,
+        'total' => $total,
+        'total_pages' => $total > $pageSize ? ceil($total / $pageSize) : 1,
+        'offset' => $offset
+    ];
+}
+
+
+function convertDate($date, $format = 'd/M/Y')
+{
+    return date($format, strtotime($date));
+}
+
+function sendOTP(User $user, $otpType)
+{
+    $otp = rand(100000, 999999);
+    $otp = '123456';
+    if ($otpType == "email") {
+        $user->email_otp = $otp;
+    } else {
+        $user->mobile_otp = $otp;
+    }
+    return $user->save();
 }

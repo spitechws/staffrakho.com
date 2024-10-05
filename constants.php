@@ -28,6 +28,7 @@ const COOKIE_ACTIVE_LANG = 'active_lang';
 const ROUTE_CATEGORY = '/dashboard/category';
 const ROUTE_JOBS = '/dashboard/job';
 const ROUTE_POST = '/dashboard/post';
+const ROUTE_CMS = '/dashboard/cms';
 const ROUTE_CANDIDATE = '/dashboard/candidate';
 const ROUTE_TESTIMONIALS = '/dashboard/testimonial';
 const ROUTE_EMPLOYER = '/dashboard/employer';
@@ -37,16 +38,27 @@ const ROUTE_TOGGLE = '/toggle/{id}';
 
 
 
+const REGX_MOBILE = '/^[0-9]{10}$/';
+
 #Message
 const STATUS_UPDATED_SUCCESSFULLY = 'Status Updated Successfully!';
+const MESSAGE_OTP_EXPIRED = 'Either OTP expired or invalid';
+
 
 #Validation
 const VALIDATE_DATE = 'required|date';
 const VALIDATE_NAME = 'required';
 const REQUIRED_MIN4 = 'required|min:4';
 const VALIDATE_MOBILE = 'required|digits:10';
+const VALIDATE_OTP = 'required|digits:6';
 const VALIDATE_EMAIL = 'required|string|email|max:255';
-const VALIDATE_PASSWORD = 'required|min:8|regex:/[A-Z]/|regex:/[a-z]/|regex:/[0-9]/|regex:/[@$!%*#?&]/';
+const VALIDATE_PASSWORD = 'required|min:8';
+const VALIDATE_DATE_FORMAT = 'required|date_format:Y-m-d';
+const VALIDATE_ZIP = 'required|digits:6';
+const VALIDATE_ID = 'required|numeric|min:1';
+const VALIDATE_PHOTO = 'required|image|mimes:jpeg,png,jpg,gif|max:5120'; // 5 MB max size (5120 KB)
+const VALIDATE_RESUME = 'required|mimes:pdf|max:5120'; // PDF format, 5 MB max size (5120 KB)
+const VALIDATE_NULLABLE_PHOTO = 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120';
 
 #Other
 const DEFAULT_LANG = 'en';
@@ -57,6 +69,10 @@ const USER_ROLE = 'user_role';
 const USER_TYPE_ADMIN = 'admin';
 const USER_TYPE_EMPLOYER = 'employer';
 const USER_TYPE_SEEKER = 'seeker';
+const API_USER_TYPE = [
+    USER_TYPE_EMPLOYER,
+    USER_TYPE_SEEKER
+];
 const DATE_FORMAT = 'd/M/Y';
 const DATETIME_FORMAT = 'd/M/Y h:i:s a';
 
@@ -74,9 +90,36 @@ const STATUS_ARRAY = [
     '1' => 'Active'
 ];
 
+const MARRITAL_STATUS_ARRAY = [
+    1 => 'Annulled',
+    2 => 'Co-habiting',
+    3 => 'Separated',
+    4 => 'Single',
+    5 => 'Widowed',
+    6 => 'Married',
+];
+
 const YES_NO_ARRAY = [
     'Yes' => 'Yes',
     'No' => 'No'
+];
+
+const EDUCATION_ARRAY = [
+    1 => 'Any',
+    2 => '10th',
+    3 => '12th',
+    4 => 'Graduate',
+    5 => 'Masters/Post Graduate',
+    6 => 'PHD'
+];
+
+const AGE_RANGE = [
+    0 => '14-20 years',
+    1 => '20-25 years',
+    2 => '25-35 years',
+    3 => '35-45 years',
+    4 => '45-55 years',
+    5 => '55 plus years',
 ];
 
 const SALARY_RANGE = [
@@ -84,8 +127,10 @@ const SALARY_RANGE = [
     1 => '2000-5000',
     2 => '5000-10000',
     3 => '10000-20000',
-    4 => '50000-500000',
-    5 => '600000 plus'
+    4 => '20000-30000',
+    5 => '30000-500000',
+    6 => '50000-1000000',
+    7 => 'More than 1000000'
 ];
 
 const EXPERIENCE_ARRAY = [
@@ -106,10 +151,9 @@ const TRANSPORT_FACILITY = [
 ];
 
 const PHYSICALLY_FIT = [
-    '1' => 'Ultra-Thin',
-    '2' => 'Fit',
-    '3' => 'Medium',
-    '4' => 'Fatty',
+    '1' => 'Slim',
+    '2' => 'Average',
+    '3' => 'Fit'
 ];
 
 const FLOOR = [
@@ -137,9 +181,9 @@ const COMPANY_LOOK = [
 ];
 
 const JOB_TYPE = [
-    'fulltime' => 'FULL Time',
-    'partime' => 'Part Time',
-    'remote' => 'Work From Home',
+    '1' => 'Full-Time',
+    '2' => 'Part-Time',
+    '3' => 'Work From Home',
 ];
 
 const PROFILE_TYPE = [
@@ -159,9 +203,15 @@ const MESSAGE_DISPLAY_PAGE = [
     'profile' => 'Profile',
 ];
 
+const CMS_DEVICE = [
+    'web' => 'Web',
+    'mobile' => 'Mobile',
+];
+
 
 const MSG_PROFILE_NOT_COMPLETED = 'Please complete your profile first';
 const DATA_MISSING = 'Data missing, Try again';
+const ERROR_LOG_SUBMITTED = 'Error log submitted successfully';
 
 const GENDER_ARRAY = [
     'male' => 'Male',
@@ -170,5 +220,16 @@ const GENDER_ARRAY = [
 ];
 
 
-const STATUS='status';
-const MESSAGE='message';
+const STATUS = 'status';
+const MESSAGE = 'message';
+const JOB_SELECT_FIELDS = [
+    'j.*',
+    'c.logo as company_logo',
+    'c.cname as company_name',
+    'c.company_look',
+    'c.business_type',
+    'cat.name as category_name',
+    'scat.name as sub_category_name',
+    'sta.state_name',
+    'cit.city_name'
+];

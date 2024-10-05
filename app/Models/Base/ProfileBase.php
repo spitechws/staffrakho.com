@@ -15,9 +15,10 @@ class ProfileBase extends Model
     protected $guarded = [];
 
     protected $table = 'profiles';
-
+    protected $hidden = ['created_at', 'updated_at'];
 
     protected $fillable = [
+        'role',
         'address',
         'user_id',
         'gender',
@@ -34,7 +35,7 @@ class ProfileBase extends Model
         'transport_facility',
         'physically_fit',
         'profile_type'
-    ];
+    ];   
 
     public function rules()
     {

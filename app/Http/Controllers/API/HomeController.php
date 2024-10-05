@@ -3,23 +3,87 @@
 namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
+use App\Models\Category;
 use App\Models\Job;
-use App\Models\Message;
+use App\Models\User;
+use Exception;
 use Illuminate\Http\Request;
 
 class HomeController extends ApiController
-{ 
+{
 
-    public function jobs(Request $request)
-    {        
-        $jobs = Job::get();
-        return $this->successResponse($jobs, 'Jobs List');
+    public function popularCategories(Request $request, Category $category)
+    {
+        $data = $category->popularCategories();
+        return $this->sendSuccess('Popular Categories List', $data);
     }
 
-    public function jobDetails(Request $request,$id)
-    {      
-        $job = Job::find($id);
-        return $this->successResponse($job, 'Job Details');
+    public function companyProfile(Request $request, User $user, $company_id)
+    {
+        $model = $user->employerDetails(['id' => $company_id]);
+        if(empty($model->id)){
+            return $this->sendError('Company not found');
+        }
+        return $this->sendSuccess('Company profile', $model);
     }
     
+
+    public function jobs(Request $request, Job $job)
+    {
+        $data = $job->search($request, $request->user()->id);
+        return $this->sendSuccess('Jobs List', $data['data'], $data['pagination']);
+    }
+
+    public function recentJobs(Request $request, Job $job)
+    {
+        $data = $job->recentJobs($request->user()->id);
+        return $this->sendSuccess('Recent Jobs List', $data);
+    }
+
+    public function recommendedJobs(Request $request, Job $job)
+    {
+        $data = $job->recentJobs($request->user()->id);
+        return $this->sendSuccess('Recommended Jobs List', $data);
+    }
+
+    public function jobDetails(Request $request, Job $job, $id)
+    {
+        $data = $job->details($request->user()->id,['j.id' => $id]);
+        if(empty($data)){
+            return $this->sendError('Job not exist');
+        }
+        return $this->sendSuccess('Job Details', $data);
+    }
+
+    public function deleteAccount(Request $request, User $user)
+    {
+        $userId = $request->user()->id;
+        $model = User::find($userId);
+        $model->tokens()->delete();
+        $user->deleteUser($userId);
+        return $this->sendSuccess('Account deleted successfully');
+    }
+
+
+
+
+    public function resumeDownload(Request $request, $job_seeker_id)
+    {
+        try {
+            $jobSeeker = User::where(['user_type' => USER_TYPE_SEEKER, 'id' => $job_seeker_id])->first();
+
+            if (empty($jobSeeker->profile)) {
+                return $this->sendError('Jobseeker not found');
+            }
+
+            $filePath = public_path($jobSeeker->profile->resume);
+            if (!file_exists($filePath)) {
+                return $this->sendError('Jobseeker resume not found');
+            }
+
+            return response()->download($filePath);
+        } catch (Exception $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
 }

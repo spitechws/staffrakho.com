@@ -21,7 +21,7 @@ class EmployerController extends FrontendController
     public function index(Request $request, User $user)
     {
         $data = $this->commonData($request);
-        $data['count'] = $user->counts();
+        $data['count'] = $user->counts(['id'=>Auth::user()->id]);
         $data['title'] = 'Dashboard';
         return view('frontend.employer.index', $data);
     }
@@ -95,8 +95,7 @@ class EmployerController extends FrontendController
                     'girls_to_time' => 'required',
                     'contact_no' => 'required',
                     'company_look' => 'required',
-                ]);
-
+                ]);               
                 $model->address = $request->input('address');
                 $model->description = $request->input('description');
                 $model->city_id = $request->input('city_id');
@@ -114,6 +113,7 @@ class EmployerController extends FrontendController
                 $model->contact_no = $request->input('contact_no');
                 $model->company_look = $request->input('company_look');
                 $model->save();
+                updateProfileCompleteness();
                 return redirect()->back()->with('success', 'Company details updated successfully.');
             } catch (Throwable $e) {
                 return redirect()->back()->with('error', $e->getMessage())->withInput();
@@ -226,7 +226,7 @@ class EmployerController extends FrontendController
     public function applicant(Request $request, Job $job)
     {
         $data = $this->commonData($request);
-        $data['jobs'] = $job->getMyJobCandidates();
+        $data['jobs'] = $job->getMyJobCandidates(['user_id'=>Auth::user()->id]);
         return view('frontend.employer.applicants', $data);
     }
 

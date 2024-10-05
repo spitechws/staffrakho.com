@@ -69,7 +69,7 @@
                             <div class="col-md-6 col-12 mb-3">
                                 <input type="submit" class="btn btn-primary" value="{{ __('message.login') }}">
                             </div>
-                            <div class="col-md-6 col-12 mb-3 text-end">
+                            <div class="col-md-6 col-12 mb-3 text-end hide">
                                 <a href="{{ route('google_login') }}" class="g-login-btn">
                                     <img src="{{ asset('external/images/g-1.png') }}" alt="{{ config('app.name') }}">
                                     {{ __('message.google_login') }}

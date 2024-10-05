@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CandidateController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CmsController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EmployerController;
 use App\Http\Controllers\Admin\JobController;
@@ -18,11 +19,10 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
 
     Route::prefix('category')->controller(CategoryController::class)->group(function () {
         Route::get('/', 'index')->name('adminCategory');
-        Route::get('/create', 'categoryCreate')->name('adminCatCreate');
-        Route::post('/create', 'categoryStore')->name('adminCatStore');
-        Route::get(ROUTE_TOGGLE, 'categoryToggle')->name('adminCatToggle');
-        Route::get(ROUTE_EDIT, 'editCategory')->name('adminEditCat');
-        Route::post(ROUTE_EDIT, 'updateCategory')->name('adminCatUpdate');
+        Route::get('/manage/{id}', 'manage')->name('adminCategoryCreate');
+        Route::post('/manage/{id}', 'manage')->name('adminCategoryStore');  
+
+        Route::get(ROUTE_TOGGLE, 'categoryToggle')->name('adminCatToggle');   
         Route::post(ROUTE_DELETE, 'destroyCategory')->name('adminCatDelete');
         Route::get('/sub-category', 'subCategory')->name('adminSubCategory');
         Route::get('/sub-category/manage/{id}', 'subCategoryManage')->name('adminSubCategoryCreate');
@@ -70,6 +70,13 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
         Route::post('/trash/permanant', [PostController::class, 'deletePermanantly'])->name('adminPostDelPermanent');
         Route::get(ROUTE_TOGGLE, [PostController::class, 'postToggle'])->name('adminPostToggle');
         Route::get('/{id}/{slug}', [PostController::class, 'readPost'])->name('adminPostRead');
+    });
+
+    Route::prefix('cms')->controller(CmsController::class)->group(function () {
+        Route::get('/', 'index')->name('adminCMS');
+        Route::get('/manage/{id}', 'manage')->name('adminCMSCreate');
+        Route::post('/manage/{id}', 'manage')->name('adminCMSStore');    
+        Route::post('/delete', [CmsController::class, 'delete'])->name('adminCMSDelete');       
     });
 
     Route::prefix('testimonial')->controller(TestimonialController::class)->group(function () {

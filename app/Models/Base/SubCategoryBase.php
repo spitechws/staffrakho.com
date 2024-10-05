@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 abstract class SubCategoryBase extends Model
 {
     protected $table = 'sub_categories';
-
+    protected $hidden = ['created_at', 'updated_at'];
     protected $fillable = [
         'name',
         'slug',

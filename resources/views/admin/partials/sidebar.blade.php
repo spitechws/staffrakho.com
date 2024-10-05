@@ -19,7 +19,13 @@
                                 class="material-icons">comment</i>Testimonials</a>
                     </li>
                     <li>
-                        <a class="{{ request()->routeIs('adminEditCat') || request()->routeIs('adminCategory') ? 'active' : '' }}"
+                        <a class="{{ request()->routeIs('adminCMS') ? 'active' : '' }}"
+                            href="{{ route('adminCMS') }}">
+                            <i class="material-icons">comment</i>CMS Page
+                        </a>
+                    </li>
+                    <li>
+                        <a class="{{ request()->routeIs('adminCategoryCreate') || request()->routeIs('adminCategory') ? 'active' : '' }}"
                             href="{{ route('adminCategory') }} ">
                             <i class="material-icons">format_align_center</i>Job Category
                         </a>

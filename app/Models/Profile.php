@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Models\Base\ProfileBase;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class Profile extends ProfileBase
 {
@@ -26,11 +28,34 @@ class Profile extends ProfileBase
         }
     }
 
-    public function employeeProfile($userId){
-        $aWhere = ['user_id'=>$userId];
-        $model = self::where($aWhere)->first();
+    public function employeeProfile($userId)
+    {
+        $aWhere = ['user_id' => $userId];
+        $model = Profile::with(['user'])->where($aWhere)->first();
         $model->family = Family::where($aWhere)->get();
         $model->jobExperience = JobExperience::with(['category'])->where($aWhere)->get();
         return $model;
+    }
+
+
+
+
+    public function recentProfiles(Request $request)
+    {
+        $query = User::select('users.name', 'users.mobile', 'users.email', 'profiles.*')
+            ->join('profiles', 'users.id', '=', 'profiles.user_id')
+            ->where('users.status', 1)
+            ->orderBy('profiles.updated_at', 'desc')
+            ->take(10);
+        return $query->get();
+    }
+
+    public function details($jobSeekerId)
+    {
+        $query = User::select('users.name', 'users.mobile', 'users.email', 'profiles.*')
+            ->join('profiles', 'users.id', '=', 'profiles.user_id')
+            ->where('users.status', 1)
+            ->where('users.user_id', $jobSeekerId);
+        return $query->first();
     }
 }

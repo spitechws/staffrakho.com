@@ -91,7 +91,7 @@
                 @endphp
                 <div>
                     @php
-                        $opening_days = unserialize($model->opening_days);
+                        $opening_days = is_array($model->opening_days)?unserialize($model->opening_days):[];
                     @endphp
                     @foreach (WORKING_DAYS as $value)
                         @php
@@ -217,12 +217,7 @@
                     {!! SPS\Form::label(__('message.floor'), 'floor', true) !!}
                     @php
                         $value = SPS\Form::value('floor', $model);
-                        $aOption = FLOOR;
-                        $extra = [
-                            'class' => 'form-control form-select',
-                            'validate' => 'Required',
-                        ];
-                        echo SPS\Form::select('floor', $aOption, $value, $extra);
+                        echo SPS\Form::input('floor', $value, ['validate' => 'Required','type'=>'number']);
                         echo SPS\Form::error($errors, 'floor');
                     @endphp
                 </div>

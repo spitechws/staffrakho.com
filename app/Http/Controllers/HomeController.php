@@ -119,9 +119,9 @@ class HomeController extends FrontendController
                     ];
                     Mail::to(user()->email)->send(new ApplyJob($data));
                 }
-                return $this->sendResponse([], 'Job applied successfully.');
+                return $this->sendResponse('Job applied successfully.');
             } else {
-                return $this->sendResponse([], 'Job not exist');
+                return $this->sendResponse('Job not exist');
             }
         }
     }

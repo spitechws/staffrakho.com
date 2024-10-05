@@ -9,13 +9,13 @@ use stdClass;
 
 class User extends UserBase
 {
-    public function counts()
+    public function counts(array $aWhere)
     {
         $count = new stdClass;
-        $user = self::where(['id' => Auth::user()->id])->first();
+        $user = self::where($aWhere)->first();
         if (isEmployer()) {
             $count->myJobs = Job::where('user_id', $user->id)->count();
-            $count->applications = Job::jobApplicationsCount();
+            $count->applications = Job::employerApplicationsCount(Auth::user()->id);
         }
         return $count;
     }
@@ -29,6 +29,7 @@ class User extends UserBase
     {
         $model = self::with(['profile'])->where(['id' => $userId])->first();
         if ($model->profile) {
+            $model->role = $model->profile->role;
             $model->address = $model->profile->address;
             $model->gender = $model->profile->gender;
             $model->dob = $model->profile->dob;
@@ -98,7 +99,6 @@ class User extends UserBase
                     deleteMedia($profile->resume);
                     $profile->delete();
                 }
-           
             } elseif ($user->user_type == USER_TYPE_EMPLOYER) {
 
                 //delete Jobs and job applications
@@ -122,7 +122,6 @@ class User extends UserBase
                     deleteMedia($company->photo6);
                     $company->delete();
                 }
-                
             }
             $user->delete();
         }

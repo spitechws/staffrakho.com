@@ -7,49 +7,32 @@ use stdClass;
 
 class Message extends MessageBase
 {
-    public function getUsersMessage($userId)
+    public function getMessageList($channel_id)
     {
-        // Retrieve records with serialized data
-        $records = self::all();
-        $matchingRecords = [];
-        foreach ($records as $record) {
-            $serializedData = unserialize($record->to);
-            if (is_array($serializedData) && in_array($userId, $serializedData)) {
+        $data = [];
+        $model = self::with(['fromUser', 'toUser'])->where('channel_id', $channel_id)->get();
+        foreach ($model as $row) {
+            if (!empty($row->toUser)) {
+                if ($row->toUser->user_type == USER_TYPE_SEEKER) {
+                    $profile = Profile::where('user_id', $row->toUser->id)->first();
+                    $photo = $profile?->avatar ?? "";
+                } else if ($row->toUser->user_type == USER_TYPE_EMPLOYER) {
+                    $company = Company::where('user_id', $row->toUser->id)->first();
+                    $photo = $company?->logo ?? "";
+                }
                 $temp = new stdClass();
-                $temp->message = $record->message;
-                $temp->date = configDatetime($record->updated_at);
-                $matchingRecords[] = $temp;
+                $temp->photo = $photo;
+                $temp->id = $row->id;
+                $temp->channel_id = $row->channel_id;
+                $temp->message = $row->message;
+                $temp->attachment = $row->attachment;
+                $temp->read_status = $row->read_status;
+                $temp->created_at = $row->created_at;
+                $temp->from_name = $row->fromUser ? $row->fromUser->name : null;
+                $temp->to_name = $row->toUser ? $row->toUser->name : null;
+                $data[] = $temp;
             }
         }
-        return $matchingRecords;
-    }
-
-    public function notifications()
-    {
-        $Where = ['job_seeker', 'both'];
-        if (isEmployer()) {
-            $Where = ['employer', 'both'];
-        }
-        $newMessageCount = self::whereIn('group', $Where)->where('read', 0)->count();
-        $messages = self::whereIn('group', $Where)->orderBy('id', 'desc')
-            ->take(10)
-            ->get();
-        $data = [
-            'new_message_count' => $newMessageCount,
-            'messages' => $messages
-        ];
-       // debug($data);
         return $data;
-    }
-
-    public function markMessageRead()
-    {
-        $group = 'job_seeker';
-        if (isEmployer()) {
-            $group = 'employer';
-        }
-        self::whereIn('group', [$group, 'both'])
-            ->where('read', 0)
-            ->update(['read' => 1]);
     }
 }

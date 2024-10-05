@@ -8,7 +8,7 @@
                 <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i
                             class="material-icons">home</i>{{ __('message.home') }}</a></li>
 
-                <li class="breadcrumb-item active" aria-current="page">Edit : {{ $category->name }}</li>
+                <li class="breadcrumb-item active" aria-current="page">Edit : {{ $model->name }}</li>
             </ol>
         </nav>
         <div class="create-item">
@@ -23,13 +23,13 @@
     <div class="card bg-white">
         <div class="card-body mt-1 mb-5">
 
-            <form action="{{ route('adminCatUpdate', [$category->id]) }}" method="post">
+            <form action="{{ route('adminCategoryStore', [$model->id]) }}" method="post" enctype="multipart/form-data">
                 @csrf
 
                 <div class="form-group row">
-                    <div class="col-md-2">{{ __('message.category_name') }}</div>
+                    <div class="col-md-2">Category</div>
                     <div class="col-md-4">
-                        <input type="text" name="name" value="{{ $category->name }}"
+                        <input type="text" name="name" value="{{ $model->name }}"
                             class="form-control{{ $errors->has('name') ? ' is-invalid' : '' }}">
                         @if ($errors->has('name'))
                             <div style="color:red">
@@ -40,11 +40,27 @@
                     </div>
                 </div>
 
+                <div class="form-group row">
+                    <div class="col-md-2"> {!! SPS\Form::label('Image', 'image',false) !!}</div>
+                    <div class="col-md-3">
+                        @php
+                            $value = SPS\Form::value('image', $model);
+                            echo SPS\Form::input('image', $value, ['type' => 'file']);
+                            echo SPS\Form::error($errors, 'image');
+                        @endphp
+                    </div>
+                    @if (!empty($model->image))
+                        <div class="col-md-3">
+                            {{ showImage($model->image) }}
+                        </div>
+                    @endif
+                </div>
+
                 <div class="form-group pt-2 row">
                     <div class="col-md-2"></div>
                     <div class="col-md-4">
                         <button class="theme-primary-btn btn btn-success"
-                            type="submit">{{ __('message.update_category') }}</button>
+                            type="submit">Save</button>
 
                     </div>
                 </div>
