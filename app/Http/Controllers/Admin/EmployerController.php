@@ -3,10 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Custom\AdminController;
-use App\Models\Applications;
-use App\Models\Company;
-use App\Models\Favorite;
-use App\Models\Job;
 use App\Models\User;
 use Illuminate\Http\Request;
 

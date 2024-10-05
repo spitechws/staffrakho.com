@@ -3,17 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Custom\AdminController;
-use App\Models\Applications;
-use App\Models\Category;
-use App\Models\Favorite;
-use App\Models\Job;
-use App\Models\Post;
-use App\Models\Profile;
-use App\Models\Testimonial;
 use App\Models\User;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class CandidateController extends AdminController
 {

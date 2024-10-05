@@ -152,5 +152,38 @@ class JobSeekerController extends ApiController
         }
     }
 
+    //visited jobs
+    public function visitedJobs(Request $request, Job $job)
+    {
+        $model = $job->visitedJobs($request->user()->id);
+        return $this->sendSuccess('Visited jobs List', $model);
+    }
+
+    public function visitedJob(Request $request,)
+    {
+        try {
+            $request->validate([
+                'job_id' => VALIDATE_ID
+            ]);
+            $job = Job::find($request->job_id);
+            if (!empty($job->id)) {
+                $job->users()->attach($request->user()->id);
+                if (!empty(user()->email)) {
+                    $data = [
+                        'name' => user()->name,
+                        'job_title' => $job->title,
+                        'job_url' => url("/job/$job->slug/$job->id")
+                    ];
+                    Mail::to(user()->email)->send(new ApplyJob($data));
+                }
+                return $this->sendSuccess('Job applied successfully.');
+            } else {
+                return $this->sendError('Job not exist');
+            }
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
     
 }

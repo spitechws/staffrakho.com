@@ -125,6 +125,7 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::prefix('data')->controller(DataController::class)->group(function () {
     Route::get('/all', 'all');
     Route::get('/age-range', 'ageRange');
+    Route::get('/marrital-status', 'marritalStatus');
     Route::get('/ready-for-short-terms-jobs', 'readyForShortTermsJob');
     Route::get('/education', 'education');
     Route::get('/cms', 'cms');

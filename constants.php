@@ -90,6 +90,15 @@ const STATUS_ARRAY = [
     '1' => 'Active'
 ];
 
+const MARRITAL_STATUS_ARRAY = [
+    1 => 'Annulled',
+    2 => 'Co-habiting',
+    3 => 'Separated',
+    4 => 'Single',
+    5 => 'Widowed',
+    6 => 'Married',
+];
+
 const YES_NO_ARRAY = [
     'Yes' => 'Yes',
     'No' => 'No'

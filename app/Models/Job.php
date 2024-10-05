@@ -105,14 +105,8 @@ class Job extends JobBase
             ->orderBy('j.id', 'desc');
 
         $jobs = $query->get()->take(10);
-        foreach ($jobs as $job) {
-            $applied = Applications::where(['job_id' => $job->id, 'user_id' => $jobSeekerId])->first();
-            if (!empty($applied->id)) {
-                $job->already_applied = 1;
-            } else {
-                $job->already_applied = 0;
-            }
-            $this->prepareJobDetails($job);
+        foreach ($jobs as $job) {           
+            $this->prepareJobDetails($job,$jobSeekerId);
         }
         return $jobs;
     }
@@ -132,13 +126,7 @@ class Job extends JobBase
         }
         $job = $query->first();
         if (!empty($job)) {
-            $applied = Applications::where(['job_id' => $job->id, 'user_id' => $jobSeekerId])->first();
-            if (!empty($applied->id)) {
-                $job->already_applied = 1;
-            } else {
-                $job->already_applied = 0;
-            }
-            $this->prepareJobDetails($job);
+            $this->prepareJobDetails($job,$jobSeekerId);
         }
         return $job;
     }
@@ -160,8 +148,8 @@ class Job extends JobBase
         $type = $request->get('type');
 
         //sorting
-        $sort_field = $request->get('sort_field','j.id');
-        $sort_order = $request->get('sort_order','desc');
+        $sort_field = $request->get('sort_field', 'j.id');
+        $sort_order = $request->get('sort_order', 'desc');
 
         // Start building the query
         $query = DB::table('jobs as j')
@@ -222,13 +210,7 @@ class Job extends JobBase
         $pagination = getPagination($request, $total);
         $jobs = $query->offset($pagination['offset'])->limit($pagination['page_size'])->get();
         foreach ($jobs as $job) {
-            $applied = Applications::where(['job_id' => $job->id, 'user_id' => $jobSeekerId])->first();
-            if (!empty($applied->id)) {
-                $job->already_applied = 1;
-            } else {
-                $job->already_applied = 0;
-            }
-            $this->prepareJobDetails($job);
+            $this->prepareJobDetails($job,$jobSeekerId);
         }
         return ['data' => $jobs, 'pagination' => $pagination];
     }
@@ -281,20 +263,49 @@ class Job extends JobBase
             ->orderBy('ju.id', 'desc');
 
         $jobs =  $query->get();
-        foreach ($jobs as $job) {
-            $applied = Applications::where(['job_id' => $job->id, 'user_id' => $jobSeekerId])->first();
-            if (!empty($applied->id)) {
-                $job->already_applied = 1;
-            } else {
-                $job->already_applied = 0;
-            }
+        foreach ($jobs as $job) {          
             $this->prepareJobDetails($job, $jobSeekerId);
         }
         return $jobs;
     }
 
-    private function prepareJobDetails(&$job)
+    //visited jobs
+    public function visitedJobs($jobSeekerId)
     {
+        $query = DB::table('visited_jobs as vj')
+            ->select(JOB_SELECT_FIELDS)
+            ->join('jobs as j', 'vj.job_id', '=', 'j.id')
+            ->join('companies as c', 'j.company_id', '=', 'c.id')
+            ->join('categories as cat', 'j.category_id', '=', 'cat.id')
+            ->join('state as sta', 'j.state_id', '=', 'sta.id')
+            ->join('city as cit', 'j.city_id', '=', 'cit.id')
+            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
+            ->where('j.status', 1)
+            ->where('vj.jobseeker_id', $jobSeekerId)
+            ->orderBy('vj.id', 'desc');
+
+        $jobs =  $query->get();
+        foreach ($jobs as $job) {
+            $this->prepareJobDetails($job, $jobSeekerId);
+        }
+        return $jobs;
+    }
+
+    private function prepareJobDetails(&$job, $jobSeekerId = 0)
+    {
+        $job->already_applied = 0;
+        $job->is_favorite = 0;
+        if($jobSeekerId>0){
+            $favorite = Favorite::where(['job_id' => $job->id, 'user_id' => $jobSeekerId])->first();
+            if (!empty($favorite->id)) {
+                $job->is_favorite = 1;
+            }
+            $applied = Applications::where(['job_id' => $job->id, 'user_id' => $jobSeekerId])->first();
+            if (!empty($applied->id)) {
+                $job->already_applied = 1;
+            } 
+        }        
+
         $job->created_at = convertDate($job->created_at);
         $job->type_label = JOB_TYPE[$job->type] ?? "";
         $job->experience_label = EXPERIENCE_ARRAY[$job->experience] ?? "";
