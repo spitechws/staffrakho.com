@@ -172,6 +172,7 @@ class ApiService extends Model
         $data->is_shortlisted = $shortlisted > 0 ? 1 : 0;
 
         //profile
+        $data->marrital_status = $profile->marrital_status;
         $data->age_range = $profile->age_range;
         $data->role = $profile?->role ?? '';
         $data->address = $profile?->address ?? '';
@@ -194,6 +195,7 @@ class ApiService extends Model
         $data->disability_details = $profile?->disability_details ?? '';
         $data->age_range_label = $profile?->age_range ? AGE_RANGE[$profile->age_range] : '';
         $data->village = $profile?->village;
+        $data->marrital_status_label = $profile?->marrital_status ? MARRITAL_STATUS_ARRAY[$profile->marrital_status] : '';
 
         //family
         $data->family = $family ?? [];

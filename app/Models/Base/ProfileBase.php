@@ -38,7 +38,8 @@ class ProfileBase extends Model
         'disability',
         'transport_facility',
         'physically_fit',
-        'profile_type'
+        'profile_type',
+        'marrital_status'
     ];
 
     public function rules()
