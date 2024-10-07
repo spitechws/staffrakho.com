@@ -73,6 +73,10 @@ class JobSeekerController extends ApiController
                 'physically_fit' => request('physically_fit'),
                 'gender' => request('gender'),
                 'profile_type' => request('profile_type'),
+                'sub_district' => request('sub_district'),
+                'disability_details' => request('disability_details'),
+                'age_range' => request('age_range'),
+                'village' => request('village')
             ]);
             if ($result) {
                 return $this->sendSuccess("Personal details updated successfully");

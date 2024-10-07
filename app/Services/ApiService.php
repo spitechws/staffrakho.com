@@ -192,7 +192,7 @@ class ApiService extends Model
         $data->gender_label = $profile?->gender ? GENDER_ARRAY[$profile->gender] : '';
         $data->sub_district = $profile?->sub_district;
         $data->disability_details = $profile?->disability_details ?? '';
-        $data->age_range_label = $profile?->age_range ? GENDER_ARRAY[$profile->age_range] : '';
+        $data->age_range_label = $profile?->age_range ? AGE_RANGE[$profile->age_range] : '';
         $data->village = $profile?->village;
 
         //family
