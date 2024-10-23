@@ -59,6 +59,7 @@ class JobSeekerController extends ApiController
                 'profile_type' => 'required|' . Rule::in(array_keys(PROFILE_TYPE)),
                 'age_range' => 'required|' . Rule::in(array_keys(AGE_RANGE)),
                 'marrital_status' => 'required|' . Rule::in(array_keys(MARRITAL_STATUS_ARRAY)),
+                'job_looking_status'=>'required|' . Rule::in(array_keys(JOB_LOOKING_STATUS)),
             ]);
 
             $result = Profile::where('user_id', $request->user()->id)->update([

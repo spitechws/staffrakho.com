@@ -90,6 +90,13 @@ const STATUS_ARRAY = [
     '1' => 'Active'
 ];
 
+
+const JOB_LOOKING_STATUS = [
+    1 => 'Currently Not Working (I need job)',
+    2 => 'Currently Working (Not looking for job)',
+    3 => 'Currently Working (Interested in new Job)'
+];
+
 const MARRITAL_STATUS_ARRAY = [
     1 => 'Annulled',
     2 => 'Co-habiting',
