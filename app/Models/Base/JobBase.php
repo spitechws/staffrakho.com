@@ -35,6 +35,10 @@ abstract class JobBase extends Model
         'state_id',
         'city_id',
         'profile_type',
+        'is_short_term_job',
+        'job_duration',
+        'sub_district',
+        'village'
     ];
 
     public function rules()

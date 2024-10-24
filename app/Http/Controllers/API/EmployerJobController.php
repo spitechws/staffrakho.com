@@ -44,6 +44,7 @@ class EmployerJobController extends ApiController
                 'salary' => Rule::in(array_keys(SALARY_RANGE)),
                 'required_education' => VALIDATE_ID,
                 'required_skills' => 'required',
+                'job_duration' => Rule::in(array_keys(SHORT_TERM_JOB_DURATION)).'|sometime',
             ]);
 
             $model = new Job();
@@ -78,6 +79,10 @@ class EmployerJobController extends ApiController
             $model->call_apply = request('call_apply');
             $model->message_apply = request('message_apply');
             $model->whatsapp_apply = request('whatsapp_apply');
+            $model->is_short_term_job = request('is_short_term_job');
+            $model->job_duration = request('job_duration');
+            $model->village = request('village');
+            $model->sub_district = request('sub_district');
             if ($model->save()) {
                 updateProfileCompleteness();
                 return $this->sendSuccess("Job posted successfully", $model);

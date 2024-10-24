@@ -129,6 +129,14 @@ const AGE_RANGE = [
     5 => '55 plus years',
 ];
 
+const SHORT_TERM_JOB_DURATION = [   
+    1 => '1 Day',
+    2 => '1 Week',
+    3 => '1 Month',
+    4 => '3 Months',
+    5 => '6 Months'
+];
+
 const SALARY_RANGE = [
     0 => 'Negotiable',
     1 => '2000-5000',

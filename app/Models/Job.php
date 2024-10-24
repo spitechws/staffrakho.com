@@ -337,6 +337,7 @@ class Job extends JobBase
         $job->business_type_label = BUSINESS_TYPES[$job->business_type] ?? "";
         $job->gender_label = GENDER_ARRAY[$job->gender] ?? "";
         $job->required_education_label = EDUCATION_ARRAY[$job->required_education] ?? '';
+        $job->job_duration_label = SHORT_TERM_JOB_DURATION[$job->job_duration] ?? "";
         return $job;
     }
 }
