@@ -40,7 +40,8 @@ class ProfileBase extends Model
         'physically_fit',
         'profile_type',
         'marrital_status',
-        'job_looking_status'
+        'job_looking_status',
+        'interested_for_short_term_jobs'
     ];
 
     public function rules()
