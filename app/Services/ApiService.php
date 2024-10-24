@@ -172,6 +172,7 @@ class ApiService extends Model
         $data->is_shortlisted = $shortlisted > 0 ? 1 : 0;
 
         //profile
+        $data->interested_for_short_term_jobs= $profile->interested_for_short_term_jobs;
         $data->job_looking_status = $profile->job_looking_status;
         $data->job_looking_status_label = $profile?->job_looking_status ? JOB_LOOKING_STATUS[$profile->job_looking_status] : '';
         $data->marrital_status = $profile->marrital_status;
