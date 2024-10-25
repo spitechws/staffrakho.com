@@ -27,7 +27,7 @@ abstract class FrontendController extends Controller
         } elseif (isJobSeeker()) {
             return redirect()->to(RouteServiceProvider::JOB_SEEKER_HOME);
         } else {
-            setcookie(COOKIE_USER_ROLE, null, -1); // 24 hrs
+            setcookie(COOKIE_USER_ROLE, '', -1); // 24 hrs
             return view('frontend.welcome');
         }
     }
@@ -51,7 +51,7 @@ abstract class FrontendController extends Controller
     protected function commonData(Request $request, $pageSlug = '')
     {
         if ($pageSlug) {
-            $cms = Cms::where('slug', $pageSlug)->first();
+            $cms = Cms::where(['slug' => $pageSlug, 'device' => 'web'])->first();
             if (empty($cms->id)) {
                 $cms = new stdClass;
                 $cms->page_title = config('app.name');
