@@ -31,7 +31,7 @@
                     <div class="col-md-7">
                         @php
                             $value = SPS\Form::value('page_name', $model);
-                            echo SPS\Form::input('page_name', $value,['readonly'=>'readonly']);
+                            echo SPS\Form::input('page_name', $value);
                             echo SPS\Form::error($errors, 'page_name');
                         @endphp
                     </div>

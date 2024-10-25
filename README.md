@@ -31,3 +31,6 @@
 - docker-compose exec app chmod -R 775 /var/www/storage /var/www/bootstrap/cache
 - docker cp sql/database.sql laravel_db:/database.sql
 - docker-compose exec db bash -c 'mysql -u laravel -p secret laravel < /database.sql'
+
+# sonar scanner
+- sonar-scanner -Dsonar.token=squ_0e280e5157a0ee1c6a8e676eadc2f67e2918ea9e
