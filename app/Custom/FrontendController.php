@@ -51,7 +51,7 @@ abstract class FrontendController extends Controller
     protected function commonData(Request $request, $pageSlug = '')
     {
         if ($pageSlug) {
-            $cms = Cms::where(['slug' => $pageSlug, 'device' => 'web'])->first();
+            $cms = Cms::where(['page_name' => $pageSlug, 'device' => 'web'])->first();
             if (empty($cms->id)) {
                 $cms = new stdClass;
                 $cms->page_title = config('app.name');
