@@ -65,13 +65,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/favorite-job/{id}', [JobSeekerController::class, 'favoriteJobDelete']);
     });
 
-     //Job Seeker
+     //Common
      Route::prefix('account')->group(function () {       
         //account settings
         Route::post('/mobile-update-request', [AccountController::class, 'mobileUpdateRequest']);
         Route::patch('/mobile-update', [AccountController::class, 'mobileUpdate']);
         Route::post('/email-update-request', [AccountController::class, 'emailUpdateRequest']);
         Route::patch('/email-update', [AccountController::class, 'emailUpdate']);
+        Route::patch('/change-password', [AccountController::class, 'changePassword']);
     });
 
     //Employer

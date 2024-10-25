@@ -291,6 +291,28 @@ class Job extends JobBase
         return $jobs;
     }
 
+
+    public function favoriteJobs($jobSeekerId)
+    {
+        $query = DB::table('favorites as fj')
+            ->select(JOB_SELECT_FIELDS)
+            ->join('jobs as j', 'fj.job_id', '=', 'j.id')
+            ->join('companies as c', 'j.company_id', '=', 'c.id')
+            ->join('categories as cat', 'j.category_id', '=', 'cat.id')
+            ->join('state as sta', 'j.state_id', '=', 'sta.id')
+            ->join('city as cit', 'j.city_id', '=', 'cit.id')
+            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
+            ->where('j.status', 1)
+            ->where('fj.user_id', $jobSeekerId)
+            ->orderBy('fj.id', 'desc');
+
+        $jobs =  $query->get();
+        foreach ($jobs as $job) {
+            $this->prepareJobDetails($job, $jobSeekerId);
+        }
+        return $jobs;
+    }
+
     private function prepareJobDetails(&$job, $jobSeekerId = 0)
     {
         $job->already_applied = 0;
@@ -315,6 +337,7 @@ class Job extends JobBase
         $job->business_type_label = BUSINESS_TYPES[$job->business_type] ?? "";
         $job->gender_label = GENDER_ARRAY[$job->gender] ?? "";
         $job->required_education_label = EDUCATION_ARRAY[$job->required_education] ?? '';
+        $job->job_duration_label = SHORT_TERM_JOB_DURATION[$job->job_duration] ?? "";
         return $job;
     }
 }

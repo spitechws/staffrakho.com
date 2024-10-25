@@ -5,6 +5,7 @@ namespace App\Http\Controllers\API;
 use App\Custom\ApiController;
 use App\Http\Middleware\Employer;
 use App\Mail\ApplyJob;
+use App\Models\Favorite;
 use App\Models\Job;
 use App\Models\Message;
 use App\Models\Profile;
@@ -56,6 +57,9 @@ class JobSeekerController extends ApiController
                 'transport_facility' => 'required|' . Rule::in(array_keys(TRANSPORT_FACILITY)),
                 'physically_fit' => 'required|' . Rule::in(array_keys(PHYSICALLY_FIT)),
                 'profile_type' => 'required|' . Rule::in(array_keys(PROFILE_TYPE)),
+                'age_range' => 'required|' . Rule::in(array_keys(AGE_RANGE)),
+                'marrital_status' => 'required|' . Rule::in(array_keys(MARRITAL_STATUS_ARRAY)),
+                'job_looking_status'=>'required|' . Rule::in(array_keys(JOB_LOOKING_STATUS)),
             ]);
 
             $result = Profile::where('user_id', $request->user()->id)->update([
@@ -72,6 +76,11 @@ class JobSeekerController extends ApiController
                 'physically_fit' => request('physically_fit'),
                 'gender' => request('gender'),
                 'profile_type' => request('profile_type'),
+                'sub_district' => request('sub_district'),
+                'disability_details' => request('disability_details'),
+                'age_range' => request('age_range'),
+                'village' => request('village'),
+                'marrital_status' => request('marrital_status')
             ]);
             if ($result) {
                 return $this->sendSuccess("Personal details updated successfully");
@@ -185,11 +194,60 @@ class JobSeekerController extends ApiController
         }
     }
 
-    public function visitedJobDelete(Request $request,$id)
+    public function visitedJobDelete(Request $request, $id)
     {
-        try {            
-            VisitedJobs::find($id)->delete();
+        try {
+            $model = VisitedJobs::find($id);
+            if (!empty($model)) {
+                $model->delete();
+            }
             return $this->sendSuccess('Visited Job deleted successfully.');
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
+
+    //favorite jobs
+    public function favoriteJobs(Request $request, Job $job)
+    {
+        $model = $job->favoriteJobs($request->user()->id);
+        return $this->sendSuccess('Favorite jobs List', $model);
+    }
+
+    public function favoriteJobAdd(Request $request)
+    {
+        try {
+            $userId = $request->user()->id;
+            $request->validate([
+                'job_id' => VALIDATE_ID
+            ]);
+            $job = Job::find($request->job_id);
+            if (!empty($job->id)) {
+                $exist = Favorite::where(['user_id' => $userId, 'job_id' => $job->id])->first();
+                if (empty($exist)) {
+                    $model = new Favorite();
+                    $model->user_id = $userId;
+                    $model->job_id = $job->id;
+                    $model->save();
+                }
+                return $this->sendSuccess('Fvorite Job added successfully.');
+            } else {
+                return $this->sendError('Job not exist');
+            }
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
+    public function favoriteJobDelete(Request $request, $id)
+    {
+        try {
+            $model = Favorite::find($id);
+            if (!empty($model)) {
+                $model->delete();
+            }
+            return $this->sendSuccess('Fvorite job deleted successfully.');
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }

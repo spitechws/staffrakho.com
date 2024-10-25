@@ -172,6 +172,11 @@ class ApiService extends Model
         $data->is_shortlisted = $shortlisted > 0 ? 1 : 0;
 
         //profile
+        $data->interested_for_short_term_jobs= $profile->interested_for_short_term_jobs;
+        $data->job_looking_status = $profile->job_looking_status;
+        $data->job_looking_status_label = $profile?->job_looking_status ? JOB_LOOKING_STATUS[$profile->job_looking_status] : '';
+        $data->marrital_status = $profile->marrital_status;
+        $data->age_range = $profile->age_range;
         $data->role = $profile?->role ?? '';
         $data->address = $profile?->address ?? '';
         $data->gender = $profile?->gender ?? '';
@@ -189,6 +194,12 @@ class ApiService extends Model
         $data->physically_fit = $profile?->physically_fit ? PHYSICALLY_FIT[$profile->physically_fit] : '';
         $data->profile_type = $profile?->profile_type ? PROFILE_TYPE[$profile->profile_type] : '';
         $data->gender_label = $profile?->gender ? GENDER_ARRAY[$profile->gender] : '';
+        $data->sub_district = $profile?->sub_district;
+        $data->disability_details = $profile?->disability_details ?? '';
+        $data->age_range_label = $profile?->age_range ? AGE_RANGE[$profile->age_range] : '';
+        $data->village = $profile?->village;
+        $data->marrital_status_label = $profile?->marrital_status ? MARRITAL_STATUS_ARRAY[$profile->marrital_status] : '';
+
         //family
         $data->family = $family ?? [];
         //work experience

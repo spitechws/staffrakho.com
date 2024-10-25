@@ -6,6 +6,7 @@ use App\Custom\ApiController;
 use App\Models\Otp;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Throwable;
@@ -120,6 +121,29 @@ class AccountController extends ApiController
                 }
             } else {
                 return $this->sendError('User not exist');
+            }
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
+    public function changePassword(Request $request): JsonResponse
+    {
+        try {
+            $userId = $request->user()->id;
+            $request->validate([
+                'current_password' => 'required',
+                'password' => VALIDATE_PASSWORD . '|confirmed',
+                'password_confirmation' => 'required'
+            ]);
+
+            $model = User::find($userId);
+            if (!empty($model->id) && Hash::check($request->current_password, $model->password)) {
+                $model->password = Hash::make($request->password);
+                $model->save();
+                return $this->sendSuccess('Password changed successfully');
+            } else {
+                return $this->sendError('Invalid current password');
             }
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());

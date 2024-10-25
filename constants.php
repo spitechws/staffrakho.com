@@ -90,6 +90,13 @@ const STATUS_ARRAY = [
     '1' => 'Active'
 ];
 
+
+const JOB_LOOKING_STATUS = [
+    1 => 'Currently Not Working (I need job)',
+    2 => 'Currently Working (Not looking for job)',
+    3 => 'Currently Working (Interested in new Job)'
+];
+
 const MARRITAL_STATUS_ARRAY = [
     1 => 'Annulled',
     2 => 'Co-habiting',
@@ -120,6 +127,14 @@ const AGE_RANGE = [
     3 => '35-45 years',
     4 => '45-55 years',
     5 => '55 plus years',
+];
+
+const SHORT_TERM_JOB_DURATION = [   
+    1 => '1 Day',
+    2 => '1 Week',
+    3 => '1 Month',
+    4 => '3 Months',
+    5 => '6 Months'
 ];
 
 const SALARY_RANGE = [
