@@ -1,6 +1,5 @@
-<i class="fa-regular fa-bell notification-icon px-3"></i>
-
 @if (isset($notifications['new_message_count']) && isset($notifications['messages']))
+    <i class="fa-regular fa-bell notification-icon px-3"></i>
     @php
         $new_message_count = $notifications['new_message_count'];
         $messages = $notifications['messages'];
@@ -20,8 +19,8 @@
             <div class="notification-content">
                 <div class="notification-main d-flex">
                     <div class="notification-matter">
-                        <h4>{{ getStubString($row->summary, 20) }}</h4>
-                        <div class="notification-recieved">{{ getStubString($row->message, 100) }}</div>
+                        <h4>{{ getSubString($row->summary??'', 20) }}</h4>
+                        <div class="notification-recieved">{{ getSubString($row->message??'', 100) }}</div>
                     </div>
                 </div>
             </div>

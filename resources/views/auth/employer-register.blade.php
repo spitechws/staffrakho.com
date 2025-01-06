@@ -28,7 +28,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    {!! SPS\Form::label(__('message.cname'), 'cname',true) !!}
+                                    {!! SPS\Form::label(__('message.cname'), 'cname', true) !!}
                                     @php
                                         $value = old('cname');
                                         echo SPS\Form::input('cname', $value, ['validate' => 'Requried']);
@@ -57,12 +57,17 @@
                                 <div class="form-group">
                                     {!! SPS\Form::label(__('message.password'), 'password', true) !!}
                                     <div class="btn-tooltip d-flex">
-                                    @php
-                                        $value = old('password');
-                                        echo SPS\Form::input('password', $value, ['validate' => 'Requried', 'type' => 'password']);
-                                        echo SPS\Form::error($errors, 'password');
-                                    @endphp
-                                    <button type="button" class="btn tooltip-btn mx-2" data-toggle="tooltip" data-placement="right" data-html="true" title='<div class="custom-tooltip">
+                                        @php
+                                            $value = old('password');
+                                            echo SPS\Form::input('password', $value, [
+                                                'validate' => 'Requried',
+                                                'type' => 'password',
+                                            ]);
+
+                                        @endphp
+                                        <button type="button" class="btn tooltip-btn mx-2" data-toggle="tooltip"
+                                            data-placement="right" data-html="true"
+                                            title='<div class="custom-tooltip">
                                         <ul>
                                             <div class="d-flex">
                                             <div><li>The field must not be empty.</li>
@@ -76,20 +81,27 @@
                                             </div>
                                         </ul>
                                     </div>'>
-                                        ?</button>
+                                            ?</button>
                                     </div>
+
                                     <div class="input-group-append position-absolute">
-                                    <button class="btn btn-outline-secondary" type="button" id="toggle-password">
-                                        <i class="fas fa-eye"></i>
-                                    </button>
-                                </div>
+                                        <button class="btn btn-outline-secondary" type="button" id="toggle-password">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div>
+                                        {{SPS\Form::error($errors, 'password');}}
+                                    </div>
                                 </div>
 
                                 <div class="form-group">
                                     {!! SPS\Form::label(__('message.password_confirmation'), 'password_confirmation', true) !!}
                                     @php
                                         $value = old('password_confirmation');
-                                        echo SPS\Form::input('password_confirmation', $value, ['validate' => 'Requried', 'type' => 'password']);
+                                        echo SPS\Form::input('password_confirmation', $value, [
+                                            'validate' => 'Requried',
+                                            'type' => 'password',
+                                        ]);
                                         echo SPS\Form::error($errors, 'password_confirmation');
                                     @endphp
                                 </div>
@@ -114,19 +126,19 @@
     </div>
 
     <script>
-    document.getElementById('toggle-password').addEventListener('click', function() {
-        var passwordInput = document.getElementById('password-input');
-        var icon = document.querySelector('#toggle-password i');
+        document.getElementById('toggle-password').addEventListener('click', function() {
+            var passwordInput = document.getElementById('password-input');
+            var icon = document.querySelector('#toggle-password i');
 
-        if (passwordInput.type === 'password') {
-            passwordInput.type = 'text';
-            icon.classList.remove('fa-eye');
-            icon.classList.add('fa-eye-slash');
-        } else {
-            passwordInput.type = 'password';
-            icon.classList.remove('fa-eye-slash');
-            icon.classList.add('fa-eye');
-        }
-    });
-</script>
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+    </script>
 @endsection

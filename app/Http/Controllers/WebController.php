@@ -11,6 +11,7 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
@@ -44,9 +45,9 @@ class WebController extends FrontendController
 
     public function forgotPassword(Request $request)
     {
-
         $data = $this->commonData($request, 'forgot-password');
         if ($request->method() == 'POST') {
+            $request->validate(['email' => 'required|email']);
             $email = $request->email;
             $user = User::where('email', $email)->first();
             if (!empty($user->id)) {
@@ -120,10 +121,12 @@ class WebController extends FrontendController
                 'dob' => request('dob'),
             ]);
 
-            return redirect()->back()->with(
-                'message',
-                'Account created successfully'
-            );
+            // return redirect()->back()->with(
+            //     'message',
+            //     'Account created successfully'
+            // );
+            Auth::login($user, true);
+            return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
         }
         setRoleCookie(USER_TYPE_SEEKER);
         return view('auth.register', $data);
@@ -177,7 +180,11 @@ class WebController extends FrontendController
                     'cname' => request('cname'),
                     'slug' => Str::slug(request('cname')),
                 ]);
-                $user->sendEmailVerificationNotification();
+                try {
+                    $user->sendEmailVerificationNotification();
+                } catch (Exception $e) {
+                    Log::error($e->getMessage());
+                }
             }
             return redirect('/login')->with(
                 'message',

@@ -20,15 +20,15 @@
                                 @csrf
 
                                 <div class="row mb-3">
-                                    <label for="mobile"
-                                        class="col-md-4 col-form-label text-md-end">{{ __('message.mobile') }}</label>
+                                    <label for="email"
+                                        class="col-md-4 col-form-label text-md-end">{{ __('message.email') }}<span class="required">*</span></label>
 
                                     <div class="col-md-6">
-                                        <input id="mobile" type="text"
-                                            class="form-control @error('mobile') is-invalid @enderror" name="mobile"
-                                            value="{{ old('mobile') }}" required autocomplete="mobile" autofocus>
+                                        <input id="email" type="email"
+                                            class="form-control @error('email') is-invalid @enderror" name="email"
+                                            value="{{ old('email') }}" required autocomplete="email" autofocus>
 
-                                        @error('mobile')
+                                        @error('email')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
@@ -39,7 +39,7 @@
                                 <div class="row mb-0">
                                     <div class="col-md-6 offset-md-4">
                                         <button type="submit" class="btn btn-primary">
-                                            {{ __('send_password_reset_link') }}
+                                            {{ __('message.send_password_reset_link') }}
                                         </button>
                                     </div>
                                 </div>

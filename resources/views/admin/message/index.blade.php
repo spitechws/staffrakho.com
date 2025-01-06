@@ -39,7 +39,7 @@
                                 @foreach ($aGrid as $item)
                                     <tr>
                                         <td>{{ $i++ }}</td>
-                                        <td>{{ getStubString($item->summary, 50) }}</td>
+                                        <td>{{ getSubString($item->summary??'', 50) }}</td>
                                         <td>
                                             <span class="badge badge-secondary">
                                                 {{ $item->created_at->diffForHumans() }}
