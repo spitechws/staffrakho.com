@@ -26,7 +26,7 @@
 
                                 <div class="form-group mb-3">
                                     <label for="email" class="col-form-label">
-                                        {{ __('message.email_or_mobile') }}
+                                        {{ __('message.email_or_mobile') }}<span class="required">*</span>
                                     </label>
                                     <input id="email" type="text" class="form-control" name="email"
                                         value="{{ old('email') }}" required>
@@ -39,7 +39,7 @@
                                 </div>
 
                                 <div class="form-group mb-3">
-                                    <label for="password" class="col-form-label">{{ __('message.password') }}</label>
+                                    <label for="password" class="col-form-label">{{ __('message.password') }}<span class="required">*</span></label>
 
                                     <input id="password" type="password"
                                         class="form-control @error('password') is-invalid @enderror" name="password"
