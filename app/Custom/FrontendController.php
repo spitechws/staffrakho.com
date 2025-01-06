@@ -10,6 +10,7 @@ use App\Models\Message;
 use App\Models\State;
 use App\Models\SubCategory;
 use App\Providers\RouteServiceProvider;
+use App\Services\MessageHelper;
 use Illuminate\Http\Request;
 use stdClass;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -65,7 +66,7 @@ abstract class FrontendController extends Controller
         $data['aSubCategory'] = SubCategory::where('category_id', $request->get('category_id'))->get();
         $data['stateWithJobs'] = State::get();
         $data['citiesWithJobs'] = [];
-        $data['notifications'] = Message::where('group', 'job_seeker')->get();
+        $data['notifications'] = MessageHelper::getNotifications();
         $data['aSkill'] = [];
         return $data;
     }

@@ -16,6 +16,7 @@ use App\Models\Profile;
 use App\Models\Testimonial;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
+use App\Services\MessageHelper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 
@@ -212,8 +213,7 @@ class HomeController extends FrontendController
     public function notifications(Request $request, Message $message)
     {
         $data = $this->commonData($request);
-        $data['notifications'] = $message->notifications();
-        $message->markMessageRead();
+        $data['notifications'] = MessageHelper::getNotifications();
         return view('frontend.notifications', $data);
     }
 
