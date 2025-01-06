@@ -59,9 +59,7 @@
                 <div class="col-md-12">
                     <p>
                         <a href="{{ config('global.facebook') }}" class="pb-2 pr-2 pl-0"><span
-                                class="icon-facebook"></span></a>
-                        <a href="{{ config('global.linkedin') }}" class="p-2"><span
-                                class="icon-linkedin"></span></a>
+                                class="icon-facebook"></span></a>                       
                         <a href="{{ config('global.instagram') }}" class="p-2"><span
                                 class="icon-instagram"></span></a>
                         <a href="{{ config('global.youtube') }}" class="p-2"><span class="icon-youtube"></span></a>
