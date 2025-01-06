@@ -45,9 +45,9 @@ class WebController extends FrontendController
 
     public function forgotPassword(Request $request)
     {
-
         $data = $this->commonData($request, 'forgot-password');
         if ($request->method() == 'POST') {
+            $request->validate(['email' => 'required|email']);
             $email = $request->email;
             $user = User::where('email', $email)->first();
             if (!empty($user->id)) {
