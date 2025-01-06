@@ -29,27 +29,18 @@
             @endphp
         </div>
         <div class="col-md-6 col-12">
-            {!! SPS\Form::label(__('message.dob'), 'dob', true) !!}
+            {!! SPS\Form::label(__('message.gender'), 'gender', true) !!}
             @php
-                $value = SPS\Form::value('dob', $model);
-                echo SPS\Form::input('dob', $value, ['type' => 'date', 'validate' => 'Required']);
-                echo SPS\Form::error($errors, 'dob');
+                $value = SPS\Form::value('gender', $model);
+                $aOption = [
+                    'male' => 'Male',
+                    'female' => 'Female',
+                ];
+                $extra = ['class' => 'form-control form-select'];
+                echo SPS\Form::select('gender', $aOption, $value, $extra);
             @endphp
         </div>
-    </div>
-
-    <div class="form-group">
-        {!! SPS\Form::label(__('message.gender'), 'gender', true) !!}
-        @php
-            $value = SPS\Form::value('gender', $model);
-            $aOption = [
-                'male' => 'Male',
-                'female' => 'Female',
-            ];
-            $extra = ['class' => 'form-control form-select'];
-            echo SPS\Form::select('gender', $aOption, $value, $extra);
-        @endphp
-    </div>
+    </div>  
 
     <div class="row mb-3">
         <div class="col-md-6 col-12">
