@@ -348,4 +348,5 @@ return [
     'office_address'=>'Office Address',
     'roles_and_responsibilities'=>'Roles and Responsibilities',
     'job_details'=>'Job Details',
+    'send_password_reset_link'=>'Send Password Reset Link',
 ];
