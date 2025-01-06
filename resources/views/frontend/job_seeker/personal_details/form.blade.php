@@ -142,9 +142,11 @@
             @endphp
         </div>
         <div class="col-md-6 col-12">
+            
             {!! SPS\Form::label(__('message.profile_type'), 'profile_type', true) !!}
             @php
-                $value = SPS\Form::value('profile_type', $model);
+           
+                $value = SPS\Form::value('profile_type', $model->profile);
                 $aOption = PROFILE_TYPE;
                 $extra = [
                     'class' => 'form-control form-select',
