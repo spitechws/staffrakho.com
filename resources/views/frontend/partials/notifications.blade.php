@@ -1,6 +1,5 @@
-<i class="fa-regular fa-bell notification-icon px-3"></i>
-
 @if (isset($notifications['new_message_count']) && isset($notifications['messages']))
+    <i class="fa-regular fa-bell notification-icon px-3"></i>
     @php
         $new_message_count = $notifications['new_message_count'];
         $messages = $notifications['messages'];
