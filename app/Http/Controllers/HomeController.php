@@ -47,7 +47,9 @@ class HomeController extends FrontendController
     public function search(Request $request, Job $job)
     {
         $data = $this->commonData($request);
-        $data['jobs'] = $job->search($request);
+        $jobs = $job->search($request);
+        //debug($data['jobs']);
+        $data['jobs'] = $jobs['data'];
         $data['categories'] = Category::has('jobs')->where('status', 1)->get();
         return view('frontend.search.job', $data);
     }
