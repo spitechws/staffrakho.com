@@ -19,8 +19,8 @@
             <div class="notification-content">
                 <div class="notification-main d-flex">
                     <div class="notification-matter">
-                        <h4>{{ getStubString($row->summary, 20) }}</h4>
-                        <div class="notification-recieved">{{ getStubString($row->message, 100) }}</div>
+                        <h4>{{ getSubString($row->summary??'', 20) }}</h4>
+                        <div class="notification-recieved">{{ getSubString($row->message??'', 100) }}</div>
                     </div>
                 </div>
             </div>
