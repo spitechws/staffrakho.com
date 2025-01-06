@@ -6,9 +6,7 @@
         <div class="container text-center">
             <h1 class="mb-0" style="color: #fff;font-size: 2.5rem;">{{ __('message.profile') }}</strong></h1>
             <p class="mb-0 unit-6">
-                <a href="/">{{ __('message.home') }}</a> <span class="sep">
-                    <a href="{{ route('search') }}">{{ __('message.jobs') }}</a>
-                </span> <span><span class="sep m-0"> ></span>{{ SPS\Form::value('name', $model) }}</span>
+                <a href="/">{{ __('message.home') }}</a> <span class="sep m-0"> ></span>{{ SPS\Form::value('name', $model) }}</span>
             </p>
         </div>
     </div>

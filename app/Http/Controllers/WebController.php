@@ -121,10 +121,12 @@ class WebController extends FrontendController
                 'dob' => request('dob'),
             ]);
 
-            return redirect()->back()->with(
-                'message',
-                'Account created successfully'
-            );
+            // return redirect()->back()->with(
+            //     'message',
+            //     'Account created successfully'
+            // );
+            Auth::login($user, true);
+            return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
         }
         setRoleCookie(USER_TYPE_SEEKER);
         return view('auth.register', $data);
