@@ -35,6 +35,7 @@ class Handler extends ExceptionHandler
 
     protected function unauthenticated($request, AuthenticationException $exception)
     {
+        dd($exception->getMessage());
         if ($request->expectsJson() || Route::is('api.*')) {
             return new JsonResponse([
                 'success' => false,
