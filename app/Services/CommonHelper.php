@@ -14,7 +14,7 @@ class CommonHelper
         $token = $tokenResult->plainTextToken;
 
         // Set the token expiration
-        $time = now()->addHour(24); // Token expires in 60 minutes
+        $time = now()->addHours(24); // Token expires in 60 minutes
         $tokenResult->accessToken->expires_at =  $time; // Token expires in 60 minutes
         $tokenResult->accessToken->save();
         return $token;
