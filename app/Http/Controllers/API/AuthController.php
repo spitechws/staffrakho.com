@@ -7,6 +7,7 @@ use App\Models\Company;
 use App\Models\Otp;
 use App\Models\Profile;
 use App\Models\User;
+use App\Services\CommonHelper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -35,8 +36,8 @@ class AuthController extends ApiController
             ];
             if (Auth::attempt($credentials)) {
                 $user = User::find(Auth::user()->id);
-                $user->token = $user->createToken('api-token')->plainTextToken;
-                return $this->sendSuccess('User login successfully',$user);
+                $user->token = CommonHelper::generateUserToken($user);;
+                return $this->sendSuccess('User login successfully', $user);
             }
             return $this->sendError('Invalid credentials');
         } catch (Throwable $ex) {
@@ -67,7 +68,7 @@ class AuthController extends ApiController
             $user->user_type = USER_TYPE_SEEKER;
             $user->save();
             $user->token = $user->createToken('api-token')->plainTextToken;
-            return $this->sendSuccess('User login successfully',$user);
+            return $this->sendSuccess('User login successfully', $user);
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
@@ -106,7 +107,7 @@ class AuthController extends ApiController
             }
 
             $user->token = $user->createToken('api-token')->plainTextToken;
-            return $this->sendSuccess('User registered successfully',$user);
+            return $this->sendSuccess('User registered successfully', $user);
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
@@ -152,7 +153,7 @@ class AuthController extends ApiController
             }
 
             $user->token = $user->createToken('api-token')->plainTextToken;
-            return $this->sendSuccess('Employer registered successfully',$user);
+            return $this->sendSuccess('Employer registered successfully', $user);
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
@@ -223,7 +224,7 @@ class AuthController extends ApiController
                     return $this->sendSuccess('Password updated successfully');
                 } else {
                     return $this->sendError(MESSAGE_OTP_EXPIRED);
-                }               
+                }
             } else {
                 if (preg_match(REGX_MOBILE, $request->username)) {
                     return $this->sendError('This mobile number:' . $request->username . ' not registered with us');
@@ -235,6 +236,4 @@ class AuthController extends ApiController
             return $this->sendError($ex->getMessage());
         }
     }
-
-    
 }

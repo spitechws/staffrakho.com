@@ -35,26 +35,24 @@ class Handler extends ExceptionHandler
 
     protected function unauthenticated($request, AuthenticationException $exception)
     {
-        dd($exception->getMessage());
         if ($request->expectsJson() || Route::is('api.*')) {
             return new JsonResponse([
                 'success' => false,
                 'message' => 'Token is expired',
             ], Response::HTTP_UNAUTHORIZED);
+        } else {
+            return redirect()->guest($exception->redirectTo() ?? route('login'));
         }
-
-        return redirect()->guest($exception->redirectTo() ?? route('login'));
     }
 
     public function render($request, Throwable $exception)
     {
         if ($exception instanceof PostTooLargeException) {
-            
+
             // Return the error message along with the view
             return back()->with('error', "File too large");
         }
 
         return parent::render($request, $exception);
-        
     }
 }
