@@ -1,7 +1,8 @@
 @include('frontend/partials.head')
 @include('frontend/partials.nav')
 
-<div class="site-blocks-cover overlay" style="background-image: url('{{ asset('external/images/hero_1.jpg') }}'); height: 250px;"
+<div class="site-blocks-cover overlay"
+    style="background-image: url('{{ asset('external/images/hero_1.jpg') }}'); height: 250px;"
     data-stellar-background-ratio="0.5">
     <div class="container">
         <div class="row align-items-center" style="height: 250px">
@@ -22,16 +23,21 @@
         </div>
         <div class="row">
             @foreach ($categories as $category)
-                <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
-                    <a href="{{ route('category.index', [$category->id, $category->slug]) }}"
-                        class="h-100 feature-item">
-                        <span class="d-block icon  mb-3 text-primary"></span>
-                        <h2>{{ $category->name }}</h2>
-                        <span class="counting">{{ $category->jobs->count() }}</span>
-                    </a>
+                <div class="col-lg-4 col-md-6 mb-4 col-12">
+                    <div class="card">
+                        <a href="{{ route('category.index', [$category->id, $category->slug]) }}">
+                            <div class="card-header">
+                                <div class="card-title">{{ $category->name }}</div>
+                            </div>
+                            <div class="card-body">
+                                {{ showImage($category->image) }}
+                            </div>
+                        </a>
+                    </div>
                 </div>
             @endforeach
         </div>
+
     </div>
 </div>
 
