@@ -66,13 +66,5 @@ abstract class ApiController extends Controller
         return $message;
     }
 
-    protected function getApiUser(Request $request)
-    {
-        return User::where('user_type', $request->user_type)
-            ->where(function ($query) use ($request) {
-                $query->where('mobile', $request->username)
-                    ->orWhere('email', $request->username);
-            })
-            ->first();
-    }
+    
 }

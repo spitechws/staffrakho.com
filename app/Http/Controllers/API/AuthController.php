@@ -8,6 +8,8 @@ use App\Models\Otp;
 use App\Models\Profile;
 use App\Models\User;
 use App\Services\CommonHelper;
+use App\Services\CompanyHelper;
+use App\Services\UserHelper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -124,15 +126,19 @@ class AuthController extends ApiController
             ]);
 
             //validate new user mobile and email
-            $result = $this->valiateNewUser($request->all());
-            if (!$result[STATUS]) {
-                return $this->sendError($result[MESSAGE]);
+            $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->mobile);
+            if ($result) {
+                return $this->sendError('This mobile number :' . $request->mobile . ' is already used');
             }
 
-            //validate new company
-            $result = $this->valiateNewCompany($request->all());
-            if (!$result[STATUS]) {
-                return $this->sendError($result[MESSAGE]);
+            $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->email);
+            if ($result) {
+                return $this->sendError('This email id :' . $request->email . ' is already used');
+            }
+
+            $result = CompanyHelper::checkCompanyExist($request->cname);
+            if ($result) {
+                return $this->sendError('This company name :' . $request->cname . ' is already used');
             }
 
             $user = User::create([
@@ -182,7 +188,7 @@ class AuthController extends ApiController
                 return $this->sendError($result[MESSAGE]);
             }
 
-            $model = $this->getApiUser($request);
+            $model = UserHelper::getApiUser($request->user_type, $request->username);
             if (!empty($model->id)) {
                 $otp = Otp::generateOTP($model->user_type, $model->mobile);
                 $msg = $this->sendEmailorOTP($request->username, $otp);
@@ -215,7 +221,7 @@ class AuthController extends ApiController
                 return $this->sendError($result[MESSAGE]);
             }
 
-            $model = $this->getApiUser($request);
+            $model =  UserHelper::getApiUser($request->user_type, $request->username);
             if (!empty($model->id)) {
                 if (Otp::verifyOTP($request->username, $request->otp, $model->user_type)) {
                     Otp::removeOTP($request->username, $model->user_type);
