@@ -86,10 +86,14 @@ class AuthController extends ApiController
                 'gender' => Rule::in(array_keys(GENDER_ARRAY))
             ]);
 
-            //validate new user mobile and email
-            $result = $this->valiateNewUser($request->all());
-            if (!$result[STATUS]) {
-                return $this->sendError($result[MESSAGE]);
+            $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->mobile);
+            if ($result) {
+                return $this->sendError('This mobile number :' . $request->mobile . ' is already used');
+            }
+
+            $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->email);
+            if ($result) {
+                return $this->sendError('This email id :' . $request->email . ' is already used');
             }
 
             $user = User::create([
