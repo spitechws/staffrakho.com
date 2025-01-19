@@ -7,6 +7,8 @@ use App\Models\Company;
 use App\Models\Profile;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
+use App\Services\CompanyHelper;
+use App\Services\UserHelper;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -90,43 +92,47 @@ class WebController extends FrontendController
         }
 
         $data = $this->commonData($request);
-        if ($request->method() == "POST") {
-            $request->validate([
-                'name' => ['required', 'string', 'max:255'],
-                'mobile' => VALIDATE_MOBILE,
-                'password' => VALIDATE_PASSWORD . '|confirmed',
-            ]);
+        try {
+            if ($request->method() == "POST") {
+                $request->validate([
+                    'name' => ['required', 'string', 'max:255'],
+                    'mobile' => VALIDATE_MOBILE,
+                    'password' => VALIDATE_PASSWORD . '|confirmed',
+                ]);
 
-            //validate new user mobile and email
-            $result = $this->valiateNewUser($request->all());
-            if (!$result[STATUS]) {
-                return redirect()->back()->withInput()->with(
-                    'error',
-                    $result[MESSAGE]
-                );
+                //validate new user mobile and email
+                $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->mobile);
+                if ($result) {
+                    throw new Exception('This mobile number :' . $request->mobile . ' is already used');
+                }
+
+                $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->email);
+                if ($result) {
+                    throw new Exception('This email id :' . $request->email . ' is already used');
+                }
+
+                $user = User::create([
+                    'name' => request('name'),
+                    'email' => request('email'),
+                    'mobile' => request('mobile'),
+                    'password' => Hash::make(request('password')),
+                    'user_type' => request('user_type'),
+                    'status' => '1',
+                ]);
+
+                Profile::create([
+                    'user_id' => $user->id,
+                    'gender' => request('gender'),
+                    'dob' => request('dob'),
+                ]);
+                Auth::login($user, true);
+                return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
             }
-
-            $user = User::create([
-                'name' => request('name'),
-                'email' => request('email'),
-                'mobile' => request('mobile'),
-                'password' => Hash::make(request('password')),
-                'user_type' => request('user_type'),
-                'status' => '1',
-            ]);
-
-            Profile::create([
-                'user_id' => $user->id,
-                'gender' => request('gender'),
-                'dob' => request('dob'),
-            ]);
-
-            // return redirect()->back()->with(
-            //     'message',
-            //     'Account created successfully'
-            // );
-            Auth::login($user, true);
-            return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
+        } catch (Exception $e) {
+            return redirect()->back()->withInput()->with(
+                'error',
+                $e->getMessage()
+            );
         }
         setRoleCookie(USER_TYPE_SEEKER);
         return view('auth.register', $data);
@@ -140,56 +146,58 @@ class WebController extends FrontendController
         }
 
         $data = $this->commonData($request);
-        if ($request->method() == "POST") {
-            $request->validate([
-                'name' => 'required',
-                'mobile' => VALIDATE_MOBILE,
-                'cname' => 'required',
-                'password' => VALIDATE_PASSWORD . '|confirmed',
-            ]);
-
-            //validate new user mobile and email
-            $result = $this->valiateNewUser($request->all());
-            if (!$result[STATUS]) {
-                return redirect()->back()->withInput()->with(
-                    'error',
-                    $result[MESSAGE]
-                );
-            }
-
-            //validate new company
-            $result = $this->valiateNewUser($request->all());
-            if (!$result[STATUS]) {
-                return redirect()->back()->withInput()->with(
-                    'error',
-                    $result[MESSAGE]
-                );
-            }
-
-            $user = User::create([
-                'name' => request('name'),
-                'email' => request('email'),
-                'mobile' => request('mobile'),
-                'password' => Hash::make(request('password')),
-                'user_type' => USER_TYPE_EMPLOYER,
-                'status' => '1',
-            ]);
-            if (!empty($user->id)) {
-                Company::create([
-                    'user_id' => $user->id,
-                    'cname' => request('cname'),
-                    'slug' => Str::slug(request('cname')),
+        try {
+            if ($request->method() == "POST") {
+                $request->validate([
+                    'name' => 'required',
+                    'mobile' => VALIDATE_MOBILE,
+                    'cname' => 'required',
+                    'password' => VALIDATE_PASSWORD . '|confirmed',
                 ]);
-                try {
-                    $user->sendEmailVerificationNotification();
-                } catch (Exception $e) {
-                    Log::error($e->getMessage());
+
+                //validate new user mobile and email
+                $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->mobile);
+                if ($result) {
+                    throw new Exception('This mobile number :' . $request->mobile . ' is already used');
                 }
+
+                $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->email);
+                if ($result) {
+                    throw new Exception('This email id :' . $request->email . ' is already used');
+                }
+
+                $result = CompanyHelper::checkCompanyExist($request->cname);
+                if ($result) {
+                    throw new Exception('This company name :' . $request->cname . ' is already used');
+                }
+
+                $user = User::create([
+                    'name' => request('name'),
+                    'email' => request('email'),
+                    'mobile' => request('mobile'),
+                    'password' => Hash::make(request('password')),
+                    'user_type' => USER_TYPE_EMPLOYER,
+                    'status' => '1',
+                ]);
+                if (!empty($user->id)) {
+                    Company::create([
+                        'user_id' => $user->id,
+                        'cname' => request('cname'),
+                        'slug' => Str::slug(request('cname')),
+                    ]);
+                    try {
+                        $user->sendEmailVerificationNotification();
+                    } catch (Exception $e) {
+                        Log::error($e->getMessage());
+                    }
+                }
+                return redirect('/login')->with(
+                    'message',
+                    'Account registered successfully, Now you can login.'
+                );
             }
-            return redirect('/login')->with(
-                'message',
-                'Account registered successfully, Now you can login.'
-            );
+        } catch (Exception $e) {
+            return redirect()->back()->withInput()->with('error', $e->getMessage());
         }
         setRoleCookie(USER_TYPE_EMPLOYER);
         return view('auth.employer-register', $data);
