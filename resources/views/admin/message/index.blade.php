@@ -27,10 +27,9 @@
                             <thead>
                                 <tr>
                                     <th width="2%">SN</th>
-                                    <th width="*">Message Title</th>
-                                    <th width="15%">Sent Date</th>
-                                    <th width="10%">To</th>
-                                    <th width="15%">Display Page</th>
+                                    <th width="*">Title</th>                                   
+                                    <th width="10%">Category</th>     
+                                    <th width="15%">Sent Date</th>                               
                                     <th width="5%">Action</th>
                                 </tr>
                             </thead>
@@ -39,14 +38,13 @@
                                 @foreach ($aGrid as $item)
                                     <tr>
                                         <td>{{ $i++ }}</td>
-                                        <td>{{ getSubString($item->summary??'', 50) }}</td>
+                                        <td>{{ getSubString($item->title??'', 50) }}</td>
+                                        <td>{{ $item->category }}</td>
                                         <td>
                                             <span class="badge badge-secondary">
                                                 {{ $item->created_at->diffForHumans() }}
                                             </span>
                                         </td>
-                                        <td>{{ $item->group }}</td>
-                                        <td>{{ $item->page_display }}</td>
                                         <td>
                                             <a class="btn btn-sm btn-info"
                                                 href="{{ route('adminMessageCreate', [$item->id]) }}">

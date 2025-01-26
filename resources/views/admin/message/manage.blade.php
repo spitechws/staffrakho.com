@@ -25,35 +25,24 @@
                 @csrf
 
                 <div class="form-group row">
-                    <div class="col-md-2">To<span class="required">*</span></div>
+                    <div class="col-md-2">Category<span class="required">*</span></div>
                     <div class="col-md-6">
                         @php
-                            $value = SPS\Form::value('group', $model);
-                            echo SPS\Form::select('group', MESSAGE_GROUP, $value);
-                            echo SPS\Form::error($errors, 'group');
+                            $value = SPS\Form::value('category', $model);
+                            echo SPS\Form::select('category', MESSAGE_GROUP, $value);
+                            echo SPS\Form::error($errors, 'category');
                         @endphp
                     </div>
-                </div>
-
-                <div class="form-group row">
-                    <div class="col-md-2">Display Page<span class="required">*</span></div>
-                    <div class="col-md-6">
-                        @php
-                            $value = SPS\Form::value('page_display', $model);
-                            echo SPS\Form::select('page_display', MESSAGE_DISPLAY_PAGE, $value);
-                            echo SPS\Form::error($errors, 'page_display');
-                        @endphp
-                    </div>
-                </div>
+                </div>              
 
 
                 <div class="form-group row">
-                    <div class="col-md-2">Message Title<span class="required">*</span></div>
+                    <div class="col-md-2">Title<span class="required">*</span></div>
                     <div class="col-md-6">
                         @php
-                            $value = SPS\Form::value('summary', $model);
-                            echo SPS\Form::input('summary', $value);
-                            echo SPS\Form::error($errors, 'summary');
+                            $value = SPS\Form::value('title', $model);
+                            echo SPS\Form::input('title', $value);
+                            echo SPS\Form::error($errors, 'title');
                         @endphp
                     </div>
                 </div>
@@ -67,34 +56,7 @@
                             echo SPS\Form::error($errors, 'message', ['validate' => 'Required', 'rows' => '10']);
                         @endphp
                     </div>
-                </div>
-
-                <div class="form-group row">
-                    <div class="col-md-2">Video Link</div>
-                    <div class="col-md-6">
-                        @php
-                            $value = SPS\Form::value('video', $model);
-                            echo SPS\Form::input('video', $value);
-                            echo SPS\Form::error($errors, 'video');
-                        @endphp
-                    </div>
-                </div>
-
-                <div class="form-group row">
-                    <div class="col-md-2"> {!! SPS\Form::label('Image', 'image', false) !!}</div>
-                    <div class="col-md-3">
-                        @php
-                            $value = SPS\Form::value('image', $model);
-                            echo SPS\Form::input('image', $value, ['type' => 'file', 'accept' => 'image/*']);
-                            echo SPS\Form::error($errors, 'image');
-                        @endphp
-                    </div>
-                    @if (!empty($model->image))
-                        <div class="col-md-3">
-                            {{ showImage($model->image) }}
-                        </div>
-                    @endif
-                </div>
+                </div>               
 
                 <div class="form-group pt-2 row">
                     <div class="col-md-2"></div>
