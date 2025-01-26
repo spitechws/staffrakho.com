@@ -10,11 +10,17 @@ class NotificationHelper
 
     public static function getNotifications()
     {
-        $allMessage = Notification::where('category', 'JobSeeker')->get();
-        $newMessageCount = Message::where(['category' => 'JobSeeker', 'read_status' => 0])->count();
+        // Retrieve notifications for 'JobSeeker' and 'Common' categories
+        $notifications = Notification::whereIn('category', ['JobSeeker', 'Common'])->get();
+
+        // Count unread messages for 'JobSeeker' category
+        $unreadMessageCount = Message::whereIn('category', ['JobSeeker', 'Common'])
+            ->where('read_status', 0)
+            ->count();
+
         return [
-            'messages' => $allMessage,
-            'new_message_count' => $newMessageCount
+            'messages' => $notifications,
+            'new_message_count' => $unreadMessageCount
         ];
     }
 }
