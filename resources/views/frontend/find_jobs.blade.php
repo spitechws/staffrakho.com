@@ -30,7 +30,7 @@
                                 <div class="card-title">{{ $category->name }}</div>
                             </div>
                             <div class="card-body">
-                                {{ showImage($category->image,['width'=>'100%', 'height'=>'100%']) }}
+                                {{ showImage($category->image,['width'=>'100%', 'height'=>'200']) }}
                             </div>
                         </a>
                     </div>
