@@ -14,7 +14,7 @@ class NotificationHelper
         $notifications = Notification::whereIn('category', ['JobSeeker', 'Common'])->get();
 
         // Count unread messages for 'JobSeeker' category
-        $unreadMessageCount = Message::whereIn('category', ['JobSeeker', 'Common'])
+        $unreadMessageCount = Notification::whereIn('category', ['JobSeeker', 'Common'])
             ->where('read_status', 0)
             ->count();
 
