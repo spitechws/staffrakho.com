@@ -22,22 +22,21 @@ class MessageController extends AdminController
         $model = Notification::find($id);
         $data['model'] = $model;
         if ($request->method() == 'POST') {
-            
             $this->validate($request, [
-                'summary' => 'required|max:100',
+                'title' => 'required|max:100',
                 'message' => 'required',
             ]);
-
             $msg = 'Notification resent successfully!';
             if (empty($model->id)) {
-                $model = new Message();
+                $model = new Notification();
                 $msg = 'Notification sent successfully!';
             }
             $model->title = $request->title;
             $model->message = $request->message;
-            $model->category = $request->category;         
-            $model->save();
-            return redirect()->route('adminMessage')->with('success', $msg);
+            $model->category = $request->category;
+            if ($model->save()) {
+                return redirect()->route('adminMessage')->with('success', $msg);
+            }
         }
         $data['title'] = 'Message';
         return view('admin.message.manage', $data);
