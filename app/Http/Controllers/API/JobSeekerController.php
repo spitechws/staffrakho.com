@@ -46,8 +46,7 @@ class JobSeekerController extends ApiController
         try {
             $request->validate([
                 'address' => 'required',
-                'gender' => 'required|' . Rule::in(array_keys(GENDER_ARRAY)),
-                'dob' => VALIDATE_DATE_FORMAT,
+                'gender' => 'required|' . Rule::in(array_keys(GENDER_ARRAY)),               
                 'bio' => 'required',
                 'skills' => 'required',
                 'zip' => VALIDATE_ZIP,
