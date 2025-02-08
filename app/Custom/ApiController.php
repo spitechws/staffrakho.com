@@ -56,7 +56,7 @@ abstract class ApiController extends Controller
             $message = 'OTP successfully sent to your email id :' . $mobile_email;
         } else {
             if (App::environment('prod')) {
-                SmsApi::getClient()->sendOTP($mobile_email, $otp);
+                sendOtpSms($mobile_email, $otp);
             }
             $message = 'OTP successfully sent to your mobile number :' . $mobile_email;
         }

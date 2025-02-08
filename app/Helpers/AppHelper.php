@@ -8,6 +8,7 @@ use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 
 
@@ -445,4 +446,43 @@ function sendOTP(User $user, $otpType)
         $user->mobile_otp = $otp;
     }
     return $user->save();
+}
+
+
+function sendOtpSms($phone, $otp)
+{
+    $msg = $otp . " is OTP for your mobile number verification - MeraJobs";
+    $sender_id = 'MERAJB';
+    $template_id = '1207173460413335647';
+    $username = 'pronero';
+    $apikey = 'BB939-165B8';
+    $uri = 'https://www.alots.in/sms-panel/api/http/index.php';
+    $data = [
+        'username' => $username,
+        'apikey' => $apikey,
+        'apirequest' => 'Text',
+        'sender' => $sender_id,
+        'route' => 'OTP',
+        'format' => 'JSON',
+        'message' => $msg,
+        'mobile' => $phone,
+        'TemplateID' => $template_id,
+    ];
+
+    $ch = curl_init($uri);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_POST, 1);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_FAILONERROR, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 0);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 0);
+    curl_setopt($ch, CURLOPT_NOSIGNAL, 1);
+    $resp = curl_exec($ch);
+    $error = curl_error($ch);
+    curl_close($ch);
+    if (!empty($error)) {
+        Log::error('SMS Error : ' . $error, ['phone' => $phone]);
+    }
+    return json_decode($resp, true);
 }
