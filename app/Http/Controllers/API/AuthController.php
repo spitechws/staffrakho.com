@@ -91,15 +91,18 @@ class AuthController extends ApiController
                 return $this->sendError('This mobile number :' . $request->mobile . ' is already used');
             }
 
-            $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->email);
-            if ($result) {
-                return $this->sendError('This email id :' . $request->email . ' is already used');
+            if (!empty($request->email)) {
+                $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->email);
+                if ($result) {
+                    return $this->sendError('This email id :' . $request->email . ' is already used');
+                }
             }
+
 
             $user = User::create([
                 'name' => $request->name,
                 'mobile' => $request->mobile,
-                'email' => $request->email,
+                'email' => $request->email ?? null,
                 'password' => Hash::make($request->password),
                 'user_type' =>  USER_TYPE_SEEKER,
             ]);

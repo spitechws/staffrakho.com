@@ -60,27 +60,10 @@
                                                 'validate' => 'Required',
                                                 'type' => 'password',
                                                 'id' => 'password-input',
+                                                'placeholder' => 'Minimum 8 characters',
                                             ]);
                                             echo SPS\Form::error($errors, 'password');
-
                                         @endphp
-                                        <button type="button" class="btn tooltip-btn mx-2" data-toggle="tooltip"
-                                            data-placement="right" data-html="true"
-                                            title='<div class="custom-tooltip">
-                                        <ul>
-                                            <div class="d-flex">
-                                            <div><li>The field must not be empty.</li>
-                                            <li>The password must be at least 8 characters long.</li>
-                                            <li>The password must contain at least one uppercase letter.</li></div>
-                                            <div class="mx-4">
-                                                <li>The password must contain at least one lowercase letter.</li>
-                                            <li>The password must contain at least one digit (0-9).</li>
-                                            <li>The password must contain at least one special character from the specified list.</li>
-                                            </div>
-                                            </div>
-                                        </ul>
-                                    </div>'>
-                                            ?</button>
                                     </div>
                                     <div class="input-group-append position-absolute">
                                         <button class="btn btn-outline-secondary" type="button" id="toggle-password">
