@@ -57,6 +57,7 @@
                                 <div class="form-group">
                                     {!! SPS\Form::label(__('message.password'), 'password', true) !!}
                                     <div class="btn-tooltip d-flex">
+
                                         @php
                                             $value = old('password');
                                             echo SPS\Form::input('password', $value, [
@@ -66,7 +67,6 @@
                                             ]);
 
                                         @endphp
-                                        
                                     </div>
 
                                     <div class="input-group-append position-absolute">
@@ -75,7 +75,7 @@
                                         </button>
                                     </div>
                                     <div>
-                                        {{SPS\Form::error($errors, 'password');}}
+                                        {{ SPS\Form::error($errors, 'password') }}
                                     </div>
                                 </div>
 
