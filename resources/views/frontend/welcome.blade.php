@@ -14,7 +14,7 @@
         }
 
 
-        .col-md-6{
+        .col-md-6 {
             margin-top: 35px;
         }
 
@@ -48,8 +48,8 @@
             border-radius: 15px 0px;
         }
 
-        .card{
-         box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+        .card {
+            box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
         }
 
 
@@ -108,42 +108,42 @@
                 margin-top: 35px;
             }
 
-            .second-card{
+            .second-card {
                 height: 800px;
             }
 
-            .but1{
-            padding: 4px 15px;
-            background-color: black;
-            color: white;
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 0.7px;
-            border-radius: 15px 0px;
+            .but1 {
+                padding: 4px 15px;
+                background-color: black;
+                color: white;
+                font-size: 11px;
+                font-weight: 500;
+                letter-spacing: 0.7px;
+                border-radius: 15px 0px;
             }
 
             .but2 {
-            padding: 4px 15px;
-            background-color: rgb(45, 200, 243);
-            color: white;
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 0.7px;
-            border-radius: 15px 0px;
+                padding: 4px 15px;
+                background-color: rgb(45, 200, 243);
+                color: white;
+                font-size: 11px;
+                font-weight: 500;
+                letter-spacing: 0.7px;
+                border-radius: 15px 0px;
             }
 
-           .but3 {
-            padding: 4px 15px;
-            background-color: #28A745;
-            color: white;
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 0.7px;
-            border-radius: 15px 0px;
+            .but3 {
+                padding: 4px 15px;
+                background-color: #28A745;
+                color: white;
+                font-size: 11px;
+                font-weight: 500;
+                letter-spacing: 0.7px;
+                border-radius: 15px 0px;
             }
         }
 
-           .welcome-logo {
+        .welcome-logo {
             width: 100px;
         }
     </style>
@@ -165,65 +165,37 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-6">
-                    <div class="card">
-                        <div>
-                            <img src="{{ asset('external/images/employer2.jpg') }}" style="width: 100%; height: 280px;"
-                                class="card-img-top" alt="Image" />
-
+                <div class="col-md-6 d-flex align-items-center justify-content-center"
+                    style="border:1px solid #28A745; background-color: white; text-align: center; padding: 15px;">
+                    <a class="row d-flex align-items-center w-100 text-decoration-none"
+                        href="{{ url('/switch-role/employer?action=register') }}">
+                        <div class="col-md-4 d-flex justify-content-center">
+                            <img src="{{ asset('external/images/employer2.jpg') }}" class="rounded-circle img-fluid"
+                                alt="Employer Image" style="width: 200px; height: 150px; object-fit: cover;">
                         </div>
-                        <div class="card-body">
-                            <h4 class="card-title text-center">I Need Staff For My Business.
-                                <br /> <h5 class="text-center">मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है|</h5>
-                            </h4>
+                        <div class="col-md-8 d-flex flex-column justify-content-center">
+                            <h4 class="card-title text-center mb-1">I Need Staff For My Business.</h4>
+                            <h5 class="text-center text-muted">मुझे अपने व्यवसाय के लिए कर्मचारियों की जरुरत है|</h5>
                         </div>
-                        <div class="d-flex justify-content-around" style=" padding: 10px">
-                                <a href="{{ url('/switch-role/employer?action=register') }}">
-                                    <button type="button" class="btn but1">
-                                        {{ __('message.employer') }}
-                                    </button>
-                                </a>
-                                <a href="{{ url('/switch-role/employer?action=register') }}">
-                                    <button type="button" class="btn but2">
-                                        {{ __('message.register') }}
-                                    </button></a>
-                                <a href="{{ url('/switch-role/employer?action=login') }}">
-                                    <button type="button" class="btn but3">
-                                        {{ __('message.login') }}
-                                    </button></a>
-                            </div>
-                    </div>
+                    </a>
                 </div>
-                <div class="col-md-6 second-card">
-                    <div class="card">
-                        <div class="">
-                            <img src="{{ asset('external/images/job2.jpg') }}" class="card-img-top"
-                                style="width: 100%; height: 280px;" alt="Image" />
 
-                            <div class="card-body">
-                                <h4 class="card-title text-center">
-                                    I'm Looking For A Job.
-                                    <br>
-                                    <h5 class="text-center">मैं अपने लिए नौकरी ढूंढ रहा हूँ|</h5>
-                                </h4>
-                            </div>
-                            <div class="d-flex justify-content-around" style="padding: 10px">
-                                <a href="{{ url('/switch-role/seeker?action=register') }}">
-                                    <button type="button" class="btn but1"> {{ __('message.job_seeker') }}</button>
-                                </a>
-                                <a href="{{ url('/switch-role/seeker?action=register') }}">
-                                    <button type="button" class="btn but2">
-                                        {{ __('message.register') }}
-                                    </button></a>
-                                <a href="{{ url('/switch-role/seeker?action=login') }}">
-                                    <button type="button" class="btn but3">
-                                        {{ __('message.login') }}
-                                    </button></a>
-                            </div>
+                <div class="col-md-6 d-flex align-items-center justify-content-center"
+                    style="border:1px solid #28A745; background-color: white; text-align: center; padding: 15px;">
+                    <a class="row d-flex align-items-center w-100 text-decoration-none"
+                        href="{{ url('/switch-role/seeker?action=register') }}">
+                        <div class="col-md-4 d-flex justify-content-center">
+                            <img src="{{ asset('external/images/job2.jpg') }}" class="rounded-circle img-fluid"
+                                alt="Job Seeker Image" style="width: 200px; height: 150px; object-fit: cover;">
                         </div>
-                    </div>
+                        <div class="col-md-8 d-flex flex-column justify-content-center">
+                            <h4 class="card-title text-center mb-1">I'm Looking For A Job.</h4>
+                            <h5 class="text-center text-muted">मैं अपने लिए नौकरी ढूंढ रहा हूँ|</h5>
+                        </div>
+                    </a>
                 </div>
             </div>
+        </div>
     </section>
 
     <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
