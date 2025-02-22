@@ -106,9 +106,11 @@ class WebController extends FrontendController
                     throw new Exception('This mobile number :' . $request->mobile . ' is already used');
                 }
 
-                $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->email);
-                if ($result) {
-                    throw new Exception('This email id :' . $request->email . ' is already used');
+                if (!empty($request->email)) {
+                    $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->email);
+                    if ($result) {
+                        throw new Exception('This email id :' . $request->email . ' is already used');
+                    }
                 }
 
                 $user = User::create([
