@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Auth;
 
 use App\Custom\FrontendController;
 use App\Providers\RouteServiceProvider;
-use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Foundation\Auth\AuthenticatesUsers;
 
 class LoginController extends FrontendController
 {
