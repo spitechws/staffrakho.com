@@ -44,7 +44,7 @@ class EmployerJobController extends ApiController
                 'salary' => Rule::in(array_keys(SALARY_RANGE)),
                 'required_education' => VALIDATE_ID,
                 'required_skills' => 'required',
-                'job_duration' => Rule::in(array_keys(SHORT_TERM_JOB_DURATION)).'|sometime',
+                'job_duration' => Rule::in(array_keys(SHORT_TERM_JOB_DURATION)),
             ]);
 
             $model = new Job();
