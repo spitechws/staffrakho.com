@@ -79,7 +79,7 @@ class EmployerJobController extends ApiController
             $model->call_apply = request('call_apply');
             $model->message_apply = request('message_apply');
             $model->whatsapp_apply = request('whatsapp_apply');
-            $model->is_short_term_job = request('is_short_term_job');
+            $model->is_short_term_job = request('is_short_term_job')??0;
             $model->job_duration = request('job_duration');
             $model->village = request('village');
             $model->sub_district = request('sub_district');
