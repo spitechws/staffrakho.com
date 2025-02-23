@@ -12,7 +12,7 @@ class Clear extends Command
      *
      * @var string
      */
-    protected $signature = 'clear';
+    protected $signature = 'app:clear';
 
     /**
      * The console command description.

@@ -13,6 +13,7 @@ use App\Http\Controllers\API\JobSeekerFamilyController;
 use App\Http\Controllers\API\MessageController;
 use App\Http\Controllers\API\ProfileController;
 
+
 Route::post('/employer-register', [AuthController::class, 'employerRegister']);
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
