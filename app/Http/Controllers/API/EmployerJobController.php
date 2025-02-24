@@ -79,7 +79,7 @@ class EmployerJobController extends ApiController
             $model->call_apply = request('call_apply');
             $model->message_apply = request('message_apply');
             $model->whatsapp_apply = request('whatsapp_apply');
-            $model->is_short_term_job = request('is_short_term_job')??0;
+            $model->is_short_term_job = request('is_short_term_job') ?? 0;
             $model->job_duration = request('job_duration');
             $model->village = request('village');
             $model->sub_district = request('sub_district');
@@ -148,6 +148,21 @@ class EmployerJobController extends ApiController
                 $model->state_id = request('state_id');
                 $model->city_id = request('city_id');
                 $model->profile_type = request('profile_type');
+                $model->pin_code = request('pin_code');
+                $model->required_education = request('required_education');
+                $model->required_skills = request('required_skills');
+                $model->preferred_call_time = request('preferred_call_time');
+                $model->phone = request('phone');
+                $model->email = request('email');
+                $model->whatsapp = request('whatsapp');
+                $model->direct_apply = request('direct_apply');
+                $model->call_apply = request('call_apply');
+                $model->message_apply = request('message_apply');
+                $model->whatsapp_apply = request('whatsapp_apply');
+                $model->is_short_term_job = request('is_short_term_job') ?? 0;
+                $model->job_duration = request('job_duration');
+                $model->village = request('village');
+                $model->sub_district = request('sub_district');
                 if ($model->save()) {
                     return $this->sendSuccess("Job updated successfully", $model);
                 }

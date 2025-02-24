@@ -1,5 +1,10 @@
 # Staff Rakho
 
+## run android app on local
+- get local ip v4 using ipconfig
+- set local ip with port 8000 in .env file as APP_URL 
+- php artisan serve --host=0.0.0.0 --port=8000 
+
 ## Setup
 
 -   create database "staffrakho_new"
