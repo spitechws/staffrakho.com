@@ -19,6 +19,7 @@ abstract class ApiController extends Controller
         $pagination = null
     ): JsonResponse {
         // debug($pagination);
+        $message = !is_array($message)?[$message]:$message;
         $result = [
             'success' => true,
             'message' => $message,
