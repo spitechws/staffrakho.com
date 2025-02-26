@@ -75,12 +75,14 @@ class ApiService extends Model
             ->leftJoin('job_user as ju', 'j.id', '=', 'ju.job_id')
             ->leftJoin('users as u', 'u.id', '=', 'ju.user_id')
             ->where('j.user_id', $employerId)
-            ->select(['j.user_id','j.title'])
+            ->select(['j.user_id', 'j.title'])
             ->get();
         foreach ($users as $row) {
             $temp = $this->jobSeekerProfile($row->user_id, 0);
-            $temp->job_title = $row->title;
-            $data[] = $temp;
+            if (!empty($temp)) {
+                $temp->job_title = $row->title;
+                $data[] = $temp;
+            }
         }
         return $data;
     }
@@ -160,51 +162,57 @@ class ApiService extends Model
         $family = Family::list($aWhere);
         $workExperience = JobExperience::list($aWhere);
 
-        $data = new stdClass();
-        //user
-        $data->id = $user->id;
-        $data->name = $user->name;
-        $data->mobile = $user->mobile;
-        $data->email = $user->email;
+        if (!empty($profile)) {
 
-        //shortlisted
-        $shortlisted = ShortlistedProfile::where(['jobseeker_id' => $userId, 'employer_id' => $employerId])->count();
-        $data->is_shortlisted = $shortlisted > 0 ? 1 : 0;
 
-        //profile
-        $data->interested_for_short_term_jobs= $profile->interested_for_short_term_jobs;
-        $data->job_looking_status = $profile->job_looking_status;
-        $data->job_looking_status_label = $profile?->job_looking_status ? JOB_LOOKING_STATUS[$profile->job_looking_status] : '';
-        $data->marrital_status = $profile->marrital_status;
-        $data->age_range = $profile->age_range;
-        $data->role = $profile?->role ?? '';
-        $data->address = $profile?->address ?? '';
-        $data->gender = $profile?->gender ?? '';
-        $data->dob = $profile?->dob ? convertDate($profile?->dob) : '';
-        $data->bio = $profile->bio ?? '';
-        $data->skills = $profile->skills ?? '';
-        $data->cover_letter = $profile->cover_letter ?? '';
-        $data->avatar = $profile->avatar ?? '';
-        $data->resume = $profile->resume ?? '';
-        $data->zip = $profile->zip ?? '';
-        $data->city_name = $profile->city->city_name ?? '';
-        $data->state_name = $profile->state->state_name ?? '';
-        $data->disability = $profile->disability ?? '';
-        $data->transport_facility = $profile?->transport_facility ? TRANSPORT_FACILITY[$profile->transport_facility] : '';
-        $data->physically_fit = $profile?->physically_fit ? PHYSICALLY_FIT[$profile->physically_fit] : '';
-        $data->profile_type = $profile?->profile_type ? PROFILE_TYPE[$profile->profile_type] : '';
-        $data->gender_label = $profile?->gender ? GENDER_ARRAY[$profile->gender] : '';
-        $data->sub_district = $profile?->sub_district;
-        $data->disability_details = $profile?->disability_details ?? '';
-        $data->age_range_label = $profile?->age_range ? AGE_RANGE[$profile->age_range] : '';
-        $data->village = $profile?->village;
-        $data->marrital_status_label = $profile?->marrital_status ? MARRITAL_STATUS_ARRAY[$profile->marrital_status] : '';
+            $data = new stdClass();
+            //user
+            $data->id = $user->id;
+            $data->name = $user->name;
+            $data->mobile = $user->mobile;
+            $data->email = $user->email;
 
-        //family
-        $data->family = $family ?? [];
-        //work experience
-        $data->workExperience = $workExperience ?? [];
-        return $data;
+            //shortlisted
+            $shortlisted = ShortlistedProfile::where(['jobseeker_id' => $userId, 'employer_id' => $employerId])->count();
+            $data->is_shortlisted = $shortlisted > 0 ? 1 : 0;
+
+            //profile
+            $data->interested_for_short_term_jobs = $profile->interested_for_short_term_jobs;
+            $data->job_looking_status = $profile->job_looking_status;
+            $data->job_looking_status_label = $profile?->job_looking_status ? JOB_LOOKING_STATUS[$profile->job_looking_status] : '';
+            $data->marrital_status = $profile->marrital_status;
+            $data->age_range = $profile->age_range;
+            $data->role = $profile?->role ?? '';
+            $data->address = $profile?->address ?? '';
+            $data->gender = $profile?->gender ?? '';
+            $data->dob = $profile?->dob ? convertDate($profile?->dob) : '';
+            $data->bio = $profile->bio ?? '';
+            $data->skills = $profile->skills ?? '';
+            $data->cover_letter = $profile->cover_letter ?? '';
+            $data->avatar = $profile->avatar ?? '';
+            $data->resume = $profile->resume ?? '';
+            $data->zip = $profile->zip ?? '';
+            $data->city_name = $profile->city->city_name ?? '';
+            $data->state_name = $profile->state->state_name ?? '';
+            $data->disability = $profile->disability ?? '';
+            $data->transport_facility = $profile?->transport_facility ? TRANSPORT_FACILITY[$profile->transport_facility] : '';
+            $data->physically_fit = $profile?->physically_fit ? PHYSICALLY_FIT[$profile->physically_fit] : '';
+            $data->profile_type = $profile?->profile_type ? PROFILE_TYPE[$profile->profile_type] : '';
+            $data->gender_label = $profile?->gender ? GENDER_ARRAY[$profile->gender] : '';
+            $data->sub_district = $profile?->sub_district;
+            $data->disability_details = $profile?->disability_details ?? '';
+            $data->age_range_label = $profile?->age_range ? AGE_RANGE[$profile->age_range] : '';
+            $data->village = $profile?->village;
+            $data->marrital_status_label = $profile?->marrital_status ? MARRITAL_STATUS_ARRAY[$profile->marrital_status] : '';
+
+            //family
+            $data->family = $family ?? [];
+            //work experience
+            $data->workExperience = $workExperience ?? [];
+            return $data;
+        } else {
+            return null;
+        }
     }
 
     public function employerDetails($userId)

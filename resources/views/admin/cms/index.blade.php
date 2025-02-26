@@ -42,9 +42,9 @@
                                 @foreach ($aGrid as $row)
                                     <?php $i++; ?>
                                     <tr>
-                                        <td>{{ $i }}</td>
-                                        <td>{{ $row->page_name }}</td>
+                                        <td>{{ $i }}</td>                                        
                                         <td>{{ showImage($row->image) }}</td>
+                                        <td>{{ $row->page_name }}</td>
                                         <td>{{ $row->page_title }}</td>
                                         <td>{{ CMS_DEVICE[$row->device] }}</td>
                                         <td style="width: 18%">
