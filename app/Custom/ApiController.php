@@ -3,8 +3,6 @@
 namespace App\Custom;
 
 use App\Http\Controllers\Controller;
-use App\Models\User;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,8 +16,7 @@ abstract class ApiController extends Controller
         $data = null,
         $pagination = null
     ): JsonResponse {
-        // debug($pagination);
-        $message = !is_array($message)?[$message]:$message;
+        // debug($pagination);       
         $result = [
             'success' => true,
             'message' => $message,
