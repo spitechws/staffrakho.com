@@ -48,19 +48,20 @@ class CmsController extends AdminController
             $model->page_title = $request->get('page_title');
             $model->slug = Str::slug($request->get('page_title'));
             $model->page_content = $request->get('page_content');
-            $model->device = $request->get('device');          
-            $model->save();
-            return redirect(ROUTE_CMS)->with('success', $msg);
+            $model->device = $request->get('device');
+            if ($model->save()) {
+                return redirect(ROUTE_CMS)->with('success', $msg);
+            }
         }
         $data['model'] = $model;
         return view('admin.cms.form', $data);
-    }  
-  
+    }
 
-   
+
+
     public function delete(Request $request)
     {
-        $id = $request->get('id');      
+        $id = $request->get('id');
         $oldThumb = Cms::onlyTrashed()->where('id', $id)->value('image');
         if ($oldThumb) {
             Storage::delete($oldThumb);
@@ -68,5 +69,4 @@ class CmsController extends AdminController
         Cms::onlyTrashed()->where('id', $id)->forceDelete();
         return redirect(ROUTE_POST)->with('success', 'Page Deleted Permanantly!');
     }
-   
 }
