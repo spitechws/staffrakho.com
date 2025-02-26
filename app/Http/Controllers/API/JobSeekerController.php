@@ -46,7 +46,7 @@ class JobSeekerController extends ApiController
         try {
             $request->validate([
                 'address' => 'required',
-                'gender' => 'required|' . Rule::in(array_keys(GENDER_ARRAY)),               
+                'gender' => 'required|' . Rule::in(array_keys(GENDER_ARRAY)),
                 'bio' => 'required',
                 'skills' => 'required',
                 'zip' => VALIDATE_ZIP,
@@ -58,7 +58,7 @@ class JobSeekerController extends ApiController
                 'profile_type' => 'required|' . Rule::in(array_keys(PROFILE_TYPE)),
                 'age_range' => 'required|' . Rule::in(array_keys(AGE_RANGE)),
                 'marrital_status' => 'required|' . Rule::in(array_keys(MARRITAL_STATUS_ARRAY)),
-                'job_looking_status'=>'required|' . Rule::in(array_keys(JOB_LOOKING_STATUS)),
+                'job_looking_status' => 'required|' . Rule::in(array_keys(JOB_LOOKING_STATUS)),
             ]);
 
             $result = Profile::where('user_id', $request->user()->id)->update([
@@ -244,11 +244,12 @@ class JobSeekerController extends ApiController
     public function favoriteJobDelete(Request $request, $id)
     {
         try {
-            $model = Favorite::find($id);
-            if (!empty($model)) {
-                $model->delete();
+            $userId = $request->user()->id;
+            $aWhere = ['job_id' => $id, 'user_id' => $userId];
+            $deleted = Favorite::where($aWhere)->delete();
+            if ($deleted) {
+                return $this->sendSuccess('Fvorite job deleted successfully.');
             }
-            return $this->sendSuccess('Fvorite job deleted successfully.');
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
