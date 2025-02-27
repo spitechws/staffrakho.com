@@ -41,7 +41,7 @@ class AuthController extends ApiController
                 $user->token = CommonHelper::generateUserToken($user);;
                 return $this->sendSuccess('User login successfully', $user);
             }
-            return $this->sendError('Invalid credentials');
+            return $this->sendError('Please enter valid username and password');
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
