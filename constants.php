@@ -114,7 +114,7 @@ const YES_NO_ARRAY = [
 ];
 
 const EDUCATION_ARRAY = [
-    1 => 'Any',
+    1 => 'Not required',
     2 => '10th',
     3 => '12th',
     4 => 'Graduate',
