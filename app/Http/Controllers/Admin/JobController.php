@@ -76,35 +76,7 @@ class JobController extends AdminController
         return redirect(ROUTE_JOBS)->with('success', STATUS_UPDATED_SUCCESSFULLY);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function jobStore(JobPostRequest $request)
-    {
-        $company_id = request('company_id');
-        $company = Company::findOrFail($company_id);
-        $user_id = $company->user_id;
-
-        Job::create([
-            'user_id' => $user_id,
-            'company_id' => $company_id,
-            'title' => request('title'),
-            'slug' => Str::slug(request('title')),
-            'description' => request('description'),
-            'roles' => request('roles'),
-            'category_id' => request('category'),
-            'position' => request('position'),
-            'address' => request('address'),
-            'type' => request('type'),
-            'experience' => request('experience'),
-            'number_of_vacancy' => request('number_of_vacancy'),
-            'gender' => request('gender'),
-            'salary' => request('salary'),
-            'last_date' => request('last_date'),
-        ]);
-
-        return redirect()->back()->with('success', 'Job posted Successfully.');
-    }
+    
 
     // Job Trash method
     public function jobTrash()

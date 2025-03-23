@@ -125,6 +125,7 @@ class ApiService extends Model
     {
         $users = VisitedProfile::with(['jobseeker'])->where('employer_id', $request->user()->id)
             ->orderBy('updated_at', 'desc')
+            ->groupBy('jobseeker_id')
             ->get();
         $data = [];
         foreach ($users as $row) {
@@ -185,6 +186,7 @@ class ApiService extends Model
 
 
             $data = new stdClass();
+            
             //user
             $data->id = $user->id;
             $data->name = $user->name;
