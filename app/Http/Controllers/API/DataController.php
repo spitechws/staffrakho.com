@@ -36,8 +36,10 @@ class DataController extends ApiController
         return $this->sendSuccess(ERROR_LOG_SUBMITTED, $model);
     }
     
-    public function all(Request $request, State $state)
+    public function all(State $state)
     {
+        $businessTypes = BUSINESS_TYPES;
+        krsort($businessTypes);       
         $temp = new stdClass();
         $temp->relations = arrayToObjects(RELATIONS_ARRAY);
         $temp->salaryRange = arrayToObjects(SALARY_RANGE);
@@ -48,7 +50,7 @@ class DataController extends ApiController
         $temp->transportFacility = arrayToObjects(TRANSPORT_FACILITY);
         $temp->workingDays = arrayToObjects(WORKING_DAYS);
         $temp->jobType = arrayToObjects(JOB_TYPE);
-        $temp->businessType = arrayToObjects(BUSINESS_TYPES);
+        $temp->businessType = arrayToObjects($businessTypes);
         $temp->physicalFit = arrayToObjects(PHYSICALLY_FIT);     
         $temp->category = Category::where('status', 1)->get();
         $temp->states = $state->indianStates();
@@ -157,9 +159,11 @@ class DataController extends ApiController
     }
 
     public function businessType(Request $request)
-    {
-        $model = arrayToObjects(BUSINESS_TYPES);
-        return $this->sendSuccess('Business Types', $model);
+    {       
+        $businessTypes = BUSINESS_TYPES;
+        krsort($businessTypes);
+        $model = arrayToObjects($businessTypes);
+        return $this->sendSuccess('Business Types',$model);
     }
 
 

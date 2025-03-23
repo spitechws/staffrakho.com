@@ -3,9 +3,11 @@
 const STATUS_ACTIVE = 1;
 #Database Default
 const BUSINESS_TYPES = [
-    '1' => 'Distributer',
-    '2' => 'Whole Seller',
-    '3' => 'Retailer',
+    0 => 'Others',
+    1 => 'Distributer',
+    2 => 'Whole Seller',
+    3 => 'Retailer',
+    4 => 'Service Provider',
 ];
 
 const SETTINGS = [
@@ -129,7 +131,7 @@ const AGE_RANGE = [
     5 => '55 plus years',
 ];
 
-const SHORT_TERM_JOB_DURATION = [   
+const SHORT_TERM_JOB_DURATION = [
     1 => '1 Day',
     2 => '1 Week',
     3 => '1 Month',

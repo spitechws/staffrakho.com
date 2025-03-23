@@ -102,7 +102,7 @@
         {!! SPS\Form::label(__('message.type_of_business'), 'business_type') !!}
         @php
             $value = SPS\Form::value('business_type');
-            $aOption = array_merge(['' => 'All'], BUSINESS_TYPES);
+            $aOption = array_merge(['' => 'All'], krsort(BUSINESS_TYPES));
             echo SPS\Form::select('business_type', $aOption, $value);
         @endphp
     </div>   

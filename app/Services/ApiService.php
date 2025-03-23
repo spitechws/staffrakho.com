@@ -138,9 +138,28 @@ class ApiService extends Model
     public function searchProfiles(Request $request)
     {
         $id = $request->get('id');
-        $query = User::select('users.name', 'users.mobile', 'users.email', 'profiles.*')
-            ->join('profiles', 'users.id', '=', 'profiles.user_id')
-            ->where('users.status', 1);
+        $select = ['users.name', 'users.mobile', 'users.email', 'profiles.*'];
+        $query = User::select($select)
+            ->join('profiles', 'users.id', '=', 'profiles.user_id');
+
+        if (!empty($request->gender)) {
+            $query->where('profiles.gender', $request->gender);
+        }
+        if (!empty($request->state_id)) {
+            $query->where('profiles.state_id', $request->state_id);
+        }
+        if (!empty($request->city_id)) {
+            $query->where('profiles.city_id', $request->city_id);
+        }
+        if (!empty($request->zip)) {
+            $query->where('profiles.zip', $request->zip);
+        }
+        if (!empty($request->marrital_status)) {
+            $query->where('profiles.marrital_status', $request->marrital_status);
+        }
+        if (!empty($request->job_looking_status)) {
+            $query->where('profiles.job_looking_status', $request->job_looking_status);
+        }
 
         $total = $query->count();
         if (!empty($id)) {

@@ -65,7 +65,7 @@
                         $extra = [
                             'validate' => 'Required',
                         ];
-                        echo SPS\Form::select('business_type', BUSINESS_TYPES, $value, $extra);
+                        echo SPS\Form::select('business_type', krsort(BUSINESS_TYPES), $value, $extra);
                         echo SPS\Form::error($errors, 'business_type');
                     @endphp
                 </div>

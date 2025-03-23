@@ -84,7 +84,8 @@ class JobSeekerController extends ApiController
                 'interested_for_short_term_jobs' => request('interested_for_short_term_jobs')
             ]);
             if ($result) {
-                return $this->sendSuccess("Personal details updated successfully");
+                $profile = Profile::where('user_id', $request->user()->id)->first();
+                return $this->sendSuccess("Personal details updated successfully",$profile);
             }
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
