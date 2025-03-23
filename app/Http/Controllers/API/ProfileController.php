@@ -88,10 +88,12 @@ class ProfileController extends ApiController
             $request->validate([
                 'jobseeker_id' => VALIDATE_ID,
             ]);
-            $model = new VisitedProfile();
-            $model->employer_id = $request->user()->id;
-            $model->jobseeker_id = $request->jobseeker_id;
-            $model->save();
+            $model = VisitedProfile::firstOrCreate(
+                [
+                    'employer_id' => $request->user()->id,
+                    'jobseeker_id' => $request->jobseeker_id
+                ]
+            );
             return $this->sendSuccess('Profile added to visited profile successfully', $model);
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
@@ -111,6 +113,5 @@ class ProfileController extends ApiController
         } else {
             return $this->sendSuccess('Profile not found');
         }
-
     }
 }

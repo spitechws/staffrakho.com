@@ -19,80 +19,6 @@ class EmployerJobController extends ApiController
         return $this->sendSuccess('Job list', $data);
     }
 
-    public function store(Request $request)
-    {
-        try {
-
-            $user_id = $request->user()->id;
-            $company = Company::where('user_id', $user_id)->first();
-            $company_id = $company->id;
-
-            $request->validate([
-                'title' => 'required',
-                'category_id' => VALIDATE_ID,
-                'sub_category_id' => VALIDATE_ID,
-                'position' => 'required',
-                'address' => 'required',
-                'type' => Rule::in(array_keys(JOB_TYPE)),
-                'number_of_vacancy' => VALIDATE_ID,
-                'gender' => Rule::in(array_keys(GENDER_ARRAY)),
-                'status' => 'required',
-                'last_date' => VALIDATE_DATE,
-                'state_id' => VALIDATE_ID,
-                'city_id' => VALIDATE_ID,
-                'profile_type' => Rule::in(array_keys(PROFILE_TYPE)),
-                'salary' => Rule::in(array_keys(SALARY_RANGE)),
-                'required_education' => VALIDATE_ID,
-                'required_skills' => 'required',
-                'job_duration' => Rule::in(array_keys(SHORT_TERM_JOB_DURATION)),
-            ]);
-
-            $model = new Job();
-            $model->user_id = $user_id;
-            $model->company_id = $company_id;
-            $model->title = request('title');
-            $model->description = request('description');
-            $model->roles = request('roles');
-            $model->slug = Str::slug(request('title'));
-            $model->category_id = request('category_id');
-            $model->sub_category_id = request('sub_category_id');
-            $model->position = request('position');
-            $model->address = request('address');
-            $model->type = request('type');
-            $model->experience = request('experience');
-            $model->number_of_vacancy = request('number_of_vacancy');
-            $model->gender = request('gender');
-            $model->salary = request('salary');
-            $model->status = request('status');
-            $model->last_date = request('last_date');
-            $model->state_id = request('state_id');
-            $model->city_id = request('city_id');
-            $model->profile_type = request('profile_type');
-            $model->pin_code = request('pin_code');
-            $model->required_education = request('required_education');
-            $model->required_skills = request('required_skills');
-            $model->preferred_call_time = request('preferred_call_time');
-            $model->phone = request('phone');
-            $model->email = request('email');
-            $model->whatsapp = request('whatsapp');
-            $model->direct_apply = request('direct_apply');
-            $model->call_apply = request('call_apply');
-            $model->message_apply = request('message_apply');
-            $model->whatsapp_apply = request('whatsapp_apply');
-            $model->email_apply= request('email_apply');
-            $model->is_short_term_job = request('is_short_term_job') ?? 0;
-            $model->job_duration = request('job_duration');
-            $model->village = request('village');
-            $model->sub_district = request('sub_district');
-            if ($model->save()) {
-                updateProfileCompleteness();
-                return $this->sendSuccess("Job posted successfully", $model);
-            }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
-    }
-
     public function show(Request $request, $id)
     {
         try {
@@ -107,74 +33,131 @@ class EmployerJobController extends ApiController
         }
     }
 
+    private function validateJob(Request $request)
+    {
+        return $request->validate([
+            'title' => 'required',
+            'category_id' => VALIDATE_ID,
+            'sub_category_id' => VALIDATE_ID,
+            'position' => 'required',
+            'address' => 'required',
+            'type' => Rule::in(array_keys(JOB_TYPE)),
+            'number_of_vacancy' => VALIDATE_ID,
+            'gender' => Rule::in(array_keys(GENDER_ARRAY)),
+            'status' => 'required',
+            'last_date' => VALIDATE_DATE,
+            'state_id' => VALIDATE_ID,
+            'city_id' => VALIDATE_ID,
+            'profile_type' => Rule::in(array_keys(PROFILE_TYPE)),
+            'salary' => Rule::in(array_keys(SALARY_RANGE)),
+            'required_education' => VALIDATE_ID,
+            'job_duration' => Rule::in(array_keys(SHORT_TERM_JOB_DURATION)),
+        ]);
+    }
 
-    public function update(Request $request, string $id)
+    private function saveJob(Job $model, Request $request, $user_id, $company_id = null)
+    {
+        $data = $request->only([
+            'title',
+            'description',
+            'roles',
+            'category_id',
+            'sub_category_id',
+            'position',
+            'address',
+            'type',
+            'experience',
+            'number_of_vacancy',
+            'gender',
+            'salary',
+            'status',
+            'last_date',
+            'state_id',
+            'city_id',
+            'profile_type',
+            'pin_code',
+            'required_education',
+            'required_skills',
+            'preferred_call_time',
+            'phone',
+            'email',
+            'whatsapp',
+            'direct_apply',
+            'call_apply',
+            'message_apply',
+            'whatsapp_apply',
+            'email_apply',
+            'is_short_term_job',
+            'job_duration',
+            'village',
+            'sub_district'
+        ]);
+
+        $data['slug'] = Str::slug($request->input('title'));
+        $data['user_id'] = $user_id;
+        if ($company_id !== null) {
+            $data['company_id'] = $company_id;
+        }
+
+        // If a field may be null, you can default it here
+        $data['is_short_term_job'] = $request->input('is_short_term_job', 0);
+
+        $model->fill($data);
+
+        return $model->save();
+    }
+
+    public function store(Request $request)
     {
         try {
+            $user_id = $request->user()->id;
+            $company = Company::where('user_id', $user_id)->firstOrFail();
 
-            $model = Job::where(['user_id' => $request->user()->id, 'id' => $id])->first();
-            if (!empty($model->id)) {
-                $request->validate([
-                    'title' => 'required',
-                    'category_id' => VALIDATE_ID,
-                    'sub_category_id' => VALIDATE_ID,
-                    'position' => 'required',
-                    'address' => 'required',
-                    'type' => Rule::in(array_keys(JOB_TYPE)),
-                    'number_of_vacancy' => VALIDATE_ID,
-                    'gender' => Rule::in(array_keys(GENDER_ARRAY)),
-                    'status' => 'required',
-                    'last_date' => VALIDATE_DATE,
-                    'state_id' => VALIDATE_ID,
-                    'city_id' => VALIDATE_ID,
-                    'profile_type' => Rule::in(array_keys(PROFILE_TYPE)),
-                    'salary' => Rule::in(array_keys(SALARY_RANGE))
-                ]);
+            $this->validateJob($request);
 
-                $model->title = request('title');
-                $model->description = request('description');
-                $model->roles = request('roles');
-                $model->slug = Str::slug(request('title'));
-                $model->category_id = request('category_id');
-                $model->sub_category_id = request('sub_category_id');
-                $model->position = request('position');
-                $model->address = request('address');
-                $model->type = request('type');
-                $model->experience = request('experience');
-                $model->number_of_vacancy = request('number_of_vacancy');
-                $model->gender = request('gender');
-                $model->salary = request('salary');
-                $model->status = request('status');
-                $model->last_date = request('last_date');
-                $model->state_id = request('state_id');
-                $model->city_id = request('city_id');
-                $model->profile_type = request('profile_type');
-                $model->pin_code = request('pin_code');
-                $model->required_education = request('required_education');
-                $model->required_skills = request('required_skills');
-                $model->preferred_call_time = request('preferred_call_time');
-                $model->phone = request('phone');
-                $model->email = request('email');
-                $model->whatsapp = request('whatsapp');
-                $model->direct_apply = request('direct_apply');
-                $model->call_apply = request('call_apply');
-                $model->message_apply = request('message_apply');
-                $model->whatsapp_apply = request('whatsapp_apply');
-                $model->email_apply = request('email_apply');
-                $model->is_short_term_job = request('is_short_term_job') ?? 0;
-                $model->job_duration = request('job_duration');
-                $model->village = request('village');
-                $model->sub_district = request('sub_district');
-                if ($model->save()) {
-                    return $this->sendSuccess("Job updated successfully", $model);
-                }
-            } else {
-                return $this->sendError('Job not found');
+            $model = new Job();
+
+            if ($this->saveJob($model, $request, $user_id, $company->id)) {
+                updateProfileCompleteness();
+                return $this->sendSuccess("Job posted successfully", $model);
             }
+
+            return $this->sendError("Failed to post job");
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
         }
     }
+
+
+    public function update(Request $request, string $id)
+    {
+        try {
+            $user_id = $request->user()->id;
+
+            $model = Job::where([
+                'user_id' => $user_id,
+                'id' => $id
+            ])->first();
+
+            if (!$model) {
+                return $this->sendError('Job not found');
+            }
+
+            $this->validateJob($request);
+
+            if ($this->saveJob($model, $request, $user_id)) {
+                return $this->sendSuccess("Job updated successfully", $model);
+            }
+
+            return $this->sendError("Failed to update job");
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
+
+
+
 
     public function jobStatusUpdate(Request $request, $id)
     {
