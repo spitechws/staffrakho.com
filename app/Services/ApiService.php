@@ -229,8 +229,7 @@ class ApiService extends Model
             $data->salary_expectation_label = $profile?->salary_expectation ? SALARY_RANGE[$profile->salary_expectation] : '';
             $data->job_preference_label = $profile?->job_preference ? JOB_TYPE[$profile->job_preference] : '';
             $data->experienced_business_type_label = $profile?->experienced_business_type ? BUSINESS_TYPES[$profile->experienced_business_type] : '';
-
-            //family
+           //family
             $data->family = $family ?? [];
             //work experience
             $data->workExperience = $workExperience ?? [];
