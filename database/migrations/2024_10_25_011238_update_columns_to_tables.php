@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('profiles', function (Blueprint $table) {
-            $table->boolean('interested_for_short_term_jobs')->default(false);
+            $table->string('interested_for_short_term_jobs')->default('Yes');
         });
         Schema::table('jobs', function (Blueprint $table) {
             $table->boolean('is_short_term_job')->default(false);
