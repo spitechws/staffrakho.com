@@ -9,7 +9,7 @@
                             class="material-icons">home</i>{{ __('message.home') }}</a></li>
 
                 <li class="breadcrumb-item active" aria-current="page">
-                    @if ($model->name)
+                    @if (!empty($model->name))
                         Edit {{ $model->name }}
                     @else
                         Add
@@ -29,19 +29,17 @@
     <div class="card bg-white">
         <div class="card-body mt-1 mb-5">
 
-            <form action="{{ route('adminCategoryStore', [$model->id]) }}" method="post" enctype="multipart/form-data">
+            <form action="{{ route('adminCategoryStore', [$model?->id??0]) }}" method="post" enctype="multipart/form-data">
                 @csrf
 
                 <div class="form-group row">
                     <div class="col-md-2">Category</div>
                     <div class="col-md-4">
-                        <input type="text" name="name" value="{{ $model->name }}"
-                            class="form-control{{ $errors->has('name') ? ' is-invalid' : '' }}">
-                        @if ($errors->has('name'))
-                            <div style="color:red">
-                                <p class="mb-0">{{ $errors->first('name') }}</p>
-                            </div>
-                        @endif
+                        @php
+                            $value = SPS\Form::value('name', $model);
+                            echo SPS\Form::input('name', $value, ['class' => 'form-control']);
+                            echo SPS\Form::error($errors, 'name');
+                        @endphp                      
 
                     </div>
                 </div>
