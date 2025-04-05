@@ -81,7 +81,11 @@ class JobSeekerController extends ApiController
                 'village' => request('village'),
                 'marrital_status' => request('marrital_status'),
                 'job_looking_status' => request('job_looking_status'),
-                'interested_for_short_term_jobs' => request('interested_for_short_term_jobs')
+                'interested_for_short_term_jobs' => request('interested_for_short_term_jobs'),
+                'work_experience' => request('work_experience'),
+                'salary_expectation' => request('salary_expectation'),
+                'job_preference' => request('job_preference'),
+                'experienced_business_type' => request('experienced_business_type'),
             ]);
             if ($result) {
                 $profile = Profile::where('user_id', $request->user()->id)->first();

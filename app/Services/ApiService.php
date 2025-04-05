@@ -225,6 +225,10 @@ class ApiService extends Model
             $data->age_range_label = $profile?->age_range ? AGE_RANGE[$profile->age_range] : '';
             $data->village = $profile?->village;
             $data->marrital_status_label = $profile?->marrital_status ? MARRITAL_STATUS_ARRAY[$profile->marrital_status] : '';
+            $data->work_experience_label = $profile?->work_experience ? EXPERIENCE_ARRAY[$profile->work_experience] : '';
+            $data->salary_expectation_label = $profile?->salary_expectation ? SALARY_RANGE[$profile->salary_expectation] : '';
+            $data->job_preference_label = $profile?->job_preference ? JOB_TYPE[$profile->job_preference] : '';
+            $data->experienced_business_type_label = $profile?->experienced_business_type ? BUSINESS_TYPES[$profile->experienced_business_type] : '';
 
             //family
             $data->family = $family ?? [];

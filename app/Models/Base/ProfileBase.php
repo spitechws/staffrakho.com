@@ -41,7 +41,11 @@ class ProfileBase extends Model
         'profile_type',
         'marrital_status',
         'job_looking_status',
-        'interested_for_short_term_jobs'
+        'interested_for_short_term_jobs',
+        "work_experience",
+        "salary_expectation",
+        "job_preference",
+        "experienced_business_type",
     ];
 
     public function rules()
