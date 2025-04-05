@@ -8,7 +8,13 @@
                 <li class="breadcrumb-item"><a href="{{ route('dashboard') }}"><i
                             class="material-icons">home</i>{{ __('message.home') }}</a></li>
 
-                <li class="breadcrumb-item active" aria-current="page">Edit : {{ $model->name }}</li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    @if ($model->name)
+                        Edit {{ $model->name }}
+                    @else
+                        Add
+                    @endif
+                </li>
             </ol>
         </nav>
         <div class="create-item">
@@ -41,7 +47,7 @@
                 </div>
 
                 <div class="form-group row">
-                    <div class="col-md-2"> {!! SPS\Form::label('Image', 'image',false) !!}</div>
+                    <div class="col-md-2"> {!! SPS\Form::label('Image', 'image', false) !!}</div>
                     <div class="col-md-3">
                         @php
                             $value = SPS\Form::value('image', $model);
@@ -59,8 +65,7 @@
                 <div class="form-group pt-2 row">
                     <div class="col-md-2"></div>
                     <div class="col-md-4">
-                        <button class="theme-primary-btn btn btn-success"
-                            type="submit">Save</button>
+                        <button class="theme-primary-btn btn btn-success" type="submit">Save</button>
 
                     </div>
                 </div>
