@@ -61,6 +61,10 @@ class JobSeekerController extends ApiController
                 'job_looking_status' => 'required|' . Rule::in(array_keys(JOB_LOOKING_STATUS)),
             ]);
 
+            $user = $request->user();
+            $user->update([
+                'name' => request('name'),
+            ]);
             $result = Profile::where('user_id', $request->user()->id)->update([
                 'role' => request('role'),
                 'address' => request('address'),
