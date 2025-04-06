@@ -56,7 +56,6 @@ class DataController extends ApiController
         $temp->states = $state->indianStates();
         $temp->education = arrayToObjects(EDUCATION_ARRAY);
         $temp->age_range = arrayToObjects(AGE_RANGE);
-        $temp->ready_for_short_terms_job = arrayToObjects(YES_NO_ARRAY);
         $temp->marrital_status= arrayToObjects(MARRITAL_STATUS_ARRAY);
         $temp->job_looking_status= arrayToObjects(JOB_LOOKING_STATUS);
         $temp->short_term_job_duration = arrayToObjects(SHORT_TERM_JOB_DURATION);
