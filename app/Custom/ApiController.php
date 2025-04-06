@@ -19,7 +19,7 @@ abstract class ApiController extends Controller
         // debug($pagination);       
         $result = [
             'success' => true,
-            'message' => $message,
+            'message' => !is_array($message) ? $message : [$message],
             'pagination' => $pagination,
             'data' => $data
         ];
