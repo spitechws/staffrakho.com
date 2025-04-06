@@ -60,6 +60,7 @@ class DataController extends ApiController
         $temp->marrital_status= arrayToObjects(MARRITAL_STATUS_ARRAY);
         $temp->job_looking_status= arrayToObjects(JOB_LOOKING_STATUS);
         $temp->short_term_job_duration = arrayToObjects(SHORT_TERM_JOB_DURATION);
+        $temp->yes_no_array = arrayToObjects(YES_NO_ARRAY);
         return $this->sendSuccess('All Data', $temp);
     }
 
