@@ -44,21 +44,15 @@ class JobSeekerController extends ApiController
     public function personalDetailsUpdate(Request $request)
     {
         try {
-            $request->validate([
-                'address' => 'required',
+            $request->validate([                
                 'gender' => 'required|' . Rule::in(array_keys(GENDER_ARRAY)),
-                'bio' => 'required',
                 'skills' => 'required',
                 'zip' => VALIDATE_ZIP,
                 'city_id' => VALIDATE_ID,
                 'state_id' => VALIDATE_ID,
-                'disability' => 'required|' . Rule::in(array_keys(YES_NO_ARRAY)),
-                'transport_facility' => 'required|' . Rule::in(array_keys(TRANSPORT_FACILITY)),
-                'physically_fit' => 'required|' . Rule::in(array_keys(PHYSICALLY_FIT)),
                 'profile_type' => 'required|' . Rule::in(array_keys(PROFILE_TYPE)),
                 'age_range' => 'required|' . Rule::in(array_keys(AGE_RANGE)),
-                'marrital_status' => 'required|' . Rule::in(array_keys(MARRITAL_STATUS_ARRAY)),
-                'job_looking_status' => 'required|' . Rule::in(array_keys(JOB_LOOKING_STATUS)),
+                'marrital_status' => 'required|' . Rule::in(array_keys(MARRITAL_STATUS_ARRAY))
             ]);
 
             $user = $request->user();
