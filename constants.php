@@ -233,7 +233,7 @@ const ERROR_LOG_SUBMITTED = 'Error log submitted successfully';
 const GENDER_ARRAY = [
     'male' => 'Male',
     'female' => 'Female',
-    'any' => 'Any',
+    'all' => 'All',
 ];
 
 
