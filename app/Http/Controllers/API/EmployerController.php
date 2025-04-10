@@ -82,6 +82,7 @@ class EmployerController extends ApiController
             $model->girls_to_time = $request->input('girls_to_time');
             $model->contact_no = $request->input('contact_no');
             $model->company_look = $request->input('company_look');
+            $model->village = $request->input('village');
             $model->save();
             if ($model->save()) {
                 return $this->sendSuccess("Company profile updated successfully");

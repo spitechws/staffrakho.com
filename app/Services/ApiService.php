@@ -291,6 +291,7 @@ class ApiService extends Model
         $data->photo4 = $company->photo4;
         $data->photo5 = $company->photo5;
         $data->photo6 = $company->photo6;
+        $data->village = $company->village;
         return $data;
     }
 }

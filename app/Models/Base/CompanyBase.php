@@ -2,15 +2,13 @@
 
 namespace App\Models\Base;
 
+use App\Custom\BaseModel;
 use App\Models\City;
 use App\Models\Job;
 use App\Models\State;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 
-class CompanyBase extends Model
-{
-    use HasFactory;
+class CompanyBase extends BaseModel
+{    
 
     protected $table = 'companies';
     protected $hidden = ['created_at', 'updated_at'];
@@ -42,6 +40,7 @@ class CompanyBase extends Model
         'photo4',
         'photo5',
         'photo6',
+        'village'
     ];
 
     public function city()
