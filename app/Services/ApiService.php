@@ -150,6 +150,11 @@ class ApiService extends Model
         if (!empty($request->gender)) {
             $query->where('profiles.gender', $request->gender);
         }
+        
+        if (!empty($request->profile_type)) {
+            $query->where('profiles.profile_type', $request->profile_type);
+        }
+        
         if (!empty($request->state_id)) {
             $query->where('profiles.state_id', $request->state_id);
         }
