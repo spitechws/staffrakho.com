@@ -138,9 +138,11 @@ class AuthController extends ApiController
                 return $this->sendError('This mobile number :' . $request->mobile . ' is already used');
             }
 
-            $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->email);
-            if ($result) {
-                return $this->sendError('This email id :' . $request->email . ' is already used');
+            if (!empty($request->email)) {
+                $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->email);
+                if ($result) {
+                    return $this->sendError('This email id :' . $request->email . ' is already used');
+                }
             }
 
             $result = CompanyHelper::checkCompanyExist($request->cname);
@@ -182,7 +184,7 @@ class AuthController extends ApiController
         }
     }
 
-    public function forgotPassword(Request $request): JsonResponse
+    public function forgotPassword(Request $request)
     {
         try {
             $request->validate([
@@ -212,7 +214,7 @@ class AuthController extends ApiController
         }
     }
 
-    public function resetPassword(Request $request): JsonResponse
+    public function resetPassword(Request $request)
     {
         try {
             $request->validate([
