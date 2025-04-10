@@ -176,7 +176,7 @@ class ApiService extends Model
         $jobSeekers = $query->offset($pagination['offset'])->limit($pagination['page_size'])->get();
         $data = [];
         foreach ($jobSeekers as $seeker) {
-            $data[] = $this->jobSeekerProfile($seeker->id, $employerId);
+            $data[] = $this->jobSeekerProfile($seeker->user_id, $employerId);
         }
         return ['pagination' => $pagination, 'data' => $data];
     }
