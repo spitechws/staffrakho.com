@@ -143,6 +143,9 @@ class ApiService extends Model
         $query = User::select($select)
             ->join('profiles', 'users.id', '=', 'profiles.user_id');
 
+        if (!empty($request->mobile)) {
+            $query->where('users.mobile', $request->mobile);
+        }
         if (!empty($request->gender)) {
             $query->where('profiles.gender', $request->gender);
         }
