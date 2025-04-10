@@ -139,6 +139,7 @@ class ApiService extends Model
     public function searchProfiles(Request $request)
     {
         $id = $request->get('id');
+        $employerId = !empty($request->user()->id) ? $request->user()->id : 0;
         $select = ['users.name', 'users.mobile', 'users.email', 'profiles.*'];
         $query = User::select($select)
             ->join('profiles', 'users.id', '=', 'profiles.user_id');
@@ -172,9 +173,12 @@ class ApiService extends Model
 
         // Paginate the results      
         $pagination = getPagination($request, $total);
-        $jobs = $query->offset($pagination['offset'])->limit($pagination['page_size'])->get();
-
-        return ['pagination' => $pagination, 'data' => $jobs];
+        $jobSeekers = $query->offset($pagination['offset'])->limit($pagination['page_size'])->get();
+        $data = [];
+        foreach ($jobSeekers as $seeker) {
+            $data[] = $this->jobSeekerProfile($seeker->id, $employerId);
+        }
+        return ['pagination' => $pagination, 'data' => $data];
     }
 
     public function jobSeekerProfile($userId, $employerId = 0)
@@ -189,7 +193,7 @@ class ApiService extends Model
 
 
             $data = new stdClass();
-            
+
             //user
             $data->id = $user->id;
             $data->name = $user->name;
@@ -232,7 +236,7 @@ class ApiService extends Model
             $data->salary_expectation_label = $profile?->salary_expectation ? SALARY_RANGE[$profile->salary_expectation] : '';
             $data->job_preference_label = $profile?->job_preference ? JOB_TYPE[$profile->job_preference] : '';
             $data->experienced_business_type_label = $profile?->experienced_business_type ? BUSINESS_TYPES[$profile->experienced_business_type] : '';
-           //family
+            //family
             $data->family = $family ?? [];
             //work experience
             $data->workExperience = $workExperience ?? [];
