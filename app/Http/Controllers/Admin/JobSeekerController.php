@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Custom\AdminController;
 use App\Models\User;
 
-class CandidateController extends AdminController
+class JobSeekerController extends AdminController
 {
 
     // // Get All candidates

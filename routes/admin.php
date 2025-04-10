@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Admin\CandidateController;
+use App\Http\Controllers\Admin\JobSeekerController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CmsController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -53,7 +53,7 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
         Route::post(ROUTE_DELETE, 'employerDelete')->name('adminEmployerDelete');
     });
 
-    Route::prefix('candidate')->controller(CandidateController::class)->group(function () {
+    Route::prefix('candidate')->controller(JobSeekerController::class)->group(function () {
         Route::get('/', 'index')->name('adminCandidates');
         Route::get(ROUTE_TOGGLE, 'candidateToggle')->name('adminCanToggle');
         Route::post(ROUTE_DELETE, 'candidateDelete')->name('adminCandidateDelete');
