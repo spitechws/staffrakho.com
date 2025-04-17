@@ -27,6 +27,7 @@ class CategoryController extends AdminController
             if (empty($model->id)) {
                 $model = new Category();
                 $msg = 'Category created Successfully!';
+                $model->status = 1;
             }
 
             $this->validate($request, [

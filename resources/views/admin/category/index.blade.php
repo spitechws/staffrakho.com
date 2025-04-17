@@ -11,7 +11,7 @@
             </ol>
         </nav>
         <div class="create-item">
-            <a href={{ route('adminCategoryCreate',[0]) }} class="theme-primary-btn btn btn-primary">
+            <a href={{ route('adminCategoryCreate', [0]) }} class="theme-primary-btn btn btn-primary">
                 <i class="material-icons">add</i>&nbsp;Create New Category</a>
         </div>
     </div>
@@ -47,12 +47,12 @@
                                             </span>
                                         </td>
                                         <td>
-                                            @if ($row->status == '0')
-                                                <a class="badge badge-lg badge-danger text-white"
-                                                    href="{{ route('adminCatToggle', [$row->id]) }}">{{ __('Deactive') }}</a>
-                                            @else
+                                            @if ($row->status == '1')
                                                 <a class="badge badge-lg badge-success text-white"
                                                     href="{{ route('adminCatToggle', [$row->id]) }}">{{ __('Active') }}</a>
+                                            @else
+                                                <a class="badge badge-lg badge-danger text-white"
+                                                    href="{{ route('adminCatToggle', [$row->id]) }}">{{ __('Deactive') }}</a>
                                             @endif
                                         </td>
                                         <td>
