@@ -138,23 +138,47 @@ class ApiService extends Model
 
     public function searchProfiles(Request $request)
     {
+
+        //filter for category and subcategory from job experience table
+        $query = JobExperience::select(['user_id']);
+        if (!empty($request->category_id)) {
+            $query->where('category_id', $request->category_id);
+        }
+        if (!empty($request->sub_category_id)) {
+            $query->where('sub_category_id', $request->sub_category_id);
+        }
+        $query->groupBy('user_id');
+        $userids = $query->get();
+        $selectedUserids = [];
+        foreach ($userids as $key => $row) {
+            $selectedUserids[] = $row->user_id;
+        }
+
+
+        // filter from profile table 
         $id = $request->get('id');
         $employerId = !empty($request->user()->id) ? $request->user()->id : 0;
+
         $select = ['users.name', 'users.mobile', 'users.email', 'profiles.*'];
         $query = User::select($select)
             ->join('profiles', 'users.id', '=', 'profiles.user_id');
 
+        if (!empty($selectedUserids)) {
+            $query->whereIn('users.id', $selectedUserids);
+        }
         if (!empty($request->mobile)) {
             $query->where('users.mobile', $request->mobile);
         }
         if (!empty($request->gender)) {
             $query->where('profiles.gender', $request->gender);
         }
-        
+        if (!empty($request->zip)) {
+            $query->where('profiles.zip', $request->zip);
+        }
         if (!empty($request->profile_type)) {
             $query->where('profiles.profile_type', $request->profile_type);
         }
-        
+
         if (!empty($request->state_id)) {
             $query->where('profiles.state_id', $request->state_id);
         }
