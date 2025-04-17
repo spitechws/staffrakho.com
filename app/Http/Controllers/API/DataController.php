@@ -171,7 +171,7 @@ class DataController extends ApiController
 
     public function category(Request $request)
     {
-        $model = Category::where('status', 1)->get();
+        $model = Category::where('status', '1')->get();
         return $this->sendSuccess('Category List', $model);
     }
 
