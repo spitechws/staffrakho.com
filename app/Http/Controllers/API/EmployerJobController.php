@@ -38,8 +38,7 @@ class EmployerJobController extends ApiController
         return $request->validate([
             'title' => 'required',
             'category_id' => VALIDATE_ID,
-            'sub_category_id' => VALIDATE_ID,
-            'position' => 'required',
+            'sub_category_id' => VALIDATE_ID,          
             'address' => 'required',
             'type' => Rule::in(array_keys(JOB_TYPE)),
             'number_of_vacancy' => VALIDATE_ID,
@@ -59,11 +58,9 @@ class EmployerJobController extends ApiController
     {
         $data = $request->only([
             'title',
-            'description',
-            'roles',
+            'description',          
             'category_id',
-            'sub_category_id',
-            'position',
+            'sub_category_id',          
             'address',
             'type',
             'experience',

@@ -166,6 +166,16 @@ class ApiService extends Model
         if (!empty($selectedUserids)) {
             $query->whereIn('users.id', $selectedUserids);
         }
+        
+        if (!empty($request->job_preference)) {
+            $query->where('profiles.job_preference', $request->job_preference);
+        }
+        if (!empty($request->experienced_business_type)) {
+            $query->where('profiles.experienced_business_type', $request->experienced_business_type);
+        }
+        if (!empty($request->salary_expectation)) {
+            $query->where('profiles.salary_expectation', $request->salary_expectation);
+        }
         if (!empty($request->mobile)) {
             $query->where('users.mobile', $request->mobile);
         }
