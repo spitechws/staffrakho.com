@@ -61,6 +61,7 @@ class DataController extends ApiController
         $temp->short_term_job_duration = arrayToObjects(SHORT_TERM_JOB_DURATION);
         $temp->yes_no_array = arrayToObjects(YES_NO_ARRAY);
         $temp->profile_type= arrayToObjects(PROFILE_TYPE);
+        $temp->active_inactive = arrayToObjects(STATUS_ARRAY);
         return $this->sendSuccess('All Data', $temp);
     }
 
