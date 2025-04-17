@@ -200,12 +200,10 @@ class EmployerController extends FrontendController
             $msg = 'Job posted Successfully.';
         }
         $model->title = request('title');
-        $model->description = request('description');
-        $model->roles = request('roles');
+        $model->description = request('description');        
         $model->slug = Str::slug(request('title'));
         $model->category_id = request('category_id');
         $model->sub_category_id = request('sub_category_id');
-        $model->position = request('position');
         $model->address = request('address');
         $model->type = request('type');
         $model->experience = request('experience');

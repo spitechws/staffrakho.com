@@ -23,9 +23,7 @@ class JobPostRequest extends FormRequest
     {
         return [
             'title' => 'required|max:150',
-            'position' => 'required|max:255',
-            'description' => 'required|max:5000',
-            'roles' => 'required|max:800',
+            'description' => 'required|max:5000',         
             'address' => 'required|max:500',
             'experience' => 'required|numeric',
             'gender' => 'required',

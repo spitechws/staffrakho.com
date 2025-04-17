@@ -36,13 +36,7 @@
 
                 </div>
             </div>
-            <div class="form-group row">
-                <div class="col-md-2">{{ __('message.job_position') }}</div>
-                <div class="col-md-4">
-                    <input type="text" readonly value="{{ $job->position }}" class="form-control">
-
-                </div>
-            </div>
+           
 
             <div class="form-group row">
                 <div class="col-md-2">{{ __('message.year_of_experience') }}</div>
@@ -78,14 +72,7 @@
 
                 </div>
             </div>
-            <div class="form-group row">
-                <div class="col-md-2">Role</div>
-                <div class="col-md-6">
-                    <textarea readonly style="height: 140px" class="form-control">{{ $job->roles }}</textarea>
-
-
-                </div>
-            </div>
+           
 
             <div class="form-group row">
                 <div class="col-md-2">{{ __('message.description') }}</div>
