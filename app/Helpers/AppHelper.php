@@ -486,3 +486,9 @@ function sendOtpSms($phone, $otp)
     }
     return json_decode($resp, true);
 }
+
+
+function isValueNotEmpty($value)
+{
+    return !empty($value) && $value != 'null' && $value != 'undefined' && $value != 'NULL' && $value != 'undefined';
+}

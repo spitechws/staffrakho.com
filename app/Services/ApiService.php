@@ -79,7 +79,7 @@ class ApiService extends Model
             ->get();
         foreach ($users as $row) {
             $temp = $this->jobSeekerProfile($row->id, 0);
-            if (!empty($temp)) {
+            if (isValueNotEmpty($temp)) {
                 $temp->job_title = $row->title;
                 $data[] = $temp;
             }
@@ -114,7 +114,7 @@ class ApiService extends Model
             ->get();
         $data = [];
         foreach ($users as $row) {
-            if (!empty($row->jobseeker)) {
+            if (isValueNotEmpty($row->jobseeker)) {
                 $data[] = $this->jobSeekerProfile($row->jobseeker_id, $request->user()->id);
             }
         }
@@ -129,7 +129,7 @@ class ApiService extends Model
             ->get();
         $data = [];
         foreach ($users as $row) {
-            if (!empty($row->jobseeker)) {
+            if (isValueNotEmpty($row->jobseeker)) {
                 $data[] = $this->jobSeekerProfile($row->jobseeker_id, $request->user()->id);
             }
         }
@@ -141,10 +141,10 @@ class ApiService extends Model
 
         //filter for category and subcategory from job experience table
         $query = JobExperience::select(['user_id']);
-        if (!empty($request->category_id)) {
+        if (isValueNotEmpty($request->category_id)) {
             $query->where('category_id', $request->category_id);
         }
-        if (!empty($request->sub_category_id)) {
+        if (isValueNotEmpty($request->sub_category_id)) {
             $query->where('sub_category_id', $request->sub_category_id);
         }
         $query->groupBy('user_id');
@@ -157,56 +157,56 @@ class ApiService extends Model
 
         // filter from profile table 
         $id = $request->get('id');
-        $employerId = !empty($request->user()->id) ? $request->user()->id : 0;
+        $employerId = isValueNotEmpty($request->user()->id) ? $request->user()->id : 0;
 
         $select = ['users.name', 'users.mobile', 'users.email', 'profiles.*'];
         $query = User::select($select)
             ->join('profiles', 'users.id', '=', 'profiles.user_id');
 
-        if (!empty($selectedUserids)) {
+        if (isValueNotEmpty($selectedUserids)) {
             $query->whereIn('users.id', $selectedUserids);
         }
         
-        if (!empty($request->job_preference)) {
+        if (isValueNotEmpty($request->job_preference)) {
             $query->where('profiles.job_preference', $request->job_preference);
         }
-        if (!empty($request->experienced_business_type)) {
+        if (isValueNotEmpty($request->experienced_business_type)) {
             $query->where('profiles.experienced_business_type', $request->experienced_business_type);
         }
-        if (!empty($request->salary_expectation)) {
+        if (isValueNotEmpty($request->salary_expectation)) {
             $query->where('profiles.salary_expectation', $request->salary_expectation);
         }
-        if (!empty($request->mobile)) {
+        if (isValueNotEmpty($request->mobile)) {
             $query->where('users.mobile', $request->mobile);
         }
-        if (!empty($request->gender)) {
+        if (isValueNotEmpty($request->gender)) {
             $query->where('profiles.gender', $request->gender);
         }
-        if (!empty($request->zip)) {
+        if (isValueNotEmpty($request->zip)) {
             $query->where('profiles.zip', $request->zip);
         }
-        if (!empty($request->profile_type)) {
+        if (isValueNotEmpty($request->profile_type)) {
             $query->where('profiles.profile_type', $request->profile_type);
         }
 
-        if (!empty($request->state_id)) {
+        if (isValueNotEmpty($request->state_id)) {
             $query->where('profiles.state_id', $request->state_id);
         }
-        if (!empty($request->city_id)) {
+        if (isValueNotEmpty($request->city_id)) {
             $query->where('profiles.city_id', $request->city_id);
         }
-        if (!empty($request->zip)) {
+        if (isValueNotEmpty($request->zip)) {
             $query->where('profiles.zip', $request->zip);
         }
-        if (!empty($request->marrital_status)) {
+        if (isValueNotEmpty($request->marrital_status)) {
             $query->where('profiles.marrital_status', $request->marrital_status);
         }
-        if (!empty($request->job_looking_status)) {
+        if (isValueNotEmpty($request->job_looking_status)) {
             $query->where('profiles.job_looking_status', $request->job_looking_status);
         }
 
         $total = $query->count();
-        if (!empty($id)) {
+        if (isValueNotEmpty($id)) {
             $query->where('profiles.id', $id);
         }
 
@@ -228,7 +228,7 @@ class ApiService extends Model
         $family = Family::list($aWhere);
         $workExperience = JobExperience::list($aWhere);
 
-        if (!empty($profile)) {
+        if (isValueNotEmpty($profile)) {
 
 
             $data = new stdClass();
@@ -313,7 +313,7 @@ class ApiService extends Model
         $data->business_type = BUSINESS_TYPES[$company->business_type] ?? '';
         $data->state_id = $company->state_id;
         $data->state_name = $company->state->state_name;
-        $data->opening_days = !empty($company->opening_days) ? unserialize($company->opening_days) : [];
+        $data->opening_days = isValueNotEmpty($company->opening_days) ? unserialize($company->opening_days) : [];
         $data->floor = $company->floor;
         $data->from_time = $company->from_time;
         $data->to_time = $company->to_time;
