@@ -75,7 +75,7 @@ class ApiService extends Model
             ->leftJoin('job_user as ju', 'j.id', '=', 'ju.job_id')
             ->leftJoin('users as u', 'u.id', '=', 'ju.user_id')
             ->where('j.user_id', $employerId)
-            ->select(['users.id', 'j.title'])
+            ->select(['u.id', 'j.title'])
             ->get();
         foreach ($users as $row) {
             $temp = $this->jobSeekerProfile($row->id, 0);
