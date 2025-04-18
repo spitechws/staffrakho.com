@@ -3,13 +3,12 @@
 namespace App\Models;
 
 use App\Models\Base\JobBase;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
 class Job extends JobBase
 {
-
+   
     public static function employerApplicationsCount($user_id, $job_id = null)
     {
         if (!empty($job_id)) {
@@ -18,7 +17,7 @@ class Job extends JobBase
         } else {
 
             //Count all job applications for logged in user
-            $jobs = Job::where('user_id', Auth::user()->id)->get();
+            $jobs = Job::where('user_id', $user_id)->get();
             $count = 0;
             foreach ($jobs as $job) {
                 $count += Applications::where('job_id', $job->id)->count();
