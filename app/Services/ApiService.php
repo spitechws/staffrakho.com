@@ -171,7 +171,10 @@ class ApiService extends Model
         if (isValueNotEmpty($request->village)) {
             $query->where('profiles.village', 'like', '%' . $request->village . '%');
         }
-
+        
+        if (isValueNotEmpty($request->work_experience)) {
+            $query->where('profiles.work_experience', $request->work_experience);
+        }
         if (isValueNotEmpty($request->job_preference)) {
             $query->where('profiles.job_preference', $request->job_preference);
         }
