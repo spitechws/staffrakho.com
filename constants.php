@@ -204,7 +204,6 @@ const JOB_TYPE = [
 ];
 
 const PROFILE_TYPE = [
-    'any' => 'Any',
     'skilled' => 'Skilled',
     'un_skilled' => 'Unskilled',
 ];
@@ -232,8 +231,7 @@ const ERROR_LOG_SUBMITTED = 'Error log submitted successfully';
 
 const GENDER_ARRAY = [
     'male' => 'Male',
-    'female' => 'Female',
-    'all' => 'All',
+    'female' => 'Female'
 ];
 
 
