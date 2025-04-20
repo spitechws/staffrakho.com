@@ -272,8 +272,8 @@ class ApiService extends Model
             $data->disability = $profile->disability ?? '';
             $data->transport_facility = $profile?->transport_facility ? TRANSPORT_FACILITY[$profile->transport_facility] : '';
             $data->physically_fit = $profile?->physically_fit ? PHYSICALLY_FIT[$profile->physically_fit] : '';
-            $data->profile_type = $profile?->profile_type ? PROFILE_TYPE[$profile->profile_type] : '';
-            $data->gender_label = $profile?->gender ? GENDER_ARRAY[$profile->gender] : '';
+            $data->profile_type = isset(PROFILE_TYPE[$profile->profile_type]) ? PROFILE_TYPE[$profile->profile_type] : '';
+            $data->gender_label = isset(GENDER_ARRAY[$profile->gender]) ? GENDER_ARRAY[$profile->gender] : '';
             $data->sub_district = $profile?->sub_district;
             $data->disability_details = $profile?->disability_details ?? '';
             $data->age_range_label = $profile?->age_range ? AGE_RANGE[$profile->age_range] : '';
