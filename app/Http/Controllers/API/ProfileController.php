@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
 use App\Models\ShortlistedProfile;
+use App\Models\User;
 use App\Models\VisitedProfile;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
@@ -88,14 +89,18 @@ class ProfileController extends ApiController
             $request->validate([
                 'jobseeker_id' => VALIDATE_ID,
             ]);
-            $model = VisitedProfile::where([
-                'employer_id' => $request->user()->id,
-                'jobseeker_id' => $request->jobseeker_id
-            ])->first();
-            if (!empty($model->id)) {
-                return $this->sendSuccess('Profile already added to visited profile', $model);
+            $employer = User::find($request->user()->id);
+            if (empty($employer)) {
+                return $this->sendError('Employer not found');
             }
-            $model = VisitedProfile::Create(
+            $jobseeker = User::find($request->jobseeker_id);
+            if (empty($jobseeker)) {
+                return $this->sendError('Jobseeker not found');
+            }
+            if ($employer->id == $jobseeker->id) {
+                return $this->sendError('You cannot visit your own profile');
+            }
+            $model = VisitedProfile::firstOrCreate(
                 [
                     'employer_id' => $request->user()->id,
                     'jobseeker_id' => $request->jobseeker_id
