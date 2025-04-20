@@ -88,7 +88,14 @@ class ProfileController extends ApiController
             $request->validate([
                 'jobseeker_id' => VALIDATE_ID,
             ]);
-            $model = VisitedProfile::firstOrCreate(
+            $model = VisitedProfile::where([
+                'employer_id' => $request->user()->id,
+                'jobseeker_id' => $request->jobseeker_id
+            ])->first();
+            if (!empty($model->id)) {
+                return $this->sendSuccess('Profile already added to visited profile', $model);
+            }
+            $model = VisitedProfile::Create(
                 [
                     'employer_id' => $request->user()->id,
                     'jobseeker_id' => $request->jobseeker_id
