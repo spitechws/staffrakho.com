@@ -58,12 +58,12 @@
             <tr>
                 <th width="30%">{{ __('message.transport_facility') }}</th>
                 <td width="*">
-                    {{ $model->transport_facility ? TRANSPORT_FACILITY[$model->transport_facility] : '' }}
+                    {{ getArrayValue(TRANSPORT_FACILITY, $model->transport_facility) }}
                 </td>
             </tr>
             <tr>
                 <th width="30%">{{ __('message.physically_fit') }}</th>
-                <td width="*">{{ $model->physically_fit ? PHYSICALLY_FIT[$model->physically_fit] : '' }}</td>
+                <td width="*">{{ getArrayValue(PHYSICALLY_FIT, $model->physically_fit) }}</td>
             </tr>
             @if (isset($model->profile->profile_type))
                 <tr>
@@ -81,8 +81,6 @@
                 <th width="30%">{{ __('message.about') }}</th>
                 <td width="*">{{ $model->bio }}</td>
             </tr>
-
-
 
         </table>
     </div>
