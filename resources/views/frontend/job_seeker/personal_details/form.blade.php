@@ -1,5 +1,6 @@
 <form id="personal_details_form" action="{{ route('user.personal_details.update') }}" method="POST">
     @csrf
+
     <div class="row mb-3">
         <div class="col-md-6 col-12">
             {!! SPS\Form::label(__('message.name'), 'name', true) !!}
@@ -40,7 +41,26 @@
                 echo SPS\Form::select('gender', $aOption, $value, $extra);
             @endphp
         </div>
-    </div>  
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.age'), 'age_range', true) !!}
+            @php
+                $value = SPS\Form::value('age_range', $model->age_range);
+                $extra = ['class' => 'form-control form-select'];
+                echo SPS\Form::select('age_range', AGE_RANGE, $value, $extra);
+            @endphp
+        </div>
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.marrital_status'), 'marrital_status', true) !!}
+            @php
+                $value = SPS\Form::value('marrital_status', $model->marrital_status);
+                $extra = ['class' => 'form-control form-select'];
+                echo SPS\Form::select('marrital_status', MARRITAL_STATUS_ARRAY, $value, $extra);
+            @endphp
+        </div>
+    </div>
 
     <div class="row mb-3">
         <div class="col-md-6 col-12">
@@ -76,31 +96,41 @@
         </div>
     </div>
 
-    <div class="form-group">
-        {!! SPS\Form::label(__('message.address'), 'address', true) !!}
-        @php
-            $value = SPS\Form::value('address', $model);
-            echo SPS\Form::input('address', $value, ['validate' => 'Required']);
-            echo SPS\Form::error($errors, 'address');
-        @endphp
+    <div class="row mb-3">
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.sub_district'), 'sub_district') !!}
+            @php
+                $value = SPS\Form::value('sub_district', $model->profile);
+                echo SPS\Form::input('sub_district', $value);
+                echo SPS\Form::error($errors, 'sub_district');
+            @endphp
+        </div>
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.village'), 'village', true) !!}
+            @php
+                $value = SPS\Form::value('village', $model->profile);
+                echo SPS\Form::input('village', $value);
+                echo SPS\Form::error($errors, 'village');
+            @endphp
+        </div>
     </div>
-
-    <div class="form-group">
-        {!! SPS\Form::label(__('message.zip'), 'zip', true) !!}
-        @php
-            $value = SPS\Form::value('zip', $model);
-            echo SPS\Form::input('zip', $value, ['validate' => 'Required', 'type' => 'number']);
-            echo SPS\Form::error($errors, 'zip');
-        @endphp
-    </div>
-
-    <div class="form-group">
-        {!! SPS\Form::label(__('message.skills'), 'skills', true) !!}
-        @php
-            $value = SPS\Form::value('skills', $model);
-            echo SPS\Form::input('skills', $value, ['validate' => 'Required']);
-            echo SPS\Form::error($errors, 'skills');
-        @endphp
+    <div class="row mb-3">
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.address'), 'address', true) !!}
+            @php
+                $value = SPS\Form::value('address', $model);
+                echo SPS\Form::input('address', $value, ['validate' => 'Required']);
+                echo SPS\Form::error($errors, 'address');
+            @endphp
+        </div>
+        <div class="col-md-6 col-12">
+            {!! SPS\Form::label(__('message.zip'), 'zip', true) !!}
+            @php
+                $value = SPS\Form::value('zip', $model);
+                echo SPS\Form::input('zip', $value, ['validate' => 'Required', 'type' => 'number']);
+                echo SPS\Form::error($errors, 'zip');
+            @endphp
+        </div>
     </div>
 
     <div class="row mb-3">
@@ -133,19 +163,32 @@
     </div>
 
     <div class="row mb-3">
-        <div class="col-md-6 col-12">
+        <div class="col-md-4 col-12">
             {!! SPS\Form::label(__('message.disability'), 'disability') !!}
             @php
                 $value = SPS\Form::value('disability', $model);
-                echo SPS\Form::input('disability', $value);
+                $aOption = YES_NO_ARRAY;
+                $extra = [
+                    'class' => 'form-control form-select',
+                    'validate' => 'Required',
+                    'onChange' => 'showDisabilityDetails(this.value)',
+                ];
+                echo SPS\Form::select('disability', $aOption, $value, $extra);
                 echo SPS\Form::error($errors, 'disability');
             @endphp
         </div>
-        <div class="col-md-6 col-12">
-            
+        <div class="col-md-4 col-12 {{ $model->profile->disability == 'No' ? 'hide' : '' }}" id="disabilityDetails">
+            {!! SPS\Form::label(__('message.disability_details'), 'disability_details') !!}
+            @php
+                $value = SPS\Form::value('disability_details', $model->profile);
+                echo SPS\Form::input('disability_details', $value);
+                echo SPS\Form::error($errors, 'disability_details');
+            @endphp
+        </div>
+        <div class="col-md-4 col-12">
             {!! SPS\Form::label(__('message.profile_type'), 'profile_type', true) !!}
             @php
-           
+
                 $value = SPS\Form::value('profile_type', $model->profile);
                 $aOption = PROFILE_TYPE;
                 $extra = [
@@ -158,6 +201,14 @@
         </div>
     </div>
 
+    <div class="form-group">
+        {!! SPS\Form::label(__('message.skills'), 'skills') !!}
+        @php
+            $value = SPS\Form::value('skills', $model);
+            echo SPS\Form::input('skills', $value);
+            echo SPS\Form::error($errors, 'skills');
+        @endphp
+    </div>
     <div class="form-group">
         {!! SPS\Form::label(__('message.about'), 'bio') !!}
         @php
@@ -173,3 +224,13 @@
     </div>
 
 </form>
+
+<script>
+    function showDisabilityDetails(choice) {
+        if (choice == 'Yes') {
+            $('#disabilityDetails').removeClass('hide');
+        } else if (choice == 'No') {
+            $('#disabilityDetails').addClass('hide');
+        }
+    }
+</script>

@@ -7,33 +7,43 @@
     </div>
     <div class="card-body">
         <table class="table-borderless full-width-table table-responsive-sm">
-            @if (!empty($model->mobile))
-                <tr>
-                    <th width="30%">{{ __('message.mobile') }}</th>
-                    <td width="*">{{ SPS\Form::value('mobile', $model) }}</td>
-                </tr>
-            @endif
-            @if (!empty($model->email))
-                <tr>
-                    <th width="30%">{{ __('message.email') }}</th>
-                    <td width="*">{{ SPS\Form::value('email', $model) }}</td>
-                </tr>
-            @endif
-            <tr>
-                <th width="30%">{{ __('message.name') }}</th>
-                <td width="*">{{ SPS\Form::value('name', $model) }}</td>
-            </tr>
             <tr>
                 <th width="30%">{{ __('message.role') }}</th>
                 <td width="*">{{ $model->role }}</td>
             </tr>
             <tr>
+                <th width="30%">{{ __('message.mobile') }}</th>
+                <td width="*">{{ SPS\Form::value('mobile', $model) }}</td>
+            </tr>
+            <tr>
+                <th width="30%">{{ __('message.email') }}</th>
+                <td width="*">{{ SPS\Form::value('email', $model) }}</td>
+            </tr>
+            <tr>
+                <th width="30%">{{ __('message.name') }}</th>
+                <td width="*">{{ SPS\Form::value('name', $model) }}</td>
+            </tr>
+
+            <tr>
                 <th width="30%">{{ __('message.gender') }}</th>
                 <td width="*">{{ ucwords(SPS\Form::value('gender', $model)) }}</td>
             </tr>
             <tr>
+                <th width="30%">{{ __('message.age') }}</th>
+                <td width="*">{{ getArrayValue(AGE_RANGE, $model->profile->age_range) }}</td>
+            </tr>
+
+            <tr>
                 <th width="30%">{{ __('message.dob') }}</th>
                 <td width="*">{{ configDate(SPS\Form::value('dob', $model)) }}</td>
+            </tr>
+            <tr>
+                <th width="30%">{{ __('message.sub_district') }}</th>
+                <td width="*">{{ $model->profile->sub_district }}</td>
+            </tr>
+            <tr>
+                <th width="30%">{{ __('message.village') }}</th>
+                <td width="*">{{ $model->profile->village }}</td>
             </tr>
             <tr>
                 <th width="30%">{{ __('message.address') }}</th>
@@ -58,23 +68,28 @@
             <tr>
                 <th width="30%">{{ __('message.transport_facility') }}</th>
                 <td width="*">
-                    {{ getArrayValue(TRANSPORT_FACILITY, $model->transport_facility) }}
+                    {{ getArrayValue(TRANSPORT_FACILITY, $model?->profile?->transport_facility) }}
                 </td>
             </tr>
             <tr>
                 <th width="30%">{{ __('message.physically_fit') }}</th>
-                <td width="*">{{ getArrayValue(PHYSICALLY_FIT, $model->physically_fit) }}</td>
+                <td width="*">{{ getArrayValue(PHYSICALLY_FIT, $model?->profile?->physically_fit) }}</td>
             </tr>
             @if (isset($model->profile->profile_type))
                 <tr>
                     <th width="30%">{{ __('message.profile_type') }}</th>
-                    <td width="*">{{ getArrayValue(PROFILE_TYPE, $model->profile->profile_type, 'Any') }}</td>
+                    <td width="*">{{ getArrayValue(PROFILE_TYPE, $model?->profile?->profile_type, 'Any') }}</td>
                 </tr>
             @endif
 
             <tr>
                 <th width="30%">{{ __('message.disability') }}</th>
-                <td width="*">{{ $model->disability }}</td>
+                <td width="*">{{ $model->disability }}
+                    @if ($model->disability == 'Yes' && !empty($model->disability_details))
+                        ({{ $model->disability_details }})
+                    @endif
+
+                </td>
             </tr>
 
             <tr>

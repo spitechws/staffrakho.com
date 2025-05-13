@@ -493,7 +493,7 @@ function isValueNotEmpty($value)
     return !empty($value) && $value != 'null' && $value != 'undefined' && $value != 'NULL' && $value != 'undefined';
 }
 
-function getArrayValue(array $array, string $key, $default_value = '')
+function getArrayValue(array $array, $key, $default_value = '')
 {
     return isset($array[$key]) ? $array[$key] : $default_value;
 }

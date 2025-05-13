@@ -49,33 +49,12 @@ class JobSeekerController extends FrontendController
         return view('frontend.job_seeker.personal_details.form', $data);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function profileUpdate(Request $request)
+    public function profileUpdate()
     {
-
-       //dd($request->all());
-        Profile::where('user_id', auth()->user()->id)->update([
-            'role' => request('role'),
-            'address' => request('address'),
-            'skills' => request('skills'),
-            'bio' => request('bio'),
-            'dob' => date('Y-m-d', strtotime(request('dob'))),
-            'state_id' => request('state_id'),
-            'city_id' => request('city_id'),
-            'zip' => request('zip'),
-            'disability' => request('disability'),
-            'transport_facility' => request('transport_facility'),
-            'physically_fit' => request('physically_fit'),
-            'gender' => request('gender'),
-            'profile_type' => request('profile_type'),
-        ]);
-
+        Profile::profileUpdate(['user_id' => auth()->user()->id]);
         User::where('id', auth()->user()->id)->update([
             'name' => request('name')
         ]);
-        
 
         return redirect()->back()->with('success', 'Profile Info Updated Successfully.');
     }
@@ -181,11 +160,10 @@ class JobSeekerController extends FrontendController
     }
 
 
-    public function savedJobs(Request $request,Job $job)
+    public function savedJobs(Request $request, Job $job)
     {
         $data = $this->commonData($request);
         $data['aJobs'] = $job->appliedJobs(user()->id);
         return view('frontend.job_seeker.applied_jobs',  $data);
     }
-
 }

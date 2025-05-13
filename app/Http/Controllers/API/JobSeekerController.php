@@ -44,7 +44,7 @@ class JobSeekerController extends ApiController
     public function personalDetailsUpdate(Request $request)
     {
         try {
-            $request->validate([                
+            $request->validate([
                 'gender' => 'required|' . Rule::in(array_keys(GENDER_ARRAY)),
                 'skills' => 'required',
                 'zip' => VALIDATE_ZIP,
@@ -59,35 +59,10 @@ class JobSeekerController extends ApiController
             $user->update([
                 'name' => request('name'),
             ]);
-            $result = Profile::where('user_id', $request->user()->id)->update([
-                'role' => request('role'),
-                'address' => request('address'),
-                'skills' => request('skills'),
-                'bio' => request('bio'),
-                'dob' => date('Y-m-d', strtotime(request('dob'))),
-                'state_id' => request('state_id'),
-                'city_id' => request('city_id'),
-                'zip' => request('zip'),
-                'disability' => request('disability'),
-                'transport_facility' => request('transport_facility'),
-                'physically_fit' => request('physically_fit'),
-                'gender' => request('gender'),
-                'profile_type' => request('profile_type'),
-                'sub_district' => request('sub_district'),
-                'disability_details' => request('disability_details'),
-                'age_range' => request('age_range'),
-                'village' => request('village'),
-                'marrital_status' => request('marrital_status'),
-                'job_looking_status' => request('job_looking_status'),
-                'interested_for_short_term_jobs' => request('interested_for_short_term_jobs'),
-                'work_experience' => request('work_experience'),
-                'salary_expectation' => request('salary_expectation'),
-                'job_preference' => request('job_preference'),
-                'experienced_business_type' => request('experienced_business_type'),
-            ]);
+            $result = Profile::profileUpdate(['user_id' => $request->user()->id]);
             if ($result) {
                 $profile = Profile::where('user_id', $request->user()->id)->first();
-                return $this->sendSuccess("Personal details updated successfully",$profile);
+                return $this->sendSuccess("Personal details updated successfully", $profile);
             }
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
