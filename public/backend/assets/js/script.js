@@ -12,7 +12,12 @@
 
     // Add Data Table
     $(document).ready(function () {
-        $("#usersTable").DataTable();
+        $("#usersTable").DataTable({
+            lengthMenu: [
+                [10, 25, 50, 100, 1000],
+                [10, 25, 50, 100, 1000],
+            ],
+        });
         $("#roleTable").DataTable({});
 
         var table = $("#usersTable").DataTable();
@@ -55,13 +60,13 @@
                 ) {
                     return;
                 }
-                deletedSelectedUsers(table,selectedIds);
+                deletedSelectedUsers(table, selectedIds);
             }
         });
     });
 
     //delete selected users
-    function deletedSelectedUsers(table,selectedIds) {      
+    function deletedSelectedUsers(table, selectedIds) {
         $.ajax({
             url: BASR_URL + "/dashboard/candidate/bulk-delete", // <-- replace with your endpoint
             method: "DELETE",
