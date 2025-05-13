@@ -21,7 +21,7 @@
                 <div class="card-body mt-3">
                     <div class="table-responsive">
 
-                        <table id="usersTable" class="data-table table table-striped" style="width:100%">
+                        <table id="seekerTable" class="data-table table table-striped" style="width:100%">
                             <thead>
                                 <tr>
                                     <th width="5%">SN</th>
