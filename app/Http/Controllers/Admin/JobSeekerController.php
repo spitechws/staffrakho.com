@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Custom\AdminController;
 use App\Models\User;
+use Illuminate\Http\Request;
 
 class JobSeekerController extends AdminController
 {
@@ -35,5 +36,19 @@ class JobSeekerController extends AdminController
     {
         $user->deleteUser($id);
         return redirect()->route('adminCandidates')->with('success', 'Job seeker deleted successfully!');
+    }
+
+    //ajax call
+    public function bulkDelete(Request $request)
+    {
+        $ids = $request->ids;
+        foreach ($ids as $id) {
+            $user = User::where('user_type', 'employer')->where('id', $id)->first();
+            $user->deleteUser($id);
+        }
+        return response()->json([
+            'message' => 'Users deleted successfully.',
+            'deleted_ids' => $request->ids
+        ]);
     }
 }

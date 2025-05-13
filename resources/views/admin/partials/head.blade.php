@@ -34,12 +34,14 @@
     <link rel="stylesheet" href="{{ asset('backend/assets/css/sidebar.css') }}">
     <!--====== Responsive css ======-->
     <link rel="stylesheet" href="{{ asset('backend/assets/css/responsive.css') }}">
+    <link rel="stylesheet" href="{{ asset('common/css/common.css') }}">
 
     <!--====== CkEditors js ======-->
     <script src="{{ asset('common/js/jquery-3.6.0.min.js') }}"></script>
     <script src="{{ asset('common/ckeditor/ckeditor.js') }}"></script>
     <!-- Scripts -->
     <script>
+        const BASR_URL = "{{url('/')}}";
         window.Laravel = {!! json_encode([
             'csrfToken' => csrf_token(),
         ]) !!};

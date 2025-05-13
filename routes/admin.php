@@ -57,6 +57,7 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
         Route::get('/', 'index')->name('adminCandidates');
         Route::get(ROUTE_TOGGLE, 'candidateToggle')->name('adminCanToggle');
         Route::post(ROUTE_DELETE, 'candidateDelete')->name('adminCandidateDelete');
+        Route::delete('/bulk-delete', 'bulkDelete');
     });
 
     Route::prefix('post')->controller(PostController::class)->group(function () {

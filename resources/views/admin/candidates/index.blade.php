@@ -11,10 +11,6 @@
                 <li class="breadcrumb-item active" aria-current="page">{{ __('message.candidates') }}</li>
             </ol>
         </nav>
-        {{-- <div class="create-item">
-            <a href="#" class="theme-secondary-btn btn btn-secondary">
-                <i class="material-icons">import_export</i>&nbsp;{{ __('message.export_candidate') }}</a>
-        </div> --}}
     </div>
     <!--  Header BreadCrumb -->
 
@@ -24,12 +20,16 @@
             <div class="card bg-white">
                 <div class="card-body mt-3">
                     <div class="table-responsive">
-                        <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
+
+                        <table id="usersTable" class="table table-striped" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th width="5%">{{ __('message.sl') }}</th>
-                                    <th>{{ __('message.candidate_name') }}</th>
-                                    <th>{{ __('message.email_verified') }}</th>
+                                    <th width="5%">SN</th>
+                                    <td width="2%"><input type="checkbox" vlaue="all" id="selectAll" /></td>
+                                    <th width="*">Name</th>
+                                    <th width="15%">Email</th>
+                                    <th width="15%">Mobile</th>
+                                    <th>Email Verified</th>
                                     <th width="10%">Status</th>
                                     <th width="5%">Action</th>
                                 </tr>
@@ -41,7 +41,11 @@
                                     <?php $i++; ?>
                                     <tr>
                                         <td>{{ $i }}</td>
+                                        <td><input type="checkbox" class="rowCheckbox" value="{{ $item->id }}"
+                                                name="user_ids[]" /></td>
                                         <td>{{ $item->name }}</td>
+                                        <td>{{ $item->email }}</td>
+                                        <td>{{ $item->mobile }}</td>
                                         <td>
                                             @if ($item->email_verified_at)
                                                 <i class="material-icons  alert-success">check_circle</i>
@@ -106,6 +110,13 @@
                                     </tr>
                                 @endforeach
                         </table>
+                        <div class="table-bottom-actions">
+                            <select id="bulkAction" class="form-select">
+                                <option value="">Bulk Actions</option>
+                                <option value="delete">Delete Selected</option>
+                            </select>
+                            <button id="applyAction" class="btn btn-sm btn-danger">Apply</button>
+                        </div>
                     </div>
                 </div>
             </div>

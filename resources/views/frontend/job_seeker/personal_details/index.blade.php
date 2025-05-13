@@ -49,7 +49,7 @@
                         echo implode(',', $address);
                     @endphp
             </tr>
-          
+
             <tr>
                 <th width="30%">{{ __('message.skills') }}</th>
                 <td width="*">{{ $model->skills }}</td>
@@ -68,7 +68,7 @@
             @if (isset($model->profile->profile_type))
                 <tr>
                     <th width="30%">{{ __('message.profile_type') }}</th>
-                    <td width="*">{{ PROFILE_TYPE[$model->profile->profile_type] }}</td>
+                    <td width="*">{{ getArrayValue(PROFILE_TYPE, $model->profile->profile_type, 'Any') }}</td>
                 </tr>
             @endif
 
