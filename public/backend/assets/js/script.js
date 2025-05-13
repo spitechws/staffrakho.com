@@ -55,13 +55,13 @@
                 ) {
                     return;
                 }
-                deletedSelectedUsers(selectedIds);
+                deletedSelectedUsers(table,selectedIds);
             }
         });
     });
 
     //delete selected users
-    function deletedSelectedUsers(selectedIds) {
+    function deletedSelectedUsers(table,selectedIds) {      
         $.ajax({
             url: BASR_URL + "/dashboard/candidate/bulk-delete", // <-- replace with your endpoint
             method: "DELETE",
