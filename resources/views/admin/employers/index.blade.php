@@ -9,7 +9,7 @@
                 <li class="breadcrumb-item active" aria-current="page">Employers</li>
             </ol>
         </nav>
-        
+
     </div>
     <!--  Header BreadCrumb -->
 
@@ -19,13 +19,17 @@
             <div class="card bg-white">
                 <div class="card-body mt-3">
                     <div class="table-responsive">
-                        <table id="usersTable" class="table table-striped table-borderless" style="width:100%">
+                        <table id="employerTable" class="data-table table table-striped table-borderless"
+                            style="width:100%">
                             <thead>
                                 <tr>
                                     <th width="5%">SL</th>
-                                    <th width="25%">{{ __('message.company_name') }}</th>
-                                    <th width="10%">{{ __('message.name') }}</th>
-                                    <th width="10%">{{ __('message.email_verified') }}</th>
+                                    <td width="2%"><input type="checkbox" vlaue="all" id="selectAll" /></td>
+                                    <th width="25%">Company</th>
+                                    <th width="10%">Name</th>
+                                    <th width="15%">Email</th>
+                                    <th width="15%">Mobile</th>
+                                    <th width="10%">Email Verified</th>
                                     <th width="10%">Status</th>
                                     <th width="5%">Action</th>
                                 </tr>
@@ -37,8 +41,12 @@
                                     @if (!empty($item->company))
                                         <tr>
                                             <td>{{ $i }}</td>
+                                            <td><input type="checkbox" class="rowCheckbox" value="{{ $item->id }}" />
+                                            </td>
                                             <td>{{ $item->company->cname }}</td>
                                             <td>{{ $item->name }}</td>
+                                            <td>{{ $item->email }}</td>
+                                            <td>{{ $item->mobile }}</td>
                                             <td>
                                                 @if ($item->email_verified_at)
                                                     <i class="material-icons  alert-success">check_circle</i>
@@ -56,11 +64,11 @@
                                                         href="{{ route('employerToggle', [$item->id]) }}">{{ __('Active') }}</a>
                                                 @endif
                                             </td>
-                                            <td>                                               
+                                            <td>
                                                 <button class="btn btn-sm btn-danger" data-toggle="modal"
                                                     data-target="#categoryDelete-{{ $item->id }}" type="button">
                                                     <i class="material-icons">delete</i></button>
-    
+
                                                 <!-- Delete modal -->
                                                 <div class="modal fade" id="categoryDelete-{{ $item->id }}"
                                                     data-backdrop="static" data-keyboard="false" tabindex="-1"
@@ -101,6 +109,13 @@
                                     @endif
                                 @endforeach
                         </table>
+                        <div class="table-bottom-actions">
+                            <select id="bulkAction" class="form-select">
+                                <option value="">Bulk Actions</option>
+                                <option value="delete">Delete Selected</option>
+                            </select>
+                            <button id="applyAction" class="btn btn-sm btn-danger">Apply</button>
+                        </div>
                     </div>
                 </div>
             </div>

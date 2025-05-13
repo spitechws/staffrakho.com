@@ -43,4 +43,20 @@ class DashboardController extends AdminController
         $data['page_title'] = 'Settings';
         return view('admin.settings.index', $data);
     }
+
+    //ajax call
+    public function bulkDelete(Request $request)
+    {
+        $ids = $request->ids;
+        foreach ($ids as $id) {
+            $user = User::where('user_type', $request->user_type)->where('id', $id)->first();
+            if (!empty($user)) {
+                $user->deleteUser($id);
+            }
+        }
+        return response()->json([
+            'message' => 'Users deleted successfully.',
+            'deleted_ids' => $request->ids
+        ]);
+    }
 }

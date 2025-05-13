@@ -12,15 +12,17 @@
 
     // Add Data Table
     $(document).ready(function () {
-        $("#usersTable").DataTable({
+        $("#userTable").DataTable({});
+        $("#roleTable").DataTable({});
+
+        $(".data-table").DataTable({
             lengthMenu: [
                 [10, 25, 50, 100, 1000],
                 [10, 25, 50, 100, 1000],
             ],
         });
-        $("#roleTable").DataTable({});
-
-        var table = $("#usersTable").DataTable();
+        var table = $(".data-table").DataTable();
+        var tableId = table.table().node().id;
 
         // Select/Deselect All
         $("#selectAll").on("click", function () {
@@ -60,18 +62,24 @@
                 ) {
                     return;
                 }
-                deletedSelectedUsers(table, selectedIds);
+                deletedSelectedUsers(table, selectedIds, tableId);
             }
         });
     });
 
     //delete selected users
-    function deletedSelectedUsers(table, selectedIds) {
+    function deletedSelectedUsers(table, selectedIds, tableId) {
+        var userType = "";
+        if (tableId == "seekerTable") {
+            userType = "seeker";
+        } else if (tableId == "employerTable") {
+            userType = "employer";
+        }
         $.ajax({
-            url: BASR_URL + "/dashboard/candidate/bulk-delete", // <-- replace with your endpoint
+            url: BASR_URL + "/dashboard/bulk-delete",
             method: "DELETE",
             contentType: "application/json",
-            data: JSON.stringify({ ids: selectedIds }),
+            data: JSON.stringify({ ids: selectedIds, user_type: userType }),
             headers: {
                 "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
             },

@@ -21,7 +21,7 @@
                 <div class="card-body mt-3">
                     <div class="table-responsive">
 
-                        <table id="usersTable" class="table table-striped" style="width:100%">
+                        <table id="usersTable" class="data-table table table-striped" style="width:100%">
                             <thead>
                                 <tr>
                                     <th width="5%">SN</th>
@@ -41,8 +41,7 @@
                                     <?php $i++; ?>
                                     <tr>
                                         <td>{{ $i }}</td>
-                                        <td><input type="checkbox" class="rowCheckbox" value="{{ $item->id }}"
-                                                name="user_ids[]" /></td>
+                                        <td><input type="checkbox" class="rowCheckbox" value="{{ $item->id }}"/></td>
                                         <td>{{ $item->name }}</td>
                                         <td>{{ $item->email }}</td>
                                         <td>{{ $item->mobile }}</td>

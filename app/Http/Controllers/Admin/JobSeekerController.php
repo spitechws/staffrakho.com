@@ -38,19 +38,5 @@ class JobSeekerController extends AdminController
         return redirect()->route('adminCandidates')->with('success', 'Job seeker deleted successfully!');
     }
 
-    //ajax call
-    public function bulkDelete(Request $request)
-    {
-        $ids = $request->ids;
-        foreach ($ids as $id) {
-            $user = User::where('user_type', 'seeker')->where('id', $id)->first();
-            if (!empty($user)) {
-                $user->deleteUser($id);
-            }
-        }
-        return response()->json([
-            'message' => 'Users deleted successfully.',
-            'deleted_ids' => $request->ids
-        ]);
-    }
+   
 }

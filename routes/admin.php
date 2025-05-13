@@ -12,17 +12,21 @@ use App\Http\Controllers\Admin\TestimonialController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('admin')->prefix('dashboard')->group(function () {
-    Route::post('/settings', [DashboardController::class, 'settings']);
-    Route::get('/settings', [DashboardController::class, 'settings'])->name('dashboard.settings');
-    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/admins', [DashboardController::class, 'adminlist'])->name('dashboard.admin');
+    
+    Route::controller(DashboardController::class)->group(function () {
+        Route::post('/settings', 'settings');
+        Route::delete('/bulk-delete', 'bulkDelete');
+        Route::get('/settings', 'settings')->name('dashboard.settings');
+        Route::get('/', 'index')->name('dashboard');
+        Route::get('/admins', 'adminlist')->name('dashboard.admin');
+    });
 
     Route::prefix('category')->controller(CategoryController::class)->group(function () {
         Route::get('/', 'index')->name('adminCategory');
         Route::get('/manage/{id}', 'manage')->name('adminCategoryCreate');
-        Route::post('/manage/{id}', 'manage')->name('adminCategoryStore');  
+        Route::post('/manage/{id}', 'manage')->name('adminCategoryStore');
 
-        Route::get(ROUTE_TOGGLE, 'categoryToggle')->name('adminCatToggle');   
+        Route::get(ROUTE_TOGGLE, 'categoryToggle')->name('adminCatToggle');
         Route::post(ROUTE_DELETE, 'destroyCategory')->name('adminCatDelete');
         Route::get('/sub-category', 'subCategory')->name('adminSubCategory');
         Route::get('/sub-category/manage/{id}', 'subCategoryManage')->name('adminSubCategoryCreate');
@@ -57,7 +61,6 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
         Route::get('/', 'index')->name('adminCandidates');
         Route::get(ROUTE_TOGGLE, 'candidateToggle')->name('adminCanToggle');
         Route::post(ROUTE_DELETE, 'candidateDelete')->name('adminCandidateDelete');
-        Route::delete('/bulk-delete', 'bulkDelete');
     });
 
     Route::prefix('post')->controller(PostController::class)->group(function () {
@@ -76,8 +79,8 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
     Route::prefix('cms')->controller(CmsController::class)->group(function () {
         Route::get('/', 'index')->name('adminCMS');
         Route::get('/manage/{id}', 'manage')->name('adminCMSCreate');
-        Route::post('/manage/{id}', 'manage')->name('adminCMSStore');    
-        Route::post('/delete', [CmsController::class, 'delete'])->name('adminCMSDelete');       
+        Route::post('/manage/{id}', 'manage')->name('adminCMSStore');
+        Route::post('/delete', [CmsController::class, 'delete'])->name('adminCMSDelete');
     });
 
     Route::prefix('testimonial')->controller(TestimonialController::class)->group(function () {
