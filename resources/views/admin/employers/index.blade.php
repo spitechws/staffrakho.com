@@ -29,7 +29,6 @@
                                     <th width="10%">Name</th>
                                     <th width="15%">Email</th>
                                     <th width="15%">Mobile</th>
-                                    <th width="10%">Email Verified</th>
                                     <th width="10%">Status</th>
                                     <th width="5%">Action</th>
                                 </tr>
@@ -46,15 +45,7 @@
                                             <td>{{ $item->company->cname }}</td>
                                             <td>{{ $item->name }}</td>
                                             <td>{{ $item->email }}</td>
-                                            <td>{{ $item->mobile }}</td>
-                                            <td>
-                                                @if ($item->email_verified_at)
-                                                    <i class="material-icons  alert-success">check_circle</i>
-                                                @else
-                                                    <i class="material-icons  alert-danger">close</i>
-                                                @endif
-
-                                            </td>
+                                            <td>{{ $item->mobile }}</td>                                          
                                             <td>
                                                 @if ($item->status == '0')
                                                     <a class="badge badge-lg badge-danger text-white"
