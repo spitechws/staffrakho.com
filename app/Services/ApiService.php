@@ -297,7 +297,7 @@ class ApiService extends Model
     {
         $aWhere = ['user_id' => $userId];
         $user = User::where(['user_type' => USER_TYPE_EMPLOYER, 'id' => $userId])->first();
-        $company = Company::with(['state', 'city'])->where($aWhere)->first();
+        $company = Company::with(['state', 'city','category','subCategory'])->where($aWhere)->first();
 
         $data = new stdClass();
 
@@ -339,6 +339,10 @@ class ApiService extends Model
         $data->photo5 = $company->photo5;
         $data->photo6 = $company->photo6;
         $data->village = $company->village;
+        $data->category_id = $company->category_id;
+        $data->category_name = $company->category->name;
+        $data->sub_category_id = $company->sub_category_id;
+        $data->sub_category_name = $company->subCategory->name;
         return $data;
     }
 }

@@ -3,12 +3,14 @@
 namespace App\Models\Base;
 
 use App\Custom\BaseModel;
+use App\Models\Category;
 use App\Models\City;
 use App\Models\Job;
 use App\Models\State;
+use App\Models\SubCategory;
 
 class CompanyBase extends BaseModel
-{    
+{
 
     protected $table = 'companies';
     protected $hidden = ['created_at', 'updated_at'];
@@ -24,7 +26,7 @@ class CompanyBase extends BaseModel
         'zip',
         'business_type',
         'state_id',
-        'opening_days',      
+        'opening_days',
         'floor',
         'from_time',
         'to_time',
@@ -40,8 +42,20 @@ class CompanyBase extends BaseModel
         'photo4',
         'photo5',
         'photo6',
-        'village'
+        'village',
+        'category_id',
+        'sub_category_id'
     ];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id', 'id')->withDefault(['name' => '']);
+    }
+
+     public function subCategory()
+    {
+        return $this->belongsTo(SubCategory::class, 'sub_category_id', 'id')->withDefault(['name' => '']);
+    }
 
     public function city()
     {

@@ -65,6 +65,8 @@ class EmployerController extends ApiController
                 return $this->sendError('This company name is already exist, try with other name');
             }
 
+            $model->category_id = $request->input('category_id');
+            $model->sub_category_id = $request->input('sub_category_id');
             $model->cname = $request->input('cname');
             $model->address = $request->input('address');
             $model->description = $request->input('description');
@@ -93,7 +95,7 @@ class EmployerController extends ApiController
     }
 
     public function applicants(Request $request, ApiService $apiService, $job_id = 0)
-    {       
+    {
         $data =  $apiService->jobApplications($request->user()->id);
         return $this->sendSuccess('Applicants', $data);
     }
