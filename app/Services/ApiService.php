@@ -96,10 +96,28 @@ class ApiService extends Model
 
     public function recentProfiles(Request $request)
     {
-        $query = User::where('user_type', USER_TYPE_SEEKER)
+        $employer = User::with('company')->find($request->user()->id);
+        $users = DB::table('users as u')
+            ->leftJoin('profiles as p', 'u.id', '=', 'p.user_id')
+            ->where('u.user_type', USER_TYPE_SEEKER)
+            ->where('p.job_looking_status', 1)
+            ->where('p.experienced_business_type', $employer->companies->business_type);
+
+        if (!empty($employer->companies->state_id) && !empty($employer->companies->city_id)) {
+            $users->orWhere(function ($query) use ($employer) {
+                if (!empty($employer->companies->state_id)) {
+                    $query->where('p.state_id', $employer->companies->state_id);
+                }
+                if (!empty($employer->companies->city_id)) {
+                    $query->where('p.city_id', $employer->companies->city_id);
+                }
+            });
+        }
+
+        $users->select(['u.id'])
             ->orderBy('id', 'desc')
-            ->take(10);
-        $users = $query->get();
+            ->take(10)
+            ->get();
         $data = [];
         foreach ($users as $user) {
             $data[] = $this->jobSeekerProfile($user->id, $request->user()->id);
@@ -166,12 +184,12 @@ class ApiService extends Model
         if (isValueNotEmpty($selectedUserids)) {
             $query->whereIn('users.id', $selectedUserids);
         }
-        
-        
+
+
         if (isValueNotEmpty($request->village)) {
             $query->where('profiles.village', 'like', '%' . $request->village . '%');
         }
-        
+
         if (isValueNotEmpty($request->work_experience)) {
             $query->where('profiles.work_experience', $request->work_experience);
         }
@@ -297,7 +315,7 @@ class ApiService extends Model
     {
         $aWhere = ['user_id' => $userId];
         $user = User::where(['user_type' => USER_TYPE_EMPLOYER, 'id' => $userId])->first();
-        $company = Company::with(['state', 'city','category','subCategory'])->where($aWhere)->first();
+        $company = Company::with(['state', 'city', 'category', 'subCategory'])->where($aWhere)->first();
 
         $data = new stdClass();
 
