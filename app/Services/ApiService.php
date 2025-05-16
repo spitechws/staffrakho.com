@@ -172,9 +172,7 @@ class ApiService extends Model
             foreach ($userids as $key => $row) {
                 $selectedUserids[] = $row->user_id;
             }
-        }
-        
-        dd($selectedUserids);
+        }       
 
         // filter from profile table 
         $id = $request->get('id');
