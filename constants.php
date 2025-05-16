@@ -49,6 +49,7 @@ const MESSAGE_OTP_EXPIRED = 'Either OTP expired or invalid';
 
 #Validation
 const VALIDATE_DATE = 'required|date';
+const VALIDATE_OPTIONAL_DATE = 'nullable|date';
 const VALIDATE_NAME = 'required';
 const REQUIRED_MIN4 = 'required|min:4';
 const VALIDATE_MOBILE = 'required|digits:10';

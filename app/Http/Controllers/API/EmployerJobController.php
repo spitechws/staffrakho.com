@@ -42,15 +42,11 @@ class EmployerJobController extends ApiController
             'address' => 'required',
             'type' => Rule::in(array_keys(JOB_TYPE)),
             'number_of_vacancy' => VALIDATE_ID,
-            'gender' => Rule::in(array_keys(GENDER_ARRAY)),
-            'status' => 'required',
-            'last_date' => VALIDATE_DATE,
+            'gender' => Rule::in(array_keys(GENDER_ARRAY)),         
+            'last_date' => VALIDATE_OPTIONAL_DATE,
             'state_id' => VALIDATE_ID,
             'city_id' => VALIDATE_ID,
-            'profile_type' => Rule::in(array_keys(PROFILE_TYPE)),
-            'salary' => Rule::in(array_keys(SALARY_RANGE)),
-            'required_education' => VALIDATE_ID,
-            'job_duration' => Rule::in(array_keys(SHORT_TERM_JOB_DURATION)),
+            'profile_type' => Rule::in(array_keys(PROFILE_TYPE))           
         ]);
     }
 
