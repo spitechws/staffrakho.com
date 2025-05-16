@@ -96,31 +96,31 @@ class ApiService extends Model
 
     public function recentProfiles(Request $request)
     {
-        $employer = User::with('company')->find($request->user()->id);
-        $users = DB::table('users as u')
+        $employer = User::with('company')->where('id',$request->user()->id)->first();
+        $query = DB::table('users as u')
             ->leftJoin('profiles as p', 'u.id', '=', 'p.user_id')
             ->where('u.user_type', USER_TYPE_SEEKER)
             ->where('p.job_looking_status', 1)
-            ->where('p.experienced_business_type', $employer->companies->business_type);
+            ->where('p.experienced_business_type', $employer->company->business_type);
 
-        if (!empty($employer->companies->state_id) && !empty($employer->companies->city_id)) {
-            $users->orWhere(function ($query) use ($employer) {
-                if (!empty($employer->companies->state_id)) {
-                    $query->where('p.state_id', $employer->companies->state_id);
+        if (!empty($employer->company->state_id) && !empty($employer->company->city_id)) {
+            $query->orWhere(function ($query) use ($employer) {
+                if (!empty($employer->company->state_id)) {
+                    $query->where('p.state_id', $employer->company->state_id);
                 }
-                if (!empty($employer->companies->city_id)) {
-                    $query->where('p.city_id', $employer->companies->city_id);
+                if (!empty($employer->company->city_id)) {
+                    $query->where('p.city_id', $employer->company->city_id);
                 }
             });
         }
 
-        $users->select(['u.id'])
+        $users = $query->select(['u.id'])
             ->orderBy('id', 'desc')
             ->take(10)
             ->get();
         $data = [];
         foreach ($users as $user) {
-            $data[] = $this->jobSeekerProfile($user->id, $request->user()->id);
+            $data[] = $this->jobSeekerProfile($user->id, $employer->id);
         }
         return $data;
     }
