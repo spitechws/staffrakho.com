@@ -171,7 +171,7 @@ class ApiService extends Model
             $selectedUserids[] = $row->user_id;
         }
 
-
+        dd($selectedUserids);
         // filter from profile table 
         $id = $request->get('id');
         $employerId = isValueNotEmpty($request->user()->id) ? $request->user()->id : 0;
