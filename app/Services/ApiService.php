@@ -96,10 +96,10 @@ class ApiService extends Model
 
     public function recentProfiles(Request $request)
     {
-        $employer = User::with('company')->where('id',$request->user()->id)->first();
+        $employer = User::with('company')->where('id', $request->user()->id)->first();
         $query = DB::table('users as u')
             ->leftJoin('profiles as p', 'u.id', '=', 'p.user_id')
-            ->where('u.user_type', USER_TYPE_SEEKER)           
+            ->where('u.user_type', USER_TYPE_SEEKER)
             ->where('p.experienced_business_type', $employer->company->business_type);
 
         if (!empty($employer->company->state_id) && !empty($employer->company->city_id)) {
@@ -157,21 +157,25 @@ class ApiService extends Model
     {
 
         //filter for category and subcategory from job experience table
-        $query = JobExperience::select(['user_id']);
-        if (isValueNotEmpty($request->category_id)) {
-            $query->where('category_id', $request->category_id);
-        }
-        if (isValueNotEmpty($request->sub_category_id)) {
-            $query->where('sub_category_id', $request->sub_category_id);
-        }
-        $query->groupBy('user_id');
-        $userids = $query->get();
         $selectedUserids = [];
-        foreach ($userids as $key => $row) {
-            $selectedUserids[] = $row->user_id;
-        }
+        if (isValueNotEmpty($request->category_id) || isValueNotEmpty($request->sub_category_id)) {
+            $query = JobExperience::select(['user_id']);
+            if (isValueNotEmpty($request->category_id)) {
+                $query->where('category_id', $request->category_id);
+            }
+            if (isValueNotEmpty($request->sub_category_id)) {
+                $query->where('sub_category_id', $request->sub_category_id);
+            }
+            $query->groupBy('user_id');
+            $userids = $query->get();
 
+            foreach ($userids as $key => $row) {
+                $selectedUserids[] = $row->user_id;
+            }
+        }
+        
         dd($selectedUserids);
+
         // filter from profile table 
         $id = $request->get('id');
         $employerId = isValueNotEmpty($request->user()->id) ? $request->user()->id : 0;
