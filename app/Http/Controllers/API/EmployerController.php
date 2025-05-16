@@ -44,16 +44,7 @@ class EmployerController extends ApiController
                 'city_id' => VALIDATE_ID,
                 'zip' => VALIDATE_ZIP,
                 'business_type' => Rule::in(array_keys(BUSINESS_TYPES)),
-                'state_id' => VALIDATE_ID,
-                // 'floor' => Rule::in(array_keys(FLOOR)),
-                // 'from_time' => 'required',
-                // 'to_time' => 'required',
-                // 'boys_from_time' => 'required',
-                // 'boys_to_time' => 'required',
-                // 'girls_from_time' => 'required',
-                // 'girls_to_time' => 'required',
-                // 'contact_no' => 'required',
-                // 'company_look' => Rule::in(array_keys(COMPANY_LOOK)),
+                'state_id' => VALIDATE_ID                
             ]);
 
             //check company name
