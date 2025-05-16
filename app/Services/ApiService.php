@@ -99,8 +99,7 @@ class ApiService extends Model
         $employer = User::with('company')->where('id',$request->user()->id)->first();
         $query = DB::table('users as u')
             ->leftJoin('profiles as p', 'u.id', '=', 'p.user_id')
-            ->where('u.user_type', USER_TYPE_SEEKER)
-            ->where('p.job_looking_status', 1)
+            ->where('u.user_type', USER_TYPE_SEEKER)           
             ->where('p.experienced_business_type', $employer->company->business_type);
 
         if (!empty($employer->company->state_id) && !empty($employer->company->city_id)) {
