@@ -89,7 +89,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/interior-photo', [EmployerController::class, 'interiorPhotoUpdate']);
         Route::post('/exterior-photo', [EmployerController::class, 'exteriorPhotoUpdate']);
     });
-
+    
 
     //Profile Controller
     Route::prefix('profile')->group(function () {

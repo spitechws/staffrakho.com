@@ -134,6 +134,9 @@ class Job extends JobBase
     {
         $id = $request->get('id');
         $profile_type = $request->get('profile_type');
+        $experience = $request->get('experience');
+        $village = $request->get('village');
+        $sub_district = $request->get('sub_district');
         $category_id = $request->get('category_id');
         $state_id = $request->get('state_id');
         $city_id = $request->get('city_id');
@@ -169,6 +172,16 @@ class Job extends JobBase
         }
         if (!empty($type)) {
             $query->where('j.type', $type);
+        }
+        if (!empty($experience)) {
+            $query->where('j.experience', $experience);
+        }
+        if (!empty($village)) {
+            $query->where('j.village', $village);
+        }
+        
+        if (!empty($sub_district)) {
+            $query->where('j.sub_district', $sub_district);
         }
         if (!empty($zip)) {
             $query->where('c.zip', $zip);
