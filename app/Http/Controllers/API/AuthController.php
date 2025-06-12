@@ -38,6 +38,13 @@ class AuthController extends ApiController
             ];
             if (Auth::attempt($credentials)) {
                 $user = User::find(Auth::user()->id);
+                if($user->user_type==USER_TYPE_SEEKER){
+                    $profile = Profile::where('user_id',$user->id)->first();
+                    $user->photo = $profile->avatar;
+                }else{
+                    $company = Company::where('user_id',$user->id)->first();
+                    $user->photo = $company->logo;
+                }
                 $user->token = CommonHelper::generateUserToken($user);;
                 return $this->sendSuccess('User login successfully', $user);
             }

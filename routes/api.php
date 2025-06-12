@@ -52,8 +52,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::resource('work-experience', JobExperienceController::class);
         Route::resource('family', JobSeekerFamilyController::class);
-        Route::post('/logout', [AuthController::class, 'logout']); 
-        
+        Route::post('/logout', [AuthController::class, 'logout']);
+
         //visited jobs
         Route::get('/visited-jobs', [JobSeekerController::class, 'visitedJobs']);
         Route::post('/visited-job', [JobSeekerController::class, 'visitedJobAdd']);
@@ -66,8 +66,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/favorite-job/{id}', [JobSeekerController::class, 'favoriteJobDelete']);
     });
 
-     //Common
-     Route::prefix('account')->group(function () {       
+    //Common
+    Route::prefix('account')->group(function () {
         //account settings
         Route::post('/mobile-update-request', [AccountController::class, 'mobileUpdateRequest']);
         Route::patch('/mobile-update', [AccountController::class, 'mobileUpdate']);
@@ -89,7 +89,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/interior-photo', [EmployerController::class, 'interiorPhotoUpdate']);
         Route::post('/exterior-photo', [EmployerController::class, 'exteriorPhotoUpdate']);
     });
-    
+
 
     //Profile Controller
     Route::prefix('profile')->group(function () {
