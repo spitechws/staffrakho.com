@@ -6,6 +6,7 @@ use App\Custom\ApiController;
 use App\Models\Category;
 use App\Models\Job;
 use App\Models\User;
+use App\Services\ApiService;
 use Exception;
 use Illuminate\Http\Request;
 
@@ -18,9 +19,9 @@ class HomeController extends ApiController
         return $this->sendSuccess('Popular Categories List', $data);
     }
 
-    public function companyProfile(Request $request, User $user, $company_id)
+    public function companyProfile(Request $request, ApiService $apiService, $company_id)
     {
-        $model = $user->employerDetails(['id' => $company_id]);
+        $model = $apiService->employerDetails($company_id);
         if(empty($model->id)){
             return $this->sendError('Company not found');
         }
