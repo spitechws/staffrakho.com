@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
 use App\Models\Category;
+use App\Models\Company;
 use App\Models\Job;
 use App\Models\User;
 use App\Services\ApiService;
@@ -21,13 +22,14 @@ class HomeController extends ApiController
 
     public function companyProfile(Request $request, ApiService $apiService, $company_id)
     {
-        $model = $apiService->employerDetails($company_id);
-        if(empty($model->id)){
+        $company = Company::find($company_id);
+        if (empty($company->user_id)) {
             return $this->sendError('Company not found');
         }
+        $model = $apiService->employerDetails($company->user_id);
         return $this->sendSuccess('Company profile', $model);
     }
-    
+
 
     public function jobs(Request $request, Job $job)
     {
@@ -49,8 +51,8 @@ class HomeController extends ApiController
 
     public function jobDetails(Request $request, Job $job, $id)
     {
-        $data = $job->details($request->user()->id,['j.id' => $id]);
-        if(empty($data)){
+        $data = $job->details($request->user()->id, ['j.id' => $id]);
+        if (empty($data)) {
             return $this->sendError('Job not exist');
         }
         return $this->sendSuccess('Job Details', $data);
