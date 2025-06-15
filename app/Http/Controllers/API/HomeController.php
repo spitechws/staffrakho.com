@@ -5,14 +5,40 @@ namespace App\Http\Controllers\API;
 use App\Custom\ApiController;
 use App\Models\Category;
 use App\Models\Company;
+use App\Models\Feedback;
 use App\Models\Job;
 use App\Models\User;
 use App\Services\ApiService;
 use Exception;
 use Illuminate\Http\Request;
+use Throwable;
 
 class HomeController extends ApiController
 {
+
+    public function feedbackSubmit(Request $request)
+    {
+        try {
+
+            $request->validate([
+                'image' => VALIDATE_PHOTO,
+                'feedback' => 'required'
+            ]);
+
+            $model = new Feedback();
+            if ($request->hasFile('image')) {
+                $file = $request->file('image');
+                $model->image = uploadMedia($file, 'feedback', $model->image);
+            }
+            $model->user_id = $request->user()->id;
+            $model->feedback = $request->feedback;
+            if ($model->save()) {
+                return $this->sendSuccess("Feedback submitted successfully", $model);
+            }
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
 
     public function popularCategories(Request $request, Category $category)
     {

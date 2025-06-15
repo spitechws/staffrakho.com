@@ -120,6 +120,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/company/{company_id}', 'companyProfile');
         Route::get('/resume-download/{job_seeker_id}', 'resumeDownload');
         Route::delete('/delete-account', 'deleteAccount');
+        Route::post('/feedback', 'feedbackSubmit');
     });
 });
 
