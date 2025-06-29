@@ -10,29 +10,48 @@ class Message extends MessageBase
     public function getMessageList($channel_id)
     {
         $data = [];
-        $model = self::with(['fromUser', 'toUser'])->where('channel_id', $channel_id)->get();
-        foreach ($model as $row) {
-            if (!empty($row->toUser)) {
-                if ($row->toUser->user_type == USER_TYPE_SEEKER) {
-                    $profile = Profile::where('user_id', $row->toUser->id)->first();
-                    $photo = $profile?->avatar ?? "";
-                } else if ($row->toUser->user_type == USER_TYPE_EMPLOYER) {
-                    $company = Company::where('user_id', $row->toUser->id)->first();
-                    $photo = $company?->logo ?? "";
-                }
-                $temp = new stdClass();
-                $temp->photo = $photo;
-                $temp->id = $row->id;
-                $temp->channel_id = $row->channel_id;
-                $temp->message = $row->message;
-                $temp->attachment = $row->attachment;
-                $temp->read_status = $row->read_status;
-                $temp->created_at = $row->created_at;
-                $temp->from_name = $row->fromUser ? $row->fromUser->name : null;
-                $temp->to_name = $row->toUser ? $row->toUser->name : null;
-                $data[] = $temp;
+
+        $messages = self::with(['fromUser', 'toUser'])
+            ->where('channel_id', $channel_id)
+            ->orderBy('created_at') // Optional: order messages chronologically
+            ->get();
+
+        foreach ($messages as $message) {
+            $toUser = $message->toUser;
+            $fromUser = $message->fromUser;
+
+            if (!$toUser) {
+                continue;
             }
+
+            $photo = $this->resolveUserPhoto($toUser);
+
+            $temp = new stdClass();
+            $temp->id = $message->id;
+            $temp->channel_id = $message->channel_id;
+            $temp->message = $message->message;
+            $temp->read_status = $message->read_status;
+            $temp->created_at = $message->created_at;
+            $temp->photo = $photo;
+            $temp->from_name = $fromUser?->name ?? null;
+            $temp->to_name = $toUser?->name ?? null;
+
+            $data[] = $temp;
         }
+
         return $data;
+    }
+
+    /**
+     * Resolve user photo (avatar/logo) based on user type
+     */
+    private function resolveUserPhoto($user): string
+    {
+        if ($user->user_type == USER_TYPE_SEEKER) {
+            return Profile::where('user_id', $user->id)->value('avatar') ?? '';
+        } elseif ($user->user_type == USER_TYPE_EMPLOYER) {
+            return Company::where('user_id', $user->id)->value('logo') ?? '';
+        }
+        return '';
     }
 }
