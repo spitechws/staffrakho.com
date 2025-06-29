@@ -30,6 +30,7 @@ class Message extends MessageBase
             $temp->id = $message->id;
             $temp->channel_id = $message->channel_id;
             $temp->message = $message->message;
+            $temp->attachment = $message->attachment;
             $temp->read_status = $message->read_status;
             $temp->created_at = $message->created_at;
             $temp->photo = $photo;
