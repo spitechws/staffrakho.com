@@ -119,7 +119,7 @@ class MessageController extends ApiController
         try {
             $from_id = $request->user()->id;
             $message = Message::where(['from_id' => $from_id, 'id' => $message_id])->first();
-            if(empty($message->id)){
+            if (empty($message->id)) {
                 $this->sendError("Message not exist");
             }
             //Delete message
