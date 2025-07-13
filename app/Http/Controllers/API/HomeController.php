@@ -46,13 +46,13 @@ class HomeController extends ApiController
         return $this->sendSuccess('Popular Categories List', $data);
     }
 
-    public function companyProfile(Request $request, ApiService $apiService, $company_id)
+    public function companyProfile(Request $request, ApiService $apiService, $user_id)
     {
-        $company = Company::find($company_id);
-        if (empty($company->user_id)) {
+        $company = User::with('company')->find($user_id);
+        if (empty($company->company)) {
             return $this->sendError('Company not found');
         }
-        $model = $apiService->employerDetails($company->user_id);
+        $model = $apiService->employerDetails($user_id);
         return $this->sendSuccess('Company profile', $model);
     }
 
