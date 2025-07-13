@@ -43,7 +43,9 @@ class ApiService extends Model
                 'count' => (int)Job::employerApplicationsCount($userId)
             ];
 
-            $total = (int)User::where(['user_type' => USER_TYPE_SEEKER])->count();
+            $total = (int) User::with('profile')
+                ->where('user_type', USER_TYPE_SEEKER)
+                ->count();
             $visited = (int)VisitedProfile::where(['employer_id' => $userId])->count();
             $shortlisted = (int)ShortlistedProfile::where(['employer_id' => $userId])->count();
 
@@ -90,8 +92,7 @@ class ApiService extends Model
 
     public function jobDetails($id)
     {
-        $data = Job::with('company')->find($id);
-        return $data;
+        return Job::with('company')->find($id);
     }
 
     public function recentProfiles(Request $request)
@@ -172,7 +173,7 @@ class ApiService extends Model
             foreach ($userids as $key => $row) {
                 $selectedUserids[] = $row->user_id;
             }
-        }       
+        }
 
         // filter from profile table 
         $id = $request->get('id');

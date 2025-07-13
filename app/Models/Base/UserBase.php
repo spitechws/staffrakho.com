@@ -47,7 +47,8 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
     protected $hidden = [
         'password',
         'remember_token',
-        'created_at', 'updated_at'
+        'created_at',
+        'updated_at'
     ];
 
     /**
@@ -60,9 +61,11 @@ abstract class UserBase extends Authenticatable implements MustVerifyEmail
         'password' => 'hashed',
     ];
 
+
+
     public function profile()
     {
-        return $this->belongsTo(Profile::class, 'id', 'user_id');
+        return $this->hasOne(Profile::class);
     }
 
     public function company()

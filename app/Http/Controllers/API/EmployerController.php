@@ -25,9 +25,6 @@ class EmployerController extends ApiController
         return $this->sendSuccess('Profile', $model);
     }
 
-
-
-
     public function profileUpdate(Request $request)
     {
         try {
@@ -44,7 +41,7 @@ class EmployerController extends ApiController
                 'city_id' => VALIDATE_ID,
                 'zip' => VALIDATE_ZIP,
                 'business_type' => Rule::in(array_keys(BUSINESS_TYPES)),
-                'state_id' => VALIDATE_ID                
+                'state_id' => VALIDATE_ID
             ]);
 
             //check company name
