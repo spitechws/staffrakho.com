@@ -29,19 +29,23 @@ class MessageChannel extends MessageChannelBase
             // Get photo and name based on user type
             $otherName = '';
             $otherPhoto = '';
+            $otherRole = '';
 
             if ($otherUser->user_type == USER_TYPE_SEEKER) {
                 $profile = Profile::where('user_id', $otherUser->id)->first();
                 $otherPhoto = $profile?->avatar ?? '';
                 $otherName = $otherUser->name ?? '';
+                $otherRole = "seeker";
             } elseif ($otherUser->user_type == USER_TYPE_EMPLOYER) {
                 $company = Company::where('user_id', $otherUser->id)->first();
                 $otherPhoto = $company?->logo ?? '';
                 $otherName = $company?->cname ?? '';
+                $otherRole = "employer";
             }
 
             $temp = new stdClass();
             $temp->id = $row->id;
+            $temp->role = $otherRole;
             $temp->name = $otherName;
             $temp->photo = $otherPhoto;
             $temp->chat_with = $isFrom ? $row->to_id : $row->from_id;
