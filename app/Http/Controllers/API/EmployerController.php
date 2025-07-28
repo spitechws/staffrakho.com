@@ -29,13 +29,15 @@ class EmployerController extends ApiController
     {
         try {
 
+            $user = User::where('id', $request->user()->id)->first();
             $model = Company::where('user_id', $request->user()->id)->first();
-            if (empty($model->id)) {
+            if ($user || empty($model->id)) {
                 return $this->sendError('Company not found');
             }
 
 
             $request->validate([
+                'name' => 'required',
                 'cname' => 'required',
                 'address' => 'required',
                 'city_id' => VALIDATE_ID,
@@ -44,6 +46,8 @@ class EmployerController extends ApiController
                 'state_id' => VALIDATE_ID
             ]);
 
+            $user->name = $request->input('name');
+            $user->save();
             //check company name
             $company = Company::where(['cname' => $request->cname, ['id', '!=', $model->id]])->first();
             if (!empty($company->id)) {
