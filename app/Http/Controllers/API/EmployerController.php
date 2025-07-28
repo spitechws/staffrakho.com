@@ -31,7 +31,7 @@ class EmployerController extends ApiController
 
             $user = User::where('id', $request->user()->id)->first();
             $model = Company::where('user_id', $request->user()->id)->first();
-            if ($user || empty($model->id)) {
+            if (!$user || empty($model->id)) {
                 return $this->sendError('Company not found');
             }
 
