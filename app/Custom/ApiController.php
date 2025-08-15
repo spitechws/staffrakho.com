@@ -53,16 +53,12 @@ abstract class ApiController extends Controller
         if (filter_var($mobile_email, FILTER_VALIDATE_EMAIL)) {
             $message = 'OTP successfully sent to your email id :' . $mobile_email;
         } else {
-            if (App::environment('prod')) {
-                sendOtpSms($mobile_email, $otp);
-            }
+            sendOtpSms($mobile_email, $otp);
             $message = 'OTP successfully sent to your mobile number :' . $mobile_email;
         }
-        if (!App::environment('prod')) {
+        if (App::environment('local')) {
             $message .= ' OTP = ' . $otp;
         }
         return $message;
     }
-
-    
 }
