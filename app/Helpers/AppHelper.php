@@ -7,6 +7,7 @@ use App\Models\Profile;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
@@ -497,3 +498,217 @@ function getArrayValue(array $array, $key, $default_value = '')
 {
     return isset($array[$key]) ? $array[$key] : $default_value;
 }
+
+/**
+ * Validate employer registration data
+ * 
+ * @param array $data
+ * @return array
+ */
+function validateEmployerRegistration($data)
+{
+    $errors = [];
+    
+    // Validate required fields
+    if (empty($data['name'])) {
+        $errors[] = 'Name is required';
+    }
+    
+    if (empty($data['cname'])) {
+        $errors[] = 'Company name is required';
+    }
+    
+    if (empty($data['mobile'])) {
+        $errors[] = 'Mobile number is required';
+    }
+    
+    if (empty($data['password'])) {
+        $errors[] = 'Password is required';
+    }
+    
+    // Validate mobile format
+    if (!empty($data['mobile']) && !preg_match('/^[0-9]{10}$/', $data['mobile'])) {
+        $errors[] = 'Invalid mobile number format';
+    }
+    
+    // Validate email format if provided
+    if (!empty($data['email']) && !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'Invalid email format';
+    }
+    
+    return $errors;
+}
+
+/**
+ * Check if user exists by mobile or email
+ * 
+ * @param string $userType
+ * @param string $mobile
+ * @param string $email
+ * @return array
+ */
+function checkUserExistence($userType, $mobile, $email = null)
+{
+    $errors = [];
+    
+    // Check mobile existence
+    $mobileExists = \App\Helpers\UserHelper::checkUserExist($userType, $mobile);
+    if ($mobileExists) {
+        $errors[] = "This mobile number: {$mobile} is already used";
+    }
+    
+    // Check email existence if provided
+    if (!empty($email)) {
+        $emailExists = \App\Helpers\UserHelper::checkUserExist($userType, $email);
+        if ($emailExists) {
+            $errors[] = "This email id: {$email} is already used";
+        }
+    }
+    
+    return $errors;
+}
+
+/**
+ * Check if company name already exists
+ * 
+ * @param string $companyName
+ * @return array
+ */
+function checkCompanyExistence($companyName)
+{
+    $errors = [];
+    
+    $companyExists = \App\Helpers\CompanyHelper::checkCompanyExist($companyName);
+    if ($companyExists) {
+        $errors[] = "This company name: {$companyName} is already used";
+    }
+    
+    return $errors;
+}
+
+/**
+ * Send OTP for employer registration
+ * 
+ * @param string $mobile
+ * @param string $userType
+ * @return array
+ */
+function sendEmployerRegistrationOTP($mobile, $userType)
+{
+    try {
+        $otp = \App\Helpers\Otp::generateOTP($userType, $mobile);
+        $message = "OTP sent successfully to {$mobile}";
+        
+        return [
+            'success' => true,
+            'message' => $message,
+            'otp' => $otp
+        ];
+    } catch (\Exception $e) {
+        return [
+            'success' => false,
+            'message' => 'Failed to send OTP: ' . $e->getMessage()
+        ];
+    }
+}
+
+/**
+ * Verify OTP for employer registration
+ * 
+ * @param string $mobile
+ * @param string $otp
+ * @param string $userType
+ * @return bool
+ */
+function verifyEmployerRegistrationOTP($mobile, $otp, $userType)
+{
+    try {
+        return \App\Helpers\Otp::verifyOTP($mobile, $otp, $userType);
+    } catch (\Exception $e) {
+        return false;
+    }
+}
+
+/**
+ * Create employer user
+ * 
+ * @param array $userData
+ * @return \App\Models\User|null
+ */
+function createEmployerUser($userData)
+{
+    try {
+        $user = \App\Models\User::create([
+            'name' => $userData['name'],
+            'mobile' => $userData['mobile'],
+            'email' => $userData['email'] ?? null,
+            'password' => \Illuminate\Support\Facades\Hash::make($userData['password']),
+            'user_type' => $userData['user_type'],
+        ]);
+        
+        return $user;
+    } catch (\Exception $e) {
+        return null;
+    }
+}
+
+/**
+ * Create company for employer
+ * 
+ * @param int $userId
+ * @param string $companyName
+ * @return \App\Models\Company|null
+ */
+function createEmployerCompany($userId, $companyName)
+{
+    try {
+        $company = \App\Models\Company::create([
+            'user_id' => $userId,
+            'cname' => $companyName,
+            'slug' => \Illuminate\Support\Str::slug($companyName),
+        ]);
+        
+        return $company;
+    } catch (\Exception $e) {
+        return null;
+    }
+}
+
+/**
+ * Complete employer registration process
+ * 
+ * @param \App\Models\User $user
+ * @param string $companyName
+ * @return array
+ */
+function completeEmployerRegistration($user, $companyName)
+{
+    try {
+        // Create company
+        $company = createEmployerCompany($user->id, $companyName);
+        if (!$company) {
+            return [
+                'success' => false,
+                'message' => 'Failed to create company'
+            ];
+        }
+        
+        // Send email verification
+        $user->sendEmailVerificationNotification();
+        
+        // Generate API token
+        $user->token = $user->createToken('api-token')->plainTextToken;
+        
+        return [
+            'success' => true,
+            'message' => 'Employer registered successfully',
+            'user' => $user
+        ];
+    } catch (\Exception $e) {
+        return [
+            'success' => false,
+            'message' => 'Failed to complete registration: ' . $e->getMessage()
+        ];
+    }
+}
+

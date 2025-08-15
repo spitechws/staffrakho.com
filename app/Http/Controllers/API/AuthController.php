@@ -38,11 +38,11 @@ class AuthController extends ApiController
             ];
             if (Auth::attempt($credentials)) {
                 $user = User::find(Auth::user()->id);
-                if($user->user_type==USER_TYPE_SEEKER){
-                    $profile = Profile::where('user_id',$user->id)->first();
+                if ($user->user_type == USER_TYPE_SEEKER) {
+                    $profile = Profile::where('user_id', $user->id)->first();
                     $user->photo = $profile->avatar;
-                }else{
-                    $company = Company::where('user_id',$user->id)->first();
+                } else {
+                    $company = Company::where('user_id', $user->id)->first();
                     $user->photo = $company->logo;
                 }
                 $user->token = CommonHelper::generateUserToken($user);;
@@ -132,53 +132,149 @@ class AuthController extends ApiController
     public function employerRegister(Request $request): JsonResponse
     {
         try {
-            $request->validate([
-                'name' => VALIDATE_NAME,
-                'cname' => 'required',
-                'mobile' => VALIDATE_MOBILE,
-                'password' => VALIDATE_PASSWORD,
-            ]);
+            // Step 1 & 2: Validate and check existence
+            $errors = array_merge(
+                $this->validateEmployerRegistrationData($request),
+                $this->checkEmployerExistence($request)
+            );
+            if (!empty($errors)) {
+                return $this->sendError(implode(', ', $errors));
+            }
 
-            //validate new user mobile and email
-            $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->mobile);
+            // Step 3: Handle OTP flow
+            return empty($request->otp) 
+                ? $this->handleOTPRequest($request) 
+                : $this->handleOTPVerification($request);
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
+    /**
+     * Validate employer registration data
+     */
+    private function validateEmployerRegistrationData(Request $request): array
+    {
+        $request->validate([
+            'name' => VALIDATE_NAME,
+            'cname' => 'required',
+            'mobile' => VALIDATE_MOBILE,
+            'password' => VALIDATE_PASSWORD,
+        ]);
+
+        return [];
+    }
+
+    /**
+     * Check if employer user or company already exists
+     */
+    private function checkEmployerExistence(Request $request): array
+    {
+        $errors = [];
+
+        // Check user existence by mobile
+        $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->mobile);
+        if ($result) {
+            $errors[] = 'This mobile number: ' . $request->mobile . ' is already used';
+        }
+
+        // Check user existence by email if provided
+        if (!empty($request->email)) {
+            $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->email);
             if ($result) {
-                return $this->sendError('This mobile number :' . $request->mobile . ' is already used');
+                $errors[] = 'This email id: ' . $request->email . ' is already used';
             }
+        }
 
-            if (!empty($request->email)) {
-                $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->email);
-                if ($result) {
-                    return $this->sendError('This email id :' . $request->email . ' is already used');
-                }
-            }
+        // Check company existence
+        $result = CompanyHelper::checkCompanyExist($request->cname);
+        if ($result) {
+            $errors[] = 'This company name: ' . $request->cname . ' is already used';
+        }
 
-            $result = CompanyHelper::checkCompanyExist($request->cname);
-            if ($result) {
-                return $this->sendError('This company name :' . $request->cname . ' is already used');
-            }
+        return $errors;
+    }
 
-            $user = User::create([
+    /**
+     * Handle OTP request for employer registration
+     */
+    private function handleOTPRequest(Request $request): JsonResponse
+    {
+        $otp = Otp::generateOTP(USER_TYPE_EMPLOYER, $request->mobile);
+        $msg = $this->sendEmailorOTP($request->mobile, $otp);
+        return $this->sendSuccess($msg);
+    }
+
+    /**
+     * Handle OTP verification and complete registration
+     */
+    private function handleOTPVerification(Request $request): JsonResponse
+    {
+        // Verify OTP
+        $result = Otp::verifyOTP($request->mobile, $request->otp, USER_TYPE_EMPLOYER);
+        if (!$result) {
+            return $this->sendError(MESSAGE_OTP_EXPIRED);
+        }
+
+        // Create user
+        $user = $this->createEmployerUser($request);
+        if (!$user) {
+            return $this->sendError('Failed to create user');
+        }
+
+        // Create company
+        $company = $this->createEmployerCompany($user->id, $request->cname);
+        if (!$company) {
+            return $this->sendError('Failed to create company');
+        }
+
+        // Complete registration
+        $this->completeEmployerRegistration($user);
+
+        return $this->sendSuccess('Employer registered successfully', $user);
+    }
+
+    /**
+     * Create employer user
+     */
+    private function createEmployerUser(Request $request): ?User
+    {
+        try {
+            return User::create([
                 'name' => $request->name,
                 'mobile' => $request->mobile,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
-                'user_type' =>  USER_TYPE_EMPLOYER,
+                'user_type' => USER_TYPE_EMPLOYER,
             ]);
-
-            if (!empty($user->id)) {
-                Company::create([
-                    'user_id' => $user->id,
-                    'cname' => $request->cname,
-                    'slug' => Str::slug($request->cname),
-                ]);
-                $user->sendEmailVerificationNotification();
-            }
-
-            $user->token = $user->createToken('api-token')->plainTextToken;
-            return $this->sendSuccess('Employer registered successfully', $user);
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
+        } catch (\Exception $e) {
+            return null;
         }
+    }
+
+    /**
+     * Create employer company
+     */
+    private function createEmployerCompany(int $userId, string $companyName): ?Company
+    {
+        try {
+            return Company::create([
+                'user_id' => $userId,
+                'cname' => $companyName,
+                'slug' => Str::slug($companyName),
+            ]);
+        } catch (\Exception $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Complete employer registration process
+     */
+    private function completeEmployerRegistration(User $user): void
+    {
+        $user->sendEmailVerificationNotification();
+        $user->token = $user->createToken('api-token')->plainTextToken;
     }
 
     public function logout(Request $request): JsonResponse
