@@ -3,8 +3,11 @@
 use App\Models\Company;
 use App\Models\Family;
 use App\Models\JobExperience;
+use App\Models\Otp;
 use App\Models\Profile;
 use App\Models\User;
+use App\Services\CompanyHelper;
+use App\Services\UserHelper;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -552,14 +555,14 @@ function checkUserExistence($userType, $mobile, $email = null)
     $errors = [];
 
     // Check mobile existence
-    $mobileExists = \App\Helpers\UserHelper::checkUserExist($userType, $mobile);
+    $mobileExists = UserHelper::checkUserExist($userType, $mobile);
     if ($mobileExists) {
         $errors[] = "This mobile number: {$mobile} is already used";
     }
 
     // Check email existence if provided
     if (!empty($email)) {
-        $emailExists = \App\Helpers\UserHelper::checkUserExist($userType, $email);
+        $emailExists = UserHelper::checkUserExist($userType, $email);
         if ($emailExists) {
             $errors[] = "This email id: {$email} is already used";
         }
@@ -578,7 +581,7 @@ function checkCompanyExistence($companyName)
 {
     $errors = [];
 
-    $companyExists = \App\Helpers\CompanyHelper::checkCompanyExist($companyName);
+    $companyExists = CompanyHelper::checkCompanyExist($companyName);
     if ($companyExists) {
         $errors[] = "This company name: {$companyName} is already used";
     }
@@ -596,7 +599,7 @@ function checkCompanyExistence($companyName)
 function sendEmployerRegistrationOTP($mobile, $userType)
 {
     try {
-        $otp = \App\Helpers\Otp::generateOTP($userType, $mobile);
+        $otp = Otp::generateOTP($userType, $mobile);
         $message = "OTP sent successfully to {$mobile}";
 
         return [
@@ -623,7 +626,7 @@ function sendEmployerRegistrationOTP($mobile, $userType)
 function verifyEmployerRegistrationOTP($mobile, $otp, $userType)
 {
     try {
-        return \App\Helpers\Otp::verifyOTP($mobile, $otp, $userType);
+        return Otp::verifyOTP($mobile, $otp, $userType);
     } catch (\Exception $e) {
         return false;
     }
@@ -638,15 +641,13 @@ function verifyEmployerRegistrationOTP($mobile, $otp, $userType)
 function createEmployerUser($userData)
 {
     try {
-        $user = \App\Models\User::create([
+        return User::create([
             'name' => $userData['name'],
             'mobile' => $userData['mobile'],
             'email' => $userData['email'] ?? null,
             'password' => \Illuminate\Support\Facades\Hash::make($userData['password']),
             'user_type' => $userData['user_type'],
         ]);
-
-        return $user;
     } catch (\Exception $e) {
         return null;
     }
@@ -662,13 +663,11 @@ function createEmployerUser($userData)
 function createEmployerCompany($userId, $companyName)
 {
     try {
-        $company = \App\Models\Company::create([
+        return Company::create([
             'user_id' => $userId,
             'cname' => $companyName,
             'slug' => \Illuminate\Support\Str::slug($companyName),
         ]);
-
-        return $company;
     } catch (\Exception $e) {
         return null;
     }
