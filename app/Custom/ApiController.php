@@ -56,9 +56,9 @@ abstract class ApiController extends Controller
             sendOtpSms($mobile_email, $otp);
             $message = 'OTP successfully sent to your mobile number :' . $mobile_email;
         }
-        if (App::environment('local')) {
-            $message .= ' OTP = ' . $otp;
-        }
+        // if (App::environment('local')) {
+        //     $message .= ' OTP = ' . $otp;
+        // }
         return $message;
     }
 }

@@ -452,11 +452,11 @@ function sendOTP(User $user, $otpType)
 
 function sendOtpSms($phone, $otp)
 {
-    $msg = $otp . " is OTP for your mobile number verification - MeraJobs";
-    $sender_id = 'MERAJB';
-    $template_id = '1207173460413335647';
-    $username = 'pronero';
-    $apikey = 'BB939-165B8';
+    $msg = "OTP for mobile number verification $otp - StaffRakho";
+    $sender_id = 'STRKHO';
+    $template_id = '1707173011283784349';
+    $username = 'staffrakho';
+    $apikey = '2F43C-07272';
     $uri = 'https://www.alots.in/sms-panel/api/http/index.php';
     $data = [
         'username' => $username,
@@ -508,34 +508,34 @@ function getArrayValue(array $array, $key, $default_value = '')
 function validateEmployerRegistration($data)
 {
     $errors = [];
-    
+
     // Validate required fields
     if (empty($data['name'])) {
         $errors[] = 'Name is required';
     }
-    
+
     if (empty($data['cname'])) {
         $errors[] = 'Company name is required';
     }
-    
+
     if (empty($data['mobile'])) {
         $errors[] = 'Mobile number is required';
     }
-    
+
     if (empty($data['password'])) {
         $errors[] = 'Password is required';
     }
-    
+
     // Validate mobile format
     if (!empty($data['mobile']) && !preg_match('/^[0-9]{10}$/', $data['mobile'])) {
         $errors[] = 'Invalid mobile number format';
     }
-    
+
     // Validate email format if provided
     if (!empty($data['email']) && !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Invalid email format';
     }
-    
+
     return $errors;
 }
 
@@ -550,13 +550,13 @@ function validateEmployerRegistration($data)
 function checkUserExistence($userType, $mobile, $email = null)
 {
     $errors = [];
-    
+
     // Check mobile existence
     $mobileExists = \App\Helpers\UserHelper::checkUserExist($userType, $mobile);
     if ($mobileExists) {
         $errors[] = "This mobile number: {$mobile} is already used";
     }
-    
+
     // Check email existence if provided
     if (!empty($email)) {
         $emailExists = \App\Helpers\UserHelper::checkUserExist($userType, $email);
@@ -564,7 +564,7 @@ function checkUserExistence($userType, $mobile, $email = null)
             $errors[] = "This email id: {$email} is already used";
         }
     }
-    
+
     return $errors;
 }
 
@@ -577,12 +577,12 @@ function checkUserExistence($userType, $mobile, $email = null)
 function checkCompanyExistence($companyName)
 {
     $errors = [];
-    
+
     $companyExists = \App\Helpers\CompanyHelper::checkCompanyExist($companyName);
     if ($companyExists) {
         $errors[] = "This company name: {$companyName} is already used";
     }
-    
+
     return $errors;
 }
 
@@ -598,7 +598,7 @@ function sendEmployerRegistrationOTP($mobile, $userType)
     try {
         $otp = \App\Helpers\Otp::generateOTP($userType, $mobile);
         $message = "OTP sent successfully to {$mobile}";
-        
+
         return [
             'success' => true,
             'message' => $message,
@@ -645,7 +645,7 @@ function createEmployerUser($userData)
             'password' => \Illuminate\Support\Facades\Hash::make($userData['password']),
             'user_type' => $userData['user_type'],
         ]);
-        
+
         return $user;
     } catch (\Exception $e) {
         return null;
@@ -667,7 +667,7 @@ function createEmployerCompany($userId, $companyName)
             'cname' => $companyName,
             'slug' => \Illuminate\Support\Str::slug($companyName),
         ]);
-        
+
         return $company;
     } catch (\Exception $e) {
         return null;
@@ -692,13 +692,13 @@ function completeEmployerRegistration($user, $companyName)
                 'message' => 'Failed to create company'
             ];
         }
-        
+
         // Send email verification
         $user->sendEmailVerificationNotification();
-        
+
         // Generate API token
         $user->token = $user->createToken('api-token')->plainTextToken;
-        
+
         return [
             'success' => true,
             'message' => 'Employer registered successfully',
@@ -711,4 +711,3 @@ function completeEmployerRegistration($user, $companyName)
         ];
     }
 }
-
