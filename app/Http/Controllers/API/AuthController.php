@@ -86,47 +86,142 @@ class AuthController extends ApiController
     public function register(Request $request): JsonResponse
     {
         try {
-            $request->validate([
-                'name' => VALIDATE_NAME,
-                'mobile' => VALIDATE_MOBILE,
-                'password' => VALIDATE_PASSWORD,
-                'gender' => Rule::in(array_keys(GENDER_ARRAY))
-            ]);
+            // Step 1 & 2: Validate and check existence
+            $errors = array_merge(
+                $this->validateJobSeekerRegistrationData($request),
+                $this->checkJobSeekerExistence($request)
+            );
+            if (!empty($errors)) {
+                return $this->sendError(implode(', ', $errors));
+            }
 
-            $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->mobile);
+            // Step 3: Handle OTP flow
+            return empty($request->otp)
+                ? $this->handleJobSeekerOTPRequest($request)
+                : $this->handleJobSeekerOTPVerification($request);
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
+    /**
+     * Validate job seeker registration data
+     */
+    private function validateJobSeekerRegistrationData(Request $request): array
+    {
+        $request->validate([
+            'name' => VALIDATE_NAME,
+            'mobile' => VALIDATE_MOBILE,
+            'password' => VALIDATE_PASSWORD,
+            'gender' => Rule::in(array_keys(GENDER_ARRAY))
+        ]);
+
+        return [];
+    }
+
+    /**
+     * Check if job seeker user already exists
+     */
+    private function checkJobSeekerExistence(Request $request): array
+    {
+        $errors = [];
+
+        // Check user existence by mobile
+        $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->mobile);
+        if ($result) {
+            $errors[] = 'This mobile number: ' . $request->mobile . ' is already used';
+        }
+
+        // Check user existence by email if provided
+        if (!empty($request->email)) {
+            $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->email);
             if ($result) {
-                return $this->sendError('This mobile number :' . $request->mobile . ' is already used');
+                $errors[] = 'This email id: ' . $request->email . ' is already used';
             }
+        }
 
-            if (!empty($request->email)) {
-                $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->email);
-                if ($result) {
-                    return $this->sendError('This email id :' . $request->email . ' is already used');
-                }
-            }
+        return $errors;
+    }
 
+    /**
+     * Handle OTP request for job seeker registration
+     */
+    private function handleJobSeekerOTPRequest(Request $request): JsonResponse
+    {
+        $otp = Otp::generateOTP(USER_TYPE_SEEKER, $request->mobile);
+        $msg = $this->sendEmailorOTP($request->mobile, $otp);
+        return $this->sendSuccess($msg);
+    }
 
-            $user = User::create([
+    /**
+     * Handle OTP verification and complete registration
+     */
+    private function handleJobSeekerOTPVerification(Request $request): JsonResponse
+    {
+        // Verify OTP
+        $result = Otp::verifyOTP($request->mobile, $request->otp, USER_TYPE_SEEKER);
+        if (!$result) {
+            return $this->sendError(MESSAGE_OTP_EXPIRED);
+        }
+
+        // Create user
+        $user = $this->createJobSeekerUser($request);
+        if (!$user) {
+            return $this->sendError('Failed to create user');
+        }
+
+        // Create profile
+        $profile = $this->createJobSeekerProfile($user->id, $request);
+        if (!$profile) {
+            return $this->sendError('Failed to create profile');
+        }
+
+        // Complete registration
+        $this->completeJobSeekerRegistration($user);
+
+        return $this->sendSuccess('User registered successfully', $user);
+    }
+
+    /**
+     * Create job seeker user
+     */
+    private function createJobSeekerUser(Request $request): ?User
+    {
+        try {
+            return User::create([
                 'name' => $request->name,
                 'mobile' => $request->mobile,
                 'email' => $request->email ?? null,
                 'password' => Hash::make($request->password),
-                'user_type' =>  USER_TYPE_SEEKER,
+                'user_type' => USER_TYPE_SEEKER,
             ]);
-
-            if (!empty($user->id)) {
-                Profile::create([
-                    'user_id' => $user->id,
-                    'gender' => $request->gender,
-                    'dob' => date('Y-m-d', strtotime($request->dob)),
-                ]);
-            }
-
-            $user->token = $user->createToken('api-token')->plainTextToken;
-            return $this->sendSuccess('User registered successfully', $user);
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
+        } catch (\Exception $e) {
+            return null;
         }
+    }
+
+    /**
+     * Create job seeker profile
+     */
+    private function createJobSeekerProfile(int $userId, Request $request): ?Profile
+    {
+        try {
+            return Profile::create([
+                'user_id' => $userId,
+                'gender' => $request->gender,
+                'dob' => date('Y-m-d', strtotime($request->dob)),
+            ]);
+        } catch (\Exception $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Complete job seeker registration process
+     */
+    private function completeJobSeekerRegistration(User $user): void
+    {
+        $user->token = $user->createToken('api-token')->plainTextToken;
     }
 
     public function employerRegister(Request $request): JsonResponse
@@ -142,8 +237,8 @@ class AuthController extends ApiController
             }
 
             // Step 3: Handle OTP flow
-            return empty($request->otp) 
-                ? $this->handleOTPRequest($request) 
+            return empty($request->otp)
+                ? $this->handleOTPRequest($request)
                 : $this->handleOTPVerification($request);
         } catch (Throwable $ex) {
             return $this->sendError($ex->getMessage());
