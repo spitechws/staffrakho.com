@@ -477,18 +477,43 @@ function sendOtpSms($phone, $otp)
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_POST, 1);
     curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_FAILONERROR, true);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 0);
-    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 0);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
     curl_setopt($ch, CURLOPT_NOSIGNAL, 1);
+    
+    // SSL Certificate handling for development environment
+    if (app()->environment('local', 'development')) {
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+    }
+    
     $resp = curl_exec($ch);
     $error = curl_error($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
+    
+    // Handle all error cases
+    $errorMessage = null;
     if (!empty($error)) {
         Log::error('SMS Error : ' . $error, ['phone' => $phone]);
+        $errorMessage = $error;
+    } elseif ($httpCode !== 200) {
+        Log::error('SMS HTTP Error : HTTP ' . $httpCode, ['phone' => $phone, 'response' => $resp]);
+        $errorMessage = 'HTTP Error: ' . $httpCode;
     }
-    return json_decode($resp, true);
+    
+    if ($errorMessage) {
+        return ['error' => $errorMessage, 'success' => false];
+    }
+    
+    $response = json_decode($resp, true);
+    if (json_last_error() !== JSON_ERROR_NONE) {
+        Log::error('SMS JSON Parse Error', ['phone' => $phone, 'response' => $resp]);
+        return ['error' => 'Invalid response format', 'success' => false];
+    }
+    
+    return $response;
 }
 
 

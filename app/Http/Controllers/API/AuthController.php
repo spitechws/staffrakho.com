@@ -164,21 +164,16 @@ class AuthController extends ApiController
             return $this->sendError(MESSAGE_OTP_EXPIRED);
         }
 
-        // Create user
+        // Create user and profile
         $user = $this->createJobSeekerUser($request);
-        if (!$user) {
-            return $this->sendError('Failed to create user');
-        }
-
-        // Create profile
-        $profile = $this->createJobSeekerProfile($user->id, $request);
-        if (!$profile) {
-            return $this->sendError('Failed to create profile');
+        $profile = $user ? $this->createJobSeekerProfile($user->id, $request) : null;
+        
+        if (!$user || !$profile) {
+            return $this->sendError('Failed to create user or profile');
         }
 
         // Complete registration
         $this->completeJobSeekerRegistration($user);
-
         return $this->sendSuccess('User registered successfully', $user);
     }
 
