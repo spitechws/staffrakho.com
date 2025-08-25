@@ -8,10 +8,9 @@ use Illuminate\Support\Facades\Mail;
 
 class Otp extends OtpBase
 {
-    static function generateOTP($module, $mobile_email)
+    public static function generateOTP($module, $mobile_email)
     {
-        //$otp = random_int(100000, 999999);
-        $otp = '123456';
+        $otp = random_int(100000, 999999);
         $model = new Otp();
         $model->otp = $otp;
         $model->module = $module;
@@ -20,18 +19,18 @@ class Otp extends OtpBase
         return $otp;
     }
 
-    static function verifyOTP($mobileEmail, $otp, $module = 'seeker')
+    public static function verifyOTP($mobileEmail, $otp, $module = 'seeker')
     {
         $model = self::where(['mobile_email' => $mobileEmail, 'otp' => $otp, 'module' => $module])->first();
         return !empty($model->id);
     }
 
-    static function removeOTP($mobileEmail, $module = 'job_seeker')
+    public static function removeOTP($mobileEmail, $module = 'job_seeker')
     {
         self::where(['mobile_email' => $mobileEmail, 'module' => $module])->delete();
     }
 
-    static function sendEmailOTP($module, $email, $name, $subject = 'OTP for mobile update')
+    public static function sendEmailOTP($module, $email, $name, $subject = 'OTP for mobile update')
     {
         $param = [
             'subject' => $subject,
