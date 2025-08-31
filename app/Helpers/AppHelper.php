@@ -455,49 +455,37 @@ function sendOTP(User $user, $otpType)
 function sendOtpSms($phone, $otp)
 {
     $msg = "OTP for mobile number verification $otp - StaffRakho";
-    
-    // Build URL with query parameters (GET request)
-    $uri = 'https://www.alots.in/sms-panel/api/http/index.php?' . http_build_query([
-        'username' => 'staffrakho',
-        'apikey' => '2F43C-07272',
+
+    $sender_id = 'STRKHO';
+    $template_id = '1707173011283784349';
+    $username = 'staffrakho';
+    $apikey = '2F43C-07272';
+    $uri = 'http://www.alots.in/sms-panel/api/http/index.php';
+    $data = array(
+        'username' => $username,
+        'apikey' => $apikey,
         'apirequest' => 'Text',
-        'sender' => 'STRKHO',
-        'mobile' => $phone,
-        'message' => $msg,
+        'sender' => $sender_id,
         'route' => 'OTP',
-        'TemplateID' => '1707173011283784349',
-        'format' => 'JSON'
-    ]);
+        'format' => 'JSON',
+        'message' => $msg,
+        'mobile' => $phone,
+        'TemplateID' => $template_id,
+    );
 
     $ch = curl_init($uri);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_HTTPGET, true);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-    
+    curl_setopt($ch, CURLOPT_POST, 1);
+    curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_FAILONERROR, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 0);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 0);
+    curl_setopt($ch, CURLOPT_NOSIGNAL, 1);
     $resp = curl_exec($ch);
     $error = curl_error($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
-    
-    if (!empty($error)) {
-        Log::error('SMS Error : ' . $error, ['phone' => $phone]);
-        return ['error' => $error, 'success' => false];
-    }
-    
-    if ($httpCode !== 200) {
-        Log::error('SMS HTTP Error : HTTP ' . $httpCode, ['phone' => $phone, 'response' => $resp]);
-        return ['error' => 'HTTP Error: ' . $httpCode, 'success' => false];
-    }
-    
-    $response = json_decode($resp, true);
-    if (json_last_error() !== JSON_ERROR_NONE) {
-        Log::error('SMS JSON Parse Error', ['phone' => $phone, 'response' => $resp]);
-        return ['error' => 'Invalid response format', 'success' => false];
-    }
-    
-    return $response;
+    echo json_encode(compact('resp', 'error'));
 }
 
 
