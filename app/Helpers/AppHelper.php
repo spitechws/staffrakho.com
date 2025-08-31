@@ -473,13 +473,18 @@ function sendOtpSms($phone, $otp)
         'TemplateID' => $template_id,
     ]);
 
+    // Log the attempt
+    Log::info('Attempting to send SMS', ['phone' => $phone, 'url' => $uri]);
+
     $ch = curl_init($uri);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_HTTPGET, true); // Use GET method
     curl_setopt($ch, CURLOPT_FAILONERROR, true);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
-    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 60); // Increased timeout to 60 seconds
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 30); // Increased connection timeout to 30 seconds
     curl_setopt($ch, CURLOPT_NOSIGNAL, 1);
+    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true); // Follow redirects
+    curl_setopt($ch, CURLOPT_MAXREDIRS, 3); // Limit redirects
     
     // SSL Certificate handling - disable for all environments to avoid certificate issues
     // The SMS API server has SSL certificate problems, so we disable verification
@@ -494,10 +499,18 @@ function sendOtpSms($phone, $otp)
     // Handle all error cases
     $errorMessage = null;
     if (!empty($error)) {
-        Log::error('SMS Error : ' . $error, ['phone' => $phone]);
+        Log::error('SMS Error : ' . $error, [
+            'phone' => $phone, 
+            'http_code' => $httpCode,
+            'url' => $uri
+        ]);
         $errorMessage = $error;
     } elseif ($httpCode !== 200) {
-        Log::error('SMS HTTP Error : HTTP ' . $httpCode, ['phone' => $phone, 'response' => $resp]);
+        Log::error('SMS HTTP Error : HTTP ' . $httpCode, [
+            'phone' => $phone, 
+            'response' => $resp,
+            'url' => $uri
+        ]);
         $errorMessage = 'HTTP Error: ' . $httpCode;
     }
     
@@ -510,6 +523,13 @@ function sendOtpSms($phone, $otp)
         Log::error('SMS JSON Parse Error', ['phone' => $phone, 'response' => $resp]);
         return ['error' => 'Invalid response format', 'success' => false];
     }
+    
+    // Log successful SMS send
+    Log::info('SMS sent successfully', [
+        'phone' => $phone, 
+        'response' => $response,
+        'message_id' => $response['message-id'][0] ?? 'N/A'
+    ]);
     
     return $response;
 }
