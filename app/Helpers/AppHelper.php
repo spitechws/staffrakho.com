@@ -443,7 +443,6 @@ function convertDate($date, $format = 'd/M/Y')
 function sendOTP(User $user, $otpType)
 {
     $otp = rand(100000, 999999);
-    $otp = '123456';
     if ($otpType == "email") {
         $user->email_otp = $otp;
     } else {
@@ -460,8 +459,9 @@ function sendOtpSms($phone, $otp)
     $template_id = '1707173011283784349';
     $username = 'staffrakho';
     $apikey = '2F43C-07272';
-    $uri = 'https://www.alots.in/sms-panel/api/http/index.php';
-    $data = [
+    
+    // Build URL with query parameters (GET request)
+    $uri = 'https://www.alots.in/sms-panel/api/http/index.php?' . http_build_query([
         'username' => $username,
         'apikey' => $apikey,
         'apirequest' => 'Text',
@@ -471,12 +471,11 @@ function sendOtpSms($phone, $otp)
         'message' => $msg,
         'mobile' => $phone,
         'TemplateID' => $template_id,
-    ];
+    ]);
 
     $ch = curl_init($uri);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_POST, 1);
-    curl_setopt($ch, CURLOPT_POSTFIELDS, $data);
+    curl_setopt($ch, CURLOPT_HTTPGET, true); // Use GET method
     curl_setopt($ch, CURLOPT_FAILONERROR, true);
     curl_setopt($ch, CURLOPT_TIMEOUT, 30);
     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
