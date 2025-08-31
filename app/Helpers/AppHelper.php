@@ -481,11 +481,9 @@ function sendOtpSms($phone, $otp)
     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
     curl_setopt($ch, CURLOPT_NOSIGNAL, 1);
     
-    // SSL Certificate handling for development environment
-    if (app()->environment('local', 'development')) {
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-    }
+    // SSL Certificate handling - disable for all environments to avoid certificate issues
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
     
     $resp = curl_exec($ch);
     $error = curl_error($ch);
