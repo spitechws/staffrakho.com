@@ -483,7 +483,7 @@ function sendOtpSms($phone, $otp)
     
     // SSL Certificate handling - disable for all environments to avoid certificate issues
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, true);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
     
     $resp = curl_exec($ch);
     $error = curl_error($ch);
