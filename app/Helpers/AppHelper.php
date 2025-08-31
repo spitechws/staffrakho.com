@@ -455,214 +455,49 @@ function sendOTP(User $user, $otpType)
 function sendOtpSms($phone, $otp)
 {
     $msg = "OTP for mobile number verification $otp - StaffRakho";
-    $sender_id = 'STRKHO';
-    $template_id = '1707173011283784349';
-    $username = 'staffrakho';
-    $apikey = '2F43C-07272';
     
     // Build URL with query parameters (GET request)
     $uri = 'https://www.alots.in/sms-panel/api/http/index.php?' . http_build_query([
-        'username' => $username,
-        'apikey' => $apikey,
+        'username' => 'staffrakho',
+        'apikey' => '2F43C-07272',
         'apirequest' => 'Text',
-        'sender' => $sender_id,
-        'route' => 'OTP',
-        'format' => 'JSON',
-        'message' => $msg,
+        'sender' => 'STRKHO',
         'mobile' => $phone,
-        'TemplateID' => $template_id,
-    ]);
-
-    // Log the attempt
-    Log::info('Attempting to send SMS', ['phone' => $phone, 'url' => $uri]);
-
-    // Try different methods in order of preference
-    $methods = [
-        'file_get_contents' => 'sendSmsWithFileGetContents',
-        'curl' => 'sendSmsWithCurl',
-        'guzzle' => 'sendSmsWithGuzzle'
-    ];
-    
-    foreach ($methods as $methodName => $methodFunction) {
-        Log::info("Trying SMS method: $methodName", ['phone' => $phone]);
-        
-        $result = $methodFunction($uri, $phone);
-        
-        if ($result['success']) {
-            Log::info("SMS sent successfully using $methodName", ['phone' => $phone]);
-            return $result['response'];
-        }
-        
-        Log::warning("SMS method $methodName failed", [
-            'phone' => $phone,
-            'error' => $result['error']
-        ]);
-    }
-    
-    // All methods failed - use fallback
-    Log::error('All SMS methods failed, using fallback', ['phone' => $phone]);
-    return sendSmsFallback($phone, $otp, $msg);
-}
-
-function sendSmsWithFileGetContents($uri, $phone)
-{
-    try {
-        // Create stream context with timeout and SSL settings
-        $context = stream_context_create([
-            'http' => [
-                'timeout' => 30,
-                'method' => 'GET',
-                'header' => [
-                    'User-Agent: Mozilla/5.0 (compatible; StaffRakho/1.0)',
-                    'Accept: application/json'
-                ]
-            ],
-            'ssl' => [
-                'verify_peer' => false,
-                'verify_peer_name' => false,
-                'allow_self_signed' => true
-            ]
-        ]);
-        
-        Log::info('Using file_get_contents for SMS', ['phone' => $phone]);
-        
-        $response = file_get_contents($uri, false, $context);
-        
-        if ($response === false) {
-            $error = error_get_last();
-            return ['error' => 'file_get_contents failed: ' . ($error['message'] ?? 'Unknown error'), 'success' => false];
-        }
-        
-        $decodedResponse = json_decode($response, true);
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            return ['error' => 'Invalid JSON response: ' . $response, 'success' => false];
-        }
-        
-        return ['response' => $decodedResponse, 'success' => true];
-        
-    } catch (Exception $e) {
-        return ['error' => 'file_get_contents exception: ' . $e->getMessage(), 'success' => false];
-    }
-}
-
-function sendSmsWithGuzzle($uri, $phone)
-{
-    try {
-        // Check if Guzzle is available
-        if (!class_exists('GuzzleHttp\Client')) {
-            return ['error' => 'Guzzle HTTP client not available', 'success' => false];
-        }
-        
-        $client = new \GuzzleHttp\Client([
-            'timeout' => 30,
-            'verify' => false, // Disable SSL verification
-            'headers' => [
-                'User-Agent' => 'Mozilla/5.0 (compatible; StaffRakho/1.0)'
-            ]
-        ]);
-        
-        Log::info('Using Guzzle for SMS', ['phone' => $phone]);
-        
-        $response = $client->get($uri);
-        $body = $response->getBody()->getContents();
-        
-        $decodedResponse = json_decode($body, true);
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            return ['error' => 'Invalid JSON response: ' . $body, 'success' => false];
-        }
-        
-        return ['response' => $decodedResponse, 'success' => true];
-        
-    } catch (Exception $e) {
-        return ['error' => 'Guzzle exception: ' . $e->getMessage(), 'success' => false];
-    }
-}
-
-function sendSmsFallback($phone, $otp, $msg)
-{
-    // Log the OTP for manual verification
-    Log::info('SMS FALLBACK: OTP generated for manual verification', [
-        'phone' => $phone,
-        'otp' => $otp,
         'message' => $msg,
-        'timestamp' => now()
+        'route' => 'OTP',
+        'TemplateID' => '1707173011283784349',
+        'format' => 'JSON'
     ]);
-    
-    // Return a mock success response to prevent registration failure
-    return [
-        'status' => 'success',
-        'message-id' => ['fallback-' . time()],
-        'message' => 'OTP logged for manual verification (SMS service unavailable)'
-    ];
-}
 
-function sendSmsWithCurl($uri, $phone, $attempt = 1)
-{
     $ch = curl_init($uri);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_HTTPGET, true);
-    curl_setopt($ch, CURLOPT_FAILONERROR, true);
-    
-    // Adjust timeouts based on attempt
-    $timeout = 15 + ($attempt * 10); // 15s, 25s, 35s
-    $connectTimeout = 10 + ($attempt * 5); // 10s, 15s, 20s
-    
-    curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
-    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, $connectTimeout);
-    curl_setopt($ch, CURLOPT_NOSIGNAL, 1);
-    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-    curl_setopt($ch, CURLOPT_MAXREDIRS, 3);
-    
-    // SSL Certificate handling - disable for all environments
+    curl_setopt($ch, CURLOPT_TIMEOUT, 30);
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
     curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-    
-    // Add user agent to avoid blocking
-    curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (compatible; StaffRakho/1.0)');
     
     $resp = curl_exec($ch);
     $error = curl_error($ch);
     $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
     
-    // Handle all error cases
     if (!empty($error)) {
-        Log::error('SMS Error (attempt ' . $attempt . ') : ' . $error, [
-            'phone' => $phone, 
-            'http_code' => $httpCode,
-            'url' => $uri,
-            'timeout' => $timeout,
-            'connect_timeout' => $connectTimeout
-        ]);
+        Log::error('SMS Error : ' . $error, ['phone' => $phone]);
         return ['error' => $error, 'success' => false];
     }
     
     if ($httpCode !== 200) {
-        Log::error('SMS HTTP Error (attempt ' . $attempt . ') : HTTP ' . $httpCode, [
-            'phone' => $phone, 
-            'response' => $resp,
-            'url' => $uri
-        ]);
+        Log::error('SMS HTTP Error : HTTP ' . $httpCode, ['phone' => $phone, 'response' => $resp]);
         return ['error' => 'HTTP Error: ' . $httpCode, 'success' => false];
     }
     
     $response = json_decode($resp, true);
     if (json_last_error() !== JSON_ERROR_NONE) {
-        Log::error('SMS JSON Parse Error (attempt ' . $attempt . ')', [
-            'phone' => $phone, 
-            'response' => $resp
-        ]);
+        Log::error('SMS JSON Parse Error', ['phone' => $phone, 'response' => $resp]);
         return ['error' => 'Invalid response format', 'success' => false];
     }
     
-    // Log successful SMS send
-    Log::info('SMS sent successfully (attempt ' . $attempt . ')', [
-        'phone' => $phone, 
-        'response' => $response,
-        'message_id' => $response['message-id'][0] ?? 'N/A'
-    ]);
-    
-    return ['response' => $response, 'success' => true];
+    return $response;
 }
 
 
