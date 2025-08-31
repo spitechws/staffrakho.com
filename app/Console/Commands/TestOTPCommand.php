@@ -43,7 +43,7 @@ class TestOTPCommand extends Command
                 return Command::FAILURE;
             }
             
-            $this->info('SMS API Response: ' . json_encode($result));
+            $this->info('SMS API Response: ' . $result);
             $message = 'OTP successfully sent to your mobile number :' . $mobile_email;
         }
         $this->info($message);
