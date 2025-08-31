@@ -476,20 +476,57 @@ function sendOtpSms($phone, $otp)
     // Log the attempt
     Log::info('Attempting to send SMS', ['phone' => $phone, 'url' => $uri]);
 
+    // Try multiple times with different approaches
+    $maxRetries = 3;
+    $retryDelay = 2; // seconds
+    
+    for ($attempt = 1; $attempt <= $maxRetries; $attempt++) {
+        Log::info("SMS attempt $attempt of $maxRetries", ['phone' => $phone]);
+        
+        $result = sendSmsWithCurl($uri, $phone, $attempt);
+        
+        if ($result['success']) {
+            return $result['response'];
+        }
+        
+        if ($attempt < $maxRetries) {
+            Log::warning("SMS attempt $attempt failed, retrying in {$retryDelay}s", [
+                'phone' => $phone,
+                'error' => $result['error']
+            ]);
+            sleep($retryDelay);
+            $retryDelay *= 2; // Exponential backoff
+        }
+    }
+    
+    // All attempts failed
+    Log::error('All SMS attempts failed', ['phone' => $phone, 'attempts' => $maxRetries]);
+    return ['error' => 'Failed to send SMS after ' . $maxRetries . ' attempts', 'success' => false];
+}
+
+function sendSmsWithCurl($uri, $phone, $attempt = 1)
+{
     $ch = curl_init($uri);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_HTTPGET, true); // Use GET method
+    curl_setopt($ch, CURLOPT_HTTPGET, true);
     curl_setopt($ch, CURLOPT_FAILONERROR, true);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 60); // Increased timeout to 60 seconds
-    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 30); // Increased connection timeout to 30 seconds
-    curl_setopt($ch, CURLOPT_NOSIGNAL, 1);
-    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true); // Follow redirects
-    curl_setopt($ch, CURLOPT_MAXREDIRS, 3); // Limit redirects
     
-    // SSL Certificate handling - disable for all environments to avoid certificate issues
-    // The SMS API server has SSL certificate problems, so we disable verification
+    // Adjust timeouts based on attempt
+    $timeout = 15 + ($attempt * 10); // 15s, 25s, 35s
+    $connectTimeout = 10 + ($attempt * 5); // 10s, 15s, 20s
+    
+    curl_setopt($ch, CURLOPT_TIMEOUT, $timeout);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, $connectTimeout);
+    curl_setopt($ch, CURLOPT_NOSIGNAL, 1);
+    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+    curl_setopt($ch, CURLOPT_MAXREDIRS, 3);
+    
+    // SSL Certificate handling - disable for all environments
     curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
     curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+    
+    // Add user agent to avoid blocking
+    curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (compatible; StaffRakho/1.0)');
     
     $resp = curl_exec($ch);
     $error = curl_error($ch);
@@ -497,41 +534,43 @@ function sendOtpSms($phone, $otp)
     curl_close($ch);
     
     // Handle all error cases
-    $errorMessage = null;
     if (!empty($error)) {
-        Log::error('SMS Error : ' . $error, [
+        Log::error('SMS Error (attempt ' . $attempt . ') : ' . $error, [
             'phone' => $phone, 
             'http_code' => $httpCode,
-            'url' => $uri
+            'url' => $uri,
+            'timeout' => $timeout,
+            'connect_timeout' => $connectTimeout
         ]);
-        $errorMessage = $error;
-    } elseif ($httpCode !== 200) {
-        Log::error('SMS HTTP Error : HTTP ' . $httpCode, [
+        return ['error' => $error, 'success' => false];
+    }
+    
+    if ($httpCode !== 200) {
+        Log::error('SMS HTTP Error (attempt ' . $attempt . ') : HTTP ' . $httpCode, [
             'phone' => $phone, 
             'response' => $resp,
             'url' => $uri
         ]);
-        $errorMessage = 'HTTP Error: ' . $httpCode;
-    }
-    
-    if ($errorMessage) {
-        return ['error' => $errorMessage, 'success' => false];
+        return ['error' => 'HTTP Error: ' . $httpCode, 'success' => false];
     }
     
     $response = json_decode($resp, true);
     if (json_last_error() !== JSON_ERROR_NONE) {
-        Log::error('SMS JSON Parse Error', ['phone' => $phone, 'response' => $resp]);
+        Log::error('SMS JSON Parse Error (attempt ' . $attempt . ')', [
+            'phone' => $phone, 
+            'response' => $resp
+        ]);
         return ['error' => 'Invalid response format', 'success' => false];
     }
     
     // Log successful SMS send
-    Log::info('SMS sent successfully', [
+    Log::info('SMS sent successfully (attempt ' . $attempt . ')', [
         'phone' => $phone, 
         'response' => $response,
         'message_id' => $response['message-id'][0] ?? 'N/A'
     ]);
     
-    return $response;
+    return ['response' => $response, 'success' => true];
 }
 
 
