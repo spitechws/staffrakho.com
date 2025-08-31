@@ -522,8 +522,8 @@ function sendSmsWithCurl($uri, $phone, $attempt = 1)
     curl_setopt($ch, CURLOPT_MAXREDIRS, 3);
     
     // SSL Certificate handling - disable for all environments
-    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+    curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
     
     // Add user agent to avoid blocking
     curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (compatible; StaffRakho/1.0)');
