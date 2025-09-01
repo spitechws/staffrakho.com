@@ -485,7 +485,7 @@ function sendOtpSms($phone, $otp)
     $resp = curl_exec($ch);
     $error = curl_error($ch);
     curl_close($ch);
-    echo json_encode(compact('resp', 'error'));
+    return json_encode(compact('resp', 'error'));
 }
 
 
