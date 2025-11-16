@@ -8,7 +8,6 @@ use App\Models\User;
 use App\Models\VisitedProfile;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
-use Throwable;
 
 class ProfileController extends ApiController
 {
@@ -48,7 +47,7 @@ class ProfileController extends ApiController
 
     public function shortlistedProfileAdd(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $request->validate([
                 'jobseeker_id' => VALIDATE_ID,
             ]);
@@ -57,9 +56,7 @@ class ProfileController extends ApiController
             $model->jobseeker_id = $request->jobseeker_id;
             $model->save();
             return $this->sendSuccess('Profile shortlisted successfully', $model);
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function shortlistedProfileDelete(Request $request, $id)
@@ -85,7 +82,7 @@ class ProfileController extends ApiController
 
     public function visitedProfileAdd(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $request->validate([
                 'jobseeker_id' => VALIDATE_ID,
             ]);
@@ -107,9 +104,7 @@ class ProfileController extends ApiController
                 ]
             );
             return $this->sendSuccess('Profile added to visited profile successfully', $model);
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function visitedProfileDelete(Request $request, $id)

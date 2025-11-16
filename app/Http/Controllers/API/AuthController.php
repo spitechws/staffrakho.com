@@ -15,7 +15,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Throwable;
 use Illuminate\Support\Str;
 
 class AuthController extends ApiController
@@ -23,12 +22,17 @@ class AuthController extends ApiController
 
     public function login(Request $request): JsonResponse
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $request->validate([
                 'username' => 'required',
                 'password' => VALIDATE_PASSWORD,
                 'user_type' => Rule::in(API_USER_TYPE)
             ]);
+
+            $result = $this->validateMobileOrEmail($request->username, 'username');
+            if (!$result[STATUS]) {
+                return $this->sendError($result[MESSAGE]);
+            }
 
             $field = filter_var($request->username, FILTER_VALIDATE_EMAIL) ? 'email' : 'mobile';
             $credentials = [
@@ -49,15 +53,13 @@ class AuthController extends ApiController
                 return $this->sendSuccess('User login successfully', $user);
             }
             return $this->sendError('Please enter valid username and password');
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
 
     public function soscialLogin(Request $request): JsonResponse
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $request->validate([
                 'name' => 'required',
                 'email' => VALIDATE_EMAIL,
@@ -78,14 +80,12 @@ class AuthController extends ApiController
             $user->save();
             $user->token = $user->createToken('api-token')->plainTextToken;
             return $this->sendSuccess('User login successfully', $user);
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function register(Request $request): JsonResponse
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             // Step 1 & 2: Validate and check existence
             $errors = array_merge(
                 $this->validateJobSeekerRegistrationData($request),
@@ -99,9 +99,7 @@ class AuthController extends ApiController
             return empty($request->otp)
                 ? $this->handleJobSeekerOTPRequest($request)
                 : $this->handleJobSeekerOTPVerification($request);
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     /**
@@ -182,7 +180,7 @@ class AuthController extends ApiController
      */
     private function createJobSeekerUser(Request $request): ?User
     {
-        try {
+        return $this->executeSafely(function () use ($request) {
             return User::create([
                 'name' => $request->name,
                 'mobile' => $request->mobile,
@@ -190,9 +188,7 @@ class AuthController extends ApiController
                 'password' => Hash::make($request->password),
                 'user_type' => USER_TYPE_SEEKER,
             ]);
-        } catch (\Exception $e) {
-            return null;
-        }
+        });
     }
 
     /**
@@ -200,15 +196,13 @@ class AuthController extends ApiController
      */
     private function createJobSeekerProfile(int $userId, Request $request): ?Profile
     {
-        try {
+        return $this->executeSafely(function () use ($userId, $request) {
             return Profile::create([
                 'user_id' => $userId,
                 'gender' => $request->gender,
                 'dob' => date('Y-m-d', strtotime($request->dob)),
             ]);
-        } catch (\Exception $e) {
-            return null;
-        }
+        });
     }
 
     /**
@@ -221,7 +215,7 @@ class AuthController extends ApiController
 
     public function employerRegister(Request $request): JsonResponse
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             // Step 1 & 2: Validate and check existence
             $errors = array_merge(
                 $this->validateEmployerRegistrationData($request),
@@ -235,9 +229,7 @@ class AuthController extends ApiController
             return empty($request->otp)
                 ? $this->handleOTPRequest($request)
                 : $this->handleOTPVerification($request);
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     /**
@@ -329,7 +321,7 @@ class AuthController extends ApiController
      */
     private function createEmployerUser(Request $request): ?User
     {
-        try {
+        return $this->executeSafely(function () use ($request) {
             return User::create([
                 'name' => $request->name,
                 'mobile' => $request->mobile,
@@ -337,9 +329,7 @@ class AuthController extends ApiController
                 'password' => Hash::make($request->password),
                 'user_type' => USER_TYPE_EMPLOYER,
             ]);
-        } catch (\Exception $e) {
-            return null;
-        }
+        });
     }
 
     /**
@@ -347,15 +337,13 @@ class AuthController extends ApiController
      */
     private function createEmployerCompany(int $userId, string $companyName): ?Company
     {
-        try {
+        return $this->executeSafely(function () use ($userId, $companyName) {
             return Company::create([
                 'user_id' => $userId,
                 'cname' => $companyName,
                 'slug' => Str::slug($companyName),
             ]);
-        } catch (\Exception $e) {
-            return null;
-        }
+        });
     }
 
     /**
@@ -369,17 +357,15 @@ class AuthController extends ApiController
 
     public function logout(Request $request): JsonResponse
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $request->user()->currentAccessToken()->delete();
             return $this->sendSuccess('User logout successfully');
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function forgotPassword(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $request->validate([
                 'username' => 'required',
                 'user_type' => 'required|' . Rule::in(API_USER_TYPE)
@@ -391,25 +377,43 @@ class AuthController extends ApiController
             }
 
             $model = UserHelper::getApiUser($request->user_type, $request->username);
-            if (!empty($model->id)) {
-                $otp = Otp::generateOTP($model->user_type, $model->mobile);
-                $msg = $this->sendEmailorOTP($request->username, $otp);
-                return $this->sendSuccess($otp);
-            } else {
-                if (preg_match(REGX_MOBILE, $request->username)) {
-                    return $this->sendError('This mobile number:' . $request->username . ' not registered with us');
-                } elseif (filter_var($request->username, FILTER_VALIDATE_EMAIL)) {
-                    return $this->sendError('This email id :' . $request->username . ' not registered with us');
-                }
+            if (empty($model->id)) {
+                return $this->sendUserNotFoundError($request->username);
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
+
+            return $this->handleForgotPasswordOTP($model, $request->username);
+        });
+    }
+
+    /**
+     * Handle OTP generation and sending for forgot password
+     */
+    private function handleForgotPasswordOTP($user, string $username): JsonResponse
+    {
+        $otp = Otp::generateOTP($user->user_type, $user->mobile);
+        $this->sendEmailorOTP($username, $otp);
+        return $this->sendSuccess($otp);
+    }
+
+    /**
+     * Generate appropriate error message for user not found
+     */
+    private function sendUserNotFoundError(string $username): JsonResponse
+    {
+        if (preg_match(REGX_MOBILE, $username)) {
+            return $this->sendError('This mobile number:' . $username . ' not registered with us');
         }
+
+        if (filter_var($username, FILTER_VALIDATE_EMAIL)) {
+            return $this->sendError('This email id :' . $username . ' not registered with us');
+        }
+
+        return $this->sendError('User not found');
     }
 
     public function resetPassword(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $request->validate([
                 'otp' => 'required',
                 'username' => 'required',
@@ -436,12 +440,10 @@ class AuthController extends ApiController
             } else {
                 if (preg_match(REGX_MOBILE, $request->username)) {
                     return $this->sendError('This mobile number:' . $request->username . ' not registered with us');
-                } else if (filter_var($request->username, FILTER_VALIDATE_EMAIL)) {
+                } elseif (filter_var($request->username, FILTER_VALIDATE_EMAIL)) {
                     return $this->sendError('This email id :' . $request->username . ' not registered with us');
                 }
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 }

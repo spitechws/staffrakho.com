@@ -16,7 +16,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Throwable;
 
 class JobSeekerController extends ApiController
 {
@@ -43,7 +42,7 @@ class JobSeekerController extends ApiController
 
     public function personalDetailsUpdate(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $request->validate([
                 'gender' => 'required|' . Rule::in(array_keys(GENDER_ARRAY)),
                 'zip' => VALIDATE_ZIP,
@@ -63,14 +62,12 @@ class JobSeekerController extends ApiController
                 $profile = Profile::where('user_id', $request->user()->id)->first();
                 return $this->sendSuccess("Personal details updated successfully", $profile);
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function photoUpdate(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $model = Profile::where('user_id', $request->user()->id)->first();
             $request->validate([
                 'avatar' => VALIDATE_PHOTO
@@ -83,14 +80,12 @@ class JobSeekerController extends ApiController
             if ($model->save()) {
                 return $this->sendSuccess("Profile photo updated successfully", $model);
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function resumeUpdate(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $model = Profile::where('user_id', $request->user()->id)->first();
             $request->validate([
                 'resume' => VALIDATE_RESUME
@@ -103,9 +98,7 @@ class JobSeekerController extends ApiController
             if ($model->save()) {
                 return $this->sendSuccess("Resume updated successfully", $model);
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function appliedJobs(Request $request, Job $job)
@@ -116,7 +109,7 @@ class JobSeekerController extends ApiController
 
     public function applyJob(Request $request,)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $request->validate([
                 'job_id' => VALIDATE_ID
             ]);
@@ -135,9 +128,7 @@ class JobSeekerController extends ApiController
             } else {
                 return $this->sendError('Job not exist');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     //visited jobs
@@ -149,7 +140,7 @@ class JobSeekerController extends ApiController
 
     public function visitedJobAdd(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $userId = $request->user()->id;
             $request->validate([
                 'job_id' => VALIDATE_ID
@@ -167,22 +158,18 @@ class JobSeekerController extends ApiController
             } else {
                 return $this->sendError('Job not exist');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function visitedJobDelete(Request $request, $id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $id) {
             $model = VisitedJobs::find($id);
             if (!empty($model)) {
                 $model->delete();
             }
             return $this->sendSuccess('Visited Job deleted successfully.');
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
 
@@ -195,7 +182,7 @@ class JobSeekerController extends ApiController
 
     public function favoriteJobAdd(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $userId = $request->user()->id;
             $request->validate([
                 'job_id' => VALIDATE_ID
@@ -213,22 +200,18 @@ class JobSeekerController extends ApiController
             } else {
                 return $this->sendError('Job not exist');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function favoriteJobDelete(Request $request, $id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $id) {
             $userId = $request->user()->id;
             $aWhere = ['job_id' => $id, 'user_id' => $userId];
             $deleted = Favorite::where($aWhere)->delete();
             if ($deleted) {
                 return $this->sendSuccess('Fvorite job deleted successfully.');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 }

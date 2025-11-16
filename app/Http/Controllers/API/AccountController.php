@@ -9,13 +9,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Throwable;
 
 class AccountController extends ApiController
 {
     public function mobileUpdateRequest(Request $request): JsonResponse
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $userId = $request->user()->id;
             $model = User::find($userId);
             $request->validate([
@@ -38,14 +37,12 @@ class AccountController extends ApiController
             $otp = Otp::generateOTP($model->user_type, $request->mobile);
             $msg = $this->sendEmailorOTP($request->mobile, $otp);
             return $this->sendSuccess($msg);
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function mobileUpdate(Request $request): JsonResponse
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $userId = $request->user()->id;
             $request->validate([
                 'otp' => VALIDATE_OTP,
@@ -65,14 +62,12 @@ class AccountController extends ApiController
             } else {
                 return $this->sendError('User not exist');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function emailUpdateRequest(Request $request): JsonResponse
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $userId = $request->user()->id;
             $model = User::find($userId);
             $request->validate([
@@ -95,14 +90,12 @@ class AccountController extends ApiController
             $otp = Otp::generateOTP($model->user_type, $request->email);
             $msg = $this->sendEmailorOTP($request->email, $otp);
             return $this->sendSuccess($msg);
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function emailUpdate(Request $request): JsonResponse
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $userId = $request->user()->id;
             $request->validate([
                 'otp' => VALIDATE_OTP,
@@ -122,14 +115,12 @@ class AccountController extends ApiController
             } else {
                 return $this->sendError('User not exist');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function changePassword(Request $request): JsonResponse
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $userId = $request->user()->id;
             $request->validate([
                 'current_password' => 'required',
@@ -145,8 +136,6 @@ class AccountController extends ApiController
             } else {
                 return $this->sendError('Invalid current password');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 }

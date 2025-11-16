@@ -9,17 +9,14 @@ use App\Models\Feedback;
 use App\Models\Job;
 use App\Models\User;
 use App\Services\ApiService;
-use Exception;
 use Illuminate\Http\Request;
-use Throwable;
 
 class HomeController extends ApiController
 {
 
     public function feedbackSubmit(Request $request)
     {
-        try {
-
+        return $this->executeWithErrorHandling(function () use ($request) {
             $request->validate([
                 'image' => VALIDATE_PHOTO,
                 'feedback' => 'required'
@@ -35,9 +32,7 @@ class HomeController extends ApiController
             if ($model->save()) {
                 return $this->sendSuccess("Feedback submitted successfully", $model);
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function popularCategories(Request $request, Category $category)
@@ -98,7 +93,7 @@ class HomeController extends ApiController
 
     public function resumeDownload(Request $request, $job_seeker_id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $job_seeker_id) {
             $jobSeeker = User::where(['user_type' => USER_TYPE_SEEKER, 'id' => $job_seeker_id])->first();
 
             if (empty($jobSeeker->profile)) {
@@ -111,8 +106,6 @@ class HomeController extends ApiController
             }
 
             return response()->download($filePath);
-        } catch (Exception $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 }

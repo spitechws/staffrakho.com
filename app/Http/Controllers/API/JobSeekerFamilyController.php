@@ -6,7 +6,6 @@ use App\Custom\ApiController;
 use App\Models\Family;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use Throwable;
 
 class JobSeekerFamilyController extends ApiController
 {
@@ -19,7 +18,7 @@ class JobSeekerFamilyController extends ApiController
 
     public function store(Request $request, Family $model)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $request->validate([
                 'name' => 'required',
                 'relation' => 'required|' . Rule::in(array_keys(RELATIONS_ARRAY)),
@@ -34,29 +33,25 @@ class JobSeekerFamilyController extends ApiController
             if ($model->save()) {
                 return $this->sendSuccess("Family details added successfully",$model);
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function show(Request $request, $id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $id) {
             $model = Family::where(['user_id' => $request->user()->id, 'id' => $id])->first();
             if (!empty($model->id)) {
                 return $this->sendSuccess('Family details', $model);
             } else {
                 return $this->sendError('Family details not found');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
 
     public function update(Request $request, string $id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $id) {
             $model = Family::where(['user_id' => $request->user()->id, 'id' => $id])->first();
             if (!empty($model->id)) {
                 $request->validate([
@@ -74,14 +69,12 @@ class JobSeekerFamilyController extends ApiController
             } else {
                 return $this->sendError('Family details not found');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function destroy(Request $request, string $id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $id) {
             $model = Family::where(['user_id' => $request->user()->id, 'id' => $id])->first();
             if (!empty($model->id)) {
                 $model->delete();
@@ -89,8 +82,6 @@ class JobSeekerFamilyController extends ApiController
             } else {
                 return $this->sendError('Family details not found');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 }

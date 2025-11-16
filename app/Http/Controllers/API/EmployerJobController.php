@@ -6,7 +6,6 @@ use App\Custom\ApiController;
 use App\Models\Company;
 use App\Models\Job;
 use Illuminate\Http\Request;
-use Throwable;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -21,16 +20,14 @@ class EmployerJobController extends ApiController
 
     public function show(Request $request, $id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $id) {
             $model = Job::where(['user_id' => $request->user()->id, 'id' => $id])->first();
             if (!empty($model->id)) {
                 return $this->sendSuccess('Job details', $model);
             } else {
                 return $this->sendError('Job not found');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     private function validateJob(Request $request)
@@ -101,7 +98,7 @@ class EmployerJobController extends ApiController
 
     public function store(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $user_id = $request->user()->id;
             $company = Company::where('user_id', $user_id)->firstOrFail();
 
@@ -115,15 +112,13 @@ class EmployerJobController extends ApiController
             }
 
             return $this->sendError("Failed to post job");
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
 
     public function update(Request $request, string $id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $id) {
             $user_id = $request->user()->id;
 
             $model = Job::where([
@@ -142,9 +137,7 @@ class EmployerJobController extends ApiController
             }
 
             return $this->sendError("Failed to update job");
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
 
@@ -153,7 +146,7 @@ class EmployerJobController extends ApiController
 
     public function jobStatusUpdate(Request $request, $id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $id) {
             $model = Job::where(['user_id' => $request->user()->id, 'id' => $id])->first();
             if (!empty($model->id)) {
                 $model->status = $model->status == 1 ? 0 : 1;
@@ -163,14 +156,12 @@ class EmployerJobController extends ApiController
             } else {
                 return $this->sendError('Job not found');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function destroy(Request $request, string $id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $id) {
             $model = Job::where(['user_id' => $request->user()->id, 'id' => $id])->first();
             if (!empty($model->id)) {
                 $model->delete();
@@ -178,8 +169,6 @@ class EmployerJobController extends ApiController
             } else {
                 return $this->sendError('Job not found');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 }

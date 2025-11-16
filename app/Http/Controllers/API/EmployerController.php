@@ -8,7 +8,6 @@ use App\Models\User;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use Throwable;
 
 class EmployerController extends ApiController
 {
@@ -27,14 +26,12 @@ class EmployerController extends ApiController
 
     public function profileUpdate(Request $request)
     {
-        try {
-
+        return $this->executeWithErrorHandling(function () use ($request) {
             $user = User::where('id', $request->user()->id)->first();
             $model = Company::where('user_id', $request->user()->id)->first();
             if (!$user || empty($model->id)) {
                 return $this->sendError('Company not found');
             }
-
 
             $request->validate([
                 'name' => 'required',
@@ -78,9 +75,7 @@ class EmployerController extends ApiController
             if ($model->save()) {
                 return $this->sendSuccess("Company profile updated successfully");
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function applicants(Request $request, ApiService $apiService, $job_id = 0)
@@ -101,7 +96,7 @@ class EmployerController extends ApiController
 
     public function logoUpdate(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $model = Company::where('user_id', $request->user()->id)->first();
             $request->validate([
                 'logo' => VALIDATE_PHOTO
@@ -114,14 +109,12 @@ class EmployerController extends ApiController
             if ($model->save()) {
                 return $this->sendSuccess("Company logo updated successfully", $model);
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function bannerUpdate(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $model = Company::where('user_id', $request->user()->id)->first();
             $request->validate([
                 'banner' => VALIDATE_PHOTO
@@ -134,14 +127,12 @@ class EmployerController extends ApiController
             if ($model->save()) {
                 return $this->sendSuccess("Company banner updated successfully", $model);
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function interiorPhotoUpdate(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $model = Company::where('user_id', $request->user()->id)->first();
             $request->validate([
                 'photo1' => VALIDATE_NULLABLE_PHOTO,
@@ -164,14 +155,12 @@ class EmployerController extends ApiController
             if ($model->save()) {
                 return $this->sendSuccess("Company interior photo updated successfully", $model);
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function exteriorPhotoUpdate(Request $request)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $model = Company::where('user_id', $request->user()->id)->first();
             $request->validate([
                 'photo4' => VALIDATE_NULLABLE_PHOTO,
@@ -194,8 +183,6 @@ class EmployerController extends ApiController
             if ($model->save()) {
                 return $this->sendSuccess("Company exterior photo updated successfully", $model);
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 }

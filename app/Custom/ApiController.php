@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\App;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Throwable;
 
 abstract class ApiController extends Controller
 {
@@ -16,7 +17,6 @@ abstract class ApiController extends Controller
         $data = null,
         $pagination = null
     ): JsonResponse {
-        // debug($pagination);       
         $result = [
             'success' => true,
             'message' => $message,
@@ -57,5 +57,31 @@ abstract class ApiController extends Controller
             $message = 'OTP successfully sent to your mobile number :' . $mobile_email;
         }
         return $message;
+    }
+
+    /**
+     * Execute a callable with try-catch and return JsonResponse
+     * Handles Throwable exceptions and returns error response
+     */
+    protected function executeWithErrorHandling(callable $callback): JsonResponse
+    {
+        try {
+            return $callback();
+        } catch (Throwable $ex) {
+            return $this->sendError($ex->getMessage());
+        }
+    }
+
+    /**
+     * Execute a callable with try-catch and return default value on exception
+     * Handles \Exception and returns default value (null by default)
+     */
+    protected function executeSafely(callable $callback, $default = null)
+    {
+        try {
+            return $callback();
+        } catch (\Exception $e) {
+            return $default;
+        }
     }
 }

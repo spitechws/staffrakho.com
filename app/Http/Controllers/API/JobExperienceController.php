@@ -5,7 +5,6 @@ namespace App\Http\Controllers\API;
 use App\Custom\ApiController;
 use App\Models\JobExperience;
 use Illuminate\Http\Request;
-use Throwable;
 
 class JobExperienceController extends ApiController
 {
@@ -18,7 +17,7 @@ class JobExperienceController extends ApiController
 
     public function store(Request $request, JobExperience $model)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request) {
             $request->validate([
                 'category_id' => VALIDATE_ID,
                 'sub_category_id' => VALIDATE_ID,
@@ -41,29 +40,25 @@ class JobExperienceController extends ApiController
             if ($model->save()) {
                 return $this->sendSuccess("Job Experience added successfully",$model);
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function show(Request $request, $id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $id) {
             $model = JobExperience::where(['user_id' => $request->user()->id, 'id' => $id])->first();
             if (!empty($model->id)) {
                 return $this->sendSuccess('Job Experience details', $model);
             } else {
                 return $this->sendError('Job Experience not found');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
 
     public function update(Request $request, string $id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $id) {
             $model = JobExperience::where(['user_id' => $request->user()->id, 'id' => $id])->first();
             if (!empty($model->id)) {
                 $request->validate([
@@ -89,14 +84,12 @@ class JobExperienceController extends ApiController
             } else {
                 return $this->sendError('Job Experience not found');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function destroy(Request $request, string $id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $id) {
             $model = JobExperience::where(['user_id' => $request->user()->id, 'id' => $id])->first();
             if (!empty($model->id)) {
                 $model->delete();
@@ -104,8 +97,6 @@ class JobExperienceController extends ApiController
             } else {
                 return $this->sendError('Job Experience not found');
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 }

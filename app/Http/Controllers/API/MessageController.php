@@ -7,7 +7,6 @@ use App\Models\Message;
 use App\Models\MessageChannel;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Throwable;
 
 class MessageController extends ApiController
 {
@@ -26,8 +25,7 @@ class MessageController extends ApiController
 
     public function messageAdd(Request $request, $channel_id)
     {
-        try {
-
+        return $this->executeWithErrorHandling(function () use ($request, $channel_id) {
             $request->validate([
                 'message' => 'required'
             ]);
@@ -59,15 +57,12 @@ class MessageController extends ApiController
             if ($model->save()) {
                 return $this->sendSuccess("Message sent successfully");
             }
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function channelAdd(Request $request, MessageChannel $messageChannel)
     {
-        try {
-
+        return $this->executeWithErrorHandling(function () use ($request, $messageChannel) {
             $request->validate([
                 'to_id' => VALIDATE_ID
             ]);
@@ -88,14 +83,12 @@ class MessageController extends ApiController
                 $model->save();
             }
             return $this->sendSuccess("Channel details", $model);
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     public function channelDelete(Request $request, $channel_id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $channel_id) {
             $from_id = $request->user()->id;
             $channel = MessageChannel::where(['from_id' => $from_id, 'id' => $channel_id])->first();
             if (empty($channel->id)) {
@@ -107,16 +100,14 @@ class MessageController extends ApiController
             //Delete channel
             $channel->delete();
             return $this->sendSuccess("Chanel deleted successfully");
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
 
     //Delete particular message
     public function messageDelete(Request $request, $message_id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $message_id) {
             $from_id = $request->user()->id;
             $message = Message::where(['from_id' => $from_id, 'id' => $message_id])->first();
             if (empty($message->id)) {
@@ -125,15 +116,13 @@ class MessageController extends ApiController
             //Delete message
             $message->delete();
             return $this->sendSuccess("Message deleted successfully");
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 
     //Delete all messages of particular channel
     public function clearChat(Request $request, $channel_id)
     {
-        try {
+        return $this->executeWithErrorHandling(function () use ($request, $channel_id) {
             $from_id = $request->user()->id;
             $channel = MessageChannel::where(['from_id' => $from_id, 'id' => $channel_id])->first();
             if (empty($channel->id)) {
@@ -142,8 +131,6 @@ class MessageController extends ApiController
 
             Message::where(['channel_id' => $channel_id])->delete();
             return $this->sendSuccess("All messages deleted successfully");
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
+        });
     }
 }
