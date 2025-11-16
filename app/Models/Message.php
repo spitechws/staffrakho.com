@@ -29,6 +29,8 @@ class Message extends MessageBase
             $temp = new stdClass();
             $temp->id = $message->id;
             $temp->channel_id = $message->channel_id;
+            $temp->from_id = $message->from_id;
+            $temp->to_id = $message->to_id;
             $temp->message = $message->message;
             $temp->attachment = $message->attachment;
             $temp->read_status = $message->read_status;
