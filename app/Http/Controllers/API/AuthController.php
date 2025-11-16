@@ -29,9 +29,9 @@ class AuthController extends ApiController
                 'user_type' => Rule::in(API_USER_TYPE)
             ]);
 
-            $result = $this->validateMobileOrEmail($request->username, 'username');
-            if (!$result[STATUS]) {
-                return $this->sendError($result[MESSAGE]);
+            $model = UserHelper::getApiUser($request->user_type, $request->username);
+            if (empty($model->id)) {
+                return $this->sendUserNotFoundError($request->username);
             }
 
             $field = filter_var($request->username, FILTER_VALIDATE_EMAIL) ? 'email' : 'mobile';
