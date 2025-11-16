@@ -394,11 +394,11 @@ class AuthController extends ApiController
             if (!empty($model->id)) {
                 $otp = Otp::generateOTP($model->user_type, $model->mobile);
                 $msg = $this->sendEmailorOTP($request->username, $otp);
-                return $this->sendSuccess($msg);
+                return $this->sendSuccess($otp);
             } else {
                 if (preg_match(REGX_MOBILE, $request->username)) {
                     return $this->sendError('This mobile number:' . $request->username . ' not registered with us');
-                } else if (filter_var($request->username, FILTER_VALIDATE_EMAIL)) {
+                } elseif (filter_var($request->username, FILTER_VALIDATE_EMAIL)) {
                     return $this->sendError('This email id :' . $request->username . ' not registered with us');
                 }
             }
