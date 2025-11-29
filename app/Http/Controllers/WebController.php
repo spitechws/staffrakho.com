@@ -7,6 +7,7 @@ use App\Models\Company;
 use App\Models\Profile;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
+use App\Exceptions\AlreadyUsedException;
 use App\Services\CompanyHelper;
 use App\Services\UserHelper;
 use Exception;
@@ -20,6 +21,7 @@ use Laravel\Socialite\Facades\Socialite;
 
 class WebController extends FrontendController
 {
+    private const ALREADY_USED_MESSAGE = ' is already used';
 
     public function index(Request $request)
     {
@@ -49,20 +51,21 @@ class WebController extends FrontendController
     {
         $data = $this->commonData($request, 'forgot-password');
         if ($request->method() == 'POST') {
-            $request->validate(['email' => 'required|email']);
-            $email = $request->email;
-            $user = User::where('email', $email)->first();
-            if (!empty($user->id)) {
+            return $this->executeWithErrorHandling(function () use ($request) {
                 $request->validate(['email' => 'required|email']);
-                $status = Password::sendResetLink(
-                    $request->only('email')
-                );
-                return $status === Password::RESET_LINK_SENT
-                    ? back()->with(['status' => __($status)])
-                    : back()->withErrors(['email' => __($status)]);
-            } else {
-                return redirect()->back()->with('error', 'This email id not registered with us');
-            }
+                $email = $request->email;
+                $user = User::where('email', $email)->first();
+                if (!empty($user->id)) {
+                    $status = Password::sendResetLink(
+                        $request->only('email')
+                    );
+                    return $status === Password::RESET_LINK_SENT
+                        ? back()->with(['status' => __($status)])
+                        : back()->withErrors(['email' => __($status)]);
+                } else {
+                    return redirect()->back()->with('error', 'This email id not registered with us');
+                }
+            });
         }
         return view('auth.forgot_password', $data);
     }
@@ -92,8 +95,9 @@ class WebController extends FrontendController
         }
 
         $data = $this->commonData($request);
-        try {
-            if ($request->method() == "POST") {
+        
+        if ($request->method() == "POST") {
+            return $this->executeWithErrorHandling(function () use ($request) {
                 $request->validate([
                     'name' => ['required', 'string', 'max:255'],
                     'mobile' => VALIDATE_MOBILE,
@@ -103,13 +107,13 @@ class WebController extends FrontendController
                 //validate new user mobile and email
                 $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->mobile);
                 if ($result) {
-                    throw new Exception('This mobile number :' . $request->mobile . ' is already used');
+                    throw new AlreadyUsedException('This mobile number :' . $request->mobile . self::ALREADY_USED_MESSAGE);
                 }
 
                 if (!empty($request->email)) {
                     $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->email);
                     if ($result) {
-                        throw new Exception('This email id :' . $request->email . ' is already used');
+                        throw new AlreadyUsedException('This email id :' . $request->email . self::ALREADY_USED_MESSAGE);
                     }
                 }
 
@@ -129,13 +133,9 @@ class WebController extends FrontendController
                 ]);
                 Auth::login($user, true);
                 return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
-            }
-        } catch (Exception $e) {
-            return redirect()->back()->withInput()->with(
-                'error',
-                $e->getMessage()
-            );
+            });
         }
+        
         setRoleCookie(USER_TYPE_SEEKER);
         return view('auth.register', $data);
     }
@@ -148,8 +148,9 @@ class WebController extends FrontendController
         }
 
         $data = $this->commonData($request);
-        try {
-            if ($request->method() == "POST") {
+        
+        if ($request->method() == "POST") {
+            return $this->executeWithErrorHandling(function () use ($request) {
                 $request->validate([
                     'name' => 'required',
                     'mobile' => VALIDATE_MOBILE,
@@ -160,20 +161,19 @@ class WebController extends FrontendController
                 //validate new user mobile and email
                 $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->mobile);
                 if ($result) {
-                    throw new Exception('This mobile number :' . $request->mobile . ' is already used');
+                    throw new AlreadyUsedException('This mobile number :' . $request->mobile . self::ALREADY_USED_MESSAGE);
                 }
 
                 if (!empty($request->email)) {
                     $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->email);
                     if ($result) {
-                        throw new Exception('This email id :' . $request->email . ' is already used');
+                        throw new AlreadyUsedException('This email id :' . $request->email . self::ALREADY_USED_MESSAGE);
                     }
                 }
 
-
                 $result = CompanyHelper::checkCompanyExist($request->cname);
                 if ($result) {
-                    throw new Exception('This company name :' . $request->cname . ' is already used');
+                    throw new AlreadyUsedException('This company name :' . $request->cname . self::ALREADY_USED_MESSAGE);
                 }
 
                 $user = User::create([
@@ -200,10 +200,9 @@ class WebController extends FrontendController
                     'message',
                     'Account registered successfully, Now you can login.'
                 );
-            }
-        } catch (Exception $e) {
-            return redirect()->back()->withInput()->with('error', $e->getMessage());
+            });
         }
+        
         setRoleCookie(USER_TYPE_EMPLOYER);
         return view('auth.employer-register', $data);
     }

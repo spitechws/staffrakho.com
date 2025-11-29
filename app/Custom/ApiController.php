@@ -59,19 +59,7 @@ abstract class ApiController extends Controller
         return $message;
     }
 
-    /**
-     * Execute a callable with try-catch and return JsonResponse
-     * Handles Throwable exceptions and returns error response
-     */
-    protected function executeWithErrorHandling(callable $callback): JsonResponse
-    {
-        try {
-            return $callback();
-        } catch (Throwable $ex) {
-            return $this->sendError($ex->getMessage());
-        }
-    }
-
+    
     /**
      * Execute a callable with try-catch and return default value on exception
      * Handles \Exception and returns default value (null by default)

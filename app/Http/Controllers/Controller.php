@@ -4,9 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Company;
 use App\Models\User;
+use Exception;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Validation\ValidatesRequests;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller as BaseController;
+use Illuminate\Support\Facades\Route;
+use Throwable;
 
 class Controller extends BaseController
 {
@@ -42,5 +46,31 @@ class Controller extends BaseController
 
         $result[STATUS]=empty($result[MESSAGE])?true:false; 
         return $result; 
+    }
+
+    /**
+     * Execute a callable with error handling that redirects back with error message for web routes
+     * or returns JSON error response for API routes
+     * 
+     * @param callable $callback The callable to execute
+     * @return mixed Returns the result of the callback, or a redirect response on exception for web routes,
+     *               or JSON error response for API routes
+     */
+    protected function executeWithErrorHandling(callable $callback)
+    {
+        try {
+            return $callback();
+        } catch (Throwable $e) {
+            // Check if this is an API route
+            $request = request();
+            $isApiRoute = $request->is('api/*') || Route::is('api.*');
+            
+            if ($isApiRoute && method_exists($this, 'sendError')) {
+                return $this->sendError($e->getMessage());
+            }
+            
+            // Default to web route handling
+            return redirect()->back()->withInput()->with('error', $e->getMessage());
+        }
     }
 }

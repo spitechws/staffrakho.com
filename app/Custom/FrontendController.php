@@ -11,6 +11,7 @@ use App\Models\State;
 use App\Models\SubCategory;
 use App\Providers\RouteServiceProvider;
 use App\Services\NotificationHelper;
+use Exception;
 use Illuminate\Http\Request;
 use stdClass;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -70,4 +71,6 @@ abstract class FrontendController extends Controller
         $data['aSkill'] = [];
         return $data;
     }
+
+    
 }

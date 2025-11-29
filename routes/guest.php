@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 
-// Auth routes
+// Auth routes : This registers Laravel's default auth routes,
 Auth::routes(['verify' => true]);
 Route::get('/download', [WebController::class,'download'])->name('download.file');
 
