@@ -145,8 +145,10 @@
                             <p>Posted: {{ $job->created_at->diffForHumans() }}</p>
                             <p>Last date to apply: {{ date('F d, Y', strtotime($job->last_date)) }}</p>
 
-                            <p><a href="{{ route('companyProfile', [$job->company->id, $job->company->slug]) }}"
-                                    class="btn btn-warning" style="width: 100%;">{{ __('message.visit_company') }}</a></p>
+                            @if (!empty($job->company->id) && !empty($job->company->slug))
+                                <p><a href="{{ route('companyProfile', [$job->company->id, $job->company->slug]) }}"
+                                        class="btn btn-warning" style="width: 100%;">{{ __('message.visit_company') }}</a></p>
+                            @endif
                         @endif
 
                         @if (isJobSeeker())
