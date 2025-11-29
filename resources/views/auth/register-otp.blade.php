@@ -1,6 +1,9 @@
 @extends('layouts.main')
 
 @section('content')
+    @php
+        $userType = old('user_type');
+    @endphp
     <div style="height:120px;"></div>
     <div class="site-section bg-light">
         <div class="container">
@@ -9,7 +12,11 @@
                 <div class="col-md-6 col-12">
                     <div class="card">
                         <div class="card-header text-center">
-                            <h3 class="mt-1">{{ __('message.job_seeker_register') }}</h3>
+                            @if ($userType == USER_TYPE_SEEKER)
+                                <h3 class="mt-1">{{ __('message.job_seeker_register') }}</h3>
+                            @elseif ($userType == USER_TYPE_EMPLOYER)
+                                <h3 class="mt-1">{{ __('message.employer_register') }}</h3>
+                            @endif
                         </div>
 
                         <div class="card-body">
@@ -53,9 +60,7 @@
                                     @endphp
                                 </div>
 
-                                @php
-                                    $userType = old('user_type');
-                                @endphp
+
                                 <input type="hidden" id="user_type" name="user_type" value="{{ $userType }}">
 
                                 @if ($userType == USER_TYPE_SEEKER)
@@ -88,7 +93,10 @@
                                         {!! SPS\Form::label(__('message.cname'), 'cname', true) !!}
                                         @php
                                             $value = old('cname');
-                                            echo SPS\Form::input('cname', $value, ['validate' => 'Required','readonly' => 'readonly']);
+                                            echo SPS\Form::input('cname', $value, [
+                                                'validate' => 'Required',
+                                                'readonly' => 'readonly',
+                                            ]);
                                         @endphp
                                     </div>
                                 @endif
