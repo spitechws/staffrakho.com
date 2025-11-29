@@ -19,7 +19,6 @@ use Illuminate\Support\Str;
 
 class AuthController extends ApiController
 {
-
     public function login(Request $request): JsonResponse
     {
         return $this->executeWithErrorHandling(function () use ($request) {
@@ -88,8 +87,8 @@ class AuthController extends ApiController
         return $this->executeWithErrorHandling(function () use ($request) {
             // Step 1 & 2: Validate and check existence
             $errors = array_merge(
-                $this->validateJobSeekerRegistrationData($request),
-                $this->checkJobSeekerExistence($request)
+                UserHelper::validateJobSeekerRegistrationData($request),
+                UserHelper::checkJobSeekerExistence($request)
             );
             if (!empty($errors)) {
                 return $this->sendError(implode(', ', $errors));
@@ -102,44 +101,7 @@ class AuthController extends ApiController
         });
     }
 
-    /**
-     * Validate job seeker registration data
-     */
-    private function validateJobSeekerRegistrationData(Request $request): array
-    {
-        $request->validate([
-            'name' => VALIDATE_NAME,
-            'mobile' => VALIDATE_MOBILE,
-            'password' => VALIDATE_PASSWORD,
-            'gender' => Rule::in(array_keys(GENDER_ARRAY))
-        ]);
-
-        return [];
-    }
-
-    /**
-     * Check if job seeker user already exists
-     */
-    private function checkJobSeekerExistence(Request $request): array
-    {
-        $errors = [];
-
-        // Check user existence by mobile
-        $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->mobile);
-        if ($result) {
-            $errors[] = 'This mobile number: ' . $request->mobile . ' is already used';
-        }
-
-        // Check user existence by email if provided
-        if (!empty($request->email)) {
-            $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->email);
-            if ($result) {
-                $errors[] = 'This email id: ' . $request->email . ' is already used';
-            }
-        }
-
-        return $errors;
-    }
+    
 
     /**
      * Handle OTP request for job seeker registration
@@ -218,8 +180,8 @@ class AuthController extends ApiController
         return $this->executeWithErrorHandling(function () use ($request) {
             // Step 1 & 2: Validate and check existence
             $errors = array_merge(
-                $this->validateEmployerRegistrationData($request),
-                $this->checkEmployerExistence($request)
+                UserHelper::validateEmployerRegistrationData($request),
+                UserHelper::checkEmployerExistence($request)
             );
             if (!empty($errors)) {
                 return $this->sendError(implode(', ', $errors));
@@ -232,50 +194,6 @@ class AuthController extends ApiController
         });
     }
 
-    /**
-     * Validate employer registration data
-     */
-    private function validateEmployerRegistrationData(Request $request): array
-    {
-        $request->validate([
-            'name' => VALIDATE_NAME,
-            'cname' => 'required',
-            'mobile' => VALIDATE_MOBILE,
-            'password' => VALIDATE_PASSWORD,
-        ]);
-
-        return [];
-    }
-
-    /**
-     * Check if employer user or company already exists
-     */
-    private function checkEmployerExistence(Request $request): array
-    {
-        $errors = [];
-
-        // Check user existence by mobile
-        $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->mobile);
-        if ($result) {
-            $errors[] = 'This mobile number: ' . $request->mobile . ' is already used';
-        }
-
-        // Check user existence by email if provided
-        if (!empty($request->email)) {
-            $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->email);
-            if ($result) {
-                $errors[] = 'This email id: ' . $request->email . ' is already used';
-            }
-        }
-
-        // Check company existence
-        $result = CompanyHelper::checkCompanyExist($request->cname);
-        if ($result) {
-            $errors[] = 'This company name: ' . $request->cname . ' is already used';
-        }
-
-        return $errors;
-    }
 
     /**
      * Handle OTP request for employer registration
