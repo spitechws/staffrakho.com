@@ -24,6 +24,9 @@ Route::controller(WebController::class)->group(function () {
     Route::get('/jobseeker/register', 'register')->name('jobseeker.register.get');
     Route::post('/jobseeker/register', 'register')->name('jobseeker.register');
     
+    Route::get('/user/register/otp', 'registerOtpVerification')->name('user.register.otp.get');
+    Route::post('/user/register/otp', 'registerOtpVerification')->name('user.register.otp.post');
+
     Route::get('/auth/google', 'redirectToGoogle')->name('google_login');
     Route::get('/callback/google', 'handleGoogleLoginCallback');
     Route::get('/about-us', 'aboutUs')->name('about_us');

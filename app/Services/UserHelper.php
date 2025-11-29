@@ -2,9 +2,13 @@
 
 namespace App\Services;
 
+use App\Models\Otp;
+use App\Models\Profile;
 use App\Models\User;
 use App\Services\CompanyHelper;
+use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 
 class UserHelper
@@ -113,5 +117,110 @@ class UserHelper
         }
 
         return $errors;
+    }
+
+    /**
+     * Create job seeker user
+     */
+    public static function createJobSeekerUser(Request $request): ?User
+    {
+        try {
+            return User::create([
+                'name' => $request->name,
+                'mobile' => $request->mobile,
+                'email' => $request->email ?? null,
+                'password' => Hash::make($request->password),
+                'user_type' => USER_TYPE_SEEKER,
+            ]);
+        } catch (Exception $e) {
+            dd($e->getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Create job seeker profile
+     */
+    public static function createJobSeekerProfile(int $userId, Request $request): ?Profile
+    {
+        try {
+            return Profile::create([
+                'user_id' => $userId,
+                'gender' => $request->gender,
+                'dob' => date('Y-m-d', strtotime($request->dob)),
+            ]);
+        } catch (Exception $e) {
+            dd($e->getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Send OTP for job seeker registration
+     * Returns the success message string
+     * 
+     * @param Request $request
+     * @param string $userType
+     * @return string
+     */
+    public static function requestJobSeekerOTP(Request $request, string $userType = USER_TYPE_SEEKER): string
+    {
+        $otp = Otp::generateOTP($userType, $request->mobile);
+        $message = '';
+        if (filter_var($request->mobile, FILTER_VALIDATE_EMAIL)) {
+            $message = 'OTP successfully sent to your email id :' . $request->mobile;
+        } else {
+            sendOtpSms($request->mobile, $otp);
+            $message = 'OTP successfully sent to your mobile number :' . $request->mobile;
+        }
+        return $message;
+    }
+
+    /**
+     * Verify OTP and complete job seeker registration
+     * Returns array with success status, user, and message
+     * 
+     * @param Request $request
+     * @param string $userType
+     * @param callable|null $onSuccess Optional callback to execute on successful registration (e.g., create token)
+     * @return array ['success' => bool, 'user' => User|null, 'message' => string]
+     */
+    public static function verifyJobSeekerOTPAndRegister(
+        Request $request, 
+        string $userType = USER_TYPE_SEEKER,
+        ?callable $onSuccess = null
+    ): array {
+        // Verify OTP
+        $result = Otp::verifyOTP($request->mobile, $request->otp, $userType);
+        if (!$result) {
+            return [
+                'success' => false,
+                'user' => null,
+                'message' => MESSAGE_OTP_EXPIRED
+            ];
+        }
+
+        // Create user and profile
+        $user = self::createJobSeekerUser($request);
+        $profile = $user ? self::createJobSeekerProfile($user->id, $request) : null;
+        
+        if (!$user || !$profile) {
+            return [
+                'success' => false,
+                'user' => null,
+                'message' => 'Failed to create user or profile'
+            ];
+        }
+
+        // Execute optional success callback (e.g., create token for API)
+        if ($onSuccess && is_callable($onSuccess)) {
+            $onSuccess($user);
+        }
+
+        return [
+            'success' => true,
+            'user' => $user,
+            'message' => 'User registered successfully'
+        ];
     }
 }

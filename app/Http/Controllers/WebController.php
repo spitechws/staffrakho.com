@@ -95,51 +95,59 @@ class WebController extends FrontendController
         }
 
         $data = $this->commonData($request);
-        
+        // Check if OTP was sent (via session success message or if otp field exists in request)
+        $data['otp_sent'] = session()->has('success') || !empty($request->otp) || session()->has('otp_sent');
+
         if ($request->method() == "POST") {
             return $this->executeWithErrorHandling(function () use ($request) {
-                $request->validate([
-                    'name' => ['required', 'string', 'max:255'],
-                    'mobile' => VALIDATE_MOBILE,
-                    'password' => VALIDATE_PASSWORD . '|confirmed',
-                ]);
-
-                //validate new user mobile and email
-                $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->mobile);
-                if ($result) {
-                    throw new AlreadyUsedException('This mobile number :' . $request->mobile . self::ALREADY_USED_MESSAGE);
+                // Step 1 & 2: Validate and check existence
+                $errors = array_merge(
+                    UserHelper::validateJobSeekerRegistrationData($request),
+                    UserHelper::checkJobSeekerExistence($request)
+                );
+                if (!empty($errors)) {
+                    return redirect()->back()->withInput()->with('error', implode(', ', $errors));
                 }
-
-                if (!empty($request->email)) {
-                    $result = UserHelper::checkUserExist(USER_TYPE_SEEKER, $request->email);
-                    if ($result) {
-                        throw new AlreadyUsedException('This email id :' . $request->email . self::ALREADY_USED_MESSAGE);
-                    }
+                if (empty($request->otp)) {
+                    $message = UserHelper::requestJobSeekerOTP($request);
+                    return redirect()->route('user.register.otp.get')->withInput()->with('success', $message);
                 }
-
-                $user = User::create([
-                    'name' => request('name'),
-                    'email' => request('email'),
-                    'mobile' => request('mobile'),
-                    'password' => Hash::make(request('password')),
-                    'user_type' => request('user_type'),
-                    'status' => '1',
-                ]);
-
-                Profile::create([
-                    'user_id' => $user->id,
-                    'gender' => request('gender'),
-                    'dob' => request('dob'),
-                ]);
-                Auth::login($user, true);
-                return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
             });
         }
-        
+
         setRoleCookie(USER_TYPE_SEEKER);
         return view('auth.register', $data);
     }
 
+    /**
+     * Handle OTP flow for job seeker registration
+     */
+    public function registerOtpVerification(Request $request)
+    {
+        if ($request->method() == "POST") {
+            return $this->executeWithErrorHandling(function () use ($request) {
+                $request->validate([
+                    'otp' => 'required',
+                ]);
+                $result = UserHelper::verifyJobSeekerOTPAndRegister(
+                    $request,
+                    USER_TYPE_SEEKER,
+                    function ($user) {
+                        Auth::login($user, true);
+                    }
+                );
+
+                if (!$result['success']) {
+                    return redirect()->back()->withInput()->with('error', $result['message']);
+                }
+
+                return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
+            });
+        }
+        $data = $this->commonData($request);
+        $data['otp_sent'] = session()->has('success') || !empty($request->otp) || session()->has('otp_sent');
+        return view('auth.register-otp', $data);
+    }
 
     public function employerRegister(Request $request)
     {
@@ -148,7 +156,7 @@ class WebController extends FrontendController
         }
 
         $data = $this->commonData($request);
-        
+
         if ($request->method() == "POST") {
             return $this->executeWithErrorHandling(function () use ($request) {
                 $request->validate([
@@ -202,7 +210,7 @@ class WebController extends FrontendController
                 );
             });
         }
-        
+
         setRoleCookie(USER_TYPE_EMPLOYER);
         return view('auth.employer-register', $data);
     }

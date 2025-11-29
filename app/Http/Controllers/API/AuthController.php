@@ -8,7 +8,6 @@ use App\Models\Otp;
 use App\Models\Profile;
 use App\Models\User;
 use App\Services\CommonHelper;
-use App\Services\CompanyHelper;
 use App\Services\UserHelper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -95,77 +94,28 @@ class AuthController extends ApiController
             }
 
             // Step 3: Handle OTP flow
-            return empty($request->otp)
-                ? $this->handleJobSeekerOTPRequest($request)
-                : $this->handleJobSeekerOTPVerification($request);
+            if (empty($request->otp)) {
+                $message = UserHelper::requestJobSeekerOTP($request);
+                return $this->sendSuccess($message);
+            } else {
+                $result = UserHelper::verifyJobSeekerOTPAndRegister(
+                    $request,
+                    USER_TYPE_SEEKER,
+                    function ($user) {
+                        $this->completeJobSeekerRegistration($user);
+                    }
+                );
+                
+                if (!$result['success']) {
+                    return $this->sendError($result['message']);
+                }
+                
+                return $this->sendSuccess($result['message'], $result['user']);
+            }
         });
     }
 
-    
 
-    /**
-     * Handle OTP request for job seeker registration
-     */
-    private function handleJobSeekerOTPRequest(Request $request): JsonResponse
-    {
-        $otp = Otp::generateOTP(USER_TYPE_SEEKER, $request->mobile);
-        $msg = $this->sendEmailorOTP($request->mobile, $otp);
-        return $this->sendSuccess($msg);
-    }
-
-    /**
-     * Handle OTP verification and complete registration
-     */
-    private function handleJobSeekerOTPVerification(Request $request): JsonResponse
-    {
-        // Verify OTP
-        $result = Otp::verifyOTP($request->mobile, $request->otp, USER_TYPE_SEEKER);
-        if (!$result) {
-            return $this->sendError(MESSAGE_OTP_EXPIRED);
-        }
-
-        // Create user and profile
-        $user = $this->createJobSeekerUser($request);
-        $profile = $user ? $this->createJobSeekerProfile($user->id, $request) : null;
-        
-        if (!$user || !$profile) {
-            return $this->sendError('Failed to create user or profile');
-        }
-
-        // Complete registration
-        $this->completeJobSeekerRegistration($user);
-        return $this->sendSuccess('User registered successfully', $user);
-    }
-
-    /**
-     * Create job seeker user
-     */
-    private function createJobSeekerUser(Request $request): ?User
-    {
-        return $this->executeSafely(function () use ($request) {
-            return User::create([
-                'name' => $request->name,
-                'mobile' => $request->mobile,
-                'email' => $request->email ?? null,
-                'password' => Hash::make($request->password),
-                'user_type' => USER_TYPE_SEEKER,
-            ]);
-        });
-    }
-
-    /**
-     * Create job seeker profile
-     */
-    private function createJobSeekerProfile(int $userId, Request $request): ?Profile
-    {
-        return $this->executeSafely(function () use ($userId, $request) {
-            return Profile::create([
-                'user_id' => $userId,
-                'gender' => $request->gender,
-                'dob' => date('Y-m-d', strtotime($request->dob)),
-            ]);
-        });
-    }
 
     /**
      * Complete job seeker registration process
