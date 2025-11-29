@@ -361,4 +361,5 @@ return [
     'salary_expectation' => 'वेतन उम्मीद',
     'job_preference' => 'नौकरी की प्राथमिकता',
     'experienced_business_type' => 'अनुभवी व्यवसाय प्रकार',
+    'otp' => 'OTP',
 ];

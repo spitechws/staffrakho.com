@@ -360,4 +360,5 @@ return [
     'salary_expectation' => 'Salary Expectation',
     'job_preference' => 'Job Preference',
     'experienced_business_type' => 'Experienced Business Type',
+    'otp' => 'OTP',
 ];
