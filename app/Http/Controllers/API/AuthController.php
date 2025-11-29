@@ -95,7 +95,7 @@ class AuthController extends ApiController
 
             // Step 3: Handle OTP flow
             if (empty($request->otp)) {
-                $message = UserHelper::requestJobSeekerOTP($request);
+                $message = UserHelper::requestUserOTP($request);
                 return $this->sendSuccess($message);
             } else {
                 $result = UserHelper::verifyJobSeekerOTPAndRegister(

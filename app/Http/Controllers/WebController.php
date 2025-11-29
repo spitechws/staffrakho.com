@@ -21,8 +21,6 @@ use Laravel\Socialite\Facades\Socialite;
 
 class WebController extends FrontendController
 {
-    private const ALREADY_USED_MESSAGE = ' is already used';
-
     public function index(Request $request)
     {
         return $this->loginRedirect();
@@ -109,7 +107,7 @@ class WebController extends FrontendController
                     return redirect()->back()->withInput()->with('error', implode(', ', $errors));
                 }
                 if (empty($request->otp)) {
-                    $message = UserHelper::requestJobSeekerOTP($request);
+                    $message = UserHelper::requestUserOTP($request);
                     return redirect()->route('user.register.otp.get')->withInput()->with('success', $message);
                 }
             });
@@ -120,7 +118,7 @@ class WebController extends FrontendController
     }
 
     /**
-     * Handle OTP flow for job seeker registration
+     * Handle OTP flow for job seeker and employer both registration
      */
     public function registerOtpVerification(Request $request)
     {
@@ -129,19 +127,43 @@ class WebController extends FrontendController
                 $request->validate([
                     'otp' => 'required',
                 ]);
-                $result = UserHelper::verifyJobSeekerOTPAndRegister(
-                    $request,
-                    USER_TYPE_SEEKER,
-                    function ($user) {
-                        Auth::login($user, true);
-                    }
-                );
+                
+                // Determine user type from request or session
+                $userType = $request->user_type ?? (old('user_type') == 'employer' ? USER_TYPE_EMPLOYER : USER_TYPE_SEEKER);
+                
+                if ($userType == USER_TYPE_SEEKER) {
+                    $result = UserHelper::verifyJobSeekerOTPAndRegister(
+                        $request,
+                        USER_TYPE_SEEKER,
+                        function ($user) {
+                            Auth::login($user, true);
+                        }
+                    );
+                } else {
+                    $result = UserHelper::verifyEmployerOTPAndRegister(
+                        $request,
+                        USER_TYPE_EMPLOYER,
+                        function ($user) {
+                            // Send email verification notification
+                            try {
+                                $user->sendEmailVerificationNotification();
+                            } catch (Exception $e) {
+                                Log::error($e->getMessage());
+                            }
+                        }
+                    );
+                }
 
                 if (!$result['success']) {
                     return redirect()->back()->withInput()->with('error', $result['message']);
                 }
 
-                return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
+                // Redirect based on user type
+                if ($userType == USER_TYPE_SEEKER) {
+                    return redirect(RouteServiceProvider::LOCGIN_REDIRECT);
+                } else {
+                    return redirect('/login')->with('message', $result['message']);
+                }
             });
         }
         $data = $this->commonData($request);
@@ -159,55 +181,19 @@ class WebController extends FrontendController
 
         if ($request->method() == "POST") {
             return $this->executeWithErrorHandling(function () use ($request) {
-                $request->validate([
-                    'name' => 'required',
-                    'mobile' => VALIDATE_MOBILE,
-                    'cname' => 'required',
-                    'password' => VALIDATE_PASSWORD . '|confirmed',
-                ]);
-
-                //validate new user mobile and email
-                $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->mobile);
-                if ($result) {
-                    throw new AlreadyUsedException('This mobile number :' . $request->mobile . self::ALREADY_USED_MESSAGE);
-                }
-
-                if (!empty($request->email)) {
-                    $result = UserHelper::checkUserExist(USER_TYPE_EMPLOYER, $request->email);
-                    if ($result) {
-                        throw new AlreadyUsedException('This email id :' . $request->email . self::ALREADY_USED_MESSAGE);
-                    }
-                }
-
-                $result = CompanyHelper::checkCompanyExist($request->cname);
-                if ($result) {
-                    throw new AlreadyUsedException('This company name :' . $request->cname . self::ALREADY_USED_MESSAGE);
-                }
-
-                $user = User::create([
-                    'name' => request('name'),
-                    'email' => request('email'),
-                    'mobile' => request('mobile'),
-                    'password' => Hash::make(request('password')),
-                    'user_type' => USER_TYPE_EMPLOYER,
-                    'status' => '1',
-                ]);
-                if (!empty($user->id)) {
-                    Company::create([
-                        'user_id' => $user->id,
-                        'cname' => request('cname'),
-                        'slug' => Str::slug(request('cname')),
-                    ]);
-                    try {
-                        $user->sendEmailVerificationNotification();
-                    } catch (Exception $e) {
-                        Log::error($e->getMessage());
-                    }
-                }
-                return redirect('/login')->with(
-                    'message',
-                    'Account registered successfully, Now you can login.'
+                // Step 1 & 2: Validate and check existence
+                $errors = array_merge(
+                    UserHelper::validateEmployerRegistrationData($request),
+                    UserHelper::checkEmployerExistence($request)
                 );
+                if (!empty($errors)) {
+                    return redirect()->back()->withInput()->with('error', implode(', ', $errors));
+                }
+                
+                if (empty($request->otp)) {
+                    $message = UserHelper::requestUserOTP($request, USER_TYPE_EMPLOYER);
+                    return redirect()->route('user.register.otp.get')->withInput()->with('success', $message);
+                }
             });
         }
 

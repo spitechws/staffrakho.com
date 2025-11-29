@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Company;
 use App\Models\Otp;
 use App\Models\Profile;
 use App\Models\User;
@@ -9,6 +10,7 @@ use App\Services\CompanyHelper;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class UserHelper
@@ -156,14 +158,14 @@ class UserHelper
     }
 
     /**
-     * Send OTP for job seeker registration
+     * Send OTP for user registration (job seeker or employer)
      * Returns the success message string
      * 
      * @param Request $request
      * @param string $userType
      * @return string
      */
-    public static function requestJobSeekerOTP(Request $request, string $userType = USER_TYPE_SEEKER): string
+    public static function requestUserOTP(Request $request, string $userType = USER_TYPE_SEEKER): string
     {
         $otp = Otp::generateOTP($userType, $request->mobile);
         $message = '';
@@ -221,6 +223,89 @@ class UserHelper
             'success' => true,
             'user' => $user,
             'message' => 'User registered successfully'
+        ];
+    }
+
+    /**
+     * Create employer user
+     */
+    public static function createEmployerUser(Request $request): ?User
+    {
+        try {
+            return User::create([
+                'name' => $request->name,
+                'mobile' => $request->mobile,
+                'email' => $request->email ?? null,
+                'password' => Hash::make($request->password),
+                'user_type' => USER_TYPE_EMPLOYER,
+                'status' => '1',
+            ]);
+        } catch (Exception $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Create company for employer
+     */
+    public static function createEmployerCompany(int $userId, Request $request): ?Company
+    {
+        try {
+            return Company::create([
+                'user_id' => $userId,
+                'cname' => $request->cname,
+                'slug' => Str::slug($request->cname),
+            ]);
+        } catch (Exception $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Verify OTP and complete employer registration
+     * Returns array with success status, user, and message
+     * 
+     * @param Request $request
+     * @param string $userType
+     * @param callable|null $onSuccess Optional callback to execute on successful registration
+     * @return array ['success' => bool, 'user' => User|null, 'message' => string]
+     */
+    public static function verifyEmployerOTPAndRegister(
+        Request $request, 
+        string $userType = USER_TYPE_EMPLOYER,
+        ?callable $onSuccess = null
+    ): array {
+        // Verify OTP
+        $result = Otp::verifyOTP($request->mobile, $request->otp, $userType);
+        if (!$result) {
+            return [
+                'success' => false,
+                'user' => null,
+                'message' => MESSAGE_OTP_EXPIRED
+            ];
+        }
+
+        // Create user and company
+        $user = self::createEmployerUser($request);
+        $company = $user ? self::createEmployerCompany($user->id, $request) : null;
+        
+        if (!$user || !$company) {
+            return [
+                'success' => false,
+                'user' => null,
+                'message' => 'Failed to create user or company'
+            ];
+        }
+
+        // Execute optional success callback
+        if ($onSuccess && is_callable($onSuccess)) {
+            $onSuccess($user);
+        }
+
+        return [
+            'success' => true,
+            'user' => $user,
+            'message' => 'Account registered successfully, Now you can login.'
         ];
     }
 }
