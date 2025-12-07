@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
+use App\Mail\SendEmail;
 use App\Models\Category;
 use App\Models\Company;
 use App\Models\Feedback;
@@ -10,6 +11,8 @@ use App\Models\Job;
 use App\Models\User;
 use App\Services\ApiService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class HomeController extends ApiController
 {
@@ -30,6 +33,20 @@ class HomeController extends ApiController
             $model->user_id = $request->user()->id;
             $model->feedback = $request->feedback;
             if ($model->save()) {
+                // Send feedback email to admin
+                $user = $request->user();
+                $emailBody = $this->formatFeedbackEmailBody($user, $model, $request);
+                
+                try {
+                    Mail::to('feedback@staffrakho.com')->send(new SendEmail([
+                        'subject' => 'New Feedback Received - ' . config('app.name'),
+                        'body' => $emailBody
+                    ]));
+                } catch (\Exception $e) {
+                    // Log error but don't fail the feedback submission
+                    Log::error('Failed to send feedback email: ' . $e->getMessage());
+                }
+                
                 return $this->sendSuccess("Feedback submitted successfully", $model);
             }
         });
@@ -107,5 +124,34 @@ class HomeController extends ApiController
 
             return response()->download($filePath);
         });
+    }
+
+    /**
+     * Format feedback email body for admin notification
+     */
+    private function formatFeedbackEmailBody($user, $feedback, $request)
+    {
+        $body = '<html><body>';
+        $body .= '<h2>New Feedback Received</h2>';
+        $body .= '<p><strong>User Name:</strong> ' . htmlspecialchars($user->name) . '</p>';
+        $body .= '<p><strong>User Email:</strong> ' . htmlspecialchars($user->email ?? 'N/A') . '</p>';
+        $body .= '<p><strong>User Mobile:</strong> ' . htmlspecialchars($user->mobile ?? 'N/A') . '</p>';
+        $body .= '<p><strong>User Type:</strong> ' . ($user->user_type == USER_TYPE_SEEKER ? 'Job Seeker' : 'Employer') . '</p>';
+        $body .= '<hr>';
+        $body .= '<p><strong>Feedback:</strong></p>';
+        $body .= '<p>' . nl2br(htmlspecialchars($feedback->feedback)) . '</p>';
+        
+        if (!empty($feedback->image)) {
+            $imageUrl = url($feedback->image);
+            $body .= '<p><strong>Attachment:</strong></p>';
+            $body .= '<p><a href="' . $imageUrl . '" target="_blank">View Image</a></p>';
+            $body .= '<p><img src="' . $imageUrl . '" alt="Feedback Image" style="max-width: 500px;"></p>';
+        }
+        
+        $body .= '<hr>';
+        $body .= '<p><strong>Submitted At:</strong> ' . $feedback->created_at->format('Y-m-d H:i:s') . '</p>';
+        $body .= '</body></html>';
+        
+        return $body;
     }
 }
