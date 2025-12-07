@@ -164,7 +164,11 @@ class EmployerJobController extends ApiController
     public function destroy(Request $request, string $id)
     {
         return $this->executeWithErrorHandling(function () use ($request, $id) {
-            $model = Job::where(['user_id' => $request->user()->id, 'id' => $id])->first();
+            // Use withTrashed() to find job even if it's soft-deleted (since employerJobs shows all jobs)
+            $model = Job::withTrashed()
+                ->where(['user_id' => $request->user()->id, 'id' => $id])
+                ->first();
+            
             if (!empty($model->id)) {
                 // Delete related records first
                 Applications::where('job_id', $model->id)->delete();
