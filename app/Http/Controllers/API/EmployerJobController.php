@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\API;
 
 use App\Custom\ApiController;
+use App\Models\Applications;
 use App\Models\Company;
+use App\Models\Favorite;
 use App\Models\Job;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -164,7 +166,13 @@ class EmployerJobController extends ApiController
         return $this->executeWithErrorHandling(function () use ($request, $id) {
             $model = Job::where(['user_id' => $request->user()->id, 'id' => $id])->first();
             if (!empty($model->id)) {
-                $model->delete();
+                // Delete related records first
+                Applications::where('job_id', $model->id)->delete();
+                Favorite::where('job_id', $model->id)->delete();
+                
+                // Permanently delete the job (forceDelete to bypass soft deletes)
+                $model->forceDelete();
+                
                 return $this->sendSuccess("Job deleted successfully");
             } else {
                 return $this->sendError('Job not found');
