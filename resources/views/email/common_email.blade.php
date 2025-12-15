@@ -10,7 +10,7 @@
 </head>
 
 <body>
-    {{ $data['body'] }}
+    {!! $data['body'] !!}
 </body>
 
 </html>

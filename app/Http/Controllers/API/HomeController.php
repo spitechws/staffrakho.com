@@ -131,8 +131,7 @@ class HomeController extends ApiController
      */
     private function formatFeedbackEmailBody($user, $feedback, $request)
     {
-        $body = '<html><body>';
-        $body .= '<h2>New Feedback Received</h2>';
+        $body = '<h2>New Feedback Received</h2>';
         $body .= '<p><strong>User Name:</strong> ' . htmlspecialchars($user->name) . '</p>';
         $body .= '<p><strong>User Email:</strong> ' . htmlspecialchars($user->email ?? 'N/A') . '</p>';
         $body .= '<p><strong>User Mobile:</strong> ' . htmlspecialchars($user->mobile ?? 'N/A') . '</p>';
@@ -144,13 +143,12 @@ class HomeController extends ApiController
         if (!empty($feedback->image)) {
             $imageUrl = url($feedback->image);
             $body .= '<p><strong>Attachment:</strong></p>';
-            $body .= '<p><a href="' . $imageUrl . '" target="_blank">View Image</a></p>';
-            $body .= '<p><img src="' . $imageUrl . '" alt="Feedback Image" style="max-width: 500px;"></p>';
+            $body .= '<p><a href="' . htmlspecialchars($imageUrl) . '" target="_blank">View Image</a></p>';
+            $body .= '<p><img src="' . htmlspecialchars($imageUrl) . '" alt="Feedback Image" style="max-width: 500px;"></p>';
         }
         
         $body .= '<hr>';
-        $body .= '<p><strong>Submitted At:</strong> ' . $feedback->created_at->format('Y-m-d H:i:s') . '</p>';
-        $body .= '</body></html>';
+        $body .= '<p><strong>Submitted At:</strong> ' . htmlspecialchars($feedback->created_at->format('Y-m-d H:i:s')) . '</p>';
         
         return $body;
     }
