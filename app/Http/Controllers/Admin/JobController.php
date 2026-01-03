@@ -3,18 +3,16 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Custom\AdminController;
-use App\Http\Requests\JobPostRequest;
-use App\Models\Company;
 use App\Models\Job;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class JobController extends AdminController
 {
 
     public function index()
     {
-        $jobs = Job::latest()->get();
+        // Include soft-deleted jobs to show all jobs in admin panel
+        $jobs = Job::withTrashed()->latest()->get();
 
         return view('admin.jobs.index', compact('jobs'));
     }
