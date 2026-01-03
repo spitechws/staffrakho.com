@@ -85,18 +85,48 @@ class DataController extends ApiController
 
     public function cms(Request $request)
     {
-        $data = Cms::select(['page_title', 'page_name', 'page_content', 'image', 'id'])->where('device', 'mobile')->get();       
-        $result = [];     
-        foreach ($data as $item) {      
-            $pageName = $item['page_name'];
-            $pageData = (object) [
-                'page_title' => $item['page_title'],
-                'page_content' => $item['page_content'],
-                'image' => $item['image'],
-                'id' => $item['id']
-            ];
-            $result[$pageName] = $pageData;
+        $query = Cms::select(['page_title', 'page_name', 'page_content', 'image', 'id'])
+            ->where('device', 'mobile');
+        
+        // Filter by page_name if provided
+        $pageName = $request->get('page_name');
+        if (!empty($pageName)) {
+            $query->where('page_name', $pageName);
         }
+        
+        $data = $query->get();
+        
+        // If specific page_name requested, return single object
+        if (!empty($pageName)) {
+            if ($data->isEmpty()) {
+                return $this->sendError('CMS page not found');
+            }
+            
+            $item = $data->first();
+            $result = (object) [
+                'page_title' => $item->page_title,
+                'page_content' => $item->page_content,
+                'image' => $item->image,
+                'id' => $item->id,
+                'page_name' => $item->page_name
+            ];
+            
+            return $this->sendSuccess('CMS Data', $result);
+        }
+        
+        // Return all pages as associative array
+        $result = [];
+        foreach ($data as $item) {
+            $pageNameKey = $item->page_name;
+            $pageData = (object) [
+                'page_title' => $item->page_title,
+                'page_content' => $item->page_content,
+                'image' => $item->image,
+                'id' => $item->id
+            ];
+            $result[$pageNameKey] = $pageData;
+        }
+        
         return $this->sendSuccess('CMS Data', $result);
     }
 
