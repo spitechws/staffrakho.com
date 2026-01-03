@@ -66,7 +66,9 @@ class AuthController extends ApiController
             ]);
 
             $user = User::where('email', $request->email)->first();
-            if (empty($user->id)) {
+            $isNewUser = empty($user->id);
+            
+            if ($isNewUser) {
                 $user = new User();
                 $user->user_type = $request->user_type;
             }
@@ -76,6 +78,21 @@ class AuthController extends ApiController
             $user->social_type = $request->social_type;
             $user->user_type = USER_TYPE_SEEKER;
             $user->save();
+            
+            // Send user registration data to external API for new users only (non-blocking)
+            if ($isNewUser) {
+                try {
+                    sendUserRegistrationToAPI(
+                        $user->name,
+                        $user->mobile ?? '',
+                        $user->email,
+                        'Job Seeker registered via social login (' . $request->social_type . ') - staffrakho.com'
+                    );
+                } catch (\Exception $e) {
+                    // Silently fail - don't interrupt login process
+                }
+            }
+            
             $user->token = $user->createToken('api-token')->plainTextToken;
             return $this->sendSuccess('User login successfully', $user);
         });
@@ -176,6 +193,19 @@ class AuthController extends ApiController
         $company = $this->createEmployerCompany($user->id, $request->cname);
         if (!$company) {
             return $this->sendError('Failed to create company');
+        }
+
+        // Send user registration data to external API (non-blocking)
+        try {
+            $remark = 'Employer registered via staffrakho.com - Company: ' . $request->cname;
+            sendUserRegistrationToAPI(
+                $user->name,
+                $user->mobile,
+                $user->email,
+                $remark
+            );
+        } catch (\Exception $e) {
+            // Silently fail - don't interrupt registration process
         }
 
         // Complete registration

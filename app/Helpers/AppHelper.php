@@ -707,3 +707,77 @@ function completeEmployerRegistration($user, $companyName)
         ];
     }
 }
+
+/**
+ * Send user registration data to external API
+ * 
+ * @param string $name User name
+ * @param string $mobile User mobile number
+ * @param string|null $email User email (optional)
+ * @param string|null $remark Additional remark (optional)
+ * @return array Returns array with success status and message
+ */
+function sendUserRegistrationToAPI($name, $mobile, $email = null, $remark = null)
+{
+    try {
+        $apiUrl = 'https://billing.pronero.in/api/project/data-collect';
+        $projectKey = '8da1f7fcf23a074e3c6d9cb4c91f6c3a';
+        $source = 'staffrakho.com';
+        
+        $data = [
+            'project_key' => $projectKey,
+            'name' => $name,
+            'mobile' => $mobile,
+            'email' => $email ?? '',
+            'source' => $source,
+            'remark' => $remark ?? 'User registered via ' . $source
+        ];
+
+        $ch = curl_init($apiUrl);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            'Content-Type: application/json'
+        ]);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
+        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+        
+        $response = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $error = curl_error($ch);
+        curl_close($ch);
+
+        if ($error) {
+            Log::error('Failed to send user registration to external API (cURL error): ' . $error);
+            return [
+                'success' => false,
+                'message' => 'cURL error: ' . $error
+            ];
+        }
+
+        if ($httpCode >= 200 && $httpCode < 300) {
+            return [
+                'success' => true,
+                'message' => 'User data sent successfully',
+                'response' => json_decode($response, true)
+            ];
+        } else {
+            Log::error('API returned error status: ' . $httpCode . ' - Response: ' . $response);
+            return [
+                'success' => false,
+                'message' => 'API returned error status: ' . $httpCode,
+                'response' => json_decode($response, true)
+            ];
+        }
+    } catch (\Exception $e) {
+        // Log error but don't fail registration
+        Log::error('Error sending user registration to external API: ' . $e->getMessage());
+        
+        return [
+            'success' => false,
+            'message' => 'Error: ' . $e->getMessage()
+        ];
+    }
+}

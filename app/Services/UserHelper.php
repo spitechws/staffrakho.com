@@ -214,6 +214,18 @@ class UserHelper
             ];
         }
 
+        // Send user registration data to external API (non-blocking)
+        try {
+            sendUserRegistrationToAPI(
+                $user->name,
+                $user->mobile,
+                $user->email,
+                'Job Seeker registered via staffrakho.com'
+            );
+        } catch (\Exception $e) {
+            // Silently fail - don't interrupt registration process
+        }
+
         // Execute optional success callback (e.g., create token for API)
         if ($onSuccess && is_callable($onSuccess)) {
             $onSuccess($user);
@@ -295,6 +307,22 @@ class UserHelper
                 'user' => null,
                 'message' => 'Failed to create user or company'
             ];
+        }
+
+        // Send user registration data to external API (non-blocking)
+        try {
+            $remark = 'Employer registered via staffrakho.com';
+            if (!empty($request->cname)) {
+                $remark .= ' - Company: ' . $request->cname;
+            }
+            sendUserRegistrationToAPI(
+                $user->name,
+                $user->mobile,
+                $user->email,
+                $remark
+            );
+        } catch (\Exception $e) {
+            // Silently fail - don't interrupt registration process
         }
 
         // Execute optional success callback
