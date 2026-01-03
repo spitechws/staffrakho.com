@@ -156,14 +156,14 @@ class Job extends JobBase
         // Start building the query
         $query = DB::table('jobs as j')
             ->select(JOB_SELECT_FIELDS)
-            ->join('companies as c', 'j.company_id', '=', 'c.id')
-            ->join('categories as cat', 'j.category_id', '=', 'cat.id')
-            ->join('state as sta', 'j.state_id', '=', 'sta.id')
-            ->join('city as cit', 'j.city_id', '=', 'cit.id')
-            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
+            ->join('companies as c', 'j.company_id', '=', 'c.id','left')
+            ->join('categories as cat', 'j.category_id', '=', 'cat.id','left')
+            ->join('state as sta', 'j.state_id', '=', 'sta.id','left')
+            ->join('city as cit', 'j.city_id', '=', 'cit.id','left')
+            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id','left')
             ->where('j.status', '1')
             ->orderBy($sort_field, $sort_order);
-
+        //dd($query->toSql());
         // Add conditions based on input parameters
         if (!empty($id)) {
             $query->where('j.id', $id);
