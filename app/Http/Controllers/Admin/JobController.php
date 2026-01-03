@@ -11,8 +11,7 @@ class JobController extends AdminController
 
     public function index()
     {
-        // Include soft-deleted jobs to show all jobs in admin panel
-        $jobs = Job::withTrashed()->latest()->get();
+        $jobs = Job::latest()->get();
 
         return view('admin.jobs.index', compact('jobs'));
     }

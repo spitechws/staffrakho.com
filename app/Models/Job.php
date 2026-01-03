@@ -101,6 +101,7 @@ class Job extends JobBase
             ->join('city as cit', 'j.city_id', '=', 'cit.id','left')
             ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id','left')
             ->where('j.status', '1')
+            ->whereNull('j.deleted_at')
             ->orderBy('j.id', 'desc');
 
         $jobs = $query->get()->take(10);
@@ -119,7 +120,8 @@ class Job extends JobBase
             ->join('state as sta', 'j.state_id', '=', 'sta.id')
             ->join('city as cit', 'j.city_id', '=', 'cit.id')
             ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
-            ->where('j.status', 1);
+            ->where('j.status', 1)
+            ->whereNull('j.deleted_at');
         if (!empty($aWhere)) {
             $query->where($aWhere);
         }
@@ -162,6 +164,7 @@ class Job extends JobBase
             ->join('city as cit', 'j.city_id', '=', 'cit.id','left')
             ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id','left')
             ->where('j.status', '1')
+            ->whereNull('j.deleted_at')
             ->orderBy($sort_field, $sort_order);
         //dd($query->toSql());
         // Add conditions based on input parameters
@@ -236,6 +239,7 @@ class Job extends JobBase
             ->leftJoin('city as cit', 'j.city_id', '=', 'cit.id')
             ->leftJoin('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
             ->where('j.user_id', $employerId)
+            ->whereNull('j.deleted_at')
             ->orderBy('j.id', 'desc');
         // debug($query->toSql());
         $jobs = $query->get();
@@ -269,6 +273,7 @@ class Job extends JobBase
             ->join('city as cit', 'j.city_id', '=', 'cit.id')
             ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
             ->where('j.status', 1)
+            ->whereNull('j.deleted_at')
             ->where('ju.user_id', $jobSeekerId)
             ->orderBy('ju.id', 'desc');
 
@@ -291,6 +296,7 @@ class Job extends JobBase
             ->join('city as cit', 'j.city_id', '=', 'cit.id')
             ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
             ->where('j.status', 1)
+            ->whereNull('j.deleted_at')
             ->where('vj.jobseeker_id', $jobSeekerId)
             ->orderBy('vj.id', 'desc');
 
@@ -313,6 +319,7 @@ class Job extends JobBase
             ->join('city as cit', 'j.city_id', '=', 'cit.id','left')
             ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id','left')
             ->where('j.status', '1')
+            ->whereNull('j.deleted_at')
             ->where('fj.user_id', $jobSeekerId)
             ->orderBy('fj.id', 'desc');
 
