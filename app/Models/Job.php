@@ -95,12 +95,12 @@ class Job extends JobBase
     {
         $query = DB::table('jobs as j')
             ->select(JOB_SELECT_FIELDS)
-            ->join('companies as c', 'j.company_id', '=', 'c.id')
-            ->join('categories as cat', 'j.category_id', '=', 'cat.id')
+            ->join('companies as c', 'j.company_id', '=', 'c.id','left')
+            ->join('categories as cat', 'j.category_id', '=', 'cat.id','left')
             ->join('state as sta', 'j.state_id', '=', 'sta.id')
-            ->join('city as cit', 'j.city_id', '=', 'cit.id')
-            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
-            ->where('j.status', 1)
+            ->join('city as cit', 'j.city_id', '=', 'cit.id','left')
+            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id','left')
+            ->where('j.status', '1')
             ->orderBy('j.id', 'desc');
 
         $jobs = $query->get()->take(10);
