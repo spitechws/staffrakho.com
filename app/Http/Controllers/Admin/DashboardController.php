@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Custom\AdminController;
+use App\Models\ActivityLog;
 use App\Models\Company;
 use App\Models\Job;
 use App\Models\Settings;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class DashboardController extends AdminController
 {
@@ -21,7 +23,30 @@ class DashboardController extends AdminController
         $data['users'] = User::where('user_type', 'seeker')->get();
         $data['weeklyUsers'] = User::latest()->where('user_type', 'seeker')->limit(4)->get();
         $data['weeklyEmployee'] = User::latest()->where('user_type', 'employer')->limit(4)->get();
+        
+        // Get active unique users count from activity logs (current month)
+        $data['activeUniqueUsers'] = $this->getActiveUniqueUsersCount();
+        
         return view('admin.index', $data);
+    }
+
+    /**
+     * Get count of unique active users from activity logs
+     * Users are considered active if they have activity in the current month
+     */
+    protected function getActiveUniqueUsersCount()
+    {
+        $startOfMonth = Carbon::now()->startOfMonth();
+        $endOfMonth = Carbon::now()->endOfMonth();
+        
+        // Get unique user IDs from activity logs in current month
+        $activeUserIds = ActivityLog::whereBetween('created_at', [$startOfMonth, $endOfMonth])
+            ->whereNotNull('user_id')
+            ->distinct()
+            ->pluck('user_id')
+            ->toArray();
+        
+        return count($activeUserIds);
     }
 
     // Get all Admin list

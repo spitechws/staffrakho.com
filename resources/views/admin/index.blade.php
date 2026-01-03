@@ -72,6 +72,25 @@
     </div>
     <!-- Dashboard Box -->
 
+    <!-- Active Users Row -->
+    <div class="row animated fadeInUp mt-3">
+        <div class="col-xl-3 col-sm-6 mb-3">
+            <div class="card text-white o-hidden h-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="card-body pt-5 pb-5 d-flex align-items-center">
+                    <div class="card-body-icon">
+                        <i class="material-icons text-white md-5em">person_pin</i>
+                    </div>
+                    <div class="ml-5">
+                        <h3>( {{ $activeUniqueUsers ?? 0 }} )</h3>
+                        <p>Active Users (Current Month)</p>
+                        <small class="text-white-50">Based on activity logs</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Active Users Row -->
+
     <div class="row mt-3">
 
         <div class="col-md-4">
