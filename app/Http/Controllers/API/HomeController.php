@@ -5,7 +5,6 @@ namespace App\Http\Controllers\API;
 use App\Custom\ApiController;
 use App\Mail\SendEmail;
 use App\Models\Category;
-use App\Models\Company;
 use App\Models\Feedback;
 use App\Models\Job;
 use App\Models\User;

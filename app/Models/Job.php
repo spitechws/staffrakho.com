@@ -161,10 +161,8 @@ class Job extends JobBase
             ->join('state as sta', 'j.state_id', '=', 'sta.id')
             ->join('city as cit', 'j.city_id', '=', 'cit.id')
             ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
-            ->where('j.status', 1)
+            ->where('j.status', '1')
             ->orderBy($sort_field, $sort_order);
-
-
 
         // Add conditions based on input parameters
         if (!empty($id)) {
