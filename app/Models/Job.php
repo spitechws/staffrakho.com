@@ -306,13 +306,13 @@ class Job extends JobBase
     {
         $query = DB::table('favorites as fj')
             ->select(JOB_SELECT_FIELDS)
-            ->join('jobs as j', 'fj.job_id', '=', 'j.id')
-            ->join('companies as c', 'j.company_id', '=', 'c.id')
-            ->join('categories as cat', 'j.category_id', '=', 'cat.id')
-            ->join('state as sta', 'j.state_id', '=', 'sta.id')
-            ->join('city as cit', 'j.city_id', '=', 'cit.id')
-            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id')
-            ->where('j.status', 1)
+            ->join('jobs as j', 'fj.job_id', '=', 'j.id','left')
+            ->join('companies as c', 'j.company_id', '=', 'c.id','left')
+            ->join('categories as cat', 'j.category_id', '=', 'cat.id','left')
+            ->join('state as sta', 'j.state_id', '=', 'sta.id','left')
+            ->join('city as cit', 'j.city_id', '=', 'cit.id','left')
+            ->join('sub_categories as scat', 'j.sub_category_id', '=', 'scat.id','left')
+            ->where('j.status', '1')
             ->where('fj.user_id', $jobSeekerId)
             ->orderBy('fj.id', 'desc');
 
