@@ -38,12 +38,14 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            \App\Http\Middleware\ActivityLogMiddleware::class,
         ],
 
         'api' => [
             \Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
             \Illuminate\Routing\Middleware\ThrottleRequests::class . ':api',
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            \App\Http\Middleware\ActivityLogMiddleware::class,
         ],
         'verified' => [
             'throttle:500,1',
@@ -75,6 +77,7 @@ class Kernel extends HttpKernel
         'seeker' => \App\Http\Middleware\Seeker::class,
         'admin' => \App\Http\Middleware\Admin::class,
         'profileCompleted' => \App\Http\Middleware\CheckProfileCompleted::class,
+        'activity.log' => \App\Http\Middleware\ActivityLogMiddleware::class,
     ];
 
     protected $routeMiddleware = [

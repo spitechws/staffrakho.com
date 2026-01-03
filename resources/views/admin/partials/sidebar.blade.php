@@ -53,6 +53,8 @@
                     <li><a class="{{ request()->routeIs('dashboard.settings') ? 'active' : '' }}"
                             href="{{ route('dashboard.settings') }}"><i class="material-icons">settings</i>General
                             Settings</a></li>
+                    <li><a class="{{ request()->routeIs('adminActivityLogs') || request()->routeIs('adminActivityLogShow') ? 'active' : '' }}"
+                            href="{{ route('adminActivityLogs') }}"><i class="material-icons">history</i>Activity Logs</a></li>
                 </ul>
             </div>
         </aside>

@@ -90,4 +90,9 @@ Route::middleware('admin')->prefix('dashboard')->group(function () {
         Route::get(ROUTE_TOGGLE, 'testimoniToggle')->name('adminTestiToggle');
         Route::post(ROUTE_DELETE, [TestimonialController::class, 'destroyTestimoni'])->name('adminTestiDelete');
     });
+
+    Route::prefix('activity-log')->controller(\App\Http\Controllers\Admin\ActivityLogController::class)->group(function () {
+        Route::get('/', 'index')->name('adminActivityLogs');
+        Route::get('/show/{id}', 'show')->name('adminActivityLogShow');
+    });
 });
