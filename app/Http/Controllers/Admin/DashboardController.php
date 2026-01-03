@@ -48,15 +48,32 @@ class DashboardController extends AdminController
     public function bulkDelete(Request $request)
     {
         $ids = $request->ids;
+        $deletedIds = [];
+        $skippedIds = [];
+        
         foreach ($ids as $id) {
             $user = User::where('user_type', $request->user_type)->where('id', $id)->first();
             if (!empty($user)) {
+                // Prevent admin user deletion
+                if ($user->user_type == USER_TYPE_ADMIN) {
+                    $skippedIds[] = $id;
+                    continue;
+                }
                 $user->deleteUser($id);
+                $deletedIds[] = $id;
             }
         }
+        
+        $message = 'Users deleted successfully.';
+        if (!empty($skippedIds)) {
+            $message .= ' Admin users cannot be deleted and were skipped.';
+        }
+        
         return response()->json([
-            'message' => 'Users deleted successfully.',
-            'deleted_ids' => $request->ids
+            'message' => $message,
+            'deleted_ids' => $deletedIds,
+            'skipped_ids' => $skippedIds
         ]);
     }
 }
+

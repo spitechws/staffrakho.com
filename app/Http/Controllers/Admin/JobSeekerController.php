@@ -34,6 +34,16 @@ class JobSeekerController extends AdminController
      */
     public function candidateDelete(User $user, string $id)
     {
+        $userToDelete = User::find($id);
+        if (empty($userToDelete->id)) {
+            return redirect()->route('adminCandidates')->with('error', 'User not found.');
+        }
+        
+        // Prevent admin user deletion
+        if ($userToDelete->user_type == USER_TYPE_ADMIN) {
+            return redirect()->route('adminCandidates')->with('error', 'Admin users cannot be deleted.');
+        }
+        
         $user->deleteUser($id);
         return redirect()->route('adminCandidates')->with('success', 'Job seeker deleted successfully!');
     }

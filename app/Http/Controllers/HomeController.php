@@ -164,6 +164,13 @@ class HomeController extends FrontendController
     public function accountDelete(Request $request, User $user)
     {
         if (isset(auth()->user()->id)) {
+            $currentUser = auth()->user();
+            
+            // Prevent admin user deletion
+            if ($currentUser->user_type == USER_TYPE_ADMIN) {
+                return redirect()->back()->with('error', 'Admin users cannot delete their account.');
+            }
+            
             $user->deleteUser(auth()->user()->id);
             Auth::logout();
             $request->session()->invalidate();

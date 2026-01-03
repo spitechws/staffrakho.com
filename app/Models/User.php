@@ -81,10 +81,41 @@ class User extends UserBase
         return $profileList;
     }
 
+    /**
+     * Override delete method to prevent admin user deletion
+     */
+    public function delete()
+    {
+        // Prevent admin user deletion at any cost
+        if ($this->user_type == USER_TYPE_ADMIN) {
+            throw new \Exception('Admin users cannot be deleted.');
+        }
+        
+        return parent::delete();
+    }
+
+    /**
+     * Override forceDelete method to prevent admin user deletion
+     */
+    public function forceDelete()
+    {
+        // Prevent admin user deletion at any cost
+        if ($this->user_type == USER_TYPE_ADMIN) {
+            throw new \Exception('Admin users cannot be deleted.');
+        }
+        
+        return parent::forceDelete();
+    }
+
     public function deleteUser($id)
     {
         $user = User::find($id);
         if (!empty($user->id)) {
+            // Prevent admin user deletion at any cost
+            if ($user->user_type == USER_TYPE_ADMIN) {
+                throw new \Exception('Admin users cannot be deleted.');
+            }
+            
             if ($user->user_type == USER_TYPE_SEEKER) {
                 //delete job applications
                 Applications::where(['user_id' => $user->id])->delete();

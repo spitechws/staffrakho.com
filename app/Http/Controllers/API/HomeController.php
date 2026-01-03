@@ -98,11 +98,19 @@ class HomeController extends ApiController
 
     public function deleteAccount(Request $request, User $user)
     {
-        $userId = $request->user()->id;
-        $model = User::find($userId);
-        $model->tokens()->delete();
-        $user->deleteUser($userId);
-        return $this->sendSuccess('Account deleted successfully');
+        return $this->executeWithErrorHandling(function () use ($request, $user) {
+            $userId = $request->user()->id;
+            $model = User::find($userId);
+            
+            // Prevent admin user deletion
+            if ($model->user_type == USER_TYPE_ADMIN) {
+                return $this->sendError('Admin users cannot delete their account.');
+            }
+            
+            $model->tokens()->delete();
+            $user->deleteUser($userId);
+            return $this->sendSuccess('Account deleted successfully');
+        });
     }
 
 
