@@ -146,11 +146,21 @@ class UserHelper
     public static function createJobSeekerProfile(int $userId, Request $request): ?Profile
     {
         try {
-            return Profile::create([
+            $profileData = [
                 'user_id' => $userId,
                 'gender' => $request->gender,
                 'dob' => date('Y-m-d', strtotime($request->dob)),
-            ]);
+            ];
+            
+            // Add state_id and city_id if provided
+            if ($request->has('state_id') && !empty($request->state_id)) {
+                $profileData['state_id'] = $request->state_id;
+            }
+            if ($request->has('city_id') && !empty($request->city_id)) {
+                $profileData['city_id'] = $request->city_id;
+            }
+            
+            return Profile::create($profileData);
         } catch (Exception $e) {
             dd($e->getMessage());
             return null;
@@ -263,11 +273,21 @@ class UserHelper
     public static function createEmployerCompany(int $userId, Request $request): ?Company
     {
         try {
-            return Company::create([
+            $companyData = [
                 'user_id' => $userId,
                 'cname' => $request->cname,
                 'slug' => Str::slug($request->cname),
-            ]);
+            ];
+            
+            // Add state_id and city_id if provided
+            if ($request->has('state_id') && !empty($request->state_id)) {
+                $companyData['state_id'] = $request->state_id;
+            }
+            if ($request->has('city_id') && !empty($request->city_id)) {
+                $companyData['city_id'] = $request->city_id;
+            }
+            
+            return Company::create($companyData);
         } catch (Exception $e) {
             return null;
         }

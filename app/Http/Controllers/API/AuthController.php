@@ -190,7 +190,7 @@ class AuthController extends ApiController
         }
 
         // Create company
-        $company = $this->createEmployerCompany($user->id, $request->cname);
+        $company = $this->createEmployerCompany($user->id, $request);
         if (!$company) {
             return $this->sendError('Failed to create company');
         }
@@ -233,14 +233,24 @@ class AuthController extends ApiController
     /**
      * Create employer company
      */
-    private function createEmployerCompany(int $userId, string $companyName): ?Company
+    private function createEmployerCompany(int $userId, Request $request): ?Company
     {
-        return $this->executeSafely(function () use ($userId, $companyName) {
-            return Company::create([
+        return $this->executeSafely(function () use ($userId, $request) {
+            $companyData = [
                 'user_id' => $userId,
-                'cname' => $companyName,
-                'slug' => Str::slug($companyName),
-            ]);
+                'cname' => $request->cname,
+                'slug' => Str::slug($request->cname),
+            ];
+            
+            // Add state_id and city_id if provided
+            if ($request->has('state_id') && !empty($request->state_id)) {
+                $companyData['state_id'] = $request->state_id;
+            }
+            if ($request->has('city_id') && !empty($request->city_id)) {
+                $companyData['city_id'] = $request->city_id;
+            }
+            
+            return Company::create($companyData);
         });
     }
 
