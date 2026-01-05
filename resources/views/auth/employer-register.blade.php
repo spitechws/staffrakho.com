@@ -91,6 +91,37 @@
                                     @endphp
                                 </div>
 
+                                <div class="row mb-3">
+                                    <div class="col-md-6 col-12">
+                                        <label for="state_id">{{ __('message.state') }}</label>
+                                        @php
+                                            $value = old('state_id');
+                                            $aOptions = ['' => 'Select'];
+                                            foreach ($aState as $item) {
+                                                $aOptions[$item->id] = $item->state_name;
+                                            }
+                                            $htmlOptions = [
+                                                'class' => 'form-control form-select',
+                                                'onchange' => "getCity(this.value,'city_id')",
+                                            ];
+                                            echo SPS\Form::select('state_id', $aOptions, $value, $htmlOptions);
+                                        @endphp
+                                    </div>
+                                    <div class="col-md-6 col-12">
+                                        <label for="city_id">{{ __('message.city') }}</label>
+                                        @php
+                                            $value = old('city_id');
+                                            $aOptions = ['' => 'Select'];
+                                            foreach ($aCity as $item) {
+                                                $aOptions[$item->id] = $item->city_name;
+                                            }
+                                            $htmlOptions = [
+                                                'class' => 'form-control form-select',
+                                            ];
+                                            echo SPS\Form::select('city_id', $aOptions, $value, $htmlOptions);
+                                        @endphp
+                                    </div>
+                                </div>
 
                                 <div class="form-group text-center mt-3">
                                     <button type="button" class="btn btn-primary" onclick="formValidate('form1')">

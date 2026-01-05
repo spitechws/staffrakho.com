@@ -95,6 +95,11 @@ class WebController extends FrontendController
         $data = $this->commonData($request);
         // Check if OTP was sent (via session success message or if otp field exists in request)
         $data['otp_sent'] = session()->has('success') || !empty($request->otp) || session()->has('otp_sent');
+        
+        // Add state data for registration form
+        $state = new \App\Models\State();
+        $data['aState'] = $state->indianStates();
+        $data['aCity'] = []; // Cities will be loaded via AJAX when state is selected
 
         if ($request->method() == "POST") {
             return $this->executeWithErrorHandling(function () use ($request) {
@@ -178,6 +183,11 @@ class WebController extends FrontendController
         }
 
         $data = $this->commonData($request);
+        
+        // Add state data for registration form
+        $state = new \App\Models\State();
+        $data['aState'] = $state->indianStates();
+        $data['aCity'] = []; // Cities will be loaded via AJAX when state is selected
 
         if ($request->method() == "POST") {
             return $this->executeWithErrorHandling(function () use ($request) {
