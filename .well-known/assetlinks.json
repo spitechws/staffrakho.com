@@ -1,0 +1,15 @@
+[
+    {
+      "relation": [
+        "delegate_permission/common.handle_all_urls",
+        "delegate_permission/common.get_login_creds"
+      ],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.apanajob",
+        "sha256_cert_fingerprints": [
+          "6E:D6:32:74:97:71:5B:F1:3C:B8:85:AD:19:AD:FB:03:2A:82:CA:A1:05:DA:4C:65:86:83:08:D7:8F:46:B5:B2"
+        ]
+      }
+    }
+  ]
