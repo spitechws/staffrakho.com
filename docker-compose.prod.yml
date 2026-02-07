@@ -30,6 +30,7 @@ services:
       - storage_data:/var/www/storage
       - bootstrap_cache:/var/www/bootstrap/cache
       - ./.env.production:/var/www/app_code/.env:ro
+      - ./public/uploads:/var/www/app_code/public/uploads
 
     user: root
 
@@ -87,3 +88,4 @@ volumes:
   storage_data:
   bootstrap_cache:
   nginx_logs:
+  uploads_data:
