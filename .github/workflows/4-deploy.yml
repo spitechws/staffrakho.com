@@ -168,11 +168,9 @@ jobs:
               local value=$2
               local escaped=${value//\\/\\\\}
               escaped=${escaped//\"/\\\"}
-              if grep -q "^${key}=" .env.production 2>/dev/null; then
-                sed -i "s#^${key}=.*#${key}=\"${escaped}\"#" .env.production 2>/dev/null || true
-              else
-                echo "${key}=\"${escaped}\"" >> .env.production
-              fi
+              # Always replace by removing any existing key first to avoid delimiter issues
+              sed -i "/^${key}=/d" .env.production 2>/dev/null || true
+              echo "${key}=\"${escaped}\"" >> .env.production
               echo "✅ Set ${key} in .env.production (quoted)"
             }
 
