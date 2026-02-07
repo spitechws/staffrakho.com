@@ -10,6 +10,7 @@ use App\Services\CompanyHelper;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -177,13 +178,21 @@ class UserHelper
      */
     public static function requestUserOTP(Request $request, string $userType = USER_TYPE_SEEKER): string
     {
-        $otp = Otp::generateOTP($userType, $request->mobile);
+        $mobileOrEmail = $request->mobile ?? '';
+        Log::channel('single')->info('requestUserOTP: start', ['mobile_or_email' => $mobileOrEmail, 'user_type' => $userType]);
+
+        $otp = Otp::generateOTP($userType, $mobileOrEmail);
+        Log::channel('single')->info('requestUserOTP: OTP generated and saved', ['mobile_or_email' => $mobileOrEmail]);
+
         $message = '';
-        if (filter_var($request->mobile, FILTER_VALIDATE_EMAIL)) {
-            $message = 'OTP successfully sent to your email id :' . $request->mobile;
+        if (filter_var($mobileOrEmail, FILTER_VALIDATE_EMAIL)) {
+            $message = 'OTP successfully sent to your email id :' . $mobileOrEmail;
+            Log::channel('single')->info('requestUserOTP: detected email, skipping SMS', ['mobile_or_email' => $mobileOrEmail]);
         } else {
-            sendOtpSms($request->mobile, $otp);
-            $message = 'OTP successfully sent to your mobile number :' . $request->mobile;
+            Log::channel('single')->info('requestUserOTP: sending SMS', ['mobile' => $mobileOrEmail]);
+            $smsResult = sendOtpSms($mobileOrEmail, $otp);
+            Log::channel('single')->info('requestUserOTP: sendOtpSms result', ['mobile' => $mobileOrEmail, 'result' => $smsResult]);
+            $message = 'OTP successfully sent to your mobile number :' . $mobileOrEmail;
         }
         return $message;
     }

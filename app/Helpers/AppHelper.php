@@ -454,6 +454,8 @@ function sendOTP(User $user, $otpType)
 
 function sendOtpSms($phone, $otp)
 {
+    Log::channel('single')->info('sendOtpSms: start', ['phone' => $phone]);
+
     $msg = "OTP for mobile number verification $otp - StaffRakho";
 
     $sender_id = 'STRKHO';
@@ -473,6 +475,8 @@ function sendOtpSms($phone, $otp)
         'TemplateID' => $template_id,
     );
 
+    Log::channel('single')->info('sendOtpSms: calling SMS API', ['uri' => $uri, 'mobile' => $phone]);
+
     $ch = curl_init($uri);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_POST, 1);
@@ -484,7 +488,20 @@ function sendOtpSms($phone, $otp)
     curl_setopt($ch, CURLOPT_NOSIGNAL, 1);
     $resp = curl_exec($ch);
     $error = curl_error($ch);
+    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
+
+    Log::channel('single')->info('sendOtpSms: SMS API response', [
+        'phone' => $phone,
+        'http_code' => $httpCode,
+        'response' => $resp,
+        'curl_error' => $error ?: null,
+    ]);
+
+    if ($error) {
+        Log::channel('single')->error('sendOtpSms: curl error', ['phone' => $phone, 'error' => $error]);
+    }
+
     return json_encode(compact('resp', 'error'));
 }
 

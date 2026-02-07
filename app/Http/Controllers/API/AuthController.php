@@ -12,6 +12,7 @@ use App\Services\UserHelper;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Illuminate\Support\Str;
@@ -101,18 +102,27 @@ class AuthController extends ApiController
     public function register(Request $request): JsonResponse
     {
         return $this->executeWithErrorHandling(function () use ($request) {
+            Log::channel('single')->info('API register: request received', [
+                'mobile' => $request->mobile ?? null,
+                'email' => $request->email ?? null,
+                'has_otp' => !empty($request->otp),
+            ]);
+
             // Step 1 & 2: Validate and check existence
             $errors = array_merge(
                 UserHelper::validateJobSeekerRegistrationData($request),
                 UserHelper::checkJobSeekerExistence($request)
             );
             if (!empty($errors)) {
+                Log::channel('single')->warning('API register: validation or existence errors', ['errors' => $errors]);
                 return $this->sendError(implode(', ', $errors));
             }
 
             // Step 3: Handle OTP flow
             if (empty($request->otp)) {
+                Log::channel('single')->info('API register: requesting OTP for mobile', ['mobile' => $request->mobile]);
                 $message = UserHelper::requestUserOTP($request);
+                Log::channel('single')->info('API register: OTP request completed', ['mobile' => $request->mobile, 'response_message' => $message]);
                 return $this->sendSuccess($message);
             } else {
                 $result = UserHelper::verifyJobSeekerOTPAndRegister(

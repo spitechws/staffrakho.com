@@ -9,6 +9,7 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller as BaseController;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 use Throwable;
 
@@ -61,10 +62,16 @@ class Controller extends BaseController
         try {
             return $callback();
         } catch (Throwable $e) {
-            // Check if this is an API route
             $request = request();
             $isApiRoute = $request->is('api/*') || Route::is('api.*');
-            
+
+            Log::channel('single')->error('executeWithErrorHandling: exception', [
+                'path' => $request->path(),
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ]);
+
             if ($isApiRoute && method_exists($this, 'sendError')) {
                 return $this->sendError($e->getMessage());
             }

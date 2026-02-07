@@ -1,0 +1,74 @@
+name: SonarQube Code Quality Check
+
+on:
+  workflow_call:
+    secrets:
+      SONAR_TOKEN:
+        required: true
+      SONAR_HOST_URL:
+        required: true
+
+env:
+  SONAR_PROJECT_KEY: staffrakho
+
+jobs:
+  code-quality-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Shallow clones should be disabled for better analysis
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Cache SonarQube packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+
+      - name: Run SonarQube Scanner
+        uses: sonarsource/sonarqube-scan-action@master
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        with:
+          args: >
+            -Dsonar.projectKey=${{ env.SONAR_PROJECT_KEY }}
+            -Dsonar.projectName=${{ env.SONAR_PROJECT_KEY }}
+            -Dsonar.sources=app,config,routes
+            -Dsonar.exclusions=**/vendor/**,**/node_modules/**,**/public/**,**/storage/**,**/tests/**,**/*.blade.php
+            -Dsonar.sourceEncoding=UTF-8
+
+      - name: Check Quality Gate Status
+        id: quality-gate-check
+        uses: sonarsource/sonarqube-quality-gate-action@master
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        continue-on-error: true
+
+      # - name: Quality Gate Failed - Fail Build
+      #   if: steps.quality-gate-check.outputs.quality-gate-status != 'OK'
+      #   run: |
+      #     echo "❌ SonarQube Quality Gate FAILED!"
+      #     echo "Quality Gate Status: ${{ steps.quality-gate-check.outputs.quality-gate-status }}"
+      #     echo "Please fix the issues before proceeding with deployment."
+      #     echo "View details at: ${{ secrets.SONAR_HOST_URL }}/dashboard?id=${{ env.SONAR_PROJECT_KEY }}"
+      #     exit 1
+
+      # - name: Quality Gate Passed
+      #   if: steps.quality-gate-check.outputs.quality-gate-status == 'OK'
+      #   run: |
+      #     echo "✅ SonarQube Quality Gate PASSED!"
+      #     echo "Quality Gate Status: ${{ steps.quality-gate-check.outputs.quality-gate-status }}"

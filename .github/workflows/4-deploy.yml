@@ -1,0 +1,248 @@
+name: Deploy to Production
+
+on:
+  workflow_call:
+    secrets:
+      VPS_HOST:
+        required: true
+      VPS_USER:
+        required: true
+      VPS_SSH_KEY:
+        required: true
+      DB_DATABASE:
+        required: false
+      DB_USERNAME:
+        required: false
+      DB_PASSWORD:
+        required: false
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  production-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup SSH Key
+        run: |
+          mkdir -p $HOME/.ssh
+          SSH_KEY_PATH="$HOME/.ssh/deploy_key"
+          
+          # Write key directly from secret (preserves all formatting including newlines)
+          echo "${{ secrets.VPS_SSH_KEY }}" > "$SSH_KEY_PATH"
+          
+          chmod 600 "$SSH_KEY_PATH"
+          
+          # Debug: Show first and last lines of key (without exposing full key)
+          echo "=== Key File Info ==="
+          head -n 1 "$SSH_KEY_PATH"
+          tail -n 1 "$SSH_KEY_PATH"
+          echo "Key file size: $(wc -c < "$SSH_KEY_PATH") bytes"
+          echo "Key file lines: $(wc -l < "$SSH_KEY_PATH")"
+          
+          # Verify key format
+          if ! ssh-keygen -l -f "$SSH_KEY_PATH" 2>&1; then
+            echo "❌ ERROR: Invalid SSH key format"
+            echo "Key should start with: -----BEGIN OPENSSH PRIVATE KEY----- or -----BEGIN RSA PRIVATE KEY-----"
+            echo "Key should end with: -----END OPENSSH PRIVATE KEY----- or -----END RSA PRIVATE KEY-----"
+            echo ""
+            echo "First 3 lines of key file:"
+            head -n 3 "$SSH_KEY_PATH"
+            echo ""
+            echo "Last 3 lines of key file:"
+            tail -n 3 "$SSH_KEY_PATH"
+            exit 1
+          fi
+          
+          # Show key fingerprint for verification
+          echo "✅ Key fingerprint:"
+          ssh-keygen -l -f "$SSH_KEY_PATH"
+          
+          # Extract and show public key for verification
+          echo "=== Public Key (to add to VPS authorized_keys) ==="
+          ssh-keygen -y -f "$SSH_KEY_PATH"
+          echo ""
+          
+          # Add host to known_hosts
+          ssh-keyscan -H ${{ secrets.VPS_HOST }} >> $HOME/.ssh/known_hosts 2>/dev/null || true
+          echo "SSH key file created at: $SSH_KEY_PATH"
+          ls -la "$SSH_KEY_PATH"
+          
+          # Test SSH connection (dry run)
+          echo "=== Testing SSH connection ==="
+          ssh -i "$SSH_KEY_PATH" -o StrictHostKeyChecking=no -o ConnectTimeout=5 ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} "echo 'SSH connection test successful'" || echo "⚠️ SSH connection test failed (this is expected if key is not yet added to VPS)"
+
+      - name: Deploy to VPS over SSH
+        uses: appleboy/ssh-action@v1.1.0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key_path: /home/runner/.ssh/deploy_key
+          port: 22
+          timeout: 30s
+          envs: GITHUB_TOKEN,GITHUB_ACTOR,GITHUB_REPOSITORY
+          script: |
+            set -e
+            
+            # Use /var/www/staffrakho for deployment
+            DEPLOY_DIR="/var/www/staffrakho"            
+            
+            cd "$DEPLOY_DIR"
+
+            # Setup SSH for GitHub access
+            mkdir -p ~/.ssh
+            chmod 700 ~/.ssh
+            # Add GitHub to known_hosts
+            ssh-keyscan -H github.com >> ~/.ssh/known_hosts 2>/dev/null || true
+            
+            # Clone or update repository using SSH
+            if [ ! -d .git ]; then
+              echo "Cloning repository via SSH..."
+              git clone git@github.com:${{ github.repository }}.git .
+            else
+              echo "Updating repository..."
+              # Ensure remote is using SSH
+              git remote set-url origin git@github.com:${{ github.repository }}.git
+              
+              # Backup .env.production before git reset (preserve user configuration)
+              if [ -f .env.production ]; then
+                cp .env.production .env.production.backup
+                echo "✅ Backed up existing .env.production"
+              fi
+              
+              git fetch --all
+              git reset --hard origin/master
+              
+              # Restore .env.production from backup (never overwrite user's config)
+              if [ -f .env.production.backup ]; then
+                mv .env.production.backup .env.production
+                echo "✅ Restored .env.production (your configuration is preserved)"
+              fi
+            fi
+
+            # Ensure production environment file exists (only create if missing)
+            if [ ! -f .env.production ]; then
+              if [ -f .env.example ]; then
+                cp .env.example .env.production
+                echo "⚠️  WARNING: .env.production created from template. Please update it with production values!"
+              else
+                echo "❌ ERROR: .env.production not found and .env.example not available!"
+                exit 1
+              fi
+            else
+              echo "✅ .env.production exists - all your values are preserved"
+            fi
+
+            # Set secure permissions on env file
+            chmod 600 .env.production 2>/dev/null || true
+
+            # Function to update env file only if key doesn't exist or is empty
+            update_env_if_missing() {
+              local key=$1
+              local value=$2
+              # Check if key exists and has a non-empty value
+              if ! grep -q "^${key}=[^[:space:]]" .env.production 2>/dev/null; then
+                # Remove existing empty line if present
+                sed -i "/^${key}=/d" .env.production 2>/dev/null || true
+                echo "${key}=${value}" >> .env.production
+                echo "✅ Added/updated ${key} in .env.production"
+              else
+                echo "ℹ️  Preserved existing ${key} in .env.production"
+              fi
+            }
+
+            # Update database values from secrets if provided (only if missing or empty)
+            # Note: MYSQL_ROOT_PASSWORD is not needed when using host MySQL
+            if [ -n "${DB_DATABASE}" ]; then
+              update_env_if_missing "DB_DATABASE" "${DB_DATABASE}"
+            fi
+            if [ -n "${DB_USERNAME}" ]; then
+              update_env_if_missing "DB_USERNAME" "${DB_USERNAME}"
+            fi
+            if [ -n "${DB_PASSWORD}" ]; then
+              update_env_if_missing "DB_PASSWORD" "${DB_PASSWORD}"
+            fi
+            # Ensure DB_HOST is set to host.docker.internal for host MySQL access
+            if ! grep -q "^DB_HOST=" .env.production 2>/dev/null; then
+              echo "DB_HOST=host.docker.internal" >> .env.production
+              echo "✅ Added DB_HOST=host.docker.internal for host MySQL access"
+            fi
+
+            # Login to GitHub Container Registry
+            echo "Logging in to GitHub Container Registry..."
+            if [ -n "${GITHUB_TOKEN}" ]; then
+              echo "${GITHUB_TOKEN}" | docker login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
+            else
+              echo "❌ ERROR: GITHUB_TOKEN not available"
+              exit 1
+            fi
+
+            # Set Docker image environment variables for docker-compose
+            export DOCKER_REGISTRY="ghcr.io"
+            export DOCKER_IMAGE_NAME="${GITHUB_REPOSITORY}"
+
+            # Pull latest Docker image
+            echo "Pulling latest Docker image: ${DOCKER_REGISTRY}/${DOCKER_IMAGE_NAME}:latest"
+            docker pull ${DOCKER_REGISTRY}/${DOCKER_IMAGE_NAME}:latest
+
+            # Load environment variables from .env.production for docker-compose
+            if [ -f .env.production ]; then
+              echo "Loading environment variables from .env.production..."
+              set -a  # Automatically export all variables
+              source .env.production
+              set +a  # Stop automatically exporting
+              
+              # Validate required database environment variables (for host MySQL)
+              if [ -z "${DB_DATABASE}" ] || [ -z "${DB_USERNAME}" ] || [ -z "${DB_PASSWORD}" ]; then
+                echo "⚠️  WARNING: Some database environment variables are missing in .env.production"
+                echo "Required: DB_DATABASE, DB_USERNAME, DB_PASSWORD"
+                echo "Note: Using host MySQL (not Docker container), so MYSQL_ROOT_PASSWORD is not needed"
+                echo "Current values:"
+                echo "  DB_DATABASE: ${DB_DATABASE:-NOT SET}"
+                echo "  DB_USERNAME: ${DB_USERNAME:-NOT SET}"
+                echo "  DB_PASSWORD: ${DB_PASSWORD:+SET}${DB_PASSWORD:-NOT SET}"
+                echo "  DB_HOST: ${DB_HOST:-host.docker.internal}"
+              else
+                echo "✅ All database environment variables are set"
+                echo "  DB_HOST: ${DB_HOST:-host.docker.internal}"
+                echo "  DB_DATABASE: ${DB_DATABASE}"
+                echo "  DB_USERNAME: ${DB_USERNAME}"
+              fi
+            else
+              echo "❌ ERROR: .env.production file not found!"
+              exit 1
+            fi
+
+            # Validate docker-compose configuration
+            echo "Validating docker-compose configuration..."
+            docker compose -f docker-compose.prod.yml config > /dev/null
+
+            # Start/update services
+            echo "Starting services..."
+            docker compose -f docker-compose.prod.yml up -d --remove-orphans
+
+            # Wait a moment and check service status
+            sleep 5
+            echo "Checking service status..."
+            docker compose -f docker-compose.prod.yml ps
+
+            # Run database migrations (if needed)
+            echo "Running database migrations..."
+            docker compose -f docker-compose.prod.yml exec -T app php artisan deploy || echo "Migration failed or not needed"
+
+            # Clear and cache config
+            docker compose -f docker-compose.prod.yml exec -T app php artisan config:clear || true
+            docker compose -f docker-compose.prod.yml exec -T app php artisan config:cache || true
+
+            # Show running containers
+            docker compose -f docker-compose.prod.yml ps
+
+      - name: Deployment successful
+        run: |
+          echo "✅ Deployment completed successfully!"
+          echo "Application is now running on the VPS"
