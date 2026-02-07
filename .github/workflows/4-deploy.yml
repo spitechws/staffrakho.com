@@ -192,6 +192,11 @@ jobs:
             # Pull latest Docker image
             echo "Pulling latest Docker image: ${DOCKER_REGISTRY}/${DOCKER_IMAGE_NAME}:latest"
             docker pull ${DOCKER_REGISTRY}/${DOCKER_IMAGE_NAME}:latest
+            echo "Pulled image digest:"
+            docker image inspect ${DOCKER_REGISTRY}/${DOCKER_IMAGE_NAME}:latest --format '{{index .RepoDigests 0}}' || true
+
+            # Ensure docker-compose uses the newest image
+            docker compose -f docker-compose.prod.yml pull
 
             # Load environment variables from .env.production for docker-compose
             if [ -f .env.production ]; then
@@ -231,7 +236,7 @@ jobs:
 
             # Start/update services
             echo "Starting services..."
-            docker compose -f docker-compose.prod.yml up -d --remove-orphans
+            docker compose -f docker-compose.prod.yml up -d --remove-orphans --pull always
 
             # Wait a moment and check service status
             sleep 5
@@ -248,6 +253,10 @@ jobs:
 
             # Show running containers
             docker compose -f docker-compose.prod.yml ps
+
+            # Show running container image digest
+            echo "Running container image digest:"
+            docker inspect --format '{{index .RepoDigests 0}}' staffrakho-backend || true
 
             # Final deploy hook
             docker compose -f docker-compose.prod.yml exec -T app php artisan deploy || true
