@@ -8,14 +8,14 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: merajobs-backend-dev
+    container_name: staffrakho-backend-dev
     working_dir: /var/www
     volumes:
       - .:/var/www
     expose:
       - "9000"
     networks:
-      - merajobs-network
+      - staffrakho-network
     extra_hosts:
       - "host.docker.internal:host-gateway"
     env_file:
@@ -34,7 +34,7 @@ services:
 
   nginx:
     image: nginx:alpine
-    container_name: merajobs-nginx-dev
+    container_name: staffrakho-nginx-dev
     restart: unless-stopped
     ports:
       - "80:80"
@@ -44,9 +44,9 @@ services:
     depends_on:
       - app
     networks:
-      - merajobs-network
+      - staffrakho-network
 
 networks:
-  merajobs-network:
+  staffrakho-network:
     driver: bridge
 

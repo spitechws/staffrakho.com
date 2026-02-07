@@ -2,8 +2,8 @@ version: '3.8'
 
 services:
   app:
-    image: ${DOCKER_REGISTRY:-ghcr.io}/${DOCKER_IMAGE_NAME:-merajobs-backend}:latest
-    container_name: merajobs-backend
+    image: ${DOCKER_REGISTRY:-ghcr.io}/${DOCKER_IMAGE_NAME:-staffrakho-backend}:latest
+    container_name: staffrakho-backend
     restart: unless-stopped
 
     # PHP-FPM exposed only to nginx container via Docker network
@@ -11,7 +11,7 @@ services:
       - "9000"
 
     networks:
-      - merajobs-network
+      - staffrakho-network
 
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -59,7 +59,7 @@ services:
 
   nginx:
     image: nginx:alpine
-    container_name: merajobs-nginx
+    container_name: staffrakho-nginx
     restart: unless-stopped
     ports:
       - "8000:80"
@@ -70,7 +70,7 @@ services:
     depends_on:
       - app
     networks:
-      - merajobs-network
+      - staffrakho-network
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
       interval: 30s
@@ -78,7 +78,7 @@ services:
       retries: 3
 
 networks:
-  merajobs-network:
+  staffrakho-network:
     driver: bridge
 
 volumes:
