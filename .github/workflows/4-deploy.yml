@@ -161,6 +161,20 @@ jobs:
               fi
               echo "✅ Set ${key} in .env.production"
             }
+            
+            # Set value quoted to preserve special chars (e.g. # in passwords)
+            set_env_value_quoted() {
+              local key=$1
+              local value=$2
+              local escaped=${value//\\/\\\\}
+              escaped=${escaped//\"/\\\"}
+              if grep -q "^${key}=" .env.production 2>/dev/null; then
+                sed -i "s#^${key}=.*#${key}=\"${escaped}\"#" .env.production 2>/dev/null || true
+              else
+                echo "${key}=\"${escaped}\"" >> .env.production
+              fi
+              echo "✅ Set ${key} in .env.production (quoted)"
+            }
 
             # Update database values from secrets if provided (always override)
             # Note: MYSQL_ROOT_PASSWORD is not needed when using host MySQL
@@ -171,7 +185,7 @@ jobs:
               set_env_value "DB_USERNAME" "${DB_USERNAME}"
             fi
             if [ -n "${DB_PASSWORD}" ]; then
-              set_env_value "DB_PASSWORD" "${DB_PASSWORD}"
+              set_env_value_quoted "DB_PASSWORD" "${DB_PASSWORD}"
             fi
             set_env_value "DB_HOST" "host.docker.internal"
 
