@@ -50,7 +50,7 @@ FROM base AS dependencies
 COPY composer.json composer.lock* ./
 
 # Copy required files for autoload (referenced in composer.json)
-COPY app/Helpers/autoload.php ./app/Helpers/autoload.php
+COPY app/Helpers/AppHelper.php ./app/Helpers/AppHelper.php
 COPY constants.php ./constants.php
 
 # Install PHP dependencies
