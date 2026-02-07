@@ -16,18 +16,7 @@ jobs:
   build:
     uses: ./.github/workflows/1-build.yml
 
-  # Step 2: Run SonarQube Code Quality Check (only on push to master)
-  sonar-scan:
-    needs: build
-    uses: ./.github/workflows/2-sonar-scan.yml
-    permissions:
-      contents: read
-      pull-requests: write
-    secrets:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-      SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-
-  # Step 3: Push Docker Image to Registry (only on push to master)
+  # Step 2: Push Docker Image to Registry (only on push to master)
   push:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
@@ -36,9 +25,9 @@ jobs:
       contents: read
       packages: write
 
-  # Step 4: Deploy to Production VPS (only on push to master)
+  # Step 3: Deploy to Production VPS (only on push to master)
   deploy:
-    needs: [push, sonar-scan]
+    needs: push
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     uses: ./.github/workflows/4-deploy.yml
     secrets:

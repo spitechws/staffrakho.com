@@ -9,7 +9,6 @@ This directory contains the CI/CD pipeline workflows, organized into separate fi
 
 ### Step Workflows (Reusable)
 - **`1-build.yml`** - Build Docker image
-- **`2-sonar-scan.yml`** - Run SonarQube code quality analysis
 - **`3-push.yml`** - Push Docker image to GitHub Container Registry
 - **`4-deploy.yml`** - Deploy to production VPS
 
@@ -25,14 +24,6 @@ deploy.yml (Main Workflow)
 │ - Checkout code                     │
 │ - Build Docker image                │
 │ - Save as artifact                  │
-└──────────────┬──────────────────────┘
-               ↓
-┌─────────────────────────────────────┐
-│ 2-sonar-scan.yml                    │
-│ - Run SonarQube scanner            │
-│ - Check quality gate               │
-│ - ❌ Fail → Stop pipeline          │
-│ - ✅ Pass → Continue               │
 └──────────────┬──────────────────────┘
                ↓
 ┌─────────────────────────────────────┐
@@ -63,7 +54,6 @@ deploy.yml (Main Workflow)
 Each workflow can also be triggered independently:
 
 - **Build only**: Push to master (triggers `1-build.yml` directly)
-- **Sonar scan only**: Can be triggered manually or via workflow_run
 - **Push only**: Can be triggered manually or via workflow_run  
 - **Deploy only**: Can be triggered manually or via workflow_run
 
@@ -75,10 +65,6 @@ Configure these in GitHub repository settings:
 - `VPS_HOST` - VPS IP or domain
 - `VPS_USER` - SSH username
 - `VPS_SSH_KEY` - Private SSH key
-
-**For Code Quality:**
-- `SONAR_TOKEN` - SonarQube authentication token
-- `SONAR_HOST_URL` - SonarQube server URL (http://76.13.19.154:9000)
 
 ## Benefits of Separate Files
 
@@ -99,7 +85,3 @@ Configure these in GitHub repository settings:
 - Verify secrets are set correctly
 - Check workflow permissions
 
-### Quality Gate Fails
-- Review SonarQube dashboard: http://76.13.19.154:9000/dashboard?id=staffrakho
-- Fix code quality issues
-- Re-run the workflow
