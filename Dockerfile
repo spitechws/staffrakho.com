@@ -8,7 +8,7 @@ FROM composer:2.7 AS composer-stage
 ###########################
 # Stage 2: Base PHP image with extensions
 ###########################
-FROM php:8.3-fpm AS base
+FROM php:8.2-fpm AS base
 
 # Set working directory
 WORKDIR /var/www
