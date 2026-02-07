@@ -38,7 +38,7 @@ services:
     entrypoint: >
       sh -c "
         echo 'Syncing application files to shared volume...';
-        cp -a /var/www/. /var/www/app_code/ || exit 1;
+        tar --exclude=.env --exclude=./.env -cf - /var/www/. | tar -xf - -C /var/www/app_code || exit 1;
         chown -R www-data:www-data /var/www/app_code;
         chmod -R 755 /var/www/app_code;
         echo 'Starting PHP-FPM...' &&

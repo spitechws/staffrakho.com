@@ -262,7 +262,7 @@ jobs:
             
             # Quick diagnostics for 502s (nginx <-> php-fpm)
             echo "Checking php-fpm process..."
-            docker exec -T staffrakho-backend ps aux | grep -E "[p]hp-fpm" || true
+            docker exec staffrakho-backend ps aux | grep -E "[p]hp-fpm" || true
             echo "App container logs (last 200 lines)..."
             docker logs --tail 200 staffrakho-backend || true
             echo "Nginx container logs (last 200 lines)..."
