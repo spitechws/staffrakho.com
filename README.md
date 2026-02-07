@@ -39,3 +39,8 @@
 
 # sonar scanner
 - sonar-scanner -Dsonar.token=squ_0e280e5157a0ee1c6a8e676eadc2f67e2918ea9e
+
+
+# 9 Check container logs
+docker exec -it staffrakho-backend ls -la storage/logs
+docker exec -it staffrakho-backend tail -n 200 storage/logs/laravel.log

@@ -29,6 +29,7 @@ services:
       - app_code:/var/www/app_code
       - storage_data:/var/www/storage
       - bootstrap_cache:/var/www/bootstrap/cache
+      - ./.env.production:/var/www/app_code/.env:ro
 
     user: root
 
