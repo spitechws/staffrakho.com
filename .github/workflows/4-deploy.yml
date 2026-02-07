@@ -248,6 +248,9 @@ jobs:
             # Show running containers
             docker compose -f docker-compose.prod.yml ps
 
+            # Final deploy hook
+            docker compose -f docker-compose.prod.yml exec -T app php artisan deploy || true
+
       - name: Deployment successful
         run: |
           echo "✅ Deployment completed successfully!"
