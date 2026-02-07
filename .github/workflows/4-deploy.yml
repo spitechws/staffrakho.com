@@ -94,6 +94,7 @@ jobs:
             # Use deployment directory from secrets
             DEPLOY_DIR="${{ secrets.DEPLOY_DIR }}"
             
+            mkdir -p "$DEPLOY_DIR"
             cd "$DEPLOY_DIR"
 
             # Setup SSH for GitHub access
@@ -133,8 +134,8 @@ jobs:
                 cp .env.example .env.production
                 echo "⚠️  WARNING: .env.production created from template. Please update it with production values!"
               else
-                echo "❌ ERROR: .env.production not found and .env.example not available!"
-                exit 1
+                echo "⚠️  WARNING: .env.example not found. Creating empty .env.production"
+                : > .env.production
               fi
             else
               echo "✅ .env.production exists - all your values are preserved"
