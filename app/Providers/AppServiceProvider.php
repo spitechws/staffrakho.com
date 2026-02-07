@@ -25,7 +25,16 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
         Paginator::useBootstrapFive();
 
-        $locale = !empty($_COOKIE[COOKIE_ACTIVE_LANG]) ? $_COOKIE[COOKIE_ACTIVE_LANG] : DEFAULT_LANG;
+        if (!defined('COOKIE_ACTIVE_LANG') || !defined('DEFAULT_LANG')) {
+            $constantsPath = base_path('constants.php');
+            if (is_file($constantsPath)) {
+                require_once $constantsPath;
+            }
+        }
+
+        $cookieKey = defined('COOKIE_ACTIVE_LANG') ? COOKIE_ACTIVE_LANG : 'active_lang';
+        $defaultLang = defined('DEFAULT_LANG') ? DEFAULT_LANG : 'en';
+        $locale = !empty($_COOKIE[$cookieKey]) ? $_COOKIE[$cookieKey] : $defaultLang;
         app()->setLocale($locale);
         if (Schema::hasTable('settings')) {
             $settings = \App\Models\Settings::all();
