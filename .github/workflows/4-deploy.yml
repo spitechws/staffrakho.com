@@ -195,8 +195,12 @@ jobs:
             # Load environment variables from .env.production for docker-compose
             if [ -f .env.production ]; then
               echo "Loading environment variables from .env.production..."
+              # Filter only valid KEY=VALUE lines to avoid shell errors
+              ENV_FILE=".env.production"
+              CLEAN_ENV="/tmp/.env.production.clean"
+              grep -E '^[A-Za-z_][A-Za-z0-9_]*=' "$ENV_FILE" > "$CLEAN_ENV"
               set -a  # Automatically export all variables
-              source .env.production
+              source "$CLEAN_ENV"
               set +a  # Stop automatically exporting
               
               # Validate required database environment variables (for host MySQL)
