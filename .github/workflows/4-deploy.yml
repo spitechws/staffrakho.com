@@ -9,6 +9,8 @@ on:
         required: true
       VPS_SSH_KEY:
         required: true
+      DEPLOY_DIR:
+        required: true
       DB_DATABASE:
         required: false
       DB_USERNAME:
@@ -89,8 +91,8 @@ jobs:
           script: |
             set -e
             
-            # Use /var/www/staffrakho for deployment
-            DEPLOY_DIR="/var/www/staffrakho"            
+            # Use deployment directory from secrets
+            DEPLOY_DIR="${{ secrets.DEPLOY_DIR }}"
             
             cd "$DEPLOY_DIR"
 
