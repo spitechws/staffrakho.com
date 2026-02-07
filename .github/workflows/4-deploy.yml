@@ -149,31 +149,28 @@ jobs:
             export DB_USERNAME="${DB_USERNAME:-${{ secrets.DB_USERNAME }}}"
             export DB_PASSWORD="${DB_PASSWORD:-${{ secrets.DB_PASSWORD }}}"
 
-            # Function to update env file only if key doesn't exist or is empty
-            update_env_if_missing() {
+            # Function to set env file value (replace or append)
+            set_env_value() {
               local key=$1
               local value=$2
-              # Check if key exists and has a non-empty value
-              if ! grep -q "^${key}=[^[:space:]]" .env.production 2>/dev/null; then
-                # Remove existing empty line if present
-                sed -i "/^${key}=/d" .env.production 2>/dev/null || true
-                echo "${key}=${value}" >> .env.production
-                echo "✅ Added/updated ${key} in .env.production"
+              if grep -q "^${key}=" .env.production 2>/dev/null; then
+                sed -i "s#^${key}=.*#${key}=${value}#" .env.production 2>/dev/null || true
               else
-                echo "ℹ️  Preserved existing ${key} in .env.production"
+                echo "${key}=${value}" >> .env.production
               fi
+              echo "✅ Set ${key} in .env.production"
             }
 
-            # Update database values from secrets if provided (only if missing or empty)
+            # Update database values from secrets if provided (always override)
             # Note: MYSQL_ROOT_PASSWORD is not needed when using host MySQL
             if [ -n "${DB_DATABASE}" ]; then
-              update_env_if_missing "DB_DATABASE" "${DB_DATABASE}"
+              set_env_value "DB_DATABASE" "${DB_DATABASE}"
             fi
             if [ -n "${DB_USERNAME}" ]; then
-              update_env_if_missing "DB_USERNAME" "${DB_USERNAME}"
+              set_env_value "DB_USERNAME" "${DB_USERNAME}"
             fi
             if [ -n "${DB_PASSWORD}" ]; then
-              update_env_if_missing "DB_PASSWORD" "${DB_PASSWORD}"
+              set_env_value "DB_PASSWORD" "${DB_PASSWORD}"
             fi
             # Ensure DB_HOST is set to host.docker.internal for host MySQL access
             if ! grep -q "^DB_HOST=" .env.production 2>/dev/null; then
@@ -261,7 +258,7 @@ jobs:
 
             # Show running container image digest
             echo "Running container image digest:"
-            docker inspect --format '{{if .RepoDigests}}{{index .RepoDigests 0}}{{else}}<none>{{end}}' staffrakho-backend || true
+            docker inspect --format '{{if .RepoDigests}}{{index .RepoDigests 0}}{{else}}<none>{{end}}' staffrakho-backend 2>/dev/null || true
 
             # Final deploy hook
             docker compose -f docker-compose.prod.yml exec -T app php artisan deploy || true
