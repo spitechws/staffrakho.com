@@ -17,6 +17,8 @@ on:
         required: false
       DB_PASSWORD:
         required: false
+      DB_HOST:
+        required: false
 
 env:
   REGISTRY: ghcr.io
