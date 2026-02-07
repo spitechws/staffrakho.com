@@ -42,5 +42,6 @@
 
 
 # 9 Check container logs
+docker exec -it staffrakho-backend cat .env
 docker exec -it staffrakho-backend ls -la storage/logs
 docker exec -it staffrakho-backend tail -n 200 storage/logs/laravel.log
