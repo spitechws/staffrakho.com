@@ -87,7 +87,7 @@ jobs:
           key_path: /home/runner/.ssh/deploy_key
           port: 22
           timeout: 30s
-          envs: GITHUB_TOKEN,GITHUB_ACTOR,GITHUB_REPOSITORY
+          envs: GITHUB_TOKEN,GITHUB_ACTOR,GITHUB_REPOSITORY,DB_DATABASE,DB_USERNAME,DB_PASSWORD
           script: |
             set -e
             
@@ -143,6 +143,11 @@ jobs:
 
             # Set secure permissions on env file
             chmod 600 .env.production 2>/dev/null || true
+
+            # Load database secrets passed to the SSH session
+            export DB_DATABASE="${DB_DATABASE:-${{ secrets.DB_DATABASE }}}"
+            export DB_USERNAME="${DB_USERNAME:-${{ secrets.DB_USERNAME }}}"
+            export DB_PASSWORD="${DB_PASSWORD:-${{ secrets.DB_PASSWORD }}}"
 
             # Function to update env file only if key doesn't exist or is empty
             update_env_if_missing() {
@@ -256,7 +261,7 @@ jobs:
 
             # Show running container image digest
             echo "Running container image digest:"
-            docker inspect --format '{{index .RepoDigests 0}}' staffrakho-backend || true
+            docker inspect --format '{{if .RepoDigests}}{{index .RepoDigests 0}}{{else}}<none>{{end}}' staffrakho-backend || true
 
             # Final deploy hook
             docker compose -f docker-compose.prod.yml exec -T app php artisan deploy || true
