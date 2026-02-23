@@ -109,7 +109,7 @@
                                                     @endif
                                                     <li><a class="text-danger"
                                                             onclick="return confirm('Are you sure want to delete your account? Once account deleted can\'t be restored.')"
-                                                            href="{{ route('user.delete_my_account') }}">
+                                                            href="{{ route('user.delete_account') }}">
                                                             {{ __('message.delete_my_account') }}
                                                         </a></li>
                                                     <li>

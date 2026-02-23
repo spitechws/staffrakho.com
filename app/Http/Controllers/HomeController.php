@@ -163,21 +163,23 @@ class HomeController extends FrontendController
 
     public function accountDelete(Request $request, User $user)
     {
-        if (isset(auth()->user()->id)) {
-            $currentUser = auth()->user();
-            
-            // Prevent admin user deletion
-            if ($currentUser->user_type == USER_TYPE_ADMIN) {
-                return redirect()->back()->with('error', 'Admin users cannot delete their account.');
-            }
-            
-            $user->deleteUser(auth()->user()->id);
-            Auth::logout();
-            $request->session()->invalidate();
-            session()->flush();
-            $request->session()->regenerateToken();
-            return redirect('/login');
+        if (!Auth::check()) {
+            return response('Login is required to delete the account.', 401);
         }
+
+        $currentUser = auth()->user();
+
+        // Prevent admin/superadmin user deletion
+        if ($currentUser->user_type == USER_TYPE_ADMIN) {
+            return redirect()->back()->with('error', 'Admin or superadmin users cannot delete their account.');
+        }
+
+        $user->deleteUser($currentUser->id);
+        Auth::logout();
+        $request->session()->invalidate();
+        session()->flush();
+        $request->session()->regenerateToken();
+        return response('Account deleted successfully.', 200);
     }
 
     public function shareJob(Request $request)

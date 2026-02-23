@@ -24,6 +24,7 @@ Route::middleware(['checkUserSession'])->group(function () {
             Route::get('/post/{d}', 'post')->name('postDetails');
             Route::get('/category/{id}/{slug}', 'category')->name('category.index');
             Route::get('/delete_my_account', 'accountDelete')->name('user.delete_my_account');
+            Route::match(['get', 'delete'], '/delete-account', 'accountDelete')->name('user.delete_account');
             Route::post('/job/share-job', 'shareJob')->name('share_job');
             Route::get('/notifications', 'notifications')->name('notifications');
             Route::get('/messages', 'messages')->name('messages');
