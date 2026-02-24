@@ -178,21 +178,21 @@ function formValidation(form_id, name) {
                                     }
                                 }
                                 break;
-                            case "StrongPassword":
+                            case "Mobile":
                                 if (name == "all" || current_name == name) {
                                     var value = $(this).val();
                                     if (
                                         value == "" ||
                                         value == validation_inner_array[j + 1]
                                     ) {
-                                        isError(form_id, this, 1, "Required");
+                                        isError(
+                                            form_id,
+                                            this,
+                                            1,
+                                            "Require valid mobile number",
+                                        );
                                         submitform = false;
-                                    } else {
-                                        isError(form_id, this, 0);
-                                    }
-                                }
-                                break;
-                            case "Mobile":
+                                    } else if (
                                         isNaN(value) ||
                                         value.length != 10
                                     ) {
