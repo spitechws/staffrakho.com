@@ -60,7 +60,6 @@
                                                 'validate' => 'Required',
                                                 'type' => 'password',
                                                 'id' => 'password-input',
-                                                'placeholder' => 'Minimum 8 characters',
                                             ]);
                                             echo SPS\Form::error($errors, 'password');
                                         @endphp

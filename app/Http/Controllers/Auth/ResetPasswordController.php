@@ -37,4 +37,13 @@ class ResetPasswordController extends FrontendController
         $data['email'] = $request->email;
         return view('auth.passwords.reset')->with($data);
     }
+
+    protected function rules()
+    {
+        return [
+            'token' => 'required',
+            'email' => 'required|email',
+            'password' => 'required|confirmed',
+        ];
+    }
 }
