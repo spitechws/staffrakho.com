@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Bash(php artisan:*)"
+      "Bash(php artisan:*)",
+      "Bash(dir /a \"C:/wamp64/www/html/php-8/staffrakho-new/frontend/\")",
+      "Bash(node -e \":*)",
+      "Bash(npm install:*)"
     ]
   }
 }

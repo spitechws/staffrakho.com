@@ -36,3 +36,4 @@ public/uploads
 
 docker/db_data
 .htaccess
+/frontend/node_modules
