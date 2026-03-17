@@ -146,7 +146,7 @@ class UserHelper
                 'user_type' => USER_TYPE_SEEKER,
             ]);
         } catch (Exception $e) {
-            dd($e->getMessage());
+            \Illuminate\Support\Facades\Log::error('createJobSeekerUser: ' . $e->getMessage());
             return null;
         }
     }
@@ -160,8 +160,10 @@ class UserHelper
             $profileData = [
                 'user_id' => $userId,
                 'gender' => $request->gender,
-                'dob' => date('Y-m-d', strtotime($request->dob)),
             ];
+            if (!empty($request->dob)) {
+                $profileData['dob'] = date('Y-m-d', strtotime($request->dob));
+            }
             
             // Add state_id and city_id if provided
             if ($request->has('state_id') && !empty($request->state_id)) {
@@ -173,7 +175,7 @@ class UserHelper
             
             return Profile::create($profileData);
         } catch (Exception $e) {
-            dd($e->getMessage());
+            \Illuminate\Support\Facades\Log::error('createJobSeekerProfile: ' . $e->getMessage());
             return null;
         }
     }
