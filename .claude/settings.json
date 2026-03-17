@@ -4,7 +4,14 @@
       "Bash(php artisan:*)",
       "Bash(dir /a \"C:/wamp64/www/html/php-8/staffrakho-new/frontend/\")",
       "Bash(node -e \":*)",
-      "Bash(npm install:*)"
+      "Bash(npm install:*)",
+      "Bash(grep -v \"^$\")",
+      "Bash(php -r \":*)",
+      "Bash(curl -s -X POST \"http://localhost/html/php-8/staffrakho-new/public/api/auth/check-mobile\" -H \"Content-Type: application/json\" -H \"Accept: application/json\" -d \"{\"\"mobile\"\":\"\"9876543210\"\"}\")",
+      "Read(//c/wamp64/logs/**)",
+      "Bash(curl -s -X POST \"http://localhost/html/php-8/staffrakho-new/public/api/auth/check-mobile\" -H \"Content-Type: application/json\" -d '{\"\"mobile\"\":\"\"9876543210\"\"}')",
+      "Bash(curl -s -X POST \"http://localhost/html/php-8/staffrakho-new/public/api/auth/login\" -H \"Content-Type: application/json\" -d '{\"\"\"\"mobile\"\"\"\":\"\"\"\"9876543210\"\"\"\",\"\"\"\"password\"\"\"\":\"\"\"\"wrongpass\"\"\"\"}')",
+      "Bash(curl -s \"http://localhost/html/php-8/staffrakho-new/public/api/public/popular-categories\")"
     ]
   }
 }

@@ -1,11 +1,18 @@
 import axios from 'axios'
 
+// In development, use a relative base so Vite's proxy handles CORS automatically.
+// In production, use the full URL from the env variable.
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
   'http://localhost/html/php-8/staffrakho-new/public'
 
+const baseURL =
+  import.meta.env.DEV
+    ? '' // relative — Vite proxy forwards /api/* to the Laravel origin
+    : API_BASE_URL
+
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL,
   headers: {
     'Content-Type': 'application/json',
     Accept: 'application/json',
