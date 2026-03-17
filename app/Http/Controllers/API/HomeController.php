@@ -16,6 +16,49 @@ use Illuminate\Support\Facades\Mail;
 class HomeController extends ApiController
 {
 
+    // ------------------------------------------------------------------
+    // Public endpoints (no auth required)
+    // ------------------------------------------------------------------
+
+    public function publicPopularCategories(Request $request, Category $category)
+    {
+        $data = $category->popularCategories();
+        return $this->sendSuccess('Popular Categories List', $data);
+    }
+
+    public function publicJobs(Request $request, Job $job)
+    {
+        $data = $job->search($request, 0);
+        return $this->sendSuccess('Jobs List', $data['data'], $data['pagination']);
+    }
+
+    public function publicRecentJobs(Request $request, Job $job)
+    {
+        $data = $job->recentJobs(0);
+        return $this->sendSuccess('Recent Jobs List', $data);
+    }
+
+    public function publicJobDetails(Request $request, Job $job, $id)
+    {
+        $data = $job->details(0, ['j.id' => $id]);
+        if (empty($data)) {
+            return $this->sendError('Job not found');
+        }
+        return $this->sendSuccess('Job Details', $data);
+    }
+
+    public function publicCompanyProfile(Request $request, ApiService $apiService, $user_id)
+    {
+        $company = \App\Models\User::with('company')->find($user_id);
+        if (empty($company->company)) {
+            return $this->sendError('Company not found');
+        }
+        $model = $apiService->employerDetails($user_id);
+        return $this->sendSuccess('Company profile', $model);
+    }
+
+    // ------------------------------------------------------------------
+
     public function feedbackSubmit(Request $request)
     {
         return $this->executeWithErrorHandling(function () use ($request) {

@@ -76,6 +76,11 @@ const API_USER_TYPE = [
     USER_TYPE_EMPLOYER,
     USER_TYPE_SEEKER
 ];
+const API_ALL_USER_TYPE = [
+    USER_TYPE_EMPLOYER,
+    USER_TYPE_SEEKER,
+    USER_TYPE_ADMIN
+];
 const DATE_FORMAT = 'd/M/Y';
 const DATETIME_FORMAT = 'd/M/Y h:i:s a';
 

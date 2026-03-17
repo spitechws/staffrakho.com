@@ -28,6 +28,16 @@ class UserHelper
             ->first();
     }
 
+    /**
+     * Find a user (employer or seeker) by mobile number only
+     */
+    public static function findUserByMobile(string $mobile): ?User
+    {
+        return User::whereIn('user_type', API_USER_TYPE)
+            ->where('mobile', $mobile)
+            ->first();
+    }
+
     public static function checkUserExist($userType, $username)
     {
         return !is_null(self::findUserByTypeAndUsername($userType, $username));

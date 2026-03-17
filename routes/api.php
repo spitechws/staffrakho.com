@@ -7,6 +7,7 @@ use App\Http\Controllers\API\EmployerController;
 use App\Http\Controllers\API\EmployerJobController;
 use App\Http\Controllers\API\JobSeekerController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\API\ApiAdminController;
 use App\Http\Controllers\API\HomeController;
 use App\Http\Controllers\API\JobExperienceController;
 use App\Http\Controllers\API\JobSeekerFamilyController;
@@ -20,6 +21,13 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
 Route::post('/reset-password', [AuthController::class, 'resetPassword']);
 Route::post('/social-login', [AuthController::class, 'soscialLogin']);
+
+// Mobile-first auth flow (Screen 1 + Screen 2)
+Route::prefix('auth')->group(function () {
+    Route::post('/check-mobile', [AuthController::class, 'checkMobile']);
+    Route::post('/login', [AuthController::class, 'mobileLogin']);
+    Route::post('/register', [AuthController::class, 'unifiedRegister']);
+});
 
 
 
@@ -122,6 +130,28 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/delete-account', 'deleteAccount');
         Route::post('/feedback', 'feedbackSubmit');
     });
+});
+
+// Public browsing (no auth required)
+Route::prefix('public')->group(function () {
+    Route::get('/jobs', [HomeController::class, 'publicJobs']);
+    Route::get('/job/{id}', [HomeController::class, 'publicJobDetails']);
+    Route::get('/recent-jobs', [HomeController::class, 'publicRecentJobs']);
+    Route::get('/popular-categories', [HomeController::class, 'publicPopularCategories']);
+    Route::get('/company/{user_id}', [HomeController::class, 'publicCompanyProfile']);
+});
+
+// Admin API (requires admin token)
+Route::prefix('admin')->middleware(['auth:sanctum', 'api.admin'])->group(function () {
+    Route::get('/dashboard', [ApiAdminController::class, 'dashboard']);
+    Route::get('/jobs', [ApiAdminController::class, 'jobs']);
+    Route::patch('/jobs/{id}/feature', [ApiAdminController::class, 'toggleFeature']);
+    Route::delete('/jobs/{id}', [ApiAdminController::class, 'deleteJob']);
+    Route::get('/employers', [ApiAdminController::class, 'employers']);
+    Route::get('/seekers', [ApiAdminController::class, 'seekers']);
+    Route::delete('/users/{id}', [ApiAdminController::class, 'deleteUser']);
+    Route::get('/categories', [ApiAdminController::class, 'categories']);
+    Route::post('/logout', [ApiAdminController::class, 'logout']);
 });
 
 //Data Controller

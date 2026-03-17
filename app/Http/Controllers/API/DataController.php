@@ -20,7 +20,7 @@ class DataController extends ApiController
     public function errorLog(Request $request, ErrorLog $model)
     {
         $inputs = parent::getParams($request);
-        $validator = Validator::make($inputs,$model->rules());
+        $validator = Validator::make($inputs, $model->rules());
 
         if ($validator->fails()) {
             return $this->sendError($validator->errors());
@@ -35,11 +35,11 @@ class DataController extends ApiController
         $model->save();
         return $this->sendSuccess(ERROR_LOG_SUBMITTED, $model);
     }
-    
+
     public function all(State $state)
     {
         $businessTypes = BUSINESS_TYPES;
-        krsort($businessTypes);       
+        krsort($businessTypes);
         $temp = new stdClass();
         $temp->relations = arrayToObjects(RELATIONS_ARRAY);
         $temp->salaryRange = arrayToObjects(SALARY_RANGE);
@@ -51,18 +51,24 @@ class DataController extends ApiController
         $temp->workingDays = arrayToObjects(WORKING_DAYS);
         $temp->jobType = arrayToObjects(JOB_TYPE);
         $temp->businessType = arrayToObjects($businessTypes);
-        $temp->physicalFit = arrayToObjects(PHYSICALLY_FIT);     
+        $temp->physicalFit = arrayToObjects(PHYSICALLY_FIT);
         $temp->category = Category::where('status', 1)->get();
         $temp->states = $state->indianStates();
         $temp->education = arrayToObjects(EDUCATION_ARRAY);
         $temp->age_range = arrayToObjects(AGE_RANGE);
-        $temp->marrital_status= arrayToObjects(MARRITAL_STATUS_ARRAY);
-        $temp->job_looking_status= arrayToObjects(JOB_LOOKING_STATUS);
+        $temp->marrital_status = arrayToObjects(MARRITAL_STATUS_ARRAY);
+        $temp->job_looking_status = arrayToObjects(JOB_LOOKING_STATUS);
         $temp->short_term_job_duration = arrayToObjects(SHORT_TERM_JOB_DURATION);
         $temp->yes_no_array = arrayToObjects(YES_NO_ARRAY);
-        $temp->profile_type= arrayToObjects(PROFILE_TYPE);
+        $temp->profile_type = arrayToObjects(PROFILE_TYPE);
         $temp->active_inactive = arrayToObjects(STATUS_ARRAY);
         return $this->sendSuccess('All Data', $temp);
+    }
+
+    public function marritalStatus(Request $request)
+    {
+        $model = arrayToObjects(MARRITAL_STATUS_ARRAY);
+        return $this->sendSuccess('Marrital Status', $model);
     }
 
     public function ageRange(Request $request)
@@ -87,21 +93,21 @@ class DataController extends ApiController
     {
         $query = Cms::select(['page_title', 'page_name', 'page_content', 'image', 'id'])
             ->where('device', 'mobile');
-        
+
         // Filter by page_name if provided
         $pageName = $request->get('page_name');
         if (!empty($pageName)) {
             $query->where('page_name', $pageName);
         }
-        
+
         $data = $query->get();
-        
+
         // If specific page_name requested, return single object
         if (!empty($pageName)) {
             if ($data->isEmpty()) {
                 return $this->sendError('CMS page not found');
             }
-            
+
             $item = $data->first();
             $result = (object) [
                 'page_title' => $item->page_title,
@@ -110,10 +116,10 @@ class DataController extends ApiController
                 'id' => $item->id,
                 'page_name' => $item->page_name
             ];
-            
+
             return $this->sendSuccess('CMS Data', $result);
         }
-        
+
         // Return all pages as associative array
         $result = [];
         foreach ($data as $item) {
@@ -126,7 +132,7 @@ class DataController extends ApiController
             ];
             $result[$pageNameKey] = $pageData;
         }
-        
+
         return $this->sendSuccess('CMS Data', $result);
     }
 
@@ -191,11 +197,11 @@ class DataController extends ApiController
     }
 
     public function businessType(Request $request)
-    {       
+    {
         $businessTypes = BUSINESS_TYPES;
         krsort($businessTypes);
         $model = arrayToObjects($businessTypes);
-        return $this->sendSuccess('Business Types',$model);
+        return $this->sendSuccess('Business Types', $model);
     }
 
 

@@ -78,6 +78,7 @@ class Kernel extends HttpKernel
         'admin' => \App\Http\Middleware\Admin::class,
         'profileCompleted' => \App\Http\Middleware\CheckProfileCompleted::class,
         'activity.log' => \App\Http\Middleware\ActivityLogMiddleware::class,
+        'api.admin'    => \App\Http\Middleware\ApiAdminMiddleware::class,
     ];
 
     protected $routeMiddleware = [
